@@ -8,7 +8,8 @@ const start = registryStart >= 0 ? registryStart : source.indexOf('document.addE
 let handler, plays = 0, selected = [], seeks = [];
 const view = {toggle:()=>plays++, visibleOrder:()=>[2,0,1], select:i=>selected.push(i), position:()=>10, seek:t=>seeks.push(t)};
 const doc = {activeElement:null, querySelectorAll:()=>[], addEventListener:(_,fn)=>{handler=fn;}};
-vm.runInNewContext(source.slice(start,end), {document:doc,state:{active:null},views:[view]});
+const sandbox = {document:doc,state:{active:null},views:[view]};
+vm.runInNewContext(source.slice(start,end) + '\n;globalThis.__rows = LISTEN_SHORTCUTS;', sandbox);
 const event = (key, code=key, extra={}) => ({key,code,target:{},preventDefault(){this.defaultPrevented=true;},...extra});
 handler(event(' ','Space',{altKey:true}));
 assert.equal(plays,0,'Option-Space must not play');
@@ -32,4 +33,22 @@ doc.activeElement=button;
 const count=plays;handler(event(' ','Space',{target:button}));assert.equal(plays,count);
 handler(event('ArrowLeft','ArrowLeft',{target:button}));assert.equal(seeks.at(-1),8);
 handler(event('2','Digit2',{target:button}));assert.equal(selected.at(-1),0);
+// Registry dispatch contract: every registered command must run a handler.
+// A row without a dispatch branch is a dead key (the Kuulas Shift+End bug class).
+{
+  const playsBefore = plays, selectedBefore = selected.length, seeksBefore = seeks.length;
+  doc.activeElement = null;
+  doc.querySelectorAll = () => [];
+  const wideView = {toggle:()=>plays++, visibleOrder:()=>[...Array(9).keys()], select:i=>selected.push(i), position:()=>10, seek:t=>seeks.push(t)};
+  wideView.el = view.el;
+  sandbox.views = [wideView];
+  for (const row of sandbox.__rows) {
+    const before = [plays, selected.length, seeks.length];
+    handler({key: row.key ?? ' ', code: row.code ?? row.key, target: {}, preventDefault(){this.defaultPrevented=true;}});
+    assert.notDeepEqual([plays, selected.length, seeks.length], before,
+      `registered command "${row.id}" (${row.code ?? row.key}) ran no handler`);
+  }
+  assert.deepEqual([plays, selected.length, seeks.length], [playsBefore + 1, selectedBefore + 9, seeksBefore + 2]);
+  sandbox.views = [view];
+}
 console.log('actual listening handler: bare keys, modifiers, editing, controls, dialog, IME, bounds pass');
