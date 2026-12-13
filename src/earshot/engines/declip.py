@@ -43,8 +43,13 @@ MAX_RUN_S = 0.003
 
 def _runs(mask: np.ndarray):
     """(start, stop) of each run of True."""
-    edges = np.diff(np.concatenate(([0], mask.astype(np.int8), [0])))
-    return zip(np.flatnonzero(edges == 1), np.flatnonzero(edges == -1))
+    edges = np.empty(len(mask) + 1, dtype=np.bool_)
+    edges[0] = mask[0] if mask.size else False
+    edges[-1] = mask[-1] if mask.size else False
+    np.not_equal(mask[1:], mask[:-1], out=edges[1:-1])
+    # False sentinels at both ends make the transitions alternate start/stop.
+    changes = np.flatnonzero(edges)
+    return zip(changes[::2], changes[1::2])
 
 
 class DeclipEngine:
