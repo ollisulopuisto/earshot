@@ -76,3 +76,8 @@ Benchmark includes plan creation and alternates order over 20 paired trials:
 and reproduction script are committed. Synthetic execution-time evidence only,
 no restoration-quality claim or real voice upload. CI/review checked after push;
 no manual paid review, release or deployment.
+
+
+## 2026-12-13 - Boundary-Only Carry Join in Streaming Dynamics Meter
+**Learning:** `DynamicsMeter.add` joined the carry and the whole incoming block with `np.concatenate` on every call, an O(block) copy per block (11.6 MB peak for the restore CLI's default 60 s chunk at 48 kHz) even though only the single 400 ms frame crossing the block boundary needs the join. Joining just that frame and reading the remaining frames as views of the caller's block cut peak allocation 144x (11.6 MB -> 80 KB) and ran 1.39x faster on 60 s blocks; sub-second blocks were unchanged within noise (1.01-1.07x). The retained tail must be `.copy()`ed: storing a view of the caller's block would keep the entire block alive between calls, which is the streaming bug in reverse.
+**Action:** In streaming meters, materialize only the element(s) straddling a block boundary and slice the rest directly from the incoming block; copy any retained tail so no view keeps the caller's buffer alive.

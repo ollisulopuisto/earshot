@@ -262,3 +262,76 @@ def test_the_target_parent_directory_is_created(tmp_path):
     engines.process_file_in_chunks(Gain(), source, target,
                                    chunk_seconds=2.0, overlap_seconds=0.25)
     assert sf.info(str(target)).frames == 4 * RATE
+
+
+class _OldDynamicsMeter(metrics.DynamicsMeter):
+    """The pre-change ``add``: join carry and block, then frame the join.
+
+    Kept here so the optimized meter can be checked against the exact
+    sequence of frame values the old one produced, dtypes included.
+    """
+
+    def add(self, x: np.ndarray) -> None:
+        x = np.concatenate([self._carry, np.asarray(x).reshape(-1)])
+        whole = len(x) // self._frame * self._frame
+        for i in range(0, whole, self._frame):
+            self._levels.append(metrics.rms_db(x[i : i + self._frame]))
+        self._carry = x[whole:]
+
+
+def test_dynamics_meter_random_blockings_match_whole():
+    """Any way of chopping the signal into blocks scores the same frames."""
+    for seed in range(6):
+        rng = np.random.default_rng(seed)
+        x = (rng.standard_normal(int(11.3 * RATE)) * 0.05).astype(np.float32)
+        x[: RATE // 2] *= 30.0
+        wanted = metrics.dynamics(x, RATE)
+
+        meter = metrics.DynamicsMeter(RATE)
+        pos = 0
+        while pos < len(x):
+            size = int(rng.choice([1, 7, 12345, 19_200, 77_777, 400_000]))
+            meter.add(x[pos : pos + size])
+            pos += size
+        got = meter.result()
+
+        assert got.speech == pytest.approx(wanted.speech, abs=1e-9)
+        assert got.floor == pytest.approx(wanted.floor, abs=1e-9)
+
+
+def test_dynamics_meter_mixed_dtypes_match_old_frame_values():
+    """dtype promotion on the boundary frame must follow the old rule:
+    a float64 block arriving behind a float32 carry promotes that frame."""
+    rng = np.random.default_rng(5)
+    blocks = []
+    for i in range(14):
+        dtype = np.float32 if i % 3 else np.float64
+        blocks.append(rng.standard_normal(int(rng.integers(1, 60_000))).astype(dtype))
+
+    new, old = metrics.DynamicsMeter(RATE), _OldDynamicsMeter(RATE)
+    for block in blocks:
+        new.add(block)
+        old.add(block)
+
+    assert new._levels == old._levels
+    assert np.array_equal(new._carry, old._carry)
+    assert new.result() == old.result()
+
+
+def test_dynamics_meter_does_not_retain_the_block():
+    """The point of the change: after add(), nothing may alias the caller's
+    block, and later writes to it must not move the meter."""
+    rng = np.random.default_rng(7)
+    block = rng.standard_normal(RATE).astype(np.float32)  # 2.5 frames
+    meter = metrics.DynamicsMeter(RATE)
+    meter.add(block)
+    assert not np.shares_memory(meter._carry, block)
+
+    block[:] = 100.0  # a streaming caller is allowed to reuse its buffer
+    meter.add(np.zeros(1000, dtype=np.float32))
+    # Rebuild the expected meter from the values as they were at add time.
+    fresh = np.random.default_rng(7).standard_normal(RATE).astype(np.float32)
+    wanted = _OldDynamicsMeter(RATE)
+    wanted.add(fresh)
+    wanted.add(np.zeros(1000, dtype=np.float32))
+    assert meter.result() == wanted.result()
