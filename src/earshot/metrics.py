@@ -219,11 +219,25 @@ class DynamicsMeter:
         self._levels: list[float] = []
 
     def add(self, x: np.ndarray) -> None:
-        x = np.concatenate([self._carry, np.asarray(x).reshape(-1)])
+        x = np.asarray(x).reshape(-1)
+        carry = self._carry
+        if carry.dtype != x.dtype:
+            # Preserve the old promotion rule, even for an empty carry.
+            x = np.concatenate([carry, x])
+        elif len(carry):
+            # Only the frame crossing the boundary needs a join. Other
+            # frames can be read directly from the incoming block.
+            missing = self._frame - len(carry)
+            if len(x) < missing:
+                self._carry = np.concatenate([carry, x])
+                return
+            self._levels.append(rms_db(np.concatenate([carry, x[:missing]])))
+            x = x[missing:]
         whole = len(x) // self._frame * self._frame
         for i in range(0, whole, self._frame):
             self._levels.append(rms_db(x[i : i + self._frame]))
-        self._carry = x[whole:]
+        # A view of the tail would keep the entire block alive between calls.
+        self._carry = x[whole:].copy()
 
     def result(self) -> Dynamics:
         if self._levels:

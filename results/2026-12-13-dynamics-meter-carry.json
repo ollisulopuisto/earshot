@@ -1,0 +1,47 @@
+{
+  "measured": "DynamicsMeter.add over the blocks of one streamed file, old join-the-block algorithm vs boundary-frame-only join",
+  "rate": 48000,
+  "trials": 15,
+  "python": "3.12.16",
+  "numpy": "1.26.4",
+  "scipy": "1.17.1",
+  "platform": "Linux-7.3.4-x86_64-with-glibc2.35",
+  "cases": {
+    "60s_single_block": {
+      "median_seconds": {
+        "old": 0.0018122949999792581,
+        "new": 0.0013017029999673468
+      },
+      "speedup": 1.392249230450202,
+      "tracemalloc_peak_bytes": {
+        "old": 11600568,
+        "new": 80544
+      },
+      "parity": true
+    },
+    "1s_single_block": {
+      "median_seconds": {
+        "old": 2.4659999951381906e-05,
+        "new": 2.2940000008020434e-05
+      },
+      "speedup": 1.0749782015152622,
+      "tracemalloc_peak_bytes": {
+        "old": 270024,
+        "new": 78024
+      },
+      "parity": true
+    },
+    "120x0.5s_blocks": {
+      "median_seconds": {
+        "old": 0.0015769650000265756,
+        "new": 0.0015578239999740617
+      },
+      "speedup": 1.0122870106333146,
+      "tracemalloc_peak_bytes": {
+        "old": 368760,
+        "new": 214752
+      },
+      "parity": true
+    }
+  }
+}
