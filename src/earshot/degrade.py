@@ -38,6 +38,8 @@ from typing import Callable
 import numpy as np
 from scipy import signal
 
+from .metrics import frame_means
+
 
 def _sos_lowpass(cutoff: float, rate: int, order: int = 8):
     return signal.butter(order, cutoff / (rate / 2), btype="low", output="sos")
@@ -666,9 +668,12 @@ def _speech_rms(x: np.ndarray, rate: int, percentile: float = 75.0) -> float:
     """Level of the loud part, as a stand-in for "the speech"."""
     frame = max(1, int(0.4 * rate))
     count = max(1, len(x) // frame)
-    levels = np.array(
-        [np.sqrt(np.mean(x[i * frame : (i + 1) * frame] ** 2)) for i in range(count)]
-    )
+    if len(x) >= frame:
+        # Batched over all frames instead of a numpy call per frame;
+        # frame_means also bounds the squared copy's size.
+        levels = np.sqrt(frame_means(x[: count * frame].reshape(count, frame)))
+    else:
+        levels = np.array([np.sqrt(np.mean(x**2))])
     loud = levels[levels >= np.percentile(levels, percentile)]
     return float(loud.mean() if len(loud) else np.sqrt(np.mean(x**2)))
 

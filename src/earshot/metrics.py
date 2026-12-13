@@ -166,6 +166,21 @@ def band_correlation(
     return float(np.corrcoef(fa, fb)[0, 1])
 
 
+def frame_means(frames: np.ndarray) -> np.ndarray:
+    """Mean square of each row, without squaring a copy of the whole signal.
+
+    ``np.mean(frames**2, axis=1)`` materialises a squared copy the size
+    of the input - 38 MB on a 10-minute signal, for a 1,500-number
+    answer. Chunking bounds that copy to about 2 MB however long the
+    signal is, and the per-row mean is the same pairwise sum either
+    way, so the values are bit-identical to the unchunked mean.
+    """
+    rows = max(1, 500_000 // frames.shape[1])
+    return np.concatenate(
+        [np.mean(frames[i : i + rows] ** 2, axis=1) for i in range(0, len(frames), rows)]
+    )
+
+
 @dataclass(frozen=True)
 class Dynamics:
     """Where the speech sits and where the silence sits, in dBFS."""
@@ -190,7 +205,7 @@ def dynamics(x: np.ndarray, rate: int, fraction: float = 0.2) -> Dynamics:
     arr = np.asarray(x)
     if len(arr) >= frame:
         truncated = arr[: count * frame].reshape(count, frame)
-        means = np.mean(truncated**2, axis=1)
+        means = frame_means(truncated)
         levels = 20 * np.log10(np.sqrt(means).astype(np.float64) + 1e-12)
     else:
         levels = np.array([rms_db(arr)])
@@ -234,8 +249,14 @@ class DynamicsMeter:
             self._levels.append(rms_db(np.concatenate([carry, x[:missing]])))
             x = x[missing:]
         whole = len(x) // self._frame * self._frame
-        for i in range(0, whole, self._frame):
-            self._levels.append(rms_db(x[i : i + self._frame]))
+        if whole:
+            # Batched, but with rms_db's own formula, so the levels are
+            # bit-identical to the per-frame loop this replaces. The
+            # boundary frame above still goes through rms_db, and the
+            # dtype-promotion join is unchanged.
+            frames = x[:whole].reshape(-1, self._frame)
+            levels = 20 * np.log10(np.sqrt(frame_means(frames)) + 1e-12)
+            self._levels.extend(levels.tolist())
         # A view of the tail would keep the entire block alive between calls.
         self._carry = x[whole:].copy()
 
