@@ -255,7 +255,9 @@ class DynamicsMeter:
             # boundary frame above still goes through rms_db, and the
             # dtype-promotion join is unchanged.
             frames = x[:whole].reshape(-1, self._frame)
-            levels = 20 * np.log10(np.sqrt(frame_means(frames)) + 1e-12)
+            # Widen before the log: rms_db's scalar arithmetic is float64,
+            # and a float32 log would shift levels by ~1e-8 dB.
+            levels = 20 * np.log10(np.sqrt(frame_means(frames)).astype(np.float64) + 1e-12)
             self._levels.extend(levels.tolist())
         # A view of the tail would keep the entire block alive between calls.
         self._carry = x[whole:].copy()
