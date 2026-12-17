@@ -153,3 +153,24 @@ def test_the_tonal_probe_runs_only_where_there_is_hum():
     clean_run = probes.run_all(loaded, clean, RATE, degrade.by_name("clean"))
     assert hum_run.value("tonal", "removed") == 0.0
     assert clean_run.value("tonal", "removed") is None
+
+
+def test_keepzero_preserves_exact_sample_positions_at_both_edges():
+    class Constant:
+        name = "constant"
+
+        def process(self, audio, rate):
+            return np.full_like(audio, 0.5)
+
+    wrapped = KeepZeroEngine(engines.Loaded(Constant()))
+    x = np.full(60, 0.25, dtype=np.float32)
+    x[:8] = 0
+    x[20:27] = 0  # One sample below the minimum silence length.
+    x[41:49] = np.float32(1e-7)
+    x[-8:] = 0
+    # A one-sample fade lets this fixture isolate transition pairing.
+    expected = np.full_like(x, 0.5)
+    expected[:8] = expected[41:49] = expected[-8:] = 0
+    np.testing.assert_array_equal(wrapped.process(x, 200), expected)
+    np.testing.assert_array_equal(wrapped.process(np.zeros(9, dtype=np.float32), 200), np.zeros(9))
+    assert wrapped.process(np.array([], dtype=np.float32), 200).shape == (0,)
