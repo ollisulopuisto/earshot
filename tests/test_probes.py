@@ -188,3 +188,100 @@ def test_bands_sos_returns_cached_object_and_survives_filtering():
 
     for orig_sos, current_sos in zip(copies, probes._bands_sos(48000)):
         np.testing.assert_array_equal(orig_sos, current_sos)
+
+
+# --- origin declines to answer for a band that is not there -----------------
+#
+# Speech-shaped noise rather than `clean`: the guard is about what a band
+# holds, and this material is known to hold something in all four.
+
+def _full_band(seconds=4.0):
+    rng = np.random.default_rng(3)
+    n = int(seconds * RATE)
+    return (0.1 * rng.normal(0, 1, n)).astype(np.float32)
+
+
+def _cut_at(hz):
+    return degrade.Damage(f"cut-{hz:g}", "test: nothing above the cut",
+                          ((degrade.band_limit, {"low": 0.0, "high": hz}),))
+
+
+def _origin(run, band):
+    return next(r for r in run.results if r.probe == "origin" and r.metric == band)
+
+
+def test_origin_still_answers_where_there_is_content():
+    """The guard must not swallow a real reading: full-band input, untouched,
+    is the input in every band."""
+    run = probes.run_all(engines.load("passthrough"), _full_band(), RATE,
+                         degrade.by_name("clean"))
+    for name, _, _ in probes.BANDS:
+        assert run.value("origin", name) > 0.99, name
+
+
+def test_origin_does_not_call_an_empty_band_filtered():
+    """Cut at 12 kHz and passed through, 14-20 kHz holds nothing on either
+    side. The band filter still delivers the skirt of what lies below it,
+    and that used to be reported as +1.00, 'filtered'."""
+    broken = degrade.band_limit(_full_band(), RATE, low=0.0, high=12000.0)
+    # The thing being guarded against, stated: the old number, on this input.
+    from earshot import metrics
+    assert metrics.band_correlation(broken, broken, RATE, 14000.0, 20000.0) > 0.99
+
+    run = probes.run_all(engines.load("passthrough"), _full_band(), RATE, _cut_at(12000.0))
+    air = _origin(run, "air")
+    assert air.value != air.value  # NaN: the report prints a dash
+    assert "not measured" in air.detail
+    # The band below the cut is untouched by the guard.
+    assert run.value("origin", "high") > 0.99
+
+
+def test_origin_still_reports_an_engine_that_fills_the_empty_band():
+    """One side holding content is enough. An engine that invents 14-20 kHz
+    into band-limited input is exactly what `origin` exists to expose, and a
+    guard that hid it would be worse than no guard."""
+    from scipy import signal
+
+    class InventsAir:
+        name = "invents-air"
+
+        def process(self, audio, rate):
+            rng = np.random.default_rng(5)
+            sos = signal.butter(8, 14000.0 / (rate / 2), btype="high", output="sos")
+            made = signal.sosfilt(sos, rng.normal(0, 1, len(audio)))
+            # At the level the band had before the cut (0.1, as _full_band):
+            # a quieter fill sits under the skirt of the band below, which
+            # both signals share and which pulls the correlation up.
+            return (np.asarray(audio) + 0.1 * made).astype(np.float32)
+
+    run = probes.run_all(engines.Loaded(InventsAir()), _full_band(), RATE, _cut_at(12000.0))
+    air = _origin(run, "air")
+    assert "not measured" not in air.detail
+    assert abs(air.value) < 0.2  # reported, and reported as not the input
+
+
+def test_band_content_is_a_share_and_a_relative_level():
+    from scipy import signal
+
+    from earshot import metrics
+
+    x = _full_band().astype(np.float64)
+    sos = probes._bands_sos(RATE)[3]  # air, 14-20 kHz
+    whole = float(np.std(x))
+    level, share = metrics.band_content(signal.sosfilt(sos, x), whole, RATE, 14000.0, 20000.0)
+    assert share > 0.8
+
+    # Louder is not fuller: both numbers survive a gain change.
+    level_loud, share_loud = metrics.band_content(
+        signal.sosfilt(sos, 4.0 * x), 4.0 * whole, RATE, 14000.0, 20000.0)
+    assert level_loud == pytest.approx(level, abs=1e-6)
+    assert share_loud == pytest.approx(share, abs=1e-6)
+
+    # With the band removed, what the filter delivers is its neighbour.
+    cut = degrade.band_limit(x.astype(np.float32), RATE, low=0.0, high=12000.0)
+    _, leaked = metrics.band_content(
+        signal.sosfilt(sos, cut), float(np.std(cut)), RATE, 14000.0, 20000.0)
+    assert leaked < 0.1
+
+    # Digital silence holds nothing, and says so without dividing by zero.
+    assert metrics.band_content(np.zeros(4800), 0.0, RATE, 14000.0, 20000.0) == (float("-inf"), 0.0)

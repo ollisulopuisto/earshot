@@ -166,6 +166,36 @@ def band_correlation(
     return float(np.corrcoef(fa, fb)[0, 1])
 
 
+def band_content(
+    filtered: np.ndarray, whole_rms: float, rate: int, low: float, high: float
+) -> tuple[float, float]:
+    """What a band filter delivered: its level, and how much of it is the band's.
+
+    Returns ``(level_db, share)``. ``level_db`` is the filtered signal's RMS
+    against ``whole_rms``, the RMS of the signal it was filtered from.
+    ``share`` is the fraction of the filtered signal's power that lies
+    between ``low`` and ``high``; the rest came through the filter's skirts
+    from the neighbouring bands.
+
+    It exists because a band filter always delivers something. Measured on
+    eight EARS excerpts (four speakers, 10 s each), the 14-20 kHz filter the
+    probes use still put out -52.6 to -42.3 dB after everything above 14 kHz
+    had been removed, against -45.7 to -35.8 dB untouched: the level barely
+    notices that the band is gone. The share does: 0.07-0.14 against
+    0.65-0.81. See ``results/2026-12-20-origin-band-guard.json``.
+    """
+    y = np.asarray(filtered, dtype=np.float64)
+    rms = float(np.std(y))
+    if len(y) < 16 or rms <= 0.0 or not whole_rms > 0.0:
+        return float("-inf"), 0.0
+    freqs, power = signal.welch(y, rate, nperseg=min(4096, len(y)))
+    total = float(power.sum())
+    if total <= 0.0:
+        return float("-inf"), 0.0
+    inside = float(power[(freqs >= low) & (freqs <= high)].sum())
+    return 20.0 * float(np.log10(rms / whole_rms)), inside / total
+
+
 def frame_means(frames: np.ndarray) -> np.ndarray:
     """Mean square of each row, without squaring a copy of the whole signal.
 
