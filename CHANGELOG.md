@@ -10,7 +10,16 @@ written afterwards from `git log`; the commit messages carry the numbers.
   `AttributeError: 'list' object has no attribute 'get'` since three
   hand-made summaries of 2026-10-04 were stored in `results/` as bare lists.
   Files that hold no bench runs are now left out of the table and named
-  under it: 7 of the 34 committed today.
+  under it: 8 of the 35 committed today.
+
+- `origin` no longer reports a correlation for a band that neither the
+  engine's input nor its output holds. On eight EARS excerpts a 14 kHz cut
+  left the 14-20 kHz filter delivering 7-14 % in-band power (untouched:
+  65-81 %), and an engine that changed nothing read +1.00 there. Six cells
+  across the recipes now print a dash; older result files keep the numbers
+  they were stored with. Reproduce with
+  `uv run python scripts/measure_origin_band_guard.py DIR`; the record is
+  `results/2026-12-20-origin-band-guard.json`.
 
 ## [v26.11.25.1] - 2026-11-25
 

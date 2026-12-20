@@ -54,6 +54,13 @@ band correlates near 0 even when it sounds superb. Neither is wrong — but an
 engine scoring 0.1 in a band that was undamaged has replaced something you did
 not ask it to replace.
 
+It answers only where there is a band to ask about. Cut speech at 14 kHz and
+the 14–20 kHz filter still delivers the skirt of what lies below, 7–14 per
+cent of it from inside the band against 65–81 per cent on untouched speech
+(eight EARS excerpts, `results/2026-12-20-origin-band-guard.json`). When
+neither the engine's input nor its output holds a band, `origin` prints a
+dash instead of the +1.00 it used to.
+
 ## Quickstart
 
 ```bash

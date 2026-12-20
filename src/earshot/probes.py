@@ -13,6 +13,8 @@ decision at least once:
                   engine restored rather than merely altered.
 ``origin``        Is the output still the input, band by band? Separates a
                   mask from a synthesiser. Nothing else reveals this.
+                  Silent on a band neither side holds: it used to read
+                  +1.00 there, from the neighbouring band's leakage.
 ``cleanup``       Did the floor come down without the speech coming with it?
 ``preservation``  What happens to sound that is not a voice? For podcast
                   production the owner wants it gone (2026-10-03): noise,
@@ -100,6 +102,31 @@ BANDS: tuple[tuple[str, float, float], ...] = (
     ("high", 6000.0, 12000.0),
     ("air", 14000.0, 20000.0),
 )
+
+
+# When `origin` declines to answer for a band. Its band filters always
+# deliver something, so a band with nothing in it still yields a correlation:
+# of the neighbouring band's leakage, or of two noise floors. Both numbers
+# are from eight EARS excerpts, four speakers, 10 s each
+# (results/2026-12-20-origin-band-guard.json):
+#
+# * share of the filtered power that is really inside the band. Untouched
+#   speech measured 0.65-0.81 in 14-20 kHz and 0.80-0.99 lower down; cut at
+#   14 kHz it is 0.07-0.14 and at 15 kHz 0.29-0.46. A cut at 15.6 kHz, the
+#   highest the platform files showed, straddles the line at 0.44-0.60 -
+#   fairly, since 1.6 kHz of the band is still there.
+# * level against the whole signal. The quietest band that passed the share
+#   test and held real content was -57.0 dB (narrowband-voip, 14-20 kHz:
+#   what its clipping puts there); the landline recipe's 14-20 kHz passed it
+#   too, at 0.93-0.98, with nothing in it but a floor at -83.5 to -81.6 dB.
+ORIGIN_MIN_SHARE = 0.5
+ORIGIN_MIN_LEVEL_DB = -70.0
+
+
+def _holds(filtered: np.ndarray, whole_rms: float, rate: int,
+           low: float, high: float) -> bool:
+    level, share = metrics.band_content(filtered, whole_rms, rate, low, high)
+    return level > ORIGIN_MIN_LEVEL_DB and share >= ORIGIN_MIN_SHARE
 
 
 @lru_cache(maxsize=16)
@@ -343,24 +370,29 @@ def run_all(
     _fb = [_signal.sosfilt(sos, np.asarray(broken)[:_n]) for sos in _soses]
     _fr = [_signal.sosfilt(sos, np.asarray(restored)[:_n]) for sos in _soses]
 
+    _rms_b = float(np.std(np.asarray(broken, dtype=np.float64)[:_n]))
+    _rms_r = float(np.std(np.asarray(restored, dtype=np.float64)[:_n]))
+
     for index, (name, band_low, band_high) in enumerate(BANDS):
         if band_low >= nyquist:
             continue
         fa, fr = _fb[index], _fr[index]
+        detail = f"{band_low:.0f}–{band_high:.0f} Hz; ~1 filtered, ~0 synthesised"
+        top = min(band_high, nyquist * 0.99)
         if np.std(fa) < 1e-12 or np.std(fr) < 1e-12:
             correlation = float("nan")  # matches band_correlation's guard
+        elif not (_holds(fa, _rms_b, rate, band_low, top)
+                  or _holds(fr, _rms_r, rate, band_low, top)):
+            # Neither the engine's input nor its output has anything here,
+            # so there is nothing to have been filtered or invented. One
+            # side is enough to keep the reading: an engine that fills an
+            # empty band must still be reported as having invented it.
+            correlation = float("nan")
+            detail = (f"{band_low:.0f}–{band_high:.0f} Hz; not measured: "
+                      "neither input nor output holds content in this band")
         else:
             correlation = float(np.corrcoef(fa, fr)[0, 1])
-        run.results.append(
-            Result(
-                "origin",
-                name,
-                correlation,
-                "r",
-                "",
-                f"{band_low:.0f}–{band_high:.0f} Hz; ~1 filtered, ~0 synthesised",
-            )
-        )
+        run.results.append(Result("origin", name, correlation, "r", "", detail))
 
     # --- cleanup: floor down, speech left alone
     before_dynamics = metrics.dynamics(broken, rate)

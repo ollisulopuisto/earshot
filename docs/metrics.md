@@ -52,7 +52,10 @@ microphones, and the reason the `clean` recipe exists.
   the damage is known, which in this bench it always is.
 - **`origin`** — filtered or invented? Not a score. It is the number that
   tells you *why* PESQ and `gained` disagree, and the one that says whether a
-  speaker still sounds like themselves.
+  speaker still sounds like themselves. A dash means the band was empty on
+  both sides of the engine, so there was nothing to filter or invent; the
+  band filter would otherwise report the neighbouring band's leakage as
+  +1.00.
 - **PESQ** — how the literature will score it. Useful for holding a paper's
   claim against your own material; actively misleading as a selection
   criterion for bandwidth extension.
