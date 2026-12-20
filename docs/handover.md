@@ -404,6 +404,28 @@ What remains open here is narrower and still matters:
   every platform file. On that material the column correlates two noise
   floors and means nothing. It has not been guarded against.
 
+  > **Guarded, 20 December 2026 — and the description above was half
+  > wrong.** Measured on eight EARS excerpts (four speakers, 10 s each;
+  > `results/2026-12-20-origin-band-guard.json`): with everything above
+  > 14 kHz removed, the 14–20 kHz band filter still delivers −52.6 to
+  > −42.3 dB against the whole signal, where untouched speech gives −45.7 to
+  > −35.8 dB. That is not a noise floor. It is the skirt of the band *below*,
+  > and the column was reporting 12–14 kHz under the name of air. Only
+  > 7–14 per cent of that power is inside the band (untouched: 65–81).
+  > `origin` now returns no number for a band that neither the engine's
+  > input nor its output holds (`probes.ORIGIN_MIN_SHARE`,
+  > `ORIGIN_MIN_LEVEL_DB`); an engine that fills the band is still reported.
+  > Across the recipes this blanks six cells for an engine that changes
+  > nothing: `air` on `platform-upload`, `wideband-voip`, `voip-call` and
+  > `overload-call`, and `high` and `air` on `landline`. Every one of them
+  > used to read +1.00.
+  >
+  > Not measured: the platform files themselves, which are not in the cloud,
+  > and any model engine — only `passthrough`, `declip`, `dehum:50` and
+  > `body` ran. A cut at 15.6 kHz straddles the threshold (share 0.44–0.60),
+  > so the highest-cutting platform files may still report. `stability` uses
+  > the same band filters and is not guarded.
+
 **2. ~~The router's threshold.~~ Measured, and it is not the lever.** 25, 40
 and 60 dB were compared on real material and barely differ; see the
 correction above. What the router does need is a reason to engage on gated,

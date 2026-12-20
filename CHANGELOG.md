@@ -6,6 +6,15 @@ written afterwards from `git log`; the commit messages carry the numbers.
 
 ## [Unreleased]
 
+- `origin` no longer reports a correlation for a band that neither the
+  engine's input nor its output holds. On eight EARS excerpts a 14 kHz cut
+  left the 14-20 kHz filter delivering 7-14 % in-band power (untouched:
+  65-81 %), and an engine that changed nothing read +1.00 there. Six cells
+  across the recipes now print a dash; older result files keep the numbers
+  they were stored with. Reproduce with
+  `uv run python scripts/measure_origin_band_guard.py DIR`; the record is
+  `results/2026-12-20-origin-band-guard.json`.
+
 ## [v26.11.25.1] - 2026-11-25
 
 - Listening shortcuts now use one registry and only accept bare Space, arrows and digits. Modified keys stay with the browser/system; focused text, controls, dialogs and IME keep their keys.
