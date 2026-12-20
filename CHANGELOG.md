@@ -6,6 +6,12 @@ written afterwards from `git log`; the commit messages carry the numbers.
 
 ## [Unreleased]
 
+- `earshot scoreboard` works again. With no arguments it had been raising
+  `AttributeError: 'list' object has no attribute 'get'` since three
+  hand-made summaries of 2026-10-04 were stored in `results/` as bare lists.
+  Files that hold no bench runs are now left out of the table and named
+  under it: 8 of the 35 committed today.
+
 - `origin` no longer reports a correlation for a band that neither the
   engine's input nor its output holds. On eight EARS excerpts a 14 kHz cut
   left the 14-20 kHz filter delivering 7-14 % in-band power (untouched:

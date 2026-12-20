@@ -59,3 +59,35 @@ def test_the_cpu_name_is_what_the_system_reports():
         ["sysctl", "-n", "machdep.cpu.brand_string"],
         capture_output=True, text=True, check=True).stdout.strip()
     assert report.cpu_name() == expected
+
+
+def test_scoreboard_names_files_that_are_not_bench_runs(tmp_path):
+    """results/ holds summaries and timings beside the bench records. A bare
+    list crashed the scoreboard, which took the whole table down with it;
+    the file must be left out of the table and named, not dropped quietly."""
+    summary = tmp_path / "summary.json"
+    summary.write_text(json.dumps(
+        [{"engine": "route", "damage": "clean", "lsd_gain": 0.0}]), encoding="utf-8")
+    timing = tmp_path / "timing.json"
+    timing.write_text(json.dumps({"measured": "a timing", "rate": 48000}),
+                      encoding="utf-8")
+
+    table = report.scoreboard(
+        [_results(tmp_path, "Apple M1 Max"), str(summary), str(timing)])
+    assert "Apple M1 Max" in table  # the real rows survive
+    assert "2 file(s) hold no bench runs" in table
+    assert "summary.json" in table and "timing.json" in table
+
+    # Nothing but such files: still no crash, and still named.
+    alone = report.scoreboard([str(summary)])
+    assert "no stored results" in alone and "summary.json" in alone
+
+
+def test_scoreboard_reads_everything_committed_under_results():
+    """The failure was only ever visible on the real directory: the tests
+    passed while `earshot scoreboard` raised on main."""
+    from pathlib import Path
+
+    files = sorted(str(p) for p in (Path(__file__).parent.parent / "results").glob("*.json"))
+    assert files
+    assert "| engine | damage |" in report.scoreboard(files)
