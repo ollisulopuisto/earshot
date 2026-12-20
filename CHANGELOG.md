@@ -6,6 +6,12 @@ written afterwards from `git log`; the commit messages carry the numbers.
 
 ## [Unreleased]
 
+- `earshot scoreboard` works again. With no arguments it had been raising
+  `AttributeError: 'list' object has no attribute 'get'` since three
+  hand-made summaries of 2026-10-04 were stored in `results/` as bare lists.
+  Files that hold no bench runs are now left out of the table and named
+  under it: 7 of the 34 committed today.
+
 ## [v26.11.25.1] - 2026-11-25
 
 - Listening shortcuts now use one registry and only accept bare Space, arrows and digits. Modified keys stay with the browser/system; focused text, controls, dialogs and IME keep their keys.

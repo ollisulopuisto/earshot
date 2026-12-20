@@ -236,8 +236,19 @@ def scoreboard(files: list) -> str:
     from pathlib import Path as _Path
 
     rows: list[tuple[str, str, str, dict]] = []
+    left_out: list[str] = []
     for name in files:
         data = _json.loads(_Path(name).read_text(encoding="utf-8"))
+        # results/ also holds records that are not bench runs: timing
+        # measurements, and three hand-made summaries from 2026-10-04 that
+        # are bare lists of already-averaged rows. The lists crashed this
+        # function, so `earshot scoreboard` with no arguments had stopped
+        # working at all. They cannot be merged into the table - a mean with
+        # no excerpts behind it is not a bench row - so they are named
+        # underneath it instead of dropped quietly.
+        if not isinstance(data, dict) or not isinstance(data.get("runs"), list):
+            left_out.append(_Path(name).name)
+            continue
         recorded = data.get("machine", {})
         # Results stored before the CPU was recorded only have ``processor``,
         # and dropping them from the summary would lose every number measured
@@ -254,8 +265,12 @@ def scoreboard(files: list) -> str:
                     values[(probe, metric)] = found
             rows.append((run.engine, run.damage, machine, values))
 
+    note = ""
+    if left_out:
+        note = (f"\n_{len(left_out)} file(s) hold no bench runs and are not in "
+                "this table: " + ", ".join(left_out) + "_\n")
     if not rows:
-        return "_no stored results_\n"
+        return "_no stored results_\n" + note
 
     head = "| engine | damage | " + " | ".join(l for _, _, l in HEADLINE) + " | machine |"
     lines = [head, "|---" * (len(HEADLINE) + 3) + "|"]
@@ -272,7 +287,7 @@ def scoreboard(files: list) -> str:
             else:
                 cells.append(f"{value:+.2f} dB")
         lines.append(f"| {engine} | {damage} | " + " | ".join(cells) + f" | {machine} |")
-    return "\n".join(lines) + "\n"
+    return "\n".join(lines) + "\n" + note
 
 
 def _run_from(raw: dict) -> Run:
