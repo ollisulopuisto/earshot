@@ -98,6 +98,12 @@ def test_the_route_fills_losses_and_keeps_gated_pauses(monkeypatch):
     y, lost = _lose(x, RATE, 20, at=(0.4, 0.8, 1.1, 1.6))
     kinds = [kind for kind, _ in gate.findings(y, RATE)]
     assert "gap" in kinds and "zero" not in kinds
+    # Packets go missing from pauses too; those do not make it gated audio.
+    hushed = x.copy()
+    hushed[2 * RATE : 2 * RATE + 8000] *= 0.001
+    scattered, _ = _lose(hushed, RATE, 40, at=(0.4, 0.8, 1.1, 1.6, 2.2))
+    kinds = [kind for kind, _ in gate.findings(scattered, RATE)]
+    assert "gap" in kinds and "zero" not in kinds
     paused, _ = _lose(x, RATE, 400, at=(1.0,))
     kinds = [kind for kind, _ in gate.findings(paused, RATE)]
     assert "zero" in kinds and "gap" not in kinds

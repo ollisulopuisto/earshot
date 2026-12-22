@@ -147,8 +147,12 @@ def findings(audio: np.ndarray, rate: int) -> list[tuple[str, str]]:
     lost = 100.0 * sum(stop - start for start, stop in gaps(x, rate)) / len(x)
     if lost >= ZERO_PERCENT:
         found.append(("gap", f"{lost:.1f} % lost inside speech"))
-    zeros = 100.0 * float(np.mean(x == 0.0)) - lost
-    if zeros >= ZERO_PERCENT:
+    zeros = 100.0 * float(np.mean(x == 0.0))
+    # Packets are lost from pauses too, so the majority decides for the file.
+    # Four EARS speakers, 2026-12-23: with 5-10 % of packets lost, 58-100 % of
+    # the zeros were inside speech; with pauses gated, at most 40 % once zeros
+    # reached ZERO_PERCENT.
+    if zeros >= ZERO_PERCENT and lost < 0.5 * zeros:
         found.append(("zero", f"{zeros:.1f} % exact zero"))
     from .notch import NotchEngine
 
