@@ -163,6 +163,15 @@ def process_in_chunks(
     return out
 
 
+# What a restored file can be written as, by extension.
+_OUTPUT_FORMATS = {
+    ".wav": ("WAV", "PCM_24"), ".wave": ("WAV", "PCM_24"), "": ("WAV", "PCM_24"),
+    ".flac": ("FLAC", "PCM_24"), ".aiff": ("AIFF", "PCM_24"),
+    ".aif": ("AIFF", "PCM_24"), ".w64": ("W64", "PCM_24"),
+    ".caf": ("CAF", "PCM_24"), ".ogg": ("OGG", "VORBIS"),
+}
+
+
 def process_file_in_chunks(
     engine,
     source,
@@ -198,10 +207,21 @@ def process_file_in_chunks(
     Returns ``(frames, rate)``.
     """
     import os
-    import tempfile
+    import sys
+    import uuid
     from pathlib import Path
 
     import soundfile as sf
+
+    # Settled before any processing. An unknown extension used to get WAV
+    # data under the wrong name.
+    target = Path(target)
+    suffix = target.suffix.lower()
+    if suffix not in _OUTPUT_FORMATS:
+        raise EngineError(
+            f"cannot write {suffix} files; use one of "
+            f"{', '.join(s for s in _OUTPUT_FORMATS if s)}")
+    fmt, subtype = _OUTPUT_FORMATS[suffix]
 
     name = getattr(engine, "name", "?")
     info = sf.info(str(source))
@@ -277,28 +297,55 @@ def process_file_in_chunks(
     # existing target survives an unsuccessful run. sf.SoundFile cannot
     # infer the format from a ".partial" suffix, so it comes from the
     # target's own extension.
-    target = Path(target)
     target.parent.mkdir(parents=True, exist_ok=True)
-    fmt = {".wav": "WAV", ".flac": "FLAC", ".aiff": "AIFF", ".aif": "AIFF",
-           ".ogg": "OGG"}.get(target.suffix.lower(), "WAV")
-    fd, partial = tempfile.mkstemp(dir=str(target.parent),
-                                   prefix=target.name + ".", suffix=".partial")
-    os.close(fd)
-    completed = False
+    partials: list[str] = []
+
+    def open_partial(sub: str):
+        # Not tempfile.mkstemp: that makes the file private to its owner, and
+        # the rename carried 0600 onto every restored file.
+        path = f"{target}.{uuid.uuid4().hex}.partial"
+        partials.append(path)
+        return sf.SoundFile(path, "w", samplerate=rate, channels=1,
+                            subtype=sub, format=fmt)
+
+    class Output:
+        """24-bit until a sample exceeds full scale, then 32-bit float.
+
+        PCM clips there, so a peak `declip` had just redrawn above the rail
+        was cut off again on its way to disk. What is already written is
+        copied across: 24-bit samples fit a float32 exactly.
+        """
+
+        def __init__(self):
+            self.file = open_partial(subtype)
+            self.may_clip = subtype == "PCM_24"
+
+        def write(self, block: np.ndarray) -> None:
+            if self.may_clip and len(block) and float(np.max(np.abs(block))) > 1.0:
+                self.may_clip = False
+                if sf.check_format(fmt, "FLOAT"):
+                    self.file.close()
+                    self.file = open_partial("FLOAT")
+                    with sf.SoundFile(partials[0]) as written:
+                        for part in written.blocks(1 << 20, dtype="float32"):
+                            self.file.write(part)
+                else:
+                    print(f"warning: {target.name}: peaks above full scale are "
+                          f"clipped, {fmt} has no float format; write .wav to "
+                          "keep them", file=sys.stderr)
+            self.file.write(block)
+
     try:
-        with sf.SoundFile(str(source)) as fin, sf.SoundFile(
-            str(partial), "w", samplerate=rate, channels=1, subtype="PCM_24",
-            format=fmt,
-        ) as fout:
-            process(fin, fout)
-        os.replace(partial, target)
-        completed = True
-    finally:
-        if not completed:
+        with sf.SoundFile(str(source)) as fin:
+            fout = Output()
             try:
-                os.unlink(partial)
-            except OSError:
-                pass
+                process(fin, fout)
+            finally:
+                fout.file.close()
+        os.replace(partials[-1], target)
+    finally:
+        for path in partials:
+            Path(path).unlink(missing_ok=True)
     return total, rate
 
 

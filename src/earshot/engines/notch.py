@@ -104,8 +104,14 @@ class NotchEngine:
         300 Hz, because a voice has harmonics there and they stand well above
         their neighbours in any single frame.
         """
-        if self._cached is not None and self._cached[0] == x.shape:
-            return self._cached[1], self._cached[2]
+        # Matched by identity, and read once. One engine serves several
+        # threads in `bench` and `restore`, and excerpts and chunks all have
+        # the same length: matched by shape, a file could be judged on
+        # another file's spectrum (1 of 30 outputs wrong with three threads,
+        # 2026-12-22).
+        cached = self._cached
+        if cached is not None and cached[0] is x:
+            return cached[1], cached[2]
 
         window = rate  # 1 s, so bins land on whole hertz
         if len(x) < window * 2:
@@ -119,7 +125,7 @@ class NotchEngine:
             return None, None
         spectrum = np.median(frames, axis=0)
         freqs = np.fft.rfftfreq(window, 1 / rate)
-        self._cached = (x.shape, spectrum, freqs)
+        self._cached = (x, spectrum, freqs)
         return spectrum, freqs
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:

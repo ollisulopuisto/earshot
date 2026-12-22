@@ -320,7 +320,11 @@ def _bench(args) -> int:
         source = "synthetic material (no recording given)"
 
     wanted = args.damage or [d.name for d in degrade.RECIPES]
-    recipes = [degrade.by_name(name) for name in wanted]
+    try:
+        recipes = [degrade.by_name(name) for name in wanted]
+    except KeyError as exc:
+        print(f"error: {exc.args[0]}", file=sys.stderr)
+        return 2
 
     loaded = []
     for spec in specs:

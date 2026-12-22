@@ -6,6 +6,24 @@ written afterwards from `git log`; the commit messages carry the numbers.
 
 ## [Unreleased]
 
+- `restore` no longer clips what `declip` rebuilt. Output was always 24-bit
+  PCM, which stops at full scale: a sine clipped at 0 dBFS was redrawn to a
+  peak of 1.38 and written back at 1.00, with as many samples at the rail
+  (70 800) as before. A file whose peaks exceed full scale is now written as
+  32-bit float; everything else stays 24-bit. FLAC has no float format and
+  gets a warning instead.
+- Restored files have ordinary permissions; they were readable by their owner
+  only (0600).
+- `restore -o` writes the format the extension names. `.caf`, `.w64` and
+  `.mp3` got WAV data under the wrong name, and `.ogg` failed. `.mp3` and
+  other unknown extensions are now refused.
+- Folders of tracks named `01-host.wav`, `02-guest.wav` are read; they were
+  skipped as if the bench had written them.
+- Restoring a folder of FLACs twice no longer processes its own output.
+- `notch` could judge one file by another's spectrum when several ran in
+  parallel: 1 of 30 outputs differed with three threads, 0 of 90 now.
+- An unknown `--damage` prints an error instead of a traceback.
+
 - `earshot scoreboard` works again. With no arguments it had been raising
   `AttributeError: 'list' object has no attribute 'get'` since three
   hand-made summaries of 2026-10-04 were stored in `results/` as bare lists.

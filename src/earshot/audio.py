@@ -25,8 +25,13 @@ def read(path: str | Path, seconds: float = 0.0, start: float = 0.0):
 
 
 def write(path: str | Path, audio: np.ndarray, rate: int) -> None:
+    """24-bit, unless that would clip: PCM stops at full scale, and a peak
+    an engine rebuilt above it would be cut off again on the way to disk."""
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    sf.write(str(path), np.asarray(audio, dtype=np.float32), rate, subtype="PCM_24")
+    audio = np.asarray(audio, dtype=np.float32)
+    over = audio.size > 0 and float(np.max(np.abs(audio))) > 1.0
+    sf.write(str(path), audio, rate, subtype="FLOAT" if over else "PCM_24")
+
 
 def rate_of(path: str | Path) -> int:
     """A file's sample rate without reading its audio."""
