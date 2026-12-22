@@ -378,6 +378,29 @@ probably phase or pitch behaviour of the vocoder. Unresolved: whether
 upstream's CUDA export, which their demo uses, warbles too — it will not
 run on a CPU, so the comparison needs a GPU or the authors' Space.
 
+## 23 December 2026, night: repairs without a model
+
+`declip` was rebuilt and `fillgaps` added; numbers and limits are in the
+README under *Repairs that need no model*. `route` uses both, also for damage
+too light for its thresholds, since neither changes an intact sample. All on
+EARS studio speech, by metrics only: **nobody has listened to either yet**,
+speaker similarity and DNSMOS were not measured, and no model engine was run.
+
+- **To check on the M1:** `route` on real files, `earshot bench` with
+  `overload` and `packet-loss` for speaker similarity, and whether
+  `chain:fillgaps+unipase` beats UniPASE's own concealment.
+- **`narrowband-voip` has no packet loss in it** (`degrade.dropout` only dips
+  at the ends of each hole). Fixing it means running every engine on it again.
+- **Clipping behind a codec: repairable, but not safely found.** Opus rounds
+  the plateaus off, so `declip` sees nothing. Exploratory, four EARS excerpts
+  at 12 dB over, scored against the undamaged speech through the same codec:
+  given the true rail and treating everything above 80 % of it as clipped,
+  PESQ went 2.63 → 3.50 at 64 kbit/s and 2.53 → 2.80 at 24. Finding the rail
+  from the pile-up in the amplitude histogram did not separate: over eight
+  excerpts clean speech scored up to 1.22 and clipped speech at 64 kbit/s as
+  low as 1.07. Not built. A setting the producer turns on by ear would avoid
+  the detector.
+
 ## What is not known, in priority order
 
 **1. ~~Whether any of this holds on real VoIP.~~ Answered — see the README's
