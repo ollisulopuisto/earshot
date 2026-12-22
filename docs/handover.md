@@ -95,7 +95,7 @@ material on an Apple M2, not from a vendor's claim or a paper.
 | `dehum[:50\|60][@bw]` | mains hum and buzz, subtracted per harmonic | on EARS |
 | `deplosive[:corner]` | dynamic low band against the speaker's own balance | on EARS |
 | `highpass:N` | the global filter `deplosive` has to beat | on EARS |
-| `declip` | cubic redraw of short plateaus | on EARS |
+| `declip` | clipped samples rebuilt from a sparse spectrogram and a linear predictor (since 2026-12-23; `declip:cubic` is the first version) | on EARS |
 | `keepzero:e` | puts a gate's digital silence back after `e` | listening only |
 
 Seven result sets in `results/`, summarised by `earshot scoreboard`.

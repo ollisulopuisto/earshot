@@ -460,6 +460,34 @@ than measured ones, and every number below is from EARS studio speech
   stable interference needs no network holds for hum and not, on this
   evidence, for buzz.
 
+**`declip` was rebuilt on 2026-12-23**, so the row above is the first version,
+now `declip:cubic`. The new one finds the sparsest spectrogram that agrees
+with the unclipped samples and keeps the clipped ones beyond the rail, then
+solves the gaps again with a linear predictor and averages the two. Eight EARS
+excerpts, four speakers, five seconds each; improvement over the damaged input
+(`results/2026-12-23-declip-sparse-ears.json`, `scripts/measure_declip.py`):
+
+| damage | error at clipped samples, dB | LSD, dB | wideband PESQ |
+|---|---|---|---|
+| | cubic → new | cubic → new | cubic → new |
+| 3 dB over | +10.6 → **+18.2** | +0.30 → **+0.47** | +0.21 → **+0.29** |
+| 6 dB over | +7.4 → **+13.1** | +0.53 → **+0.85** | +0.38 → **+0.73** |
+| 12 dB over | +4.0 → **+9.1** | +1.17 → **+1.61** | +0.78 → **+1.53** |
+| 18 dB over | +0.7 → **+7.0** | +2.08 → **+2.50** | +0.57 → **+1.62** |
+| 12 dB over on one side, 9 on the other | +0.9 → **+11.0** | +0.52 → **+2.19** | +0.13 → **+1.41** |
+| hiss, then 12 dB over | +1.3 → **+7.3** | +0.35 → **+0.43** | -0.37 → **+0.91** |
+| room, then 12 dB over | +4.1 → **+10.7** | +1.01 → **+1.50** | +0.47 → **+1.34** |
+
+It beat the cubic in 215 of 216 comparisons (one excerpt at 6 dB lost 1.2 dB
+of sample error) and neither engine changed an unclipped sample. On a synthetic
+tone with one smooth spike a period the cubic is as good or better past 6 dB,
+so the gain is specific to speech. Settings were
+chosen on three of the speakers; the fourth, held out, agrees:
+at 12 dB, PESQ +1.20 →
++1.77 and sample error +4.2 → +10.7 dB. Speaker similarity and DNSMOS were not
+measured, and nobody has listened to it yet. PESQ and LSD against the
+original are not a listener.
+
 **`platform-upload` measures nothing on EARS.** Its gate sits 18 dB under
 the speech, calibrated on podcast studio tracks whose room tone is about
 22 dB down; EARS pauses sit about 18 dB down, so on EARS freeform speech the

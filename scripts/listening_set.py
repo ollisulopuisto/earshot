@@ -127,7 +127,7 @@ EARS = [
      "Klippausta on oikeassa materiaalissa miljoonasosien verran, joten tämä "
      "on varotoimi eikä pääasia. Kuuluuko rätinä, ja poistaako paikallinen "
      "piirto sen?",
-     [("declip", "Declip", "kuutiollinen piirto tasanteiden yli")]),
+     [("declip", "Declip", "leikatut huiput harvasta spektristä ja ennustimesta")]),
     ("10-opus", "p008 freeform 02.wav", 30.0, "opus-16k",
      "Opus 16 kbit/s, oikea koodekki",
      "Mitattuna mikään ei auttanut: kaistaa ei puutu, vain yksityiskohtia. "

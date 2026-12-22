@@ -58,6 +58,7 @@ import time
 import numpy as np
 
 from . import EngineError, Loaded, register
+from .declip import clipped
 
 KINDS = ("band", "zero", "clip", "hum", "sig", "bak")  # also the route's priority
 
@@ -132,9 +133,9 @@ def findings(audio: np.ndarray, rate: int) -> list[tuple[str, str]]:
     edge = content_edge(x, rate)
     if edge < BAND_EDGE_HZ:
         found.append(("band", f"band ends at {edge / 1000:.1f} kHz"))
-    clipped = 100.0 * float(np.mean(np.abs(x) >= 0.999 * peak))
-    if clipped >= CLIPPED_PERCENT:
-        found.append(("clip", f"{clipped:.1f} % of samples at the peak"))
+    at_peak = 100.0 * float(np.mean(np.abs(x) >= 0.999 * peak))
+    if at_peak >= CLIPPED_PERCENT:
+        found.append(("clip", f"{at_peak:.1f} % of samples at the peak"))
     zeros = 100.0 * float(np.mean(x == 0.0))
     if zeros >= ZERO_PERCENT:
         found.append(("zero", f"{zeros:.1f} % exact zero"))
@@ -211,7 +212,7 @@ def _load(argument: str) -> Loaded:
 # (+0.011/+0.024 on realistic rooms, 2026-10-04) while UniPASE and Sidon
 # cleaned further at -0.09 to -0.11 — the owner's rule puts the voice first;
 # "chain:wpe+unipase" is the stronger alternative. Gated silence keeps its
-# zeros. Clipping: declip alone, +2.01 dB and speaker +0.017 on five EARS
+# zeros. Clipping: declip alone (its first, cubic version), +2.01 dB and speaker +0.017 on five EARS
 # excerpts, where every generative engine made overload worse (UniPASE
 # -0.48, Sidon -0.84 dB). Hiss: unbounded DeepFilterNet, +6.80 dB, and the
 # owner's blind pick on hiss; deepfilternet:12 costs less identity (-0.014
@@ -251,6 +252,14 @@ class RouteEngine:
         kinds = {kind for kind, _ in found}
         self.last_choice = next((self.rules[k] for k in KINDS if k in kinds and k in self.rules),
                                 None)
+        if self.last_choice is None and self.rules.get("clip") == "declip":
+            # Clipping too rare to be the damage that decides, on audio with no
+            # other: declip rebuilds those samples and returns the rest exactly,
+            # so it risks nothing. A model named for "clip" would touch it all.
+            count = int(np.count_nonzero(np.logical_or(*clipped(x, rate))))
+            if count:
+                self.last_choice = "declip"
+                self.last_reasons = [f"{count} clipped samples"]
         if self.last_choice is None:
             return x.copy()
         if self.last_choice not in self._loaded:

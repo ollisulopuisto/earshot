@@ -6,6 +6,17 @@ written afterwards from `git log`; the commit messages carry the numbers.
 
 ## [Unreleased]
 
+- `declip` is rebuilt: a sparse spectrogram and a linear predictor instead of
+  a cubic through each plateau. Still no model, and every unclipped sample is
+  still returned exactly. At 12 dB of overload on eight EARS excerpts, wideband
+  PESQ rises by 1.53 instead of 0.78, and the error at the clipped samples
+  falls by 9.1 dB instead of 4.1. It also handles plateaus over 3 ms and rails
+  that differ between the two polarities. It costs more: about 0.6 s per
+  second of heavily overloaded audio on one core, nothing on clean audio. The
+  old engine is `declip:cubic`.
+- `route` repairs clipping too light for its 0.3 % threshold when it finds
+  no other damage; such files used to pass through as they were.
+
 ## [v26.12.23.1] - 2026-12-23
 
 - torch is held under 2.16, which removed `torch.jit.load`; Sidon, and the
