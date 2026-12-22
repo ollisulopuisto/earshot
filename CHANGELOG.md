@@ -6,6 +6,9 @@ written afterwards from `git log`; the commit messages carry the numbers.
 
 ## [Unreleased]
 
+- torch is held under 2.16, which removed `torch.jit.load`; Sidon, and the
+  part of `route` that uses it, cannot start without it.
+
 - `restore` no longer clips what `declip` rebuilt. Output was always 24-bit
   PCM, which stops at full scale: a sine clipped at 0 dBFS was redrawn to a
   peak of 1.38 and written back at 1.00, with as many samples at the rail

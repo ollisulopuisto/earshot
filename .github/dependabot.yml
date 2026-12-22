@@ -11,6 +11,10 @@ updates:
       all-uv:
         patterns:
           - "*"
+    ignore:
+      # 2.16 removed torch.jit.load, which Sidon needs; see pyproject.toml.
+      - dependency-name: "torch"
+        versions: [">=2.16"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
