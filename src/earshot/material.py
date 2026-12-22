@@ -68,6 +68,7 @@ class Excerpt:
         return self.path.stem.split()[0].lower() if self.path.stem else "unknown"
 
 
+_NUMBERED = re.compile(r"^\d{2,}-")
 _GENERATED_OUTPUT = re.compile(r"^(.+) \[.+\]$")
 
 
@@ -81,8 +82,14 @@ def recordings(where: str | Path) -> list[Path]:
         for p in sorted(root.rglob("*"))
         if p.suffix.lower() in EXTENSIONS and not p.name.startswith(".")
     ]
-    # Anything the bench itself wrote is not material.
-    found = [p for p in found if not p.name.startswith(("00-", "01-", "02-"))]
+    # Anything the bench itself wrote is not material. Recognised by the pair
+    # `bench --write` always leaves in a folder, not by the number alone:
+    # "01-host.wav" is how people name tracks, and those were being ignored.
+    def from_bench(p: Path) -> bool:
+        return bool(_NUMBERED.match(p.name)) and all(
+            (p.parent / name).exists() for name in ("00-clean.wav", "01-damaged.wav"))
+
+    found = [p for p in found if not from_bench(p)]
     # Neither is the output of an earlier restore: "take [lavasr].wav" next
     # to "take.wav" is a result, not an input. Without this, restoring a
     # directory twice ingests its own output and compounds - the second run
@@ -90,13 +97,16 @@ def recordings(where: str | Path) -> list[Path]:
     # on. The prefix must exist, so a source that happens to carry brackets
     # in its name ("take [raw].wav" with no "take.wav") is still material.
     kept = []
+    bases = {(p.parent, p.stem) for p in found}
     for p in found:
         generated = _GENERATED_OUTPUT.match(p.stem)
         # The base must be beside it - same folder, same name minus the
         # bracketed suffix. A basename match in another directory says
         # nothing: folderB/take.wav does not make folderA/take [raw].wav
         # anyone's output.
-        if generated and p.with_name(generated.group(1) + p.suffix).exists():
+        # Any recording extension counts: restore writes .wav whatever it
+        # read, so the output of "take.flac" is "take [lavasr].wav".
+        if generated and (p.parent, generated.group(1)) in bases:
             continue
         kept.append(p)
     return kept

@@ -208,3 +208,9 @@ def test_restore_streams_a_file_longer_than_one_chunk(tmp_path, capsys):
     assert got_rate == rate and len(got) == len(expected)
     np.testing.assert_allclose(got, expected, atol=2**-22)
     assert "realtime" in capsys.readouterr().out
+
+
+def test_an_unknown_damage_is_an_error_not_a_traceback(capsys):
+    assert cli.main(["bench", "--damage", "nope", "--seconds", "2"]) == 2
+    err = capsys.readouterr().err
+    assert "unknown damage 'nope'" in err and "hiss" in err

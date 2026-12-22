@@ -339,3 +339,76 @@ def test_dynamics_meter_does_not_retain_the_block():
     got, reference = meter.result(), wanted.result()
     assert got.speech == pytest.approx(reference.speech, abs=1e-6, rel=0)
     assert got.floor == pytest.approx(reference.floor, abs=1e-6, rel=0)
+
+
+def _tone(seconds=3.0, peak=0.5):
+    t = np.arange(int(seconds * RATE)) / RATE
+    return (peak * np.sin(2 * np.pi * 200 * t)).astype(np.float32)
+
+
+class Late:
+    """Exceeds full scale only from the second chunk on."""
+
+    name = "late"
+
+    def __init__(self):
+        self.calls = 0
+
+    def process(self, audio, rate):
+        self.calls += 1
+        return np.asarray(audio, dtype=np.float32) * (1.0 if self.calls == 1 else 3.0)
+
+
+def test_peaks_above_full_scale_survive_the_file(tmp_path):
+    """24-bit PCM clips at 1.0, so everything declip redrew above the rail
+    was cut off again on write and the restored file was as clipped as the
+    original."""
+    source, target = tmp_path / "in.wav", tmp_path / "out.wav"
+    clipped = np.clip(_tone(peak=1.4), -1, 1)
+    sf.write(source, clipped, RATE, subtype="FLOAT")
+    engine = engines.load("declip").engine
+    engines.process_file_in_chunks(engine, source, target)
+    got, _ = sf.read(target, dtype="float32")
+    assert np.array_equal(got, engine.process(clipped, RATE))
+    assert np.abs(got).max() > 1.2
+
+
+def test_overshoot_midway_keeps_what_was_already_written(tmp_path):
+    source, target = tmp_path / "in.wav", tmp_path / "out.wav"
+    sf.write(source, _tone(), RATE, subtype="PCM_24")
+    x, _ = sf.read(source, dtype="float32")
+    engines.process_file_in_chunks(Late(), source, target,
+                                   chunk_seconds=1.0, overlap_seconds=0.1)
+    want = engines.process_in_chunks(Late(), x, RATE, 1.0, 0.1)
+    got, _ = sf.read(target, dtype="float32")
+    assert np.abs(want).max() > 1.4
+    assert np.allclose(got, want, atol=2.0**-23)
+    assert sf.info(target).subtype == "FLOAT"
+    assert not list(tmp_path.glob("*.partial"))
+
+
+def test_ordinary_output_stays_24_bit_and_keeps_normal_permissions(tmp_path):
+    source, target = tmp_path / "in.wav", tmp_path / "out.wav"
+    sf.write(source, _tone(), RATE)
+    engines.process_file_in_chunks(Gain(), source, target)
+    assert sf.info(target).subtype == "PCM_24"
+    # The input was created the ordinary way; the output must be as readable.
+    assert target.stat().st_mode == source.stat().st_mode
+
+
+@pytest.mark.parametrize("suffix,fmt", [
+    (".wav", "WAV"), (".flac", "FLAC"), (".aif", "AIFF"),
+    (".w64", "W64"), (".caf", "CAF"), (".ogg", "OGG")])
+def test_the_extension_says_what_is_in_the_file(tmp_path, suffix, fmt):
+    source, target = tmp_path / "in.wav", tmp_path / f"out{suffix}"
+    sf.write(source, _tone(), RATE)
+    engines.process_file_in_chunks(Gain(), source, target)
+    assert sf.info(target).format == fmt
+
+
+def test_an_unknown_extension_is_refused_not_mislabelled(tmp_path):
+    source, target = tmp_path / "in.wav", tmp_path / "out.mp3"
+    sf.write(source, _tone(), RATE)
+    with pytest.raises(engines.EngineError, match="mp3"):
+        engines.process_file_in_chunks(Gain(), source, target)
+    assert not target.exists()

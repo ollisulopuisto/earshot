@@ -98,3 +98,35 @@ def test_recordings_keeps_a_bracketed_source_in_another_directory(tmp_path):
     assert [p.name for p in material.recordings(tmp_path)] == [
         "take [raw].wav", "take.wav",
     ]
+
+
+def _write(path, seconds=1.0):
+    import soundfile as sf
+
+    from earshot import probes
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    sf.write(path, probes.default_material(48000, seconds), 48000)
+
+
+def test_numbered_tracks_are_material(tmp_path):
+    """01-host, 02-guest is how sessions are named; they were ignored as if
+    the bench had written them."""
+    for name in ("01-host.wav", "02-guest.wav"):
+        _write(tmp_path / name)
+    assert [p.name for p in material.recordings(tmp_path)] == ["01-host.wav", "02-guest.wav"]
+
+
+def test_what_the_bench_wrote_is_not_material(tmp_path):
+    for name in ("00-clean.wav", "01-damaged.wav", "02-a.wav", "03-b.wav"):
+        _write(tmp_path / "hiss" / name)
+    _write(tmp_path / "take.wav")
+    assert [p.name for p in material.recordings(tmp_path)] == ["take.wav"]
+
+
+def test_a_restored_flac_is_recognised_as_output(tmp_path):
+    """Output is .wav whatever the input was, so a second restore of a FLAC
+    folder used to process its own results."""
+    _write(tmp_path / "take.flac")
+    _write(tmp_path / "take [lavasr].wav")
+    assert [p.name for p in material.recordings(tmp_path)] == ["take.flac"]

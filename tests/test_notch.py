@@ -84,3 +84,17 @@ def test_the_mains_frequency_is_selectable():
         assert "number" in str(exc).lower()
     else:
         raise AssertionError("a non-numeric mains frequency was accepted")
+
+
+def test_a_shared_engine_does_not_judge_one_file_by_another():
+    """bench and restore share an engine between threads, and excerpts are all
+    the same length. This is that interleaving, made deterministic: another
+    file's spectrum is cached when this one asks."""
+    rng = np.random.default_rng(0)
+    rate, n = 48000, 48000 * 6
+    t = np.arange(n) / rate
+    quiet = 0.05 * rng.normal(size=n)
+    humming = quiet + 0.05 * np.sin(2 * np.pi * 200 * t)
+    engine = engines.load("notch:50").engine
+    assert engine._present(humming, rate, 200.0)
+    assert not engine._present(quiet, rate, 200.0)
