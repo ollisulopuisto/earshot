@@ -6,6 +6,8 @@ written afterwards from `git log`; the commit messages carry the numbers.
 
 ## [Unreleased]
 
+## [v26.12.23.1] - 2026-12-23
+
 - torch is held under 2.16, which removed `torch.jit.load`; Sidon, and the
   part of `route` that uses it, cannot start without it.
 
@@ -41,6 +43,11 @@ written afterwards from `git log`; the commit messages carry the numbers.
   they were stored with. Reproduce with
   `uv run python scripts/measure_origin_band_guard.py DIR`; the record is
   `results/2026-12-20-origin-band-guard.json`.
+
+- `declip` and `keepzero` find their runs in one pass. On eight EARS
+  excerpts under three conditions (10 s each) the output was identical;
+  `declip` took 36 ms instead of 41 and `keepzero`'s own work 1.0 ms
+  instead of 2.0.
 
 ## [v26.11.25.1] - 2026-11-25
 
