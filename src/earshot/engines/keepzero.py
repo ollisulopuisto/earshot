@@ -66,8 +66,13 @@ class KeepZeroEngine:
         zero = np.abs(x) <= SILENT
         if not zero.any():
             return y
-        edges = np.diff(np.concatenate(([0], zero.astype(np.int8), [0])))
-        starts, stops = np.flatnonzero(edges == 1), np.flatnonzero(edges == -1)
+        # With implicit non-silent samples at both ends, transitions pair up
+        # as start/stop indices, including runs touching either boundary.
+        changes = np.empty(len(zero) + 1, dtype=bool)
+        changes[0], changes[-1] = zero[0], zero[-1]
+        np.not_equal(zero[1:], zero[:-1], out=changes[1:-1])
+        edges = np.flatnonzero(changes)
+        starts, stops = edges[::2], edges[1::2]
         keep = np.ones(len(x), dtype=np.float32)
         fade = max(1, int(FADE_S * rate))
         ramp = (0.5 + 0.5 * np.cos(np.pi * np.arange(fade) / fade)).astype(np.float32)

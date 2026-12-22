@@ -1,0 +1,37 @@
+{
+  "measured": "KeepZeroEngine.process including a synthetic float32 gain-offset stub",
+  "baseline": "80991d4d37b34edddc63f68175519c625ac96033",
+  "rate_hz": 48000,
+  "trials": 9,
+  "method": "Alternating old/new order, median elapsed time, float32 uniform data seeded 47. The every-second fixture has zeros at samples 15000:30000 in each 48000-sample block.",
+  "python": "3.12.16",
+  "numpy": "1.26.4",
+  "environment": "Ubuntu 22.04.5 x86-64, Intel Xeon 6975P-C, one visible CPU, 1.9 GiB RAM",
+  "parity": "Exact per-sample output equality and shape on all timing fixtures plus 6241 additional cases",
+  "cases": [
+    {
+      "seconds": 10,
+      "pattern": "none",
+      "base_ms": 0.587393,
+      "head_ms": 0.57497
+    },
+    {
+      "seconds": 10,
+      "pattern": "every-second",
+      "base_ms": 1.816883,
+      "head_ms": 0.990663
+    },
+    {
+      "seconds": 60,
+      "pattern": "every-second",
+      "base_ms": 16.221811,
+      "head_ms": 7.767746
+    },
+    {
+      "seconds": 60,
+      "pattern": "all",
+      "base_ms": 12.991477,
+      "head_ms": 6.303344
+    }
+  ]
+}
