@@ -96,6 +96,7 @@ material on an Apple M2, not from a vendor's claim or a paper.
 | `deplosive[:corner]` | dynamic low band against the speaker's own balance | on EARS |
 | `highpass:N` | the global filter `deplosive` has to beat | on EARS |
 | `declip` | clipped samples rebuilt from a sparse spectrogram and a linear predictor (since 2026-12-23; `declip:cubic` is the first version) | on EARS |
+| `fillgaps` | lost packets up to 80 ms, predicted from the voice on both sides | on EARS |
 | `keepzero:e` | puts a gate's digital silence back after `e` | listening only |
 
 Seven result sets in `results/`, summarised by `earshot scoreboard`.

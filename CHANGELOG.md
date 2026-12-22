@@ -14,6 +14,13 @@ written afterwards from `git log`; the commit messages carry the numbers.
   that differ between the two polarities. It costs more: about 0.6 s per
   second of heavily overloaded audio on one core, nothing on clean audio. The
   old engine is `declip:cubic`.
+- New engine `fillgaps`: lost packets of up to 80 ms, left as zeros inside
+  speech, are predicted from the voice on both sides. On eight EARS excerpts
+  with 20 ms gaps wideband PESQ goes from 2.04 to 3.61. `route` uses it; it
+  used to read 1 % of lost packets as gated silence and keep the holes.
+- New damage `packet-loss`. `narrowband-voip` never had any: `dropout` only
+  dips for 2 ms at each end of a hole. That recipe is left alone so that its
+  stored results stay comparable.
 - `route` repairs clipping too light for its 0.3 % threshold when it finds
   no other damage; such files used to pass through as they were.
 

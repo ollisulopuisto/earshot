@@ -1,0 +1,112 @@
+"""Lost packets are filled, silence is not, and nothing else moves."""
+
+import numpy as np
+import pytest
+
+from earshot import degrade, engines, probes
+from earshot.engines import gate
+from earshot.engines.fillgaps import FillGapsEngine, gaps
+from earshot.testing import assert_engine_contract
+
+RATE = 16000
+
+
+def _voice(rate=RATE, seconds=1.5):
+    t = np.arange(int(rate * seconds)) / rate
+    phase = 2 * np.pi * (140 * t + 5 * t**2)
+    x = sum(np.sin(k * phase + k * k) / k for k in range(1, 12))
+    noise = 0.01 * np.random.default_rng(0).normal(size=len(t))
+    return (0.2 * x + noise).astype(np.float32)
+
+
+def _lose(x, rate, ms, at=(0.4, 0.8, 1.1)):
+    y, lost = x.copy(), np.zeros(len(x), bool)
+    for second in at:
+        start = int(second * rate)
+        lost[start : start + int(ms * rate / 1000)] = True
+    y[lost] = 0.0
+    return y, lost
+
+
+def test_it_keeps_the_contract():
+    assert_engine_contract(FillGapsEngine())
+
+
+@pytest.mark.parametrize(("rate", "ms"), [(16000, 20), (16000, 60), (44100, 20), (48000, 40)])
+def test_a_lost_packet_is_filled_with_the_voice(rate, ms):
+    x = _voice(rate)
+    y, lost = _lose(x, rate, ms)
+    engine = FillGapsEngine()
+    out = engine.process(y, rate)
+    assert engine.filled == 3
+    left = np.sum((out[lost] - x[lost]) ** 2) / np.sum(x[lost] ** 2)
+    assert 10 * np.log10(left) < -6
+    assert np.array_equal(out[~lost], y[~lost])
+
+
+def test_a_faded_loss_is_filled_to_the_edge_of_the_fade():
+    x = _voice(48000)
+    y, lost = _lose(x, 48000, 20)
+    ramp = np.linspace(1, 0, 96, endpoint=False)
+    for start in np.flatnonzero(np.diff(lost.astype(int)) == 1) + 1:
+        y[start - 96 : start] *= ramp
+        y[start + 960 : start + 960 + 96] *= ramp[::-1]
+    moved = y != x
+    out = FillGapsEngine().process(y, 48000)
+    assert np.sum((out - x)[moved] ** 2) < 0.25 * np.sum((y - x)[moved] ** 2)
+
+
+def test_the_packet_loss_recipe_really_loses_packets():
+    x = _voice(48000, 6.0)
+    y = degrade.by_name("packet-loss").apply(x, 48000)
+    assert 0.02 < np.mean(y == 0.0) < 0.12
+    assert np.array_equal(y[y != 0], x[y != 0])
+    assert len(gaps(y, 48000)) >= 3
+
+
+def test_silence_is_left_silent():
+    x = _voice()
+    pause, _ = _lose(x, RATE, 300, at=(0.5,))  # too long to be a packet
+    assert np.array_equal(FillGapsEngine().process(pause, RATE), pause)
+    quiet = x.copy()  # a short run of zeros, but nobody was speaking after it
+    quiet[8000:8480] = 0.0
+    quiet[8480:12000] *= 0.001
+    assert gaps(quiet, RATE) == []
+    assert np.array_equal(FillGapsEngine().process(quiet, RATE), quiet)
+
+
+def test_an_undamaged_file_comes_back_bit_for_bit():
+    clean = probes.default_material(48000, 3.0)
+    assert np.array_equal(FillGapsEngine().process(clean, 48000), clean)
+
+
+def test_a_gap_beside_other_gaps_and_the_edges_survives():
+    x = _voice()
+    y = x.copy()
+    y[:160] = 0.0
+    y[-160:] = 0.0
+    for start in range(8000, 9600, 480):  # every third 10 ms packet of a burst
+        y[start : start + 160] = 0.0
+    out = FillGapsEngine().process(y, RATE)
+    assert np.all(np.isfinite(out)) and np.abs(out).max() <= np.abs(x).max() * 1.01
+    assert not out[:160].any() and not out[-160:].any()
+    assert np.sum((out - x)[8000:9600] ** 2) < np.sum((y - x)[8000:9600] ** 2)
+
+
+def test_the_route_fills_losses_and_keeps_gated_pauses(monkeypatch):
+    x = _voice(seconds=3.0)
+    y, lost = _lose(x, RATE, 20, at=(0.4, 0.8, 1.1, 1.6))
+    kinds = [kind for kind, _ in gate.findings(y, RATE)]
+    assert "gap" in kinds and "zero" not in kinds
+    paused, _ = _lose(x, RATE, 400, at=(1.0,))
+    kinds = [kind for kind, _ in gate.findings(paused, RATE)]
+    assert "zero" in kinds and "gap" not in kinds
+
+    monkeypatch.setattr(gate, "findings", lambda x, rate: [])
+    route = gate.RouteEngine({"clip": "declip", "gap": "fillgaps"})
+    out = route.process(y, RATE)
+    assert route.last_choice == "fillgaps" and np.array_equal(out[~lost], y[~lost])
+    top = 0.8 * np.abs(x).max()
+    route.process(np.clip(y, -top, top), RATE)
+    assert route.last_choice == "chain:declip+fillgaps"
+    assert np.array_equal(route.process(x, RATE), x) and route.last_choice is None

@@ -383,6 +383,9 @@ gate leaves none to estimate from.
 Two other guesses measured wrong. Packet loss inside speech is 0.0 to 0.3 per
 cent, including in the real call — these are endpoint recordings, not captured
 lossy streams — against `dropout` scattering holes uniformly at 20 a minute.
+(Found 2026-12-23: `dropout` never made holes, only a 2 ms dip at each end of
+one, so `narrowband-voip` has no packet loss in it. It is unchanged, to keep
+its stored results comparable; `packet-loss` is a recipe that loses packets.)
 And clipping is single-digit parts per million against `narrowband-voip`
 clipping at −8 dB of headroom.
 
@@ -487,6 +490,26 @@ at 12 dB, PESQ +1.20 →
 +1.77 and sample error +4.2 → +10.7 dB. Speaker similarity and DNSMOS were not
 measured, and nobody has listened to it yet. PESQ and LSD against the
 original are not a listener.
+
+**`fillgaps` fills lost packets.** A run of exact zeros with speech on both
+sides, up to 80 ms, is solved so that a linear predictor fitted to the 60 ms
+either side is surprised as little as possible. Eight EARS excerpts, one gap
+about every third of a second, so far denser than a real call
+(`results/2026-12-23-fillgaps-ears.json`, `scripts/measure_fillgaps.py`):
+
+| gap | error in the gap against leaving zeros, dB | LSD around it, dB | wideband PESQ |
+|---|---|---|---|
+| 5 ms | 8.3 lower | 3.14 → **1.28** | 2.84 → **4.41** |
+| 10 ms | 6.8 lower | 3.75 → **1.78** | 2.60 → **4.19** |
+| 20 ms | 4.1 lower | 5.26 → **2.35** | 2.04 → **3.61** |
+| 40 ms | 2.1 lower | 6.72 → **3.30** | 1.36 → **2.58** |
+| 60 ms | 1.5 lower | 7.41 → **4.03** | 1.22 → **1.94** |
+| 80 ms | 0.9 lower | 7.88 → **4.53** | 1.17 → **1.62** |
+
+Gated pauses are not filled, and undamaged files come back bit for bit. A
+voice that happens to cross zero at the edge of a gap is sometimes read as a
+fade, and 2 ms of intact sound beside it is then replaced too. Past 40 ms
+this is a graceful fade rather than speech: a lost syllable stays lost.
 
 **`platform-upload` measures nothing on EARS.** Its gate sits 18 dB under
 the speech, calibrated on podcast studio tracks whose room tone is about
