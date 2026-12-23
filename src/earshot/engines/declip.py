@@ -322,6 +322,32 @@ def hidden_clipped(audio: np.ndarray, rate: int) -> tuple[np.ndarray, np.ndarray
     return masks[0], masks[1], x
 
 
+def rebuild(x: np.ndarray, high: np.ndarray, low: np.ndarray, rate: int) -> np.ndarray:
+    """``x`` with the samples in ``high`` and ``low`` drawn again. What ``x`` holds
+    there is taken as the least they can have been, and the rest as exact."""
+    either = high | low
+    peak = np.max(np.abs(x))
+    x = x / peak
+    y = x.copy()
+    block, margin = int(BLOCK_S * rate), 2 * int(WINDOW_S * rate)
+    for begin in range(0, len(x), block):
+        hits = begin + np.flatnonzero(either[begin : begin + block])
+        if not len(hits):
+            continue
+        # Only as much around the clipping as the windows reach.
+        here = slice(max(0, hits[0] - margin), hits[-1] + 1 + margin)
+        sparse = _sparse(x[here], high[here], low[here], rate)
+        # The predictor must see the exact samples where there are any.
+        sparse = np.where(either[here], sparse, x[here])
+        sparse[high[here]] = np.maximum(sparse[high[here]], x[here][high[here]])
+        sparse[low[here]] = np.minimum(sparse[low[here]], x[here][low[here]])
+        solved = _autoregressive(x[here], sparse, high[here], low[here], rate)
+        # Least squares can run away in a long gap; the shrinkage cannot.
+        solved = np.clip(solved, -2 * np.abs(sparse), 2 * np.abs(sparse))
+        y[hits] = 0.5 * (sparse + solved)[hits - here.start]
+    return peak * y
+
+
 class SparseDeclipEngine:
     # Not "declip": results stored under that name are the cubic's.
     name = "declip(sparse)"
@@ -344,24 +370,8 @@ class SparseDeclipEngine:
         either = high | low
         if not either.any():
             return np.array(audio, dtype=np.float32).reshape(-1)
-        x = x / peak
         y = np.array(audio, dtype=np.float64).reshape(-1)
-        block, margin = int(BLOCK_S * rate), 2 * int(WINDOW_S * rate)
-        for begin in range(0, len(x), block):
-            hits = begin + np.flatnonzero(either[begin : begin + block])
-            if not len(hits):
-                continue
-            # Only as much around the clipping as the windows reach.
-            here = slice(max(0, hits[0] - margin), hits[-1] + 1 + margin)
-            sparse = _sparse(x[here], high[here], low[here], rate)
-            # The predictor must see the exact samples where there are any.
-            sparse = np.where(either[here], sparse, x[here])
-            sparse[high[here]] = np.maximum(sparse[high[here]], x[here][high[here]])
-            sparse[low[here]] = np.minimum(sparse[low[here]], x[here][low[here]])
-            solved = _autoregressive(x[here], sparse, high[here], low[here], rate)
-            # Least squares can run away in a long gap; the shrinkage cannot.
-            solved = np.clip(solved, -2 * np.abs(sparse), 2 * np.abs(sparse))
-            y[hits] = peak * 0.5 * (sparse + solved)[hits - here.start]
+        y[either] = rebuild(x, high, low, rate)[either]
         self.repaired = int(np.count_nonzero(either))
         return y.astype(np.float32)
 

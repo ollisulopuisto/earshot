@@ -449,6 +449,7 @@ from . import audiosr as _audiosr  # noqa: E402,F401
 from . import body as _body  # noqa: E402,F401
 from . import chain as _chain  # noqa: E402,F401
 from . import declip as _declip  # noqa: E402,F401
+from . import desaturate as _desaturate  # noqa: E402,F401
 from . import deepfilternet as _deepfilternet  # noqa: E402,F401
 from . import dehum as _dehum  # noqa: E402,F401
 from . import gate as _gate  # noqa: E402,F401

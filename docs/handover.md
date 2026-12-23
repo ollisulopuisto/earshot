@@ -152,8 +152,16 @@ Left:
    so clipping before an automatic gain will be missed. DNSMOS does not move.
    Both: `scripts/measure_hidden.py`, `results/2026-12-23-hidden-damage-ears.json`.
    Neither is in `route`: the gate would need to know when to ask for them.
-   Next, in order: soft overdrive that keeps the voice,
-   dropouts over 80 ms.
+   `desaturate` (same day) undoes soft overdrive: it searches for the curve whose
+   inverse leaves the least energy above 4 kHz, and hands the flattest parts to
+   `declip`'s rebuild. tanh 6 dB 3.37 -> 4.29, 14 dB 2.01 -> 4.03 with similarity
+   0.86 -> 0.98 (`unipase`: 3.02 at 0.81), a two-sided tube curve 2.67 -> 3.12. On
+   16 private tracks with overdrive added, 3.37 -> 4.32 and 2.21 -> 3.88. Weak
+   spots: an MP3 afterwards (2.00 -> 2.36), noise at -40 dB (1.82 -> 2.32), at
+   -20 dB nothing is found. It fires on no real track, so it has never been tried
+   on real overdrive. One curve per chunk: gain riding after the overdrive will
+   defeat it. `scripts/measure_overdrive.py`, `results/2026-12-23-overdrive-ears.json`.
+   Next: dropouts over 80 ms.
 5. `measure_denoise.py` lets the speaker and DNSMOS models use every core in
    every worker. Capped from outside for this run; not fixed in the script.
 
