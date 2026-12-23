@@ -1,0 +1,1655 @@
+{
+ "measured": "exact-zero losses in speech, EARS p001-p004, first 8 s of emo_neutral_sentences; context and order were chosen on them; real = private podcast tracks, numbers only, nothing chosen on them",
+ "rows": [
+  {
+   "ms": 60,
+   "excerpt": "p001",
+   "engine": "passthrough",
+   "pesq": 2.4687771797180176,
+   "voice": 0.9765410423278809,
+   "hole_lsd": 5.538628959655762
+  },
+  {
+   "ms": 60,
+   "excerpt": "p001",
+   "engine": "fillgaps",
+   "pesq": 3.297358751296997,
+   "voice": 0.9929380416870117,
+   "hole_lsd": 3.0380752086639404
+  },
+  {
+   "ms": 60,
+   "excerpt": "p001",
+   "engine": "fillgaps:long",
+   "pesq": 3.297358751296997,
+   "voice": 0.9929380416870117,
+   "hole_lsd": 3.0380752086639404
+  },
+  {
+   "ms": 120,
+   "excerpt": "p001",
+   "engine": "passthrough",
+   "pesq": 3.162442922592163,
+   "voice": 0.990869402885437,
+   "hole_lsd": 5.479873895645142
+  },
+  {
+   "ms": 120,
+   "excerpt": "p001",
+   "engine": "fillgaps",
+   "pesq": 3.162442922592163,
+   "voice": 0.990869402885437,
+   "hole_lsd": 5.479873895645142
+  },
+  {
+   "ms": 120,
+   "excerpt": "p001",
+   "engine": "fillgaps:long",
+   "pesq": 3.804619550704956,
+   "voice": 0.9927231669425964,
+   "hole_lsd": 2.69168754418691
+  },
+  {
+   "ms": 250,
+   "excerpt": "p001",
+   "engine": "passthrough",
+   "pesq": 2.9306249618530273,
+   "voice": 0.9769787788391113,
+   "hole_lsd": 8.285985946655273
+  },
+  {
+   "ms": 250,
+   "excerpt": "p001",
+   "engine": "fillgaps",
+   "pesq": 2.9306249618530273,
+   "voice": 0.9769787788391113,
+   "hole_lsd": 8.285985946655273
+  },
+  {
+   "ms": 250,
+   "excerpt": "p001",
+   "engine": "fillgaps:long",
+   "pesq": 3.0792670249938965,
+   "voice": 0.9890206456184387,
+   "hole_lsd": 7.369980812072754
+  },
+  {
+   "ms": 60,
+   "excerpt": "p002",
+   "engine": "passthrough",
+   "pesq": 2.839308738708496,
+   "voice": 0.985440194606781,
+   "hole_lsd": 6.358876705169678
+  },
+  {
+   "ms": 60,
+   "excerpt": "p002",
+   "engine": "fillgaps",
+   "pesq": 3.4083378314971924,
+   "voice": 0.99171382188797,
+   "hole_lsd": 4.413093423843383
+  },
+  {
+   "ms": 60,
+   "excerpt": "p002",
+   "engine": "fillgaps:long",
+   "pesq": 3.4083378314971924,
+   "voice": 0.99171382188797,
+   "hole_lsd": 4.413093423843383
+  },
+  {
+   "ms": 120,
+   "excerpt": "p002",
+   "engine": "passthrough",
+   "pesq": 2.975635051727295,
+   "voice": 0.9804800748825073,
+   "hole_lsd": 7.904677867889404
+  },
+  {
+   "ms": 120,
+   "excerpt": "p002",
+   "engine": "fillgaps",
+   "pesq": 2.975635051727295,
+   "voice": 0.9804800748825073,
+   "hole_lsd": 7.904677867889404
+  },
+  {
+   "ms": 120,
+   "excerpt": "p002",
+   "engine": "fillgaps:long",
+   "pesq": 3.234321117401123,
+   "voice": 0.9871417880058289,
+   "hole_lsd": 5.896789471308391
+  },
+  {
+   "ms": 250,
+   "excerpt": "p002",
+   "engine": "passthrough",
+   "pesq": 3.0665338039398193,
+   "voice": 0.9760159254074097,
+   "hole_lsd": 6.832959175109863
+  },
+  {
+   "ms": 250,
+   "excerpt": "p002",
+   "engine": "fillgaps",
+   "pesq": 3.0665338039398193,
+   "voice": 0.9760159254074097,
+   "hole_lsd": 6.832959175109863
+  },
+  {
+   "ms": 250,
+   "excerpt": "p002",
+   "engine": "fillgaps:long",
+   "pesq": 3.2745108604431152,
+   "voice": 0.9871791005134583,
+   "hole_lsd": 5.823055744171143
+  },
+  {
+   "ms": 60,
+   "excerpt": "p003",
+   "engine": "passthrough",
+   "pesq": 2.732495069503784,
+   "voice": 0.9869832992553711,
+   "hole_lsd": 7.08247594833374
+  },
+  {
+   "ms": 60,
+   "excerpt": "p003",
+   "engine": "fillgaps",
+   "pesq": 3.3061389923095703,
+   "voice": 0.9950315952301025,
+   "hole_lsd": 3.6154629826545714
+  },
+  {
+   "ms": 60,
+   "excerpt": "p003",
+   "engine": "fillgaps:long",
+   "pesq": 3.3061389923095703,
+   "voice": 0.9950315952301025,
+   "hole_lsd": 3.6154629826545714
+  },
+  {
+   "ms": 120,
+   "excerpt": "p003",
+   "engine": "passthrough",
+   "pesq": 2.767068386077881,
+   "voice": 0.9838302135467529,
+   "hole_lsd": 10.233461697896322
+  },
+  {
+   "ms": 120,
+   "excerpt": "p003",
+   "engine": "fillgaps",
+   "pesq": 2.767068386077881,
+   "voice": 0.9838302135467529,
+   "hole_lsd": 10.233461697896322
+  },
+  {
+   "ms": 120,
+   "excerpt": "p003",
+   "engine": "fillgaps:long",
+   "pesq": 3.0457870960235596,
+   "voice": 0.9914273023605347,
+   "hole_lsd": 6.9635365804036455
+  },
+  {
+   "ms": 250,
+   "excerpt": "p003",
+   "engine": "passthrough",
+   "pesq": 2.8009586334228516,
+   "voice": 0.9802036285400391,
+   "hole_lsd": 10.121317386627197
+  },
+  {
+   "ms": 250,
+   "excerpt": "p003",
+   "engine": "fillgaps",
+   "pesq": 2.8009586334228516,
+   "voice": 0.9802036285400391,
+   "hole_lsd": 10.121317386627197
+  },
+  {
+   "ms": 250,
+   "excerpt": "p003",
+   "engine": "fillgaps:long",
+   "pesq": 3.0802600383758545,
+   "voice": 0.9853363037109375,
+   "hole_lsd": 7.059687614440918
+  },
+  {
+   "ms": 60,
+   "excerpt": "p004",
+   "engine": "passthrough",
+   "pesq": 2.4728732109069824,
+   "voice": 0.9881877899169922,
+   "hole_lsd": 9.968169498443604
+  },
+  {
+   "ms": 60,
+   "excerpt": "p004",
+   "engine": "fillgaps",
+   "pesq": 3.279371976852417,
+   "voice": 0.9939193725585938,
+   "hole_lsd": 5.645442724227905
+  },
+  {
+   "ms": 60,
+   "excerpt": "p004",
+   "engine": "fillgaps:long",
+   "pesq": 3.279371976852417,
+   "voice": 0.9939193725585938,
+   "hole_lsd": 5.645442724227905
+  },
+  {
+   "ms": 120,
+   "excerpt": "p004",
+   "engine": "passthrough",
+   "pesq": 2.794884443283081,
+   "voice": 0.9877942800521851,
+   "hole_lsd": 12.290473302205404
+  },
+  {
+   "ms": 120,
+   "excerpt": "p004",
+   "engine": "fillgaps",
+   "pesq": 2.794884443283081,
+   "voice": 0.9877942800521851,
+   "hole_lsd": 12.290473302205404
+  },
+  {
+   "ms": 120,
+   "excerpt": "p004",
+   "engine": "fillgaps:long",
+   "pesq": 3.3714892864227295,
+   "voice": 0.992953896522522,
+   "hole_lsd": 7.733803431193034
+  },
+  {
+   "ms": 250,
+   "excerpt": "p004",
+   "engine": "passthrough",
+   "pesq": 2.927445888519287,
+   "voice": 0.9869425296783447,
+   "hole_lsd": 12.100329399108887
+  },
+  {
+   "ms": 250,
+   "excerpt": "p004",
+   "engine": "fillgaps",
+   "pesq": 2.927445888519287,
+   "voice": 0.9869425296783447,
+   "hole_lsd": 12.100329399108887
+  },
+  {
+   "ms": 250,
+   "excerpt": "p004",
+   "engine": "fillgaps:long",
+   "pesq": 3.0730950832366943,
+   "voice": 0.9895440340042114,
+   "hole_lsd": 9.412300825119019
+  },
+  {
+   "ms": 60,
+   "excerpt": "p001",
+   "engine": "unipase, holes only",
+   "pesq": 3.455352544784546,
+   "voice": 0.9931110739707947,
+   "hole_lsd": 3.6506494522094726
+  },
+  {
+   "ms": 120,
+   "excerpt": "p001",
+   "engine": "unipase, holes only",
+   "pesq": 3.7026712894439697,
+   "voice": 0.9960497617721558,
+   "hole_lsd": 4.13073190053304
+  },
+  {
+   "ms": 250,
+   "excerpt": "p001",
+   "engine": "unipase, holes only",
+   "pesq": 3.3752079010009766,
+   "voice": 0.9895278215408325,
+   "hole_lsd": 5.140586614608765
+  },
+  {
+   "ms": 60,
+   "excerpt": "p002",
+   "engine": "unipase, holes only",
+   "pesq": 3.4453775882720947,
+   "voice": 0.99103844165802,
+   "hole_lsd": 5.728849792480469
+  },
+  {
+   "ms": 120,
+   "excerpt": "p002",
+   "engine": "unipase, holes only",
+   "pesq": 3.0883874893188477,
+   "voice": 0.9818570613861084,
+   "hole_lsd": 7.142927487691243
+  },
+  {
+   "ms": 250,
+   "excerpt": "p002",
+   "engine": "unipase, holes only",
+   "pesq": 3.1951100826263428,
+   "voice": 0.9857617616653442,
+   "hole_lsd": 7.075736999511719
+  },
+  {
+   "ms": 60,
+   "excerpt": "p003",
+   "engine": "unipase, holes only",
+   "pesq": 3.5232443809509277,
+   "voice": 0.9957636594772339,
+   "hole_lsd": 3.1492427349090577
+  },
+  {
+   "ms": 120,
+   "excerpt": "p003",
+   "engine": "unipase, holes only",
+   "pesq": 3.2228035926818848,
+   "voice": 0.9885672330856323,
+   "hole_lsd": 5.309316317240397
+  },
+  {
+   "ms": 250,
+   "excerpt": "p003",
+   "engine": "unipase, holes only",
+   "pesq": 3.101463794708252,
+   "voice": 0.9847408533096313,
+   "hole_lsd": 7.363227844238281
+  },
+  {
+   "ms": 60,
+   "excerpt": "p004",
+   "engine": "unipase, holes only",
+   "pesq": 3.7532448768615723,
+   "voice": 0.994778037071228,
+   "hole_lsd": 4.413781404495239
+  },
+  {
+   "ms": 120,
+   "excerpt": "p004",
+   "engine": "unipase, holes only",
+   "pesq": 3.475137233734131,
+   "voice": 0.9934503436088562,
+   "hole_lsd": 6.2562797864278155
+  },
+  {
+   "ms": 250,
+   "excerpt": "p004",
+   "engine": "unipase, holes only",
+   "pesq": 3.1616978645324707,
+   "voice": 0.991783618927002,
+   "hole_lsd": 8.754327297210693
+  }
+ ],
+ "real": [
+  {
+   "minutes": 15.0,
+   "found": 0,
+   "found_over_80_ms": 0,
+   "rows": [
+    {
+     "ms": 60,
+     "excerpt": "real 0",
+     "engine": "passthrough",
+     "pesq": 2.2506039142608643,
+     "voice": 0.9327822923660278,
+     "hole_lsd": 16.73461036682129
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 0",
+     "engine": "fillgaps",
+     "pesq": 2.7704427242279053,
+     "voice": 0.9629484415054321,
+     "hole_lsd": 8.880506992340088
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 0",
+     "engine": "fillgaps:long",
+     "pesq": 2.7704427242279053,
+     "voice": 0.9629484415054321,
+     "hole_lsd": 8.880506992340088
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 0",
+     "engine": "passthrough",
+     "pesq": 2.7194015979766846,
+     "voice": 0.9534240961074829,
+     "hole_lsd": 15.98293654123942
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 0",
+     "engine": "fillgaps",
+     "pesq": 2.7194015979766846,
+     "voice": 0.9534240961074829,
+     "hole_lsd": 15.98293654123942
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 0",
+     "engine": "fillgaps:long",
+     "pesq": 2.955922842025757,
+     "voice": 0.9792526960372925,
+     "hole_lsd": 10.368851979573568
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 0",
+     "engine": "passthrough",
+     "pesq": 2.8215415477752686,
+     "voice": 0.9487687349319458,
+     "hole_lsd": 17.74208402633667
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 0",
+     "engine": "fillgaps",
+     "pesq": 2.8215415477752686,
+     "voice": 0.9487687349319458,
+     "hole_lsd": 17.74208402633667
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 0",
+     "engine": "fillgaps:long",
+     "pesq": 2.9607813358306885,
+     "voice": 0.9698178768157959,
+     "hole_lsd": 15.032774448394775
+    }
+   ]
+  },
+  {
+   "minutes": 15.0,
+   "found": 0,
+   "found_over_80_ms": 0,
+   "rows": [
+    {
+     "ms": 60,
+     "excerpt": "real 1",
+     "engine": "passthrough",
+     "pesq": 2.5466902256011963,
+     "voice": 0.9841940402984619,
+     "hole_lsd": 12.175155639648438
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 1",
+     "engine": "fillgaps",
+     "pesq": 3.3563578128814697,
+     "voice": 0.9926076531410217,
+     "hole_lsd": 6.405191564559937
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 1",
+     "engine": "fillgaps:long",
+     "pesq": 3.3563578128814697,
+     "voice": 0.9926076531410217,
+     "hole_lsd": 6.405191564559937
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 1",
+     "engine": "passthrough",
+     "pesq": 2.9770631790161133,
+     "voice": 0.9873694181442261,
+     "hole_lsd": 14.693269411722818
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 1",
+     "engine": "fillgaps",
+     "pesq": 2.9770631790161133,
+     "voice": 0.9873694181442261,
+     "hole_lsd": 14.693269411722818
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 1",
+     "engine": "fillgaps:long",
+     "pesq": 3.231823205947876,
+     "voice": 0.9921360015869141,
+     "hole_lsd": 8.683758099873861
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 1",
+     "engine": "passthrough",
+     "pesq": 2.860943078994751,
+     "voice": 0.981065034866333,
+     "hole_lsd": 14.279565334320068
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 1",
+     "engine": "fillgaps",
+     "pesq": 2.860943078994751,
+     "voice": 0.981065034866333,
+     "hole_lsd": 14.279565334320068
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 1",
+     "engine": "fillgaps:long",
+     "pesq": 3.3514301776885986,
+     "voice": 0.989518404006958,
+     "hole_lsd": 9.434177875518799
+    }
+   ]
+  },
+  {
+   "minutes": 15.0,
+   "found": 0,
+   "found_over_80_ms": 0,
+   "rows": [
+    {
+     "ms": 60,
+     "excerpt": "real 2",
+     "engine": "passthrough",
+     "pesq": 2.3419947624206543,
+     "voice": 0.9846305847167969,
+     "hole_lsd": 15.318711280822754
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 2",
+     "engine": "fillgaps",
+     "pesq": 3.198716878890991,
+     "voice": 0.9932701587677002,
+     "hole_lsd": 7.10127363204956
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 2",
+     "engine": "fillgaps:long",
+     "pesq": 3.198716878890991,
+     "voice": 0.9932701587677002,
+     "hole_lsd": 7.10127363204956
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 2",
+     "engine": "passthrough",
+     "pesq": 2.898353099822998,
+     "voice": 0.9912713766098022,
+     "hole_lsd": 15.501363118489584
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 2",
+     "engine": "fillgaps",
+     "pesq": 2.898353099822998,
+     "voice": 0.9912713766098022,
+     "hole_lsd": 15.501363118489584
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 2",
+     "engine": "fillgaps:long",
+     "pesq": 3.444779634475708,
+     "voice": 0.994530200958252,
+     "hole_lsd": 9.99261728922526
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 2",
+     "engine": "passthrough",
+     "pesq": 2.814871311187744,
+     "voice": 0.9864811897277832,
+     "hole_lsd": 18.256237983703613
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 2",
+     "engine": "fillgaps",
+     "pesq": 2.814871311187744,
+     "voice": 0.9864811897277832,
+     "hole_lsd": 18.256237983703613
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 2",
+     "engine": "fillgaps:long",
+     "pesq": 2.9520277976989746,
+     "voice": 0.9910658597946167,
+     "hole_lsd": 15.042304992675781
+    }
+   ]
+  },
+  {
+   "minutes": 15.0,
+   "found": 0,
+   "found_over_80_ms": 0,
+   "rows": [
+    {
+     "ms": 60,
+     "excerpt": "real 3",
+     "engine": "passthrough",
+     "pesq": 2.5315914154052734,
+     "voice": 0.97428297996521,
+     "hole_lsd": 8.42704734802246
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 3",
+     "engine": "fillgaps",
+     "pesq": 2.9014999866485596,
+     "voice": 0.9868391752243042,
+     "hole_lsd": 5.9693910598754885
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 3",
+     "engine": "fillgaps:long",
+     "pesq": 2.9014999866485596,
+     "voice": 0.9868391752243042,
+     "hole_lsd": 5.9693910598754885
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 3",
+     "engine": "passthrough",
+     "pesq": 2.8379993438720703,
+     "voice": 0.9871602654457092,
+     "hole_lsd": 10.54606850941976
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 3",
+     "engine": "fillgaps",
+     "pesq": 2.8379993438720703,
+     "voice": 0.9871602654457092,
+     "hole_lsd": 10.54606850941976
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 3",
+     "engine": "fillgaps:long",
+     "pesq": 3.1035702228546143,
+     "voice": 0.9934152960777283,
+     "hole_lsd": 6.144844214121501
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 3",
+     "engine": "passthrough",
+     "pesq": 2.8447368144989014,
+     "voice": 0.9857142567634583,
+     "hole_lsd": 10.837867736816406
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 3",
+     "engine": "fillgaps",
+     "pesq": 2.8447368144989014,
+     "voice": 0.9857142567634583,
+     "hole_lsd": 10.837867736816406
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 3",
+     "engine": "fillgaps:long",
+     "pesq": 3.2264482975006104,
+     "voice": 0.9936656951904297,
+     "hole_lsd": 6.599503040313721
+    }
+   ]
+  },
+  {
+   "minutes": 15.0,
+   "found": 0,
+   "found_over_80_ms": 0,
+   "rows": [
+    {
+     "ms": 60,
+     "excerpt": "real 4",
+     "engine": "passthrough",
+     "pesq": 2.4727559089660645,
+     "voice": 0.9710770845413208,
+     "hole_lsd": 10.874421310424804
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 4",
+     "engine": "fillgaps",
+     "pesq": 3.234161615371704,
+     "voice": 0.9882350564002991,
+     "hole_lsd": 7.186837100982666
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 4",
+     "engine": "fillgaps:long",
+     "pesq": 3.234161615371704,
+     "voice": 0.9882350564002991,
+     "hole_lsd": 7.186837100982666
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 4",
+     "engine": "passthrough",
+     "pesq": 3.035313367843628,
+     "voice": 0.9819693565368652,
+     "hole_lsd": 9.268867492675781
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 4",
+     "engine": "fillgaps",
+     "pesq": 3.035313367843628,
+     "voice": 0.9819693565368652,
+     "hole_lsd": 9.268867492675781
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 4",
+     "engine": "fillgaps:long",
+     "pesq": 3.254591703414917,
+     "voice": 0.9871841669082642,
+     "hole_lsd": 8.135672251383463
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 4",
+     "engine": "passthrough",
+     "pesq": 3.009726047515869,
+     "voice": 0.9744389057159424,
+     "hole_lsd": 9.68299388885498
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 4",
+     "engine": "fillgaps",
+     "pesq": 3.009726047515869,
+     "voice": 0.9744389057159424,
+     "hole_lsd": 9.68299388885498
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 4",
+     "engine": "fillgaps:long",
+     "pesq": 3.100574016571045,
+     "voice": 0.9829753637313843,
+     "hole_lsd": 8.5159010887146
+    }
+   ]
+  },
+  {
+   "minutes": 15.0,
+   "found": 0,
+   "found_over_80_ms": 0,
+   "rows": [
+    {
+     "ms": 60,
+     "excerpt": "real 5",
+     "engine": "passthrough",
+     "pesq": 2.4375593662261963,
+     "voice": 0.9813076257705688,
+     "hole_lsd": 19.777930068969727
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 5",
+     "engine": "fillgaps",
+     "pesq": 2.8478848934173584,
+     "voice": 0.9944348335266113,
+     "hole_lsd": 12.062251663208007
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 5",
+     "engine": "fillgaps:long",
+     "pesq": 2.8478848934173584,
+     "voice": 0.9944348335266113,
+     "hole_lsd": 12.062251663208007
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 5",
+     "engine": "passthrough",
+     "pesq": 3.0077712535858154,
+     "voice": 0.9808743000030518,
+     "hole_lsd": 17.24455197652181
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 5",
+     "engine": "fillgaps",
+     "pesq": 3.0077712535858154,
+     "voice": 0.9808743000030518,
+     "hole_lsd": 17.24455197652181
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 5",
+     "engine": "fillgaps:long",
+     "pesq": 3.196641206741333,
+     "voice": 0.9907500743865967,
+     "hole_lsd": 10.985662937164307
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 5",
+     "engine": "passthrough",
+     "pesq": 3.0600240230560303,
+     "voice": 0.9839301109313965,
+     "hole_lsd": 19.11386203765869
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 5",
+     "engine": "fillgaps",
+     "pesq": 3.0600240230560303,
+     "voice": 0.9839301109313965,
+     "hole_lsd": 19.11386203765869
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 5",
+     "engine": "fillgaps:long",
+     "pesq": 3.0600240230560303,
+     "voice": 0.9839301109313965,
+     "hole_lsd": 19.11386203765869
+    }
+   ]
+  },
+  {
+   "minutes": 15.0,
+   "found": 0,
+   "found_over_80_ms": 0,
+   "rows": [
+    {
+     "ms": 60,
+     "excerpt": "real 6",
+     "engine": "passthrough",
+     "pesq": 2.4404330253601074,
+     "voice": 0.9191737771034241,
+     "hole_lsd": 10.016983890533448
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 6",
+     "engine": "fillgaps",
+     "pesq": 2.9708385467529297,
+     "voice": 0.9681051969528198,
+     "hole_lsd": 5.5184328079223635
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 6",
+     "engine": "fillgaps:long",
+     "pesq": 2.9708385467529297,
+     "voice": 0.9681051969528198,
+     "hole_lsd": 5.5184328079223635
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 6",
+     "engine": "passthrough",
+     "pesq": 2.5990426540374756,
+     "voice": 0.9438748955726624,
+     "hole_lsd": 14.40801207224528
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 6",
+     "engine": "fillgaps",
+     "pesq": 2.5990426540374756,
+     "voice": 0.9438748955726624,
+     "hole_lsd": 14.40801207224528
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 6",
+     "engine": "fillgaps:long",
+     "pesq": 3.102027416229248,
+     "voice": 0.9695624113082886,
+     "hole_lsd": 7.234629313151042
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 6",
+     "engine": "passthrough",
+     "pesq": 2.584951162338257,
+     "voice": 0.8624123334884644,
+     "hole_lsd": 14.349736213684082
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 6",
+     "engine": "fillgaps",
+     "pesq": 2.584951162338257,
+     "voice": 0.8624123334884644,
+     "hole_lsd": 14.349736213684082
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 6",
+     "engine": "fillgaps:long",
+     "pesq": 3.0241074562072754,
+     "voice": 0.9618769288063049,
+     "hole_lsd": 8.67320728302002
+    }
+   ]
+  },
+  {
+   "minutes": 15.0,
+   "found": 0,
+   "found_over_80_ms": 0,
+   "rows": [
+    {
+     "ms": 60,
+     "excerpt": "real 7",
+     "engine": "passthrough",
+     "pesq": 2.2742042541503906,
+     "voice": 0.9135801792144775,
+     "hole_lsd": 13.398219871520997
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 7",
+     "engine": "fillgaps",
+     "pesq": 2.768845319747925,
+     "voice": 0.9842836856842041,
+     "hole_lsd": 7.517651033401489
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 7",
+     "engine": "fillgaps:long",
+     "pesq": 2.768845319747925,
+     "voice": 0.9842836856842041,
+     "hole_lsd": 7.517651033401489
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 7",
+     "engine": "passthrough",
+     "pesq": 2.697221279144287,
+     "voice": 0.9777793884277344,
+     "hole_lsd": 14.129416465759277
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 7",
+     "engine": "fillgaps",
+     "pesq": 2.697221279144287,
+     "voice": 0.9777793884277344,
+     "hole_lsd": 14.129416465759277
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 7",
+     "engine": "fillgaps:long",
+     "pesq": 2.9188435077667236,
+     "voice": 0.9907949566841125,
+     "hole_lsd": 10.099976221720377
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 7",
+     "engine": "passthrough",
+     "pesq": 2.7886412143707275,
+     "voice": 0.9357309341430664,
+     "hole_lsd": 14.55292797088623
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 7",
+     "engine": "fillgaps",
+     "pesq": 2.7886412143707275,
+     "voice": 0.9357309341430664,
+     "hole_lsd": 14.55292797088623
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 7",
+     "engine": "fillgaps:long",
+     "pesq": 2.908266544342041,
+     "voice": 0.958254873752594,
+     "hole_lsd": 11.395863056182861
+    }
+   ]
+  },
+  {
+   "minutes": 4.4,
+   "found": 0,
+   "found_over_80_ms": 0,
+   "rows": [
+    {
+     "ms": 60,
+     "excerpt": "real 8",
+     "engine": "passthrough",
+     "pesq": 2.4517507553100586,
+     "voice": 0.9654971361160278,
+     "hole_lsd": 9.359304428100586
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 8",
+     "engine": "fillgaps",
+     "pesq": 3.879592180252075,
+     "voice": 0.9907366633415222,
+     "hole_lsd": 4.062811040878296
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 8",
+     "engine": "fillgaps:long",
+     "pesq": 3.879592180252075,
+     "voice": 0.9907366633415222,
+     "hole_lsd": 4.062811040878296
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 8",
+     "engine": "passthrough",
+     "pesq": 2.3310365676879883,
+     "voice": 0.9733173847198486,
+     "hole_lsd": 13.260601043701172
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 8",
+     "engine": "fillgaps",
+     "pesq": 2.3310365676879883,
+     "voice": 0.9733173847198486,
+     "hole_lsd": 13.260601043701172
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 8",
+     "engine": "fillgaps:long",
+     "pesq": 3.5180516242980957,
+     "voice": 0.9890186190605164,
+     "hole_lsd": 5.7711029052734375
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 8",
+     "engine": "passthrough",
+     "pesq": 2.4400923252105713,
+     "voice": 0.972740888595581,
+     "hole_lsd": 11.281322002410889
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 8",
+     "engine": "fillgaps",
+     "pesq": 2.4400923252105713,
+     "voice": 0.972740888595581,
+     "hole_lsd": 11.281322002410889
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 8",
+     "engine": "fillgaps:long",
+     "pesq": 3.229438066482544,
+     "voice": 0.9879602789878845,
+     "hole_lsd": 7.4677886962890625
+    }
+   ]
+  },
+  {
+   "minutes": 15.0,
+   "found": 0,
+   "found_over_80_ms": 0,
+   "rows": [
+    {
+     "ms": 60,
+     "excerpt": "real 9",
+     "engine": "passthrough",
+     "pesq": 2.4603254795074463,
+     "voice": 0.9839375019073486,
+     "hole_lsd": 14.4205904006958
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 9",
+     "engine": "fillgaps",
+     "pesq": 3.3559627532958984,
+     "voice": 0.99637770652771,
+     "hole_lsd": 6.962911319732666
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 9",
+     "engine": "fillgaps:long",
+     "pesq": 3.3559627532958984,
+     "voice": 0.99637770652771,
+     "hole_lsd": 6.962911319732666
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 9",
+     "engine": "passthrough",
+     "pesq": 2.937082529067993,
+     "voice": 0.9901368618011475,
+     "hole_lsd": 15.341279029846191
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 9",
+     "engine": "fillgaps",
+     "pesq": 2.937082529067993,
+     "voice": 0.9901368618011475,
+     "hole_lsd": 15.341279029846191
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 9",
+     "engine": "fillgaps:long",
+     "pesq": 3.2383549213409424,
+     "voice": 0.9938778877258301,
+     "hole_lsd": 8.711231549580893
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 9",
+     "engine": "passthrough",
+     "pesq": 2.9725849628448486,
+     "voice": 0.9858900308609009,
+     "hole_lsd": 14.800760746002197
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 9",
+     "engine": "fillgaps",
+     "pesq": 2.9725849628448486,
+     "voice": 0.9858900308609009,
+     "hole_lsd": 14.800760746002197
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 9",
+     "engine": "fillgaps:long",
+     "pesq": 3.1418402194976807,
+     "voice": 0.9917200803756714,
+     "hole_lsd": 11.665342807769775
+    }
+   ]
+  },
+  {
+   "minutes": 15.0,
+   "found": 0,
+   "found_over_80_ms": 0,
+   "rows": [
+    {
+     "ms": 60,
+     "excerpt": "real 10",
+     "engine": "passthrough",
+     "pesq": 2.4323761463165283,
+     "voice": 0.9537156820297241,
+     "hole_lsd": 16.838140296936036
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 10",
+     "engine": "fillgaps",
+     "pesq": 3.3894078731536865,
+     "voice": 0.9908557534217834,
+     "hole_lsd": 6.583950614929199
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 10",
+     "engine": "fillgaps:long",
+     "pesq": 3.3894078731536865,
+     "voice": 0.9908557534217834,
+     "hole_lsd": 6.583950614929199
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 10",
+     "engine": "passthrough",
+     "pesq": 2.6650390625,
+     "voice": 0.9722712635993958,
+     "hole_lsd": 18.769694010416668
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 10",
+     "engine": "fillgaps",
+     "pesq": 2.6650390625,
+     "voice": 0.9722712635993958,
+     "hole_lsd": 18.769694010416668
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 10",
+     "engine": "fillgaps:long",
+     "pesq": 3.2955193519592285,
+     "voice": 0.9903881549835205,
+     "hole_lsd": 8.104968070983887
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 10",
+     "engine": "passthrough",
+     "pesq": 2.6025466918945312,
+     "voice": 0.9656524658203125,
+     "hole_lsd": 20.73132038116455
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 10",
+     "engine": "fillgaps",
+     "pesq": 2.6025466918945312,
+     "voice": 0.9656524658203125,
+     "hole_lsd": 20.73132038116455
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 10",
+     "engine": "fillgaps:long",
+     "pesq": 2.9768052101135254,
+     "voice": 0.9895243644714355,
+     "hole_lsd": 10.65201187133789
+    }
+   ]
+  },
+  {
+   "minutes": 15.0,
+   "found": 0,
+   "found_over_80_ms": 0,
+   "rows": [
+    {
+     "ms": 60,
+     "excerpt": "real 11",
+     "engine": "passthrough",
+     "pesq": 2.538616418838501,
+     "voice": 0.9559975266456604,
+     "hole_lsd": 14.68343276977539
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 11",
+     "engine": "fillgaps",
+     "pesq": 3.5705437660217285,
+     "voice": 0.9909423589706421,
+     "hole_lsd": 6.316143417358399
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 11",
+     "engine": "fillgaps:long",
+     "pesq": 3.5705437660217285,
+     "voice": 0.9909423589706421,
+     "hole_lsd": 6.316143417358399
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 11",
+     "engine": "passthrough",
+     "pesq": 2.9004878997802734,
+     "voice": 0.9699428081512451,
+     "hole_lsd": 17.441757837931316
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 11",
+     "engine": "fillgaps",
+     "pesq": 2.9004878997802734,
+     "voice": 0.9699428081512451,
+     "hole_lsd": 17.441757837931316
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 11",
+     "engine": "fillgaps:long",
+     "pesq": 3.4775493144989014,
+     "voice": 0.9881314635276794,
+     "hole_lsd": 7.292186419169108
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 11",
+     "engine": "passthrough",
+     "pesq": 2.6967153549194336,
+     "voice": 0.9632096886634827,
+     "hole_lsd": 20.869492530822754
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 11",
+     "engine": "fillgaps",
+     "pesq": 2.6967153549194336,
+     "voice": 0.9632096886634827,
+     "hole_lsd": 20.869492530822754
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 11",
+     "engine": "fillgaps:long",
+     "pesq": 3.001943588256836,
+     "voice": 0.9878964424133301,
+     "hole_lsd": 13.088331699371338
+    }
+   ]
+  },
+  {
+   "minutes": 15.0,
+   "found": 0,
+   "found_over_80_ms": 0,
+   "rows": [
+    {
+     "ms": 60,
+     "excerpt": "real 12",
+     "engine": "passthrough",
+     "pesq": 2.322479724884033,
+     "voice": 0.942341148853302,
+     "hole_lsd": 14.681440925598144
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 12",
+     "engine": "fillgaps",
+     "pesq": 3.297724723815918,
+     "voice": 0.980422854423523,
+     "hole_lsd": 6.005247020721436
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 12",
+     "engine": "fillgaps:long",
+     "pesq": 3.297724723815918,
+     "voice": 0.980422854423523,
+     "hole_lsd": 6.005247020721436
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 12",
+     "engine": "passthrough",
+     "pesq": 2.764019727706909,
+     "voice": 0.9637690782546997,
+     "hole_lsd": 14.412338892618815
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 12",
+     "engine": "fillgaps",
+     "pesq": 2.764019727706909,
+     "voice": 0.9637690782546997,
+     "hole_lsd": 14.412338892618815
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 12",
+     "engine": "fillgaps:long",
+     "pesq": 3.22536563873291,
+     "voice": 0.9806143641471863,
+     "hole_lsd": 6.844247500101726
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 12",
+     "engine": "passthrough",
+     "pesq": 2.8748810291290283,
+     "voice": 0.957477867603302,
+     "hole_lsd": 14.948203563690186
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 12",
+     "engine": "fillgaps",
+     "pesq": 2.8748810291290283,
+     "voice": 0.957477867603302,
+     "hole_lsd": 14.948203563690186
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 12",
+     "engine": "fillgaps:long",
+     "pesq": 2.9556708335876465,
+     "voice": 0.9716511964797974,
+     "hole_lsd": 11.924010753631592
+    }
+   ]
+  },
+  {
+   "minutes": 15.0,
+   "found": 0,
+   "found_over_80_ms": 0,
+   "rows": [
+    {
+     "ms": 60,
+     "excerpt": "real 13",
+     "engine": "passthrough",
+     "pesq": 2.3360774517059326,
+     "voice": 0.9463309049606323,
+     "hole_lsd": 12.33605499267578
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 13",
+     "engine": "fillgaps",
+     "pesq": 3.54992413520813,
+     "voice": 0.9827820062637329,
+     "hole_lsd": 5.656691360473633
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 13",
+     "engine": "fillgaps:long",
+     "pesq": 3.54992413520813,
+     "voice": 0.9827820062637329,
+     "hole_lsd": 5.656691360473633
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 13",
+     "engine": "passthrough",
+     "pesq": 2.5967600345611572,
+     "voice": 0.9617702960968018,
+     "hole_lsd": 13.193689982096354
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 13",
+     "engine": "fillgaps",
+     "pesq": 2.5967600345611572,
+     "voice": 0.9617702960968018,
+     "hole_lsd": 13.193689982096354
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 13",
+     "engine": "fillgaps:long",
+     "pesq": 2.877131223678589,
+     "voice": 0.9780948162078857,
+     "hole_lsd": 9.763097604115805
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 13",
+     "engine": "passthrough",
+     "pesq": 2.7418100833892822,
+     "voice": 0.9548906683921814,
+     "hole_lsd": 15.193535327911377
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 13",
+     "engine": "fillgaps",
+     "pesq": 2.7418100833892822,
+     "voice": 0.9548906683921814,
+     "hole_lsd": 15.193535327911377
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 13",
+     "engine": "fillgaps:long",
+     "pesq": 3.122645854949951,
+     "voice": 0.983141303062439,
+     "hole_lsd": 8.878962993621826
+    }
+   ]
+  },
+  {
+   "minutes": 15.0,
+   "found": 0,
+   "found_over_80_ms": 0,
+   "rows": [
+    {
+     "ms": 60,
+     "excerpt": "real 14",
+     "engine": "passthrough",
+     "pesq": 2.697519063949585,
+     "voice": 0.9070793390274048,
+     "hole_lsd": 10.570548915863037
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 14",
+     "engine": "fillgaps",
+     "pesq": 3.5144176483154297,
+     "voice": 0.9560787677764893,
+     "hole_lsd": 5.4386523246765135
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 14",
+     "engine": "fillgaps:long",
+     "pesq": 3.5144176483154297,
+     "voice": 0.9560787677764893,
+     "hole_lsd": 5.4386523246765135
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 14",
+     "engine": "passthrough",
+     "pesq": 2.8774874210357666,
+     "voice": 0.9341020584106445,
+     "hole_lsd": 14.104478200276693
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 14",
+     "engine": "fillgaps",
+     "pesq": 2.8774874210357666,
+     "voice": 0.9341020584106445,
+     "hole_lsd": 14.104478200276693
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 14",
+     "engine": "fillgaps:long",
+     "pesq": 3.322483777999878,
+     "voice": 0.9630265235900879,
+     "hole_lsd": 7.601464748382568
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 14",
+     "engine": "passthrough",
+     "pesq": 2.464939832687378,
+     "voice": 0.9217615723609924,
+     "hole_lsd": 14.572473049163818
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 14",
+     "engine": "fillgaps",
+     "pesq": 2.464939832687378,
+     "voice": 0.9217615723609924,
+     "hole_lsd": 14.572473049163818
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 14",
+     "engine": "fillgaps:long",
+     "pesq": 2.64200496673584,
+     "voice": 0.9510308504104614,
+     "hole_lsd": 9.873300075531006
+    }
+   ]
+  },
+  {
+   "minutes": 15.0,
+   "found": 0,
+   "found_over_80_ms": 0,
+   "rows": [
+    {
+     "ms": 60,
+     "excerpt": "real 15",
+     "engine": "passthrough",
+     "pesq": 2.4452903270721436,
+     "voice": 0.9871013164520264,
+     "hole_lsd": 7.66434268951416
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 15",
+     "engine": "fillgaps",
+     "pesq": 3.3358426094055176,
+     "voice": 0.9944100975990295,
+     "hole_lsd": 4.742019367218018
+    },
+    {
+     "ms": 60,
+     "excerpt": "real 15",
+     "engine": "fillgaps:long",
+     "pesq": 3.3358426094055176,
+     "voice": 0.9944100975990295,
+     "hole_lsd": 4.742019367218018
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 15",
+     "engine": "passthrough",
+     "pesq": 2.820962429046631,
+     "voice": 0.9909716844558716,
+     "hole_lsd": 9.449732144673666
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 15",
+     "engine": "fillgaps",
+     "pesq": 2.820962429046631,
+     "voice": 0.9909716844558716,
+     "hole_lsd": 9.449732144673666
+    },
+    {
+     "ms": 120,
+     "excerpt": "real 15",
+     "engine": "fillgaps:long",
+     "pesq": 3.0555996894836426,
+     "voice": 0.9932873249053955,
+     "hole_lsd": 7.8680070241292315
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 15",
+     "engine": "passthrough",
+     "pesq": 2.8408167362213135,
+     "voice": 0.9906728863716125,
+     "hole_lsd": 11.021485805511475
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 15",
+     "engine": "fillgaps",
+     "pesq": 2.8408167362213135,
+     "voice": 0.9906728863716125,
+     "hole_lsd": 11.021485805511475
+    },
+    {
+     "ms": 250,
+     "excerpt": "real 15",
+     "engine": "fillgaps:long",
+     "pesq": 3.3215928077697754,
+     "voice": 0.9963688850402832,
+     "hole_lsd": 7.709380865097046
+    }
+   ]
+  }
+ ]
+}

@@ -215,6 +215,7 @@ benchmarks has not been tested on what actually arrives.
 | [Sidon](https://arxiv.org/html/2509.17052v1) | w2v-BERT + HiFi-GAN resynthesis, 250M params | CC BY 4.0 | queued |
 | [Resemble Enhance](https://github.com/resemble-ai/resemble-enhance) | denoiser + enhancer | MIT | queued |
 | `fillgaps:hidden`, `declip:hidden` | the same two repairs for damage an MP3 has blurred, no model | Apache-2.0 (this repo) | **measured** on EARS, `results/2026-12-23-hidden-damage-ears.json`; not heard |
+| `fillgaps:long` | losses of 80 to 250 ms, by the same prediction | Apache-2.0 (this repo) | **measured** on EARS and 16 private tracks, `results/2026-12-23-long-gaps-ears.json`; not heard |
 | `desaturate` | soft analog overdrive (preamp, tube), by finding the curve that bent the wave and turning it around, no model | Apache-2.0 (this repo) | **measured** on EARS and 16 private tracks, `results/2026-12-23-overdrive-ears.json`; not heard |
 | `dehum`, `deplosive`, `declip`, `fillgaps`, `declick`, `late`, `keepzero` | deterministic repairs, no model | Apache-2.0 (this repo) | **measured** on EARS; see *Repairs that need no model* |
 | [ClearerVoice-Studio](https://github.com/modelscope/ClearerVoice-Studio) | speech super-resolution to 48 kHz, numpy in/out | Apache-2.0 | queued, with a caveat |

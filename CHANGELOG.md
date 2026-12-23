@@ -28,6 +28,9 @@ written afterwards from `git log`; the commit messages carry the numbers.
 - `declip:hidden` does the same for clipping that an MP3 has blurred. Heavy
   clipping goes from 1.73 to 3.04 PESQ, light from 3.81 to 4.18. It fired on none
   of 16 real tracks. Not in `route`, and not heard by anyone yet.
+- `fillgaps:long` also fills losses of 80 to 250 ms, by carrying the voice in from
+  both sides; the lost syllable itself does not come back. 120 ms losses go from 2.93
+  to 3.36 PESQ, 250 ms from 2.93 to 3.13. Not in `route`, and not heard by anyone yet.
 - New engine `desaturate` undoes soft analog overdrive without a model. Heavy
   overdrive goes from 2.01 to 4.03 PESQ and the voice stays the speaker's own
   (similarity 0.86 to 0.98); mild from 3.37 to 4.29. After an MP3 the gain is about

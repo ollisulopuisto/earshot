@@ -191,3 +191,36 @@ def test_hidden_mode_keeps_the_contract_and_loads():
     assert engines.load("fillgaps:hidden").engine.hidden
     with pytest.raises(engines.EngineError):
         engines.load("fillgaps:nonsense")
+
+
+@pytest.mark.parametrize("ms", [120, 240])
+def test_a_long_loss_is_filled_only_when_asked(ms):
+    x = _voice(48000)
+    y, lost = _lose(x, 48000, ms, at=(0.6,))
+    assert np.array_equal(FillGapsEngine().process(y, 48000), y)
+    engine = FillGapsEngine(long=True)
+    out = engine.process(y, 48000)
+    assert engine.filled == 1
+    assert np.array_equal(out[~lost], y[~lost])
+    # The voice carries on into the hole from both sides; the middle is a guess.
+    for edge in (np.flatnonzero(lost)[:960], np.flatnonzero(lost)[-960:]):
+        assert np.sum((out[edge] - x[edge]) ** 2) < 0.25 * np.sum(x[edge] ** 2)
+
+
+def test_long_mode_leaves_pauses_silent():
+    x = _voice(48000)
+    too_long, _ = _lose(x, 48000, 300, at=(0.6,))
+    assert np.array_equal(FillGapsEngine(long=True).process(too_long, 48000), too_long)
+    # A gate closes on a voice that has already faded.
+    gated, _ = _lose(x, 48000, 200, at=(0.6,))
+    gated[28800 - 4800 : 28800] *= np.geomspace(1, 1e-3, 4800, dtype=np.float32)
+    assert np.array_equal(FillGapsEngine(long=True).process(gated, 48000), gated)
+
+
+def test_long_mode_fills_short_losses_as_before_and_loads():
+    y, _ = _lose(_voice(48000), 48000, 40)
+    assert np.array_equal(FillGapsEngine(long=True).process(y, 48000),
+                          FillGapsEngine().process(y, 48000))
+    engine = engines.load("fillgaps:long").engine
+    assert engine.name == "fillgaps(long)"
+    assert_engine_contract(engine)

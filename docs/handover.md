@@ -161,7 +161,16 @@ Left:
    -20 dB nothing is found. It fires on no real track, so it has never been tried
    on real overdrive. One curve per chunk: gain riding after the overdrive will
    defeat it. `scripts/measure_overdrive.py`, `results/2026-12-23-overdrive-ears.json`.
-   Next: dropouts over 80 ms.
+   `fillgaps:long` (same day) fills exact-zero losses up to 250 ms: 120 ms
+   2.93 -> 3.36, 250 ms 2.93 -> 3.13, and on 16 private tracks with losses added
+   2.79 -> 3.20 and 2.78 -> 3.06. UniPASE cut into the holes alone scores 3.37 and
+   3.21, so a model buys nearly nothing there; Sidon leaves holes empty, and
+   filling them first did not help it. Its longer context would also lift 60 ms
+   gaps from 3.32 to 3.42; the default was left as it is. No track has such a
+   loss in its first 15 minutes, so real ones are untested. Not combined with
+   `hidden`. `scripts/measure_long_gaps.py`.
+   Waiting for picks on both: `out/kuuntelu-korjaus` (port 8789, private).
+   Next: when `route` should ask for `hidden`, `long` and `desaturate`.
 5. `measure_denoise.py` lets the speaker and DNSMOS models use every core in
    every worker. Capped from outside for this run; not fixed in the script.
 

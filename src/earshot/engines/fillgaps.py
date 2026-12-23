@@ -2,6 +2,7 @@
 
     earshot bench --engine fillgaps          # exact zeros and exact replays
     earshot bench --engine fillgaps:hidden   # also gaps a codec has blurred
+    earshot bench --engine fillgaps:long     # also losses of up to 250 ms
 
 A remote track with a lost packet holds a run of exact zeros in the middle of
 a word. Sixteen real files had this in up to 0.3 % of their speech (see
@@ -19,6 +20,12 @@ Silence is not a gap. Zeros are filled only when they are short and have
 speech on both sides; a platform's gated pauses stay as they are, and so does
 anything longer than ``MAX_GAP_S``, where filling would be inventing speech.
 
+``long`` goes on to ``LONG_GAP_S`` in the same way. A syllable that was lost is
+not brought back: the voices on both sides are carried into the hole and die
+away towards its middle, which is a dip where there was a hole. On EARS this
+scored within 0.1 PESQ of cutting UniPASE's invented speech into the same holes,
+and it cannot sound like somebody else (``results/2026-12-23-long-gaps-ears.json``).
+
 An MP3 made of such a file leaves no exact zeros, and comfort noise leaves none
 either. ``hidden`` looks for the hole itself: a drop and a return too sudden and
 too deep for a mouth. It is not the default because it is a judgement, where a
@@ -35,10 +42,13 @@ from .declip import _runs
 WINDOW = 32  # samples that must match before two places are the same
 MIN_GAP_S = 0.0025  # shorter runs of zeros also occur in quiet audio
 MAX_GAP_S = 0.080
+LONG_GAP_S = 0.250
 
 CONTEXT_S = 0.060
 ORDER_S = 0.020  # a pitch period down to 50 Hz
 PASSES = 2
+# For gaps past MAX_GAP_S, which reach further than one pitch period can say.
+LONG_CONTEXT_S, LONG_ORDER_S = 0.120, 0.040
 
 # Speech on both sides: the 10 ms next to the gap against the file's RMS over
 # its non-zero samples. -20 dB.
@@ -101,9 +111,9 @@ def replays(x: np.ndarray, rate: int) -> list[tuple[int, int]]:
     return found
 
 
-def gaps(audio: np.ndarray, rate: int) -> list[tuple[int, int]]:
+def gaps(audio: np.ndarray, rate: int, longest: float = MAX_GAP_S) -> list[tuple[int, int]]:
     """(start, stop) of each stretch that ``fillgaps`` would fill: a run of
-    zeros or a replayed buffer, inside speech."""
+    zeros up to ``longest`` seconds or a replayed buffer, inside speech."""
     x = np.asarray(audio, dtype=np.float64).reshape(-1)
     zero = x == 0.0
     sounding = np.count_nonzero(~zero)
@@ -113,7 +123,7 @@ def gaps(audio: np.ndarray, rate: int) -> list[tuple[int, int]]:
     beside = int(BESIDE_S * rate)
     found = []
     for start, stop in sorted([*map(tuple, _runs(zero)), *replays(x, rate)]):
-        if not MIN_GAP_S * rate <= stop - start <= MAX_GAP_S * rate:
+        if not MIN_GAP_S * rate <= stop - start <= longest * rate:
             continue
         before, after = x[max(0, start - beside) : start], x[stop : stop + beside]
         if min(len(before), len(after)) == beside and min(_rms(before), _rms(after)) >= floor:
@@ -197,15 +207,16 @@ def _solve(frame: np.ndarray, start: int, stop: int, order: int) -> np.ndarray:
 class FillGapsEngine:
     name = "fillgaps"
 
-    def __init__(self, hidden: bool = False):
+    def __init__(self, hidden: bool = False, long: bool = False):
         self.filled = 0
         self.hidden = hidden
-        if hidden:
-            self.name = "fillgaps(hidden)"
+        self.longest = LONG_GAP_S if long else MAX_GAP_S
+        if hidden or long:
+            self.name = f"fillgaps({'hidden' if hidden else 'long'})"
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
         x = np.asarray(audio, dtype=np.float64).reshape(-1)
-        found = gaps(x, rate)
+        found = gaps(x, rate, self.longest)
         smeared = set()
         if self.hidden:
             smear = int(SMEAR_S * rate)
@@ -218,10 +229,12 @@ class FillGapsEngine:
         if not found:
             return np.array(audio, dtype=np.float32).reshape(-1)
         y = x.copy()
-        context, step, fade = (int(s * rate) for s in (CONTEXT_S, FADE_S / 4, FADE_S))
+        step, fade = int(FADE_S / 4 * rate), int(FADE_S * rate)
         # Zeros that will not be filled are not context either.
         silent = [(a, b) for a, b in _runs(x == 0.0) if b - a >= MIN_GAP_S * rate]
         for start, stop in found:
+            far = stop - start > MAX_GAP_S * rate
+            context = int((LONG_CONTEXT_S if far else CONTEXT_S) * rate)
             left = max([0, start - context, *(b for a, b in silent
                                               if b < start and (a, b) not in found)])
             right = min([len(x), stop + context, *(a for a, _ in silent if a > stop)])
@@ -230,7 +243,7 @@ class FillGapsEngine:
             late = exact and _fades(x[stop : stop + 10 * step], step)
             start, stop = start - fade * early, stop + fade * late
             known = (start - left) + (right - stop)
-            order = min(int(ORDER_S * rate), known // 3)
+            order = min(int((LONG_ORDER_S if far else ORDER_S) * rate), known // 3)
             if order < 10 or start <= left or stop >= right:
                 continue
             filled = _solve(y[left:right], start - left, stop - left, order)
@@ -242,6 +255,6 @@ class FillGapsEngine:
 
 @register("fillgaps")
 def _load(argument: str) -> Loaded:
-    if argument not in ("", "hidden"):
-        raise EngineError(f"fillgaps takes nothing or 'hidden'; got {argument!r}")
-    return Loaded(FillGapsEngine(hidden=argument == "hidden"))
+    if argument not in ("", "hidden", "long"):
+        raise EngineError(f"fillgaps takes nothing, 'hidden' or 'long'; got {argument!r}")
+    return Loaded(FillGapsEngine(hidden=argument == "hidden", long=argument == "long"))
