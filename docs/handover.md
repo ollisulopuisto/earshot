@@ -101,6 +101,32 @@ in the first set was from the darkest tenth of it, so it says little about the
 microphone as a whole. Next: picks in `out/kuuntelu-savy`
 (`listening_set.py --set tone`, port 8786).
 
+**Synthetic damage** (2026-12-23, `scripts/measure_synthetic.py`,
+`results/2026-12-23-synthetic-damage-ears.json`, wideband PESQ, four EARS speakers,
+eight seconds each, untreated -> repaired):
+- 20 ms gaps 2.92 -> 4.07 with `fillgaps`, 60 ms gaps 2.63 -> 3.32. The same 60 ms
+  gaps after a 128 kbit/s MP3, or filled with faint noise: not found, no change;
+  `unipase` 2.60 -> 2.96. Gaps of 120 and 250 ms: every engine is worse than nothing.
+- Heavy clipping 1.75 -> 3.58 with `declip`; after an MP3 not found, `unipase` 1.73
+  -> 3.02 at speaker similarity 0.81. Heavy soft overdrive 2.01, `unipase` 3.02;
+  mild overdrive 3.37, dxRevive 50 3.64, nothing of ours helps.
+- Rooms: near microphone `wpe+late+dpdfnet` (0.6 s, 6 dB: 1.69 -> 2.93, similarity
+  0.96); far microphone `wpe+sidon` (0.6 s, 0 dB: 1.42 -> 2.79, similarity 0.85).
+  Averaging the two waveforms is worse than either.
+
+**Sidon as a guide** (`scripts/measure_guide.py`,
+`results/2026-12-23-sidon-guide-ears.json`): its spectrum used as a gain, at most
+20 dB down, on the `wpe+late` signal. 3.06 at 0.6 s / 6 dB and similarity 0.96, so
+better than full Sidon there; 2.12 against 2.79 at 0 dB. With the clean original as
+guide the same method reaches 2.21, so little is left in it. It costs a clean file
+4.64 -> 4.0, so it needs an echo detector in front. DNSMOS puts it just under
+`wpe+late+dpdfnet`. Not an engine yet: waits for picks in `out/kuuntelu-huone`
+(port 8787, private). The rooms are decaying noise, not measured ones.
+
+**Do not run two pools of generative models at once on the 32 GB Mac Studio.** Twelve
+workers panicked it on 2026-12-23. `measure_synthetic.py` has a guard; the older
+`measure_*.py` do not.
+
 **Candidates found, not tried:** Inworld Voice Isolator v1.5 (Apache-2.0, 48 kHz;
 says it keeps the main speaker only, which would be a way at microphone leakage)
 and vibr (Apache-2.0, 144M, denoise and dereverberation; eight days old and no
@@ -113,7 +139,9 @@ Left:
 2. Where to put the detector's threshold, or whether to always denoise.
 3. `test_bands_sos_cache_matches_direct_filter_design` failed once in a full
    local run and passed alone; it compares floats exactly. Cause not found.
-4. `measure_denoise.py` lets the speaker and DNSMOS models use every core in
+4. In order: gaps and clipping hidden by an MP3, soft overdrive that keeps the voice,
+   dropouts over 80 ms.
+5. `measure_denoise.py` lets the speaker and DNSMOS models use every core in
    every worker. Capped from outside for this run; not fixed in the script.
 
 **DPDFNet on a GPU, prepared but not built** (2026-12-23). The ONNX export

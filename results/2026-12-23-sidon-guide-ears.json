@@ -1,0 +1,1797 @@
+{
+ "measured": "first 8 s of emo_neutral_sentences from EARS p001-p004; one synthetic damage per case; means of four speakers; Sidon's spectrum as a gain on the recording; see scripts/measure_guide.py",
+ "rows": [
+  {
+   "case": "clean",
+   "excerpt": "p001",
+   "engine": "passthrough",
+   "pesq": 4.643888473510742,
+   "voice": 0.9999999403953552,
+   "ovrl": 3.0965433921833667
+  },
+  {
+   "case": "clean",
+   "excerpt": "p001",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 3.8780014514923096,
+   "voice": 0.9806719422340393,
+   "ovrl": 3.1822144437860507
+  },
+  {
+   "case": "clean",
+   "excerpt": "p001",
+   "engine": "wpe+sidon",
+   "pesq": 3.004132032394409,
+   "voice": 0.8828794956207275,
+   "ovrl": 3.2228821113744
+  },
+  {
+   "case": "clean",
+   "excerpt": "p001",
+   "engine": "guide wpe -10",
+   "pesq": 3.9048173427581787,
+   "voice": 0.975800096988678,
+   "ovrl": 3.1165219591961866
+  },
+  {
+   "case": "clean",
+   "excerpt": "p001",
+   "engine": "guide wpe -20",
+   "pesq": 3.9153554439544678,
+   "voice": 0.9755709767341614,
+   "ovrl": 3.1399372816400466
+  },
+  {
+   "case": "clean",
+   "excerpt": "p001",
+   "engine": "guide wpe -30",
+   "pesq": 3.9153661727905273,
+   "voice": 0.9755334854125977,
+   "ovrl": 3.1568434864471184
+  },
+  {
+   "case": "clean",
+   "excerpt": "p001",
+   "engine": "guide wpe+late -20",
+   "pesq": 3.8152987957000732,
+   "voice": 0.9761187434196472,
+   "ovrl": 2.9687588408179324
+  },
+  {
+   "case": "clean",
+   "excerpt": "p001",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 3.996751308441162,
+   "voice": 0.9924391508102417,
+   "ovrl": 3.1093574461125852
+  },
+  {
+   "case": "clean",
+   "excerpt": "p002",
+   "engine": "passthrough",
+   "pesq": 4.643888473510742,
+   "voice": 1.0,
+   "ovrl": 2.542180274819262
+  },
+  {
+   "case": "clean",
+   "excerpt": "p002",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 4.106466770172119,
+   "voice": 0.9713847637176514,
+   "ovrl": 2.8288049923960585
+  },
+  {
+   "case": "clean",
+   "excerpt": "p002",
+   "engine": "wpe+sidon",
+   "pesq": 2.9924890995025635,
+   "voice": 0.9019029140472412,
+   "ovrl": 2.7564151356362956
+  },
+  {
+   "case": "clean",
+   "excerpt": "p002",
+   "engine": "guide wpe -10",
+   "pesq": 3.9275169372558594,
+   "voice": 0.9870734214782715,
+   "ovrl": 2.6994225112532275
+  },
+  {
+   "case": "clean",
+   "excerpt": "p002",
+   "engine": "guide wpe -20",
+   "pesq": 3.9251317977905273,
+   "voice": 0.9868038892745972,
+   "ovrl": 2.7187126328806626
+  },
+  {
+   "case": "clean",
+   "excerpt": "p002",
+   "engine": "guide wpe -30",
+   "pesq": 3.9251248836517334,
+   "voice": 0.9868074059486389,
+   "ovrl": 2.719284834849195
+  },
+  {
+   "case": "clean",
+   "excerpt": "p002",
+   "engine": "guide wpe+late -20",
+   "pesq": 3.8918023109436035,
+   "voice": 0.9739784002304077,
+   "ovrl": 2.659996481756452
+  },
+  {
+   "case": "clean",
+   "excerpt": "p002",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 4.056694507598877,
+   "voice": 0.9985713362693787,
+   "ovrl": 2.6606812438927463
+  },
+  {
+   "case": "clean",
+   "excerpt": "p003",
+   "engine": "passthrough",
+   "pesq": 4.643888473510742,
+   "voice": 1.0,
+   "ovrl": 3.192043258218479
+  },
+  {
+   "case": "clean",
+   "excerpt": "p003",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 4.207432746887207,
+   "voice": 0.976206362247467,
+   "ovrl": 3.1367494061981414
+  },
+  {
+   "case": "clean",
+   "excerpt": "p003",
+   "engine": "wpe+sidon",
+   "pesq": 3.4028735160827637,
+   "voice": 0.9091897010803223,
+   "ovrl": 3.014250917473826
+  },
+  {
+   "case": "clean",
+   "excerpt": "p003",
+   "engine": "guide wpe -10",
+   "pesq": 4.18467903137207,
+   "voice": 0.9855523109436035,
+   "ovrl": 3.1115753696912494
+  },
+  {
+   "case": "clean",
+   "excerpt": "p003",
+   "engine": "guide wpe -20",
+   "pesq": 4.174110412597656,
+   "voice": 0.9852157831192017,
+   "ovrl": 3.1096037730665436
+  },
+  {
+   "case": "clean",
+   "excerpt": "p003",
+   "engine": "guide wpe -30",
+   "pesq": 4.172913551330566,
+   "voice": 0.9852179288864136,
+   "ovrl": 3.1087342236954365
+  },
+  {
+   "case": "clean",
+   "excerpt": "p003",
+   "engine": "guide wpe+late -20",
+   "pesq": 4.120022773742676,
+   "voice": 0.9803377985954285,
+   "ovrl": 3.045179326428062
+  },
+  {
+   "case": "clean",
+   "excerpt": "p003",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 4.336917400360107,
+   "voice": 0.9988576173782349,
+   "ovrl": 3.1699416721378078
+  },
+  {
+   "case": "clean",
+   "excerpt": "p004",
+   "engine": "passthrough",
+   "pesq": 4.643888473510742,
+   "voice": 1.0,
+   "ovrl": 3.332172216499103
+  },
+  {
+   "case": "clean",
+   "excerpt": "p004",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 4.291810035705566,
+   "voice": 0.9807989001274109,
+   "ovrl": 3.296295785535906
+  },
+  {
+   "case": "clean",
+   "excerpt": "p004",
+   "engine": "wpe+sidon",
+   "pesq": 3.551586151123047,
+   "voice": 0.9039528965950012,
+   "ovrl": 3.237373787142023
+  },
+  {
+   "case": "clean",
+   "excerpt": "p004",
+   "engine": "guide wpe -10",
+   "pesq": 4.375290870666504,
+   "voice": 0.981386661529541,
+   "ovrl": 3.209345826133707
+  },
+  {
+   "case": "clean",
+   "excerpt": "p004",
+   "engine": "guide wpe -20",
+   "pesq": 4.375127792358398,
+   "voice": 0.9808878898620605,
+   "ovrl": 3.2403581858793222
+  },
+  {
+   "case": "clean",
+   "excerpt": "p004",
+   "engine": "guide wpe -30",
+   "pesq": 4.375122547149658,
+   "voice": 0.9808140993118286,
+   "ovrl": 3.2430083094254214
+  },
+  {
+   "case": "clean",
+   "excerpt": "p004",
+   "engine": "guide wpe+late -20",
+   "pesq": 4.298180103302002,
+   "voice": 0.9770874381065369,
+   "ovrl": 3.2102320112810045
+  },
+  {
+   "case": "clean",
+   "excerpt": "p004",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 4.371082305908203,
+   "voice": 0.9965841770172119,
+   "ovrl": 3.2448228141835607
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p001",
+   "engine": "passthrough",
+   "pesq": 2.0387046337127686,
+   "voice": 0.9659767746925354,
+   "ovrl": 2.1506362244237134
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p001",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 3.232923984527588,
+   "voice": 0.9678314328193665,
+   "ovrl": 3.003552817391384
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p001",
+   "engine": "wpe+sidon",
+   "pesq": 2.880708932876587,
+   "voice": 0.8718026876449585,
+   "ovrl": 3.1092603681674573
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p001",
+   "engine": "guide wpe -10",
+   "pesq": 3.15079402923584,
+   "voice": 0.9575140476226807,
+   "ovrl": 2.9592975997452657
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p001",
+   "engine": "guide wpe -20",
+   "pesq": 3.2024102210998535,
+   "voice": 0.9574066996574402,
+   "ovrl": 2.9448675854124864
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p001",
+   "engine": "guide wpe -30",
+   "pesq": 3.2057580947875977,
+   "voice": 0.957167387008667,
+   "ovrl": 2.9468923866553807
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p001",
+   "engine": "guide wpe+late -20",
+   "pesq": 3.283615827560425,
+   "voice": 0.9563956260681152,
+   "ovrl": 2.8948362080871126
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p001",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 3.3314616680145264,
+   "voice": 0.9806308746337891,
+   "ovrl": 2.892363672218436
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p002",
+   "engine": "passthrough",
+   "pesq": 2.0761566162109375,
+   "voice": 0.973414421081543,
+   "ovrl": 2.2295732443373177
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p002",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 3.581793785095215,
+   "voice": 0.9524874687194824,
+   "ovrl": 2.823389835458965
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p002",
+   "engine": "wpe+sidon",
+   "pesq": 2.8185837268829346,
+   "voice": 0.8957619667053223,
+   "ovrl": 2.763460482605602
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p002",
+   "engine": "guide wpe -10",
+   "pesq": 3.245650291442871,
+   "voice": 0.9781287312507629,
+   "ovrl": 2.7359900876921865
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p002",
+   "engine": "guide wpe -20",
+   "pesq": 3.259127378463745,
+   "voice": 0.9783071279525757,
+   "ovrl": 2.6981544825814434
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p002",
+   "engine": "guide wpe -30",
+   "pesq": 3.2641818523406982,
+   "voice": 0.9783473610877991,
+   "ovrl": 2.7107989212775037
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p002",
+   "engine": "guide wpe+late -20",
+   "pesq": 3.462963104248047,
+   "voice": 0.959778368473053,
+   "ovrl": 2.8652284300974906
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p002",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 3.4496970176696777,
+   "voice": 0.9898084402084351,
+   "ovrl": 2.6346914887009385
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p003",
+   "engine": "passthrough",
+   "pesq": 2.078627586364746,
+   "voice": 0.9696266055107117,
+   "ovrl": 2.682430251264474
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p003",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 3.607042074203491,
+   "voice": 0.9664990901947021,
+   "ovrl": 3.0481513400889577
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p003",
+   "engine": "wpe+sidon",
+   "pesq": 3.2310264110565186,
+   "voice": 0.8857199549674988,
+   "ovrl": 3.172288246946661
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p003",
+   "engine": "guide wpe -10",
+   "pesq": 3.4693329334259033,
+   "voice": 0.9725785851478577,
+   "ovrl": 2.888283155094915
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p003",
+   "engine": "guide wpe -20",
+   "pesq": 3.51019287109375,
+   "voice": 0.9723116159439087,
+   "ovrl": 2.913772893135203
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p003",
+   "engine": "guide wpe -30",
+   "pesq": 3.515510320663452,
+   "voice": 0.97255539894104,
+   "ovrl": 2.9191603954352714
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p003",
+   "engine": "guide wpe+late -20",
+   "pesq": 3.601405143737793,
+   "voice": 0.9689803123474121,
+   "ovrl": 2.842633586262592
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p003",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 3.6367130279541016,
+   "voice": 0.9895768761634827,
+   "ovrl": 2.9795152455756466
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p004",
+   "engine": "passthrough",
+   "pesq": 2.254986047744751,
+   "voice": 0.9731053113937378,
+   "ovrl": 3.19076833657112
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p004",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 3.5868852138519287,
+   "voice": 0.9769949316978455,
+   "ovrl": 3.2626107605177745
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p004",
+   "engine": "wpe+sidon",
+   "pesq": 3.403303623199463,
+   "voice": 0.9024122953414917,
+   "ovrl": 3.2158500905375784
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p004",
+   "engine": "guide wpe -10",
+   "pesq": 3.582559823989868,
+   "voice": 0.9711077213287354,
+   "ovrl": 3.2029444955568978
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p004",
+   "engine": "guide wpe -20",
+   "pesq": 3.6605019569396973,
+   "voice": 0.9712482690811157,
+   "ovrl": 3.2226036247714847
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p004",
+   "engine": "guide wpe -30",
+   "pesq": 3.666834592819214,
+   "voice": 0.9712914228439331,
+   "ovrl": 3.2151037187335603
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p004",
+   "engine": "guide wpe+late -20",
+   "pesq": 3.7136716842651367,
+   "voice": 0.9715921878814697,
+   "ovrl": 3.1611531660118843
+  },
+  {
+   "case": "0.3s/6dB",
+   "excerpt": "p004",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 3.707928419113159,
+   "voice": 0.9899479150772095,
+   "ovrl": 3.1924998202409784
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p001",
+   "engine": "passthrough",
+   "pesq": 1.728576421737671,
+   "voice": 0.9304202795028687,
+   "ovrl": 2.253888451240454
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p001",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 2.3077070713043213,
+   "voice": 0.9378358721733093,
+   "ovrl": 2.6886416031032114
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p001",
+   "engine": "wpe+sidon",
+   "pesq": 2.5826075077056885,
+   "voice": 0.8517717719078064,
+   "ovrl": 3.1614168202106354
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p001",
+   "engine": "guide wpe -10",
+   "pesq": 2.4787259101867676,
+   "voice": 0.9500350952148438,
+   "ovrl": 2.4599309011897548
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p001",
+   "engine": "guide wpe -20",
+   "pesq": 2.5433528423309326,
+   "voice": 0.9498288631439209,
+   "ovrl": 2.474835194088596
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p001",
+   "engine": "guide wpe -30",
+   "pesq": 2.550727367401123,
+   "voice": 0.9492783546447754,
+   "ovrl": 2.4861228098820507
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p001",
+   "engine": "guide wpe+late -20",
+   "pesq": 2.476543664932251,
+   "voice": 0.9367280006408691,
+   "ovrl": 2.415972862989714
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p001",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 2.6877493858337402,
+   "voice": 0.9597809314727783,
+   "ovrl": 2.3895810190156266
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p002",
+   "engine": "passthrough",
+   "pesq": 1.7585546970367432,
+   "voice": 0.9362733364105225,
+   "ovrl": 1.8206485580250127
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p002",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 2.3615989685058594,
+   "voice": 0.9032156467437744,
+   "ovrl": 2.499969728962145
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p002",
+   "engine": "wpe+sidon",
+   "pesq": 2.638355016708374,
+   "voice": 0.8748627305030823,
+   "ovrl": 2.86656535859123
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p002",
+   "engine": "guide wpe -10",
+   "pesq": 2.4181289672851562,
+   "voice": 0.9423099756240845,
+   "ovrl": 2.3197237932956765
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p002",
+   "engine": "guide wpe -20",
+   "pesq": 2.4625661373138428,
+   "voice": 0.9435678720474243,
+   "ovrl": 2.380906158668914
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p002",
+   "engine": "guide wpe -30",
+   "pesq": 2.464421510696411,
+   "voice": 0.9434554576873779,
+   "ovrl": 2.3477457476843453
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p002",
+   "engine": "guide wpe+late -20",
+   "pesq": 2.4227867126464844,
+   "voice": 0.922707200050354,
+   "ovrl": 2.267248946046441
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p002",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 2.6131951808929443,
+   "voice": 0.9616169929504395,
+   "ovrl": 2.422948594186063
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p003",
+   "engine": "passthrough",
+   "pesq": 1.6281688213348389,
+   "voice": 0.9188700914382935,
+   "ovrl": 1.9463350613026449
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p003",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 2.1054534912109375,
+   "voice": 0.9338117837905884,
+   "ovrl": 2.7101104772720013
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p003",
+   "engine": "wpe+sidon",
+   "pesq": 2.9239273071289062,
+   "voice": 0.8805747032165527,
+   "ovrl": 3.1309824999442664
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p003",
+   "engine": "guide wpe -10",
+   "pesq": 2.3186395168304443,
+   "voice": 0.9405521154403687,
+   "ovrl": 2.5875774052811558
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p003",
+   "engine": "guide wpe -20",
+   "pesq": 2.4239449501037598,
+   "voice": 0.9382232427597046,
+   "ovrl": 2.5252870293052103
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p003",
+   "engine": "guide wpe -30",
+   "pesq": 2.4333672523498535,
+   "voice": 0.9371959567070007,
+   "ovrl": 2.527495943787705
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p003",
+   "engine": "guide wpe+late -20",
+   "pesq": 2.4102253913879395,
+   "voice": 0.9431267976760864,
+   "ovrl": 2.5620139568452154
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p003",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 2.4906649589538574,
+   "voice": 0.9560686349868774,
+   "ovrl": 2.713277537384214
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p004",
+   "engine": "passthrough",
+   "pesq": 1.7506372928619385,
+   "voice": 0.9385501742362976,
+   "ovrl": 2.892974102228329
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p004",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 2.368419885635376,
+   "voice": 0.9287554621696472,
+   "ovrl": 3.2161442913085176
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p004",
+   "engine": "wpe+sidon",
+   "pesq": 2.9021666049957275,
+   "voice": 0.8836673498153687,
+   "ovrl": 3.3114700780059665
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p004",
+   "engine": "guide wpe -10",
+   "pesq": 2.6524388790130615,
+   "voice": 0.9455639719963074,
+   "ovrl": 3.202482942957353
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p004",
+   "engine": "guide wpe -20",
+   "pesq": 2.7458157539367676,
+   "voice": 0.9405050277709961,
+   "ovrl": 3.1828442273602073
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p004",
+   "engine": "guide wpe -30",
+   "pesq": 2.7573342323303223,
+   "voice": 0.9400590658187866,
+   "ovrl": 3.172931529190286
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p004",
+   "engine": "guide wpe+late -20",
+   "pesq": 2.6862354278564453,
+   "voice": 0.9245736598968506,
+   "ovrl": 3.099718766836335
+  },
+  {
+   "case": "0.3s/0dB",
+   "excerpt": "p004",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 2.8061537742614746,
+   "voice": 0.9633679389953613,
+   "ovrl": 3.1110612444103407
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p001",
+   "engine": "passthrough",
+   "pesq": 1.678594708442688,
+   "voice": 0.9507308006286621,
+   "ovrl": 1.8903770935080801
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p001",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 2.645531177520752,
+   "voice": 0.9573330879211426,
+   "ovrl": 3.0400827230201792
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p001",
+   "engine": "wpe+sidon",
+   "pesq": 2.7095518112182617,
+   "voice": 0.8742777109146118,
+   "ovrl": 3.151976975053579
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p001",
+   "engine": "guide wpe -10",
+   "pesq": 2.6740293502807617,
+   "voice": 0.9477342367172241,
+   "ovrl": 2.801616205083524
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p001",
+   "engine": "guide wpe -20",
+   "pesq": 2.7954092025756836,
+   "voice": 0.9474140405654907,
+   "ovrl": 2.9024648167444735
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p001",
+   "engine": "guide wpe -30",
+   "pesq": 2.808246612548828,
+   "voice": 0.9466215968132019,
+   "ovrl": 2.904852666266447
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p001",
+   "engine": "guide wpe+late -20",
+   "pesq": 2.85207462310791,
+   "voice": 0.9507306814193726,
+   "ovrl": 2.8229658855469424
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p001",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 3.0189461708068848,
+   "voice": 0.9715161919593811,
+   "ovrl": 2.773949552849788
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p002",
+   "engine": "passthrough",
+   "pesq": 1.721022129058838,
+   "voice": 0.9595625996589661,
+   "ovrl": 2.0267819089661123
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p002",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 2.9477524757385254,
+   "voice": 0.9536240100860596,
+   "ovrl": 2.696784841273309
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p002",
+   "engine": "wpe+sidon",
+   "pesq": 2.5342955589294434,
+   "voice": 0.8872887492179871,
+   "ovrl": 2.9000072990707007
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p002",
+   "engine": "guide wpe -10",
+   "pesq": 2.7007241249084473,
+   "voice": 0.9756002426147461,
+   "ovrl": 2.6303652013334213
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p002",
+   "engine": "guide wpe -20",
+   "pesq": 2.7556204795837402,
+   "voice": 0.9764602780342102,
+   "ovrl": 2.6038700117066726
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p002",
+   "engine": "guide wpe -30",
+   "pesq": 2.748586893081665,
+   "voice": 0.9769513010978699,
+   "ovrl": 2.5585586253287453
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p002",
+   "engine": "guide wpe+late -20",
+   "pesq": 2.8993160724639893,
+   "voice": 0.963257908821106,
+   "ovrl": 2.638717351577721
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p002",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 2.9859938621520996,
+   "voice": 0.9870506525039673,
+   "ovrl": 2.4097052826825656
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p003",
+   "engine": "passthrough",
+   "pesq": 1.5809985399246216,
+   "voice": 0.9525096416473389,
+   "ovrl": 1.9292228624191041
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p003",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 3.1551125049591064,
+   "voice": 0.9646847248077393,
+   "ovrl": 2.797102644499758
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p003",
+   "engine": "wpe+sidon",
+   "pesq": 3.2006983757019043,
+   "voice": 0.912865161895752,
+   "ovrl": 3.1545318511368436
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p003",
+   "engine": "guide wpe -10",
+   "pesq": 2.898251533508301,
+   "voice": 0.973999559879303,
+   "ovrl": 2.7774963574593623
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p003",
+   "engine": "guide wpe -20",
+   "pesq": 3.0516202449798584,
+   "voice": 0.9720277786254883,
+   "ovrl": 2.877974863005878
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p003",
+   "engine": "guide wpe -30",
+   "pesq": 3.065755605697632,
+   "voice": 0.971642017364502,
+   "ovrl": 2.899830238939149
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p003",
+   "engine": "guide wpe+late -20",
+   "pesq": 3.2553632259368896,
+   "voice": 0.9718778133392334,
+   "ovrl": 2.85500626516443
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p003",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 3.2967495918273926,
+   "voice": 0.9850425124168396,
+   "ovrl": 2.9260708397281396
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p004",
+   "engine": "passthrough",
+   "pesq": 1.7727444171905518,
+   "voice": 0.9512484073638916,
+   "ovrl": 2.814796557995728
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p004",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 2.977167844772339,
+   "voice": 0.9602891802787781,
+   "ovrl": 3.264072771603015
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p004",
+   "engine": "wpe+sidon",
+   "pesq": 3.307621479034424,
+   "voice": 0.8847314119338989,
+   "ovrl": 3.1807385417618286
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p004",
+   "engine": "guide wpe -10",
+   "pesq": 3.003243923187256,
+   "voice": 0.9553495049476624,
+   "ovrl": 3.1701892160769565
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p004",
+   "engine": "guide wpe -20",
+   "pesq": 3.1668453216552734,
+   "voice": 0.9545258283615112,
+   "ovrl": 3.2043480359679166
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p004",
+   "engine": "guide wpe -30",
+   "pesq": 3.193467855453491,
+   "voice": 0.955147385597229,
+   "ovrl": 3.1811846237867534
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p004",
+   "engine": "guide wpe+late -20",
+   "pesq": 3.2285001277923584,
+   "voice": 0.9555984735488892,
+   "ovrl": 3.1492808112096276
+  },
+  {
+   "case": "0.6s/6dB",
+   "excerpt": "p004",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 3.272968292236328,
+   "voice": 0.9831025004386902,
+   "ovrl": 3.121212934696992
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p001",
+   "engine": "passthrough",
+   "pesq": 1.514136552810669,
+   "voice": 0.924444854259491,
+   "ovrl": 1.4257975767111757
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p001",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 2.0790672302246094,
+   "voice": 0.9225494265556335,
+   "ovrl": 2.7973503250456595
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p001",
+   "engine": "wpe+sidon",
+   "pesq": 2.59574556350708,
+   "voice": 0.8569208383560181,
+   "ovrl": 3.1839348149749287
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p001",
+   "engine": "guide wpe -10",
+   "pesq": 2.1574506759643555,
+   "voice": 0.9349125623703003,
+   "ovrl": 2.614417237442749
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p001",
+   "engine": "guide wpe -20",
+   "pesq": 2.285775661468506,
+   "voice": 0.9348058700561523,
+   "ovrl": 2.5698621709387495
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p001",
+   "engine": "guide wpe -30",
+   "pesq": 2.2953333854675293,
+   "voice": 0.9329673647880554,
+   "ovrl": 2.605941134500738
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p001",
+   "engine": "guide wpe+late -20",
+   "pesq": 2.3822662830352783,
+   "voice": 0.9222912192344666,
+   "ovrl": 2.624603312470096
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p001",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 2.4239823818206787,
+   "voice": 0.9546521902084351,
+   "ovrl": 2.3332901706462605
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p002",
+   "engine": "passthrough",
+   "pesq": 1.4288378953933716,
+   "voice": 0.8978191614151001,
+   "ovrl": 1.6408064556801798
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p002",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 1.7971152067184448,
+   "voice": 0.900206446647644,
+   "ovrl": 2.5878598794230965
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p002",
+   "engine": "wpe+sidon",
+   "pesq": 2.696521043777466,
+   "voice": 0.8369274139404297,
+   "ovrl": 2.7775835462404443
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p002",
+   "engine": "guide wpe -10",
+   "pesq": 1.8053584098815918,
+   "voice": 0.9284417629241943,
+   "ovrl": 2.1285917107118797
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p002",
+   "engine": "guide wpe -20",
+   "pesq": 1.8790762424468994,
+   "voice": 0.9337766170501709,
+   "ovrl": 2.1760468119052137
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p002",
+   "engine": "guide wpe -30",
+   "pesq": 1.8730642795562744,
+   "voice": 0.9337847828865051,
+   "ovrl": 2.137488007690966
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p002",
+   "engine": "guide wpe+late -20",
+   "pesq": 1.8669264316558838,
+   "voice": 0.9265472888946533,
+   "ovrl": 2.3550932234492494
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p002",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 2.0245180130004883,
+   "voice": 0.9527445435523987,
+   "ovrl": 2.030158351673597
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p003",
+   "engine": "passthrough",
+   "pesq": 1.3007868528366089,
+   "voice": 0.9055743217468262,
+   "ovrl": 1.299835675088022
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p003",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 1.7474896907806396,
+   "voice": 0.9254932403564453,
+   "ovrl": 2.6242025096391375
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p003",
+   "engine": "wpe+sidon",
+   "pesq": 3.0209977626800537,
+   "voice": 0.8623490333557129,
+   "ovrl": 3.1166944026786085
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p003",
+   "engine": "guide wpe -10",
+   "pesq": 1.7603874206542969,
+   "voice": 0.9148284792900085,
+   "ovrl": 2.4989258338591713
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p003",
+   "engine": "guide wpe -20",
+   "pesq": 1.8904850482940674,
+   "voice": 0.910801112651825,
+   "ovrl": 2.3953478908790045
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p003",
+   "engine": "guide wpe -30",
+   "pesq": 1.9027926921844482,
+   "voice": 0.9081542491912842,
+   "ovrl": 2.337614042985035
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p003",
+   "engine": "guide wpe+late -20",
+   "pesq": 1.9459762573242188,
+   "voice": 0.9220389127731323,
+   "ovrl": 2.5027210135010116
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p003",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 2.0332870483398438,
+   "voice": 0.9362850189208984,
+   "ovrl": 2.499492703054893
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p004",
+   "engine": "passthrough",
+   "pesq": 1.444869041442871,
+   "voice": 0.9175828695297241,
+   "ovrl": 1.899011707340195
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p004",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 2.0381312370300293,
+   "voice": 0.9076728820800781,
+   "ovrl": 2.9940794177747705
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p004",
+   "engine": "wpe+sidon",
+   "pesq": 2.8620922565460205,
+   "voice": 0.8516340255737305,
+   "ovrl": 3.258799102232063
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p004",
+   "engine": "guide wpe -10",
+   "pesq": 2.1672184467315674,
+   "voice": 0.9306337237358093,
+   "ovrl": 2.8586142687310034
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p004",
+   "engine": "guide wpe -20",
+   "pesq": 2.3100783824920654,
+   "voice": 0.9244047403335571,
+   "ovrl": 2.791044903424861
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p004",
+   "engine": "guide wpe -30",
+   "pesq": 2.3213226795196533,
+   "voice": 0.9235070943832397,
+   "ovrl": 2.7231495146160474
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p004",
+   "engine": "guide wpe+late -20",
+   "pesq": 2.2715840339660645,
+   "voice": 0.9252184629440308,
+   "ovrl": 2.678746786707801
+  },
+  {
+   "case": "0.6s/0dB",
+   "excerpt": "p004",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 2.370861291885376,
+   "voice": 0.9448312520980835,
+   "ovrl": 2.7164984001927706
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p001",
+   "engine": "passthrough",
+   "pesq": 1.6016817092895508,
+   "voice": 0.9484696984291077,
+   "ovrl": 1.9897720910069256
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p001",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 2.734231948852539,
+   "voice": 0.9406335353851318,
+   "ovrl": 3.1805067804602936
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p001",
+   "engine": "wpe+sidon",
+   "pesq": 2.691591501235962,
+   "voice": 0.8617801666259766,
+   "ovrl": 3.260358410872221
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p001",
+   "engine": "guide wpe -10",
+   "pesq": 2.6079256534576416,
+   "voice": 0.932826042175293,
+   "ovrl": 2.9046341618045948
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p001",
+   "engine": "guide wpe -20",
+   "pesq": 2.7966649532318115,
+   "voice": 0.9313203692436218,
+   "ovrl": 2.9380923120568836
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p001",
+   "engine": "guide wpe -30",
+   "pesq": 2.811875581741333,
+   "voice": 0.9319659471511841,
+   "ovrl": 2.954996096982015
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p001",
+   "engine": "guide wpe+late -20",
+   "pesq": 2.8552348613739014,
+   "voice": 0.9389244318008423,
+   "ovrl": 2.869194779674158
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p001",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 3.0022330284118652,
+   "voice": 0.9624563455581665,
+   "ovrl": 2.9124811662756684
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p002",
+   "engine": "passthrough",
+   "pesq": 1.5757970809936523,
+   "voice": 0.93732750415802,
+   "ovrl": 2.0966584613284365
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p002",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 2.7905995845794678,
+   "voice": 0.9484779834747314,
+   "ovrl": 2.682531651122404
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p002",
+   "engine": "wpe+sidon",
+   "pesq": 2.6633358001708984,
+   "voice": 0.8819353580474854,
+   "ovrl": 2.9593782714874877
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p002",
+   "engine": "guide wpe -10",
+   "pesq": 2.523066997528076,
+   "voice": 0.9626861810684204,
+   "ovrl": 2.6918938820790217
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p002",
+   "engine": "guide wpe -20",
+   "pesq": 2.5937650203704834,
+   "voice": 0.9636484980583191,
+   "ovrl": 2.6478930957732345
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p002",
+   "engine": "guide wpe -30",
+   "pesq": 2.582613706588745,
+   "voice": 0.9635757803916931,
+   "ovrl": 2.636379468731923
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p002",
+   "engine": "guide wpe+late -20",
+   "pesq": 2.7341628074645996,
+   "voice": 0.9481752514839172,
+   "ovrl": 2.679469507491042
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p002",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 2.814617872238159,
+   "voice": 0.9784383773803711,
+   "ovrl": 2.681222400936811
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p003",
+   "engine": "passthrough",
+   "pesq": 1.473705768585205,
+   "voice": 0.9369320869445801,
+   "ovrl": 2.3678244063849117
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p003",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 2.8449883460998535,
+   "voice": 0.9535033702850342,
+   "ovrl": 2.899287729713575
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p003",
+   "engine": "wpe+sidon",
+   "pesq": 2.959529161453247,
+   "voice": 0.9087084531784058,
+   "ovrl": 3.066191601219649
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p003",
+   "engine": "guide wpe -10",
+   "pesq": 2.3676533699035645,
+   "voice": 0.9565240144729614,
+   "ovrl": 2.7313352315823116
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p003",
+   "engine": "guide wpe -20",
+   "pesq": 2.5388588905334473,
+   "voice": 0.9536342620849609,
+   "ovrl": 2.672403556912714
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p003",
+   "engine": "guide wpe -30",
+   "pesq": 2.5498313903808594,
+   "voice": 0.9518142938613892,
+   "ovrl": 2.6726556418133107
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p003",
+   "engine": "guide wpe+late -20",
+   "pesq": 2.731611490249634,
+   "voice": 0.9605979919433594,
+   "ovrl": 2.8217205980999935
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p003",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 2.810124635696411,
+   "voice": 0.9702388048171997,
+   "ovrl": 2.860754971250649
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p004",
+   "engine": "passthrough",
+   "pesq": 1.6994191408157349,
+   "voice": 0.9534143209457397,
+   "ovrl": 2.5981174091564085
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p004",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 2.782532215118408,
+   "voice": 0.9595039486885071,
+   "ovrl": 3.2421450348420744
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p004",
+   "engine": "wpe+sidon",
+   "pesq": 3.024801254272461,
+   "voice": 0.8715423941612244,
+   "ovrl": 3.2174983936677206
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p004",
+   "engine": "guide wpe -10",
+   "pesq": 2.7425613403320312,
+   "voice": 0.9495511651039124,
+   "ovrl": 3.105557326434809
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p004",
+   "engine": "guide wpe -20",
+   "pesq": 2.9153058528900146,
+   "voice": 0.9467176198959351,
+   "ovrl": 3.1336051227478516
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p004",
+   "engine": "guide wpe -30",
+   "pesq": 2.9379215240478516,
+   "voice": 0.9470298290252686,
+   "ovrl": 3.117060160362112
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p004",
+   "engine": "guide wpe+late -20",
+   "pesq": 2.891657590866089,
+   "voice": 0.9526387453079224,
+   "ovrl": 3.1242926792817944
+  },
+  {
+   "case": "1.0s/6dB",
+   "excerpt": "p004",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 3.085613489151001,
+   "voice": 0.9761150479316711,
+   "ovrl": 3.0521132576833456
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p001",
+   "engine": "passthrough",
+   "pesq": 1.3050512075424194,
+   "voice": 0.9017496109008789,
+   "ovrl": 1.608891169630113
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p001",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 1.7582261562347412,
+   "voice": 0.8761452436447144,
+   "ovrl": 2.6278676387331683
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p001",
+   "engine": "wpe+sidon",
+   "pesq": 2.486405372619629,
+   "voice": 0.8442203402519226,
+   "ovrl": 3.151313720622565
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p001",
+   "engine": "guide wpe -10",
+   "pesq": 1.7893257141113281,
+   "voice": 0.9081593751907349,
+   "ovrl": 2.582311011794439
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p001",
+   "engine": "guide wpe -20",
+   "pesq": 1.9134998321533203,
+   "voice": 0.9002408981323242,
+   "ovrl": 2.462038419889241
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p001",
+   "engine": "guide wpe -30",
+   "pesq": 1.925691843032837,
+   "voice": 0.897848904132843,
+   "ovrl": 2.4003008730845217
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p001",
+   "engine": "guide wpe+late -20",
+   "pesq": 1.9704833030700684,
+   "voice": 0.9004639387130737,
+   "ovrl": 2.3634504720082936
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p001",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 2.046990156173706,
+   "voice": 0.9149614572525024,
+   "ovrl": 2.419319639647008
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p002",
+   "engine": "passthrough",
+   "pesq": 1.3045978546142578,
+   "voice": 0.8836970925331116,
+   "ovrl": 1.8376288783662493
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p002",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 1.9715832471847534,
+   "voice": 0.8089725971221924,
+   "ovrl": 2.561333953337576
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p002",
+   "engine": "wpe+sidon",
+   "pesq": 2.4017908573150635,
+   "voice": 0.7983556389808655,
+   "ovrl": 2.8334586969456868
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p002",
+   "engine": "guide wpe -10",
+   "pesq": 1.705686092376709,
+   "voice": 0.8900108933448792,
+   "ovrl": 2.0200073037761643
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p002",
+   "engine": "guide wpe -20",
+   "pesq": 1.7926925420761108,
+   "voice": 0.8844007253646851,
+   "ovrl": 2.014329320357313
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p002",
+   "engine": "guide wpe -30",
+   "pesq": 1.7871437072753906,
+   "voice": 0.8868230581283569,
+   "ovrl": 1.9851299318925972
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p002",
+   "engine": "guide wpe+late -20",
+   "pesq": 1.8813467025756836,
+   "voice": 0.8889527320861816,
+   "ovrl": 2.2429341901844433
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p002",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 1.9199340343475342,
+   "voice": 0.9290567636489868,
+   "ovrl": 2.068258584002238
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p003",
+   "engine": "passthrough",
+   "pesq": 1.2341277599334717,
+   "voice": 0.8993743658065796,
+   "ovrl": 1.630510705265187
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p003",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 1.9890111684799194,
+   "voice": 0.9086064696311951,
+   "ovrl": 2.619672772340617
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p003",
+   "engine": "wpe+sidon",
+   "pesq": 2.8066859245300293,
+   "voice": 0.8660452365875244,
+   "ovrl": 3.142002574761525
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p003",
+   "engine": "guide wpe -10",
+   "pesq": 1.62917160987854,
+   "voice": 0.9106099009513855,
+   "ovrl": 2.421048445792869
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p003",
+   "engine": "guide wpe -20",
+   "pesq": 1.7970925569534302,
+   "voice": 0.8996865749359131,
+   "ovrl": 2.2760771628143326
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p003",
+   "engine": "guide wpe -30",
+   "pesq": 1.8108477592468262,
+   "voice": 0.8979871273040771,
+   "ovrl": 2.212499753981433
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p003",
+   "engine": "guide wpe+late -20",
+   "pesq": 1.9026118516921997,
+   "voice": 0.9098212718963623,
+   "ovrl": 2.409183320556639
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p003",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 1.9378464221954346,
+   "voice": 0.9392060041427612,
+   "ovrl": 2.337987974588185
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p004",
+   "engine": "passthrough",
+   "pesq": 1.2901781797409058,
+   "voice": 0.8892146944999695,
+   "ovrl": 1.6544769934571788
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p004",
+   "engine": "wpe+late+dpdfnet",
+   "pesq": 1.9460089206695557,
+   "voice": 0.9094157218933105,
+   "ovrl": 2.9914292809850265
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p004",
+   "engine": "wpe+sidon",
+   "pesq": 2.668522834777832,
+   "voice": 0.823775589466095,
+   "ovrl": 3.245652163555023
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p004",
+   "engine": "guide wpe -10",
+   "pesq": 1.828385591506958,
+   "voice": 0.8782099485397339,
+   "ovrl": 2.6256337921243755
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p004",
+   "engine": "guide wpe -20",
+   "pesq": 2.004379987716675,
+   "voice": 0.8721785545349121,
+   "ovrl": 2.7644983283687843
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p004",
+   "engine": "guide wpe -30",
+   "pesq": 2.015554189682007,
+   "voice": 0.8730751276016235,
+   "ovrl": 2.73409768016911
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p004",
+   "engine": "guide wpe+late -20",
+   "pesq": 1.9916276931762695,
+   "voice": 0.86611008644104,
+   "ovrl": 2.5561024683805087
+  },
+  {
+   "case": "1.0s/0dB",
+   "excerpt": "p004",
+   "engine": "ceiling: clean as guide -20",
+   "pesq": 2.093661308288574,
+   "voice": 0.923123836517334,
+   "ovrl": 2.736294020799975
+  }
+ ]
+}
