@@ -170,7 +170,16 @@ Left:
    loss in its first 15 minutes, so real ones are untested. Not combined with
    `hidden`. `scripts/measure_long_gaps.py`.
    Waiting for picks on both: `out/kuuntelu-korjaus` (port 8789, private).
-   Next: when `route` should ask for `hidden`, `long` and `desaturate`.
+   **All repairs without a model as one chain:**
+   `chain:desaturate+declip:hidden+fillgaps:long+fillgaps:hidden`. Three of four
+   clean files come back bit for bit; in the fourth `fillgaps:hidden` finds one 15 ms
+   gap that is not there and moves it by 60 dB under the peak. It does as well on each damage as the repair made for it.
+   `desaturate` must come first: heavy overdrive 4.03 against 3.32 when it comes
+   last, because `declip:hidden` takes the bent peaks for clipping. Overdrive and
+   60 ms gaps together 1.51 -> 3.16. `scripts/measure_repair_chain.py`,
+   `results/2026-12-23-repair-chain-ears.json`.
+   Next: whether `route` should run that chain ahead of everything else. Not done:
+   it changes the default, and nobody has heard these repairs.
 5. `measure_denoise.py` lets the speaker and DNSMOS models use every core in
    every worker. Capped from outside for this run; not fixed in the script.
 

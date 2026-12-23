@@ -1,0 +1,450 @@
+{
+ "measured": "wideband PESQ, EARS p001-p004, first 8 s of emo_neutral_sentences, the speakers every limit was set on",
+ "chains": {
+  "untreated": "passthrough",
+  "desaturate first": "chain:desaturate+declip:hidden+fillgaps:long+fillgaps:hidden",
+  "desaturate last": "chain:declip:hidden+fillgaps:long+fillgaps:hidden+desaturate"
+ },
+ "rows": [
+  {
+   "case": "clean",
+   "excerpt": "p001",
+   "changed": true,
+   "pesq": {
+    "untreated": 4.643888473510742,
+    "desaturate first": 4.637851715087891,
+    "desaturate last": 4.637851715087891
+   }
+  },
+  {
+   "case": "clean",
+   "excerpt": "p002",
+   "changed": false,
+   "pesq": {
+    "untreated": 4.643888473510742,
+    "desaturate first": 4.643888473510742,
+    "desaturate last": 4.643888473510742
+   }
+  },
+  {
+   "case": "clean",
+   "excerpt": "p003",
+   "changed": false,
+   "pesq": {
+    "untreated": 4.643888473510742,
+    "desaturate first": 4.643888473510742,
+    "desaturate last": 4.643888473510742
+   }
+  },
+  {
+   "case": "clean",
+   "excerpt": "p004",
+   "changed": false,
+   "pesq": {
+    "untreated": 4.643888473510742,
+    "desaturate first": 4.643888473510742,
+    "desaturate last": 4.643888473510742
+   }
+  },
+  {
+   "case": "overdrive 14 dB",
+   "excerpt": "p001",
+   "changed": true,
+   "pesq": {
+    "untreated": 2.3101248741149902,
+    "desaturate first": 4.270871162414551,
+    "desaturate last": 4.27095890045166
+   }
+  },
+  {
+   "case": "overdrive 14 dB",
+   "excerpt": "p002",
+   "changed": true,
+   "pesq": {
+    "untreated": 1.727917194366455,
+    "desaturate first": 4.261570930480957,
+    "desaturate last": 4.261570930480957
+   }
+  },
+  {
+   "case": "overdrive 14 dB",
+   "excerpt": "p003",
+   "changed": true,
+   "pesq": {
+    "untreated": 1.9716455936431885,
+    "desaturate first": 3.171434164047241,
+    "desaturate last": 2.3097074031829834
+   }
+  },
+  {
+   "case": "overdrive 14 dB",
+   "excerpt": "p004",
+   "changed": true,
+   "pesq": {
+    "untreated": 2.037504196166992,
+    "desaturate first": 4.4263129234313965,
+    "desaturate last": 2.4491283893585205
+   }
+  },
+  {
+   "case": "overdrive 6 dB, mp3",
+   "excerpt": "p001",
+   "changed": true,
+   "pesq": {
+    "untreated": 3.505544424057007,
+    "desaturate first": 3.994450807571411,
+    "desaturate last": 3.9945569038391113
+   }
+  },
+  {
+   "case": "overdrive 6 dB, mp3",
+   "excerpt": "p002",
+   "changed": true,
+   "pesq": {
+    "untreated": 3.2385287284851074,
+    "desaturate first": 3.8741793632507324,
+    "desaturate last": 3.8741793632507324
+   }
+  },
+  {
+   "case": "overdrive 6 dB, mp3",
+   "excerpt": "p003",
+   "changed": true,
+   "pesq": {
+    "untreated": 3.284672498703003,
+    "desaturate first": 3.5694031715393066,
+    "desaturate last": 3.5694031715393066
+   }
+  },
+  {
+   "case": "overdrive 6 dB, mp3",
+   "excerpt": "p004",
+   "changed": true,
+   "pesq": {
+    "untreated": 3.356353282928467,
+    "desaturate first": 4.056728363037109,
+    "desaturate last": 4.056728363037109
+   }
+  },
+  {
+   "case": "clip 14 dB",
+   "excerpt": "p001",
+   "changed": true,
+   "pesq": {
+    "untreated": 2.0851657390594482,
+    "desaturate first": 3.9643874168395996,
+    "desaturate last": 3.9643874168395996
+   }
+  },
+  {
+   "case": "clip 14 dB",
+   "excerpt": "p002",
+   "changed": true,
+   "pesq": {
+    "untreated": 1.3967509269714355,
+    "desaturate first": 2.741410732269287,
+    "desaturate last": 2.741410732269287
+   }
+  },
+  {
+   "case": "clip 14 dB",
+   "excerpt": "p003",
+   "changed": true,
+   "pesq": {
+    "untreated": 1.7240087985992432,
+    "desaturate first": 3.5004208087921143,
+    "desaturate last": 3.5004208087921143
+   }
+  },
+  {
+   "case": "clip 14 dB",
+   "excerpt": "p004",
+   "changed": true,
+   "pesq": {
+    "untreated": 1.7858340740203857,
+    "desaturate first": 4.095427513122559,
+    "desaturate last": 4.095427513122559
+   }
+  },
+  {
+   "case": "clip 14 dB, mp3",
+   "excerpt": "p001",
+   "changed": true,
+   "pesq": {
+    "untreated": 2.0747549533843994,
+    "desaturate first": 3.5101661682128906,
+    "desaturate last": 3.5101661682128906
+   }
+  },
+  {
+   "case": "clip 14 dB, mp3",
+   "excerpt": "p002",
+   "changed": true,
+   "pesq": {
+    "untreated": 1.3882094621658325,
+    "desaturate first": 2.1423234939575195,
+    "desaturate last": 2.1423234939575195
+   }
+  },
+  {
+   "case": "clip 14 dB, mp3",
+   "excerpt": "p003",
+   "changed": true,
+   "pesq": {
+    "untreated": 1.6939035654067993,
+    "desaturate first": 2.890861749649048,
+    "desaturate last": 2.890861749649048
+   }
+  },
+  {
+   "case": "clip 14 dB, mp3",
+   "excerpt": "p004",
+   "changed": true,
+   "pesq": {
+    "untreated": 1.776615858078003,
+    "desaturate first": 3.6359665393829346,
+    "desaturate last": 3.6359665393829346
+   }
+  },
+  {
+   "case": "clip 6 dB, mp3",
+   "excerpt": "p001",
+   "changed": true,
+   "pesq": {
+    "untreated": 3.3805384635925293,
+    "desaturate first": 4.365110397338867,
+    "desaturate last": 4.365110397338867
+   }
+  },
+  {
+   "case": "clip 6 dB, mp3",
+   "excerpt": "p002",
+   "changed": true,
+   "pesq": {
+    "untreated": 2.978239059448242,
+    "desaturate first": 4.08411979675293,
+    "desaturate last": 4.08411979675293
+   }
+  },
+  {
+   "case": "clip 6 dB, mp3",
+   "excerpt": "p003",
+   "changed": true,
+   "pesq": {
+    "untreated": 3.161602735519409,
+    "desaturate first": 4.109524726867676,
+    "desaturate last": 4.109524726867676
+   }
+  },
+  {
+   "case": "clip 6 dB, mp3",
+   "excerpt": "p004",
+   "changed": true,
+   "pesq": {
+    "untreated": 3.1991775035858154,
+    "desaturate first": 4.428581237792969,
+    "desaturate last": 4.428581237792969
+   }
+  },
+  {
+   "case": "gaps 60 ms",
+   "excerpt": "p001",
+   "changed": true,
+   "pesq": {
+    "untreated": 2.4687771797180176,
+    "desaturate first": 3.4237921237945557,
+    "desaturate last": 3.4237921237945557
+   }
+  },
+  {
+   "case": "gaps 60 ms",
+   "excerpt": "p002",
+   "changed": true,
+   "pesq": {
+    "untreated": 2.839308738708496,
+    "desaturate first": 3.6035401821136475,
+    "desaturate last": 3.6035401821136475
+   }
+  },
+  {
+   "case": "gaps 60 ms",
+   "excerpt": "p003",
+   "changed": true,
+   "pesq": {
+    "untreated": 2.732495069503784,
+    "desaturate first": 3.3061389923095703,
+    "desaturate last": 3.3061389923095703
+   }
+  },
+  {
+   "case": "gaps 60 ms",
+   "excerpt": "p004",
+   "changed": true,
+   "pesq": {
+    "untreated": 2.4728732109069824,
+    "desaturate first": 3.279371976852417,
+    "desaturate last": 3.279371976852417
+   }
+  },
+  {
+   "case": "gaps 120 ms",
+   "excerpt": "p001",
+   "changed": true,
+   "pesq": {
+    "untreated": 3.162442922592163,
+    "desaturate first": 3.8045034408569336,
+    "desaturate last": 3.8045034408569336
+   }
+  },
+  {
+   "case": "gaps 120 ms",
+   "excerpt": "p002",
+   "changed": true,
+   "pesq": {
+    "untreated": 2.975635051727295,
+    "desaturate first": 3.234321117401123,
+    "desaturate last": 3.234321117401123
+   }
+  },
+  {
+   "case": "gaps 120 ms",
+   "excerpt": "p003",
+   "changed": true,
+   "pesq": {
+    "untreated": 2.767068386077881,
+    "desaturate first": 3.0457870960235596,
+    "desaturate last": 3.0457870960235596
+   }
+  },
+  {
+   "case": "gaps 120 ms",
+   "excerpt": "p004",
+   "changed": true,
+   "pesq": {
+    "untreated": 2.794884443283081,
+    "desaturate first": 3.3714892864227295,
+    "desaturate last": 3.3714892864227295
+   }
+  },
+  {
+   "case": "gaps 60 ms, mp3",
+   "excerpt": "p001",
+   "changed": true,
+   "pesq": {
+    "untreated": 2.4573771953582764,
+    "desaturate first": 3.3947620391845703,
+    "desaturate last": 3.3947620391845703
+   }
+  },
+  {
+   "case": "gaps 60 ms, mp3",
+   "excerpt": "p002",
+   "changed": true,
+   "pesq": {
+    "untreated": 2.8020286560058594,
+    "desaturate first": 3.569385051727295,
+    "desaturate last": 3.569385051727295
+   }
+  },
+  {
+   "case": "gaps 60 ms, mp3",
+   "excerpt": "p003",
+   "changed": true,
+   "pesq": {
+    "untreated": 2.6980741024017334,
+    "desaturate first": 3.213489294052124,
+    "desaturate last": 3.213489294052124
+   }
+  },
+  {
+   "case": "gaps 60 ms, mp3",
+   "excerpt": "p004",
+   "changed": true,
+   "pesq": {
+    "untreated": 2.459876298904419,
+    "desaturate first": 3.2860915660858154,
+    "desaturate last": 3.2860915660858154
+   }
+  },
+  {
+   "case": "overdrive 14 dB and gaps",
+   "excerpt": "p001",
+   "changed": true,
+   "pesq": {
+    "untreated": 1.7172000408172607,
+    "desaturate first": 3.524625062942505,
+    "desaturate last": 3.291341543197632
+   }
+  },
+  {
+   "case": "overdrive 14 dB and gaps",
+   "excerpt": "p002",
+   "changed": true,
+   "pesq": {
+    "untreated": 1.4171440601348877,
+    "desaturate first": 3.4320151805877686,
+    "desaturate last": 3.3231966495513916
+   }
+  },
+  {
+   "case": "overdrive 14 dB and gaps",
+   "excerpt": "p003",
+   "changed": true,
+   "pesq": {
+    "untreated": 1.4274652004241943,
+    "desaturate first": 2.4448304176330566,
+    "desaturate last": 1.919340968132019
+   }
+  },
+  {
+   "case": "overdrive 14 dB and gaps",
+   "excerpt": "p004",
+   "changed": true,
+   "pesq": {
+    "untreated": 1.4658384323120117,
+    "desaturate first": 3.230055809020996,
+    "desaturate last": 2.019587278366089
+   }
+  },
+  {
+   "case": "clip 14 dB and gaps",
+   "excerpt": "p001",
+   "changed": true,
+   "pesq": {
+    "untreated": 1.6286554336547852,
+    "desaturate first": 3.3066911697387695,
+    "desaturate last": 3.3066911697387695
+   }
+  },
+  {
+   "case": "clip 14 dB and gaps",
+   "excerpt": "p002",
+   "changed": true,
+   "pesq": {
+    "untreated": 1.2718870639801025,
+    "desaturate first": 2.422598123550415,
+    "desaturate last": 2.422598123550415
+   }
+  },
+  {
+   "case": "clip 14 dB and gaps",
+   "excerpt": "p003",
+   "changed": true,
+   "pesq": {
+    "untreated": 1.326069712638855,
+    "desaturate first": 2.635612726211548,
+    "desaturate last": 2.635612726211548
+   }
+  },
+  {
+   "case": "clip 14 dB and gaps",
+   "excerpt": "p004",
+   "changed": true,
+   "pesq": {
+    "untreated": 1.3866877555847168,
+    "desaturate first": 3.0832080841064453,
+    "desaturate last": 3.0832080841064453
+   }
+  }
+ ]
+}

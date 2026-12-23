@@ -28,6 +28,9 @@ written afterwards from `git log`; the commit messages carry the numbers.
 - `declip:hidden` does the same for clipping that an MP3 has blurred. Heavy
   clipping goes from 1.73 to 3.04 PESQ, light from 3.81 to 4.18. It fired on none
   of 16 real tracks. Not in `route`, and not heard by anyone yet.
+- The repairs that need no model can run as one chain, which leaves clean files
+  alone but for one inaudible false gap in four: `chain:desaturate+declip:hidden+fillgaps:long+fillgaps:hidden`. Keep
+  `desaturate` first; last, it loses most of its effect on heavy overdrive.
 - `fillgaps:long` also fills losses of 80 to 250 ms, by carrying the voice in from
   both sides; the lost syllable itself does not come back. 120 ms losses go from 2.93
   to 3.36 PESQ, 250 ms from 2.93 to 3.13. Not in `route`, and not heard by anyone yet.
