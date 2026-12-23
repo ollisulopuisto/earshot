@@ -395,10 +395,49 @@ ROOM_LAPTOP = [
                                        ("wancke b.wav", 20.0), ("wancke b.wav", 56.0)], 1)
 ]
 
+# dxRevive as the yardstick (2026-12-23). On EARS the bench has DPDFNet ahead of
+# it on noise and behind it on rooms; this asks the ear, on podcast voices and
+# the one real call. Its takes are for listening only and are never fitted to
+# (AGENTS.md). Needs the plug-in, so it renders only on the owner's Mac.
+DXREVIVE = "vst3:/Library/Audio/Plug-Ins/VST3/Accentize-dxRevive.vst3?mix="
+DX_REFERENCE = [(DXREVIVE + "100", "dxRevive 100", "Studio 2, täysi käsittely"),
+                (DXREVIVE + "50", "dxRevive 50", "tehdasasetus")]
+DX_CALL = DX_REFERENCE + [("sidon", "Sidon", "reitittimen valinta puhelulle"), ("unipase", "UniPASE", "")]
+DX_CLEAN = DX_REFERENCE + [("dpdfnet", "DPDFNet", "vain tausta pois"),
+                           ("mossformer2", "MossFormer2", "vain tausta pois"), ("unipase", "UniPASE", "")]
+DX_NOISE = DX_REFERENCE + [("dpdfnet", "DPDFNet", ""), ("mossformer2", "MossFormer2", ""), ("sidon", "Sidon", "")]
+DX_ROOM = DX_REFERENCE + [("chain:wpe+dpdfnet", "WPE → DPDFNet", ""),
+                          ("chain:wpe+mossformer2", "WPE → MossFormer2", ""), ("sidon", "Sidon", "")]
+_JUSSI = "../../../material/local/jussi-recording-4_2026-02-24_16-03-42.wav"
+DX = [
+    ("01-aito-puhelu", _JUSSI, 578.75, "clean", "Aito puhelu, huono yhteys ja mikki",
+     "Alkuperäistä ei ole: ensimmäinen otto on puhelu itse.", DX_CALL),
+    ("02-aito-puhelu-2", _JUSSI, 1846.25, "clean", "Aito puhelu, toinen kohta", "Alkuperäistä ei ole.", DX_CALL),
+    ("03-olli", "../../../material/local/olli-recording-5_2026-02-24_17-00-33.wav", 152.0, "clean",
+     "Oma mikrofoni sellaisenaan", "Mitään ei ole rikottu. Kuulostaako vielä samalta ihmiseltä?", DX_CLEAN),
+    ("04-puhdas-nyman", "nyman a.wav", 48.0, "clean", "Puhdas lähimikrofoni, Nyman",
+     "Mitään ei ole rikottu.", DX_CLEAN),
+    ("05-puhdas-wancke", "wancke a.wav", 56.5, "clean", "Puhdas lähimikrofoni, Wancke",
+     "Mitään ei ole rikottu.", DX_CLEAN),
+    ("06-toimisto", "nyman b.wav", 50.8, "office", "Toimiston taustaääni",
+     "Katoaako tausta, ja säilyykö ääni?", DX_NOISE),
+    ("07-kahvila", "wancke b.wav", 20.0, "cafeteria", "Kahvilan hälinä",
+     "Taustalla on muiden puhetta.", DX_NOISE),
+    ("08-huone", "wancke b.wav", 12.5, "room-laptop", "Läppärin mikki käsivarren päässä",
+     "Mittarilla dxRevive edellä.", DX_ROOM),
+]
+
 BWE_INTRO = """
 <p>Kaistanlaajennus: neljä mallia, kukin yksin ja reitittimen takana.
 Vertailut on tehty pp53-podcastin nyman- ja wancke-äänitteistä sekä yhdestä
 aidosta puhelusta. Yksityistä aineistoa: ei julkaista eikä jaeta.</p>
+<p>Otot soivat samanaikaisesti. <b>Tasoitus</b> säätää niiden tason vertailua
+varten ja <b>Sokko</b> piilottaa nimet.</p>
+"""
+
+DX_INTRO = """
+<p>dxRevive mittatikkuna omien korjaajien rinnalla, podcast-äänillä ja yhdellä
+aidolla puhelulla. Yksityistä aineistoa: ei julkaista eikä jaeta.</p>
 <p>Otot soivat samanaikaisesti. <b>Tasoitus</b> säätää niiden tason vertailua
 varten ja <b>Sokko</b> piilottaa nimet.</p>
 """
@@ -412,6 +451,7 @@ SETS = {
     "versus": Plan(VERSUS, ("Alkuperäinen", "ennen vauriota; aidossa puhelussa puhelu itse"), BWE_INTRO, "Sidon vai UniPASE (yksityinen)"),
     "clean-mic": Plan(CLEAN_MIC, ("Alkuperäinen", "lähimikki sellaisenaan"), BWE_INTRO, "Puhdas lähimikki (yksityinen)"),
     "room-laptop": Plan(ROOM_LAPTOP, ("Alkuperäinen", "ennen kaikua"), BWE_INTRO, "Huonekaiku, toinen kierros (yksityinen)"),
+    "dxrevive": Plan(DX, ("Alkuperäinen", "ennen vauriota; aidossa puhelussa puhelu itse"), DX_INTRO, "dxRevive ja omat (yksityinen)"),
     "bwe": Plan(BWE, ("Alkuperäinen", "ennen vauriota; aidossa puhelussa puhelu itse"), BWE_INTRO, "Kaistanlaajennus (yksityinen)"),
 }
 

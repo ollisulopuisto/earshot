@@ -6,6 +6,17 @@ written afterwards from `git log`; the commit messages carry the numbers.
 
 ## [Unreleased]
 
+- New denoisers `dpdfnet` and `dpdfnet-small`, which need no PyTorch. On real
+  office, kitchen and cafeteria noise they score level with `mossformer2`, and
+  better in rooms after `wpe`. `gate` and `route` now detect background noise
+  with `dpdfnet`; `route` still repairs with `mossformer2`. The new detector
+  fires on most real podcast recordings, 62 of 80 windows, so expect `route`
+  to process more audio than before.
+- dxRevive 1.2.2 measured beside them: behind on noise, ahead in rooms, and it
+  changes the speaker's voice more.
+- New listening set `dxrevive`: the plug-in against our engines, blind. It
+  needs the plug-in and the private recordings.
+
 ## [v26.12.23.2] - 2026-12-23
 
 Repairs for common recording and streaming faults, none of which needs a

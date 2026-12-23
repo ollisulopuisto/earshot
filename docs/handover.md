@@ -59,16 +59,40 @@ noises at 5 and 20 dB, first ten seconds. PESQ / OVRL / speaker similarity:
 | `dpdfnet` | 2.57 / 2.96 / .754 | 3.62 / 3.10 / .906 |
 | `dpdfnet`, `dpdfnet-small` and `mossformer2` averaged | 2.66 / 2.99 / .758 | 3.70 / 3.02 / .906 |
 
-These came from scratch scripts, so there is no results file for them. Left:
-1. Run `scripts/measure_denoise.py` to the end with `passthrough`, `dpdfnet`,
-   `dpdfnet-small` and `mossformer2`: the held-out speaker p004, DEMAND
-   backgrounds, rooms after WPE. No run has finished yet.
-2. If `dpdfnet` holds up, change `DEFAULT_ROUTE`: `bak` to `dpdfnet`, `sig` to
-   `chain:wpe+dpdfnet`. Until then `route` detects noise with DPDFNet and
-   repairs with MossFormer2, which is a pairing nobody has measured.
-3. Try the new detector (-33 dB above 200 Hz) on clean podcast recordings with
-   some room in them. It was set on eight studio excerpts.
-4. Time the split over cores on a long file, then the changelog entry.
+These came from scratch scripts, so there is no results file for them.
+
+**It did not hold up on real backgrounds** (2026-12-23, Mac Studio M1 Max,
+`results/2026-12-23-denoise-dxrevive-ears.json`: eight EARS excerpts, four
+speakers, 88 cases an engine). PESQ / OVRL / speaker similarity:
+
+| | noise (64) | room after WPE (16) | clean (8) |
+|---|---|---|---|
+| input | 1.90 / 2.58 / .890 | 1.80 / 2.68 / .947 | 4.64 / 3.06 / 1.000 |
+| `mossformer2` | 3.20 / 3.06 / .853 | 1.90 / 2.80 / .946 | 4.55 / 3.12 / .999 |
+| `dpdfnet` | 3.18 / 3.12 / .860 | 2.05 / 2.97 / .942 | 4.50 / 3.22 / .995 |
+| `dpdfnet-small` | 3.18 / 3.13 / .859 | 2.10 / 3.01 / .942 | 4.48 / 3.22 / .995 |
+| dxRevive 1.2.2, mix 100 | 2.44 / 3.12 / .693 | 2.46 / 3.17 / .762 | 3.45 / 3.21 / .891 |
+| dxRevive 1.2.2, mix 50 | 2.42 / 2.94 / .839 | 2.56 / 3.07 / .902 | 4.07 / 3.14 / .969 |
+
+- On noise `dpdfnet` and `mossformer2` are level: PESQ is higher on 29 of 64.
+  In rooms `dpdfnet` is ahead on 13 of 16. The held-out speaker p004 agrees.
+- `dpdfnet-small` scores the same as `dpdfnet` at about 0.4 of the cost.
+- `dpdfnet` cleans 300 s in 29.8 s on all cores (10.1x realtime) and in 137.5 s
+  on one (2.2x).
+- **The detector is too eager on podcast audio.** Over 80 ten-second windows of
+  16 local recordings, DPDFNet would remove more than the -33 dB limit in 62;
+  the median is -27.9 dB. `route` would therefore denoise most real recordings,
+  clean ones included. That may be what the owner wants ("only voices").
+
+Left, and all of it waits for the owner's blind picks in
+`out/kuuntelu-dxrevive` (`listening_set.py --set dxrevive`, port 8785):
+1. `DEFAULT_ROUTE`: `sig` to `chain:wpe+dpdfnet` has numbers behind it; `bak` to
+   `dpdfnet` has none on quality. Unchanged for now.
+2. Where to put the detector's threshold, or whether to always denoise.
+3. `test_bands_sos_cache_matches_direct_filter_design` failed once in a full
+   local run and passed alone; it compares floats exactly. Cause not found.
+4. `measure_denoise.py` lets the speaker and DNSMOS models use every core in
+   every worker. Capped from outside for this run; not fixed in the script.
 
 **DPDFNet on a GPU, prepared but not built** (2026-12-23). The ONNX export
 takes one 10 ms frame at a time, so a GPU would only wait. The authors'
@@ -95,8 +119,8 @@ fitting anything to its output.
 3. The scoring trap: pp53 "clean" references contain room tone, so
    isolating the voice scores as damage; a voice-only reference would itself
    be model-made.
-4. Install dxRevive on this Mac; then render Studio and Studio 2 at 25, 50,
-   75 as the yardstick (never as training material — AGENTS.md).
+4. dxRevive 1.2.2 is installed and activated (2026-12-23). Blind picks in
+   `out/kuuntelu-dxrevive`: eight comparisons, two of them the real call.
 5. Unfinished blind picks: `out/kuuntelu-puhdas-ja-huone` (clean half) and
    `out/kuuntelu-sidon-savy`.
 
