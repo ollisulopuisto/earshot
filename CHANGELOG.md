@@ -18,6 +18,19 @@ written afterwards from `git log`; the commit messages carry the numbers.
   speech, are predicted from the voice on both sides. On eight EARS excerpts
   with 20 ms gaps wideband PESQ goes from 2.04 to 3.61. `route` uses it; it
   used to read 1 % of lost packets as gated silence and keep the holes.
+- `dehum` fits all mains harmonics at once, up to 10 kHz, along one drifting
+  frequency. Over ten kinds of hum and buzz on eight EARS excerpts it removes
+  19.7 dB on average instead of 2.8; an ordinary buzz goes from wideband PESQ
+  2.87 to 4.38, where the old engine left it at 2.87. Hum-free speech is still
+  returned bit for bit. The weakest single result was 3.4 dB, where the
+  fit lost the drift for part of the file. It costs 0.3 to 0.8 s per second of
+  audio on one core. The old engine is `dehum:50@1`. `route` uses the same fit
+  to notice buzz too quiet for its previous detector.
+- New engine `declick` and damage `ticks`: digital ticks under about 0.4 ms
+  are replaced by what the voice around them predicts. Five ticks a second:
+  wideband PESQ 3.15 to 4.18. Crackle of up to 2 ms is barely helped (2.47 to
+  2.72). It also takes out two or three natural mouth clicks in ten seconds of
+  clean speech (PESQ 4.61 against 4.64), so `route` does not use it.
 - New damage `packet-loss`. `narrowband-voip` never had any: `dropout` only
   dips for 2 ms at each end of a hole. That recipe is left alone so that its
   stored results stay comparable.

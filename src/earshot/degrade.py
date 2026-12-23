@@ -515,6 +515,21 @@ def lose_packets(x: np.ndarray, rate: int, loss: float = 0.05, burst: float = 1.
     return y
 
 
+def tick(x: np.ndarray, rate: int, per_minute: float = 300.0, level_db: float = 0.0,
+         longest_ms: float = 0.4, seed: int = 0):
+    """Ticks of random shape at random places: crackle from a glitching buffer
+    or a bad cable. ``level_db`` is a tick's peak over the speech level."""
+    rng = np.random.default_rng(seed)
+    y = np.array(x, dtype=np.float32)
+    peak = _speech_rms(y, rate) * 10 ** (level_db / 20)
+    longest = max(2, int(longest_ms * rate / 1000))
+    for place in rng.integers(0, max(1, len(y) - longest), int(per_minute * len(y) / rate / 60)):
+        shape = rng.normal(size=int(rng.integers(1, longest)))
+        shape *= peak / np.abs(shape).max()
+        y[place : place + len(shape)] += shape.astype(np.float32)[: len(y) - place]
+    return y
+
+
 def _libopus():
     """libopus through ctypes, or None. Only the decoder is called: its
     functions take fixed arguments. The encoder's settings go through a
@@ -878,6 +893,11 @@ RECIPES: tuple[Damage, ...] = (
         "packet-loss",
         "5 % of 20 ms packets lost, in short bursts, and left as silence",
         ((lose_packets, {}),),
+    ),
+    Damage(
+        "ticks",
+        "five ticks a second, under 0.4 ms each, peaking at the speech level",
+        ((tick, {}),),
     ),
     Damage(
         "landline",

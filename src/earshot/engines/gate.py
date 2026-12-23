@@ -167,6 +167,17 @@ def findings(audio: np.ndarray, rate: int) -> list[tuple[str, str]]:
         if detected_mains:
             mains, harmonics = max(detected_mains, key=lambda pair: len(pair[1]))
             found.append(("hum", f"mains hum: {mains:.0f} Hz ({len(harmonics)} harmonics)"))
+    if not any(kind == "hum" for kind, _ in found):
+        # The notch needs a harmonic that stands out by itself. A buzz 46 dB
+        # under the speech has none and went unseen on eight EARS excerpts of
+        # eight; fitted together its harmonics were found on all eight, and
+        # nothing was on the same speech clean, noisy or band-limited.
+        from .comb import strongest
+
+        hum = strongest(x.astype(np.float64), rate)
+        if hum:
+            found.append(("hum", f"mains hum: {hum.nominal:.0f} Hz "
+                                 f"({len(hum.harmonics)} harmonics)"))
     isolator = _isolator()
     if isolator is not None and rate == 48000 and len(x) >= rate:
         kept = isolator.process(x, rate)

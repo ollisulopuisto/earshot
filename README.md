@@ -211,7 +211,7 @@ benchmarks has not been tested on what actually arrives.
 | [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) | denoise only, native 48 kHz | MIT/Apache-2.0 | **measured** |
 | [Sidon](https://arxiv.org/html/2509.17052v1) | w2v-BERT + HiFi-GAN resynthesis, 250M params | CC BY 4.0 | queued |
 | [Resemble Enhance](https://github.com/resemble-ai/resemble-enhance) | denoiser + enhancer | MIT | queued |
-| `dehum`, `deplosive`, `declip`, `keepzero` | deterministic repairs, no model | Apache-2.0 (this repo) | **measured** on EARS; see *Repairs that need no model* |
+| `dehum`, `deplosive`, `declip`, `fillgaps`, `declick`, `keepzero` | deterministic repairs, no model | Apache-2.0 (this repo) | **measured** on EARS; see *Repairs that need no model* |
 | [ClearerVoice-Studio](https://github.com/modelscope/ClearerVoice-Studio) | speech super-resolution to 48 kHz, numpy in/out | Apache-2.0 | queued, with a caveat |
 | [UniPASE](https://github.com/xiaobin-rong/unipase) | WavLM-based resynthesis: denoise, bandwidth extension and packet loss concealment in one model, through 48 kHz | MIT code, Apache-2.0 weights | **wired** (`unipase`, `unipase:noplc`), inference vendored; in the `bwe` listening set, not yet benched. Speaks digital silence at −32.8 dBFS, so `keepzero:unipase` for gated audio |
 | [UniverSR](https://github.com/woongzip1/UniverSR) | flow matching in the complex STFT domain, no vocoder; 8/12/16/24 → 48 kHz, speech-only checkpoint | MIT code, CC BY 4.0 weights | **wired** (`universr`, or `universr:16` for a fixed band); in the `bwe` listening set, not yet benched. About 12 min per 8 s on an M1 Max CPU |
@@ -413,6 +413,10 @@ Bandwidth extension is the answer to band limiting, not to codecs in general,
 and the recipe name was misleading us.
 
 ## Repairs that need no model
+
+(2026-12-23: the `dehum:50` rows below are the first version, now
+`dehum:50@1`. `dehum` has since been rebuilt and removes 19.7 dB where that one
+removes 2.8, over ten kinds of added hum on EARS; see `results/2026-12-23-dehum-locked-ears.json`.)
 
 A planning spec for this project asked for deterministic repairs of hum,
 plosives and sparse clipping before any generative model. They are here as

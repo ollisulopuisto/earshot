@@ -30,7 +30,7 @@ def test_the_repairs_keep_the_contract():
 
 
 def test_the_repairs_are_registered():
-    for spec, name in (("dehum:50", "dehum(50)"), ("dehum", "dehum(auto)"),
+    for spec, name in (("dehum:50@1", "dehum(50)"), ("dehum", "dehum(auto, locked)"),
                        ("dehum:50@2", "dehum(50@2Hz)"), ("deplosive", "deplosive"),
                        ("deplosive:200", "deplosive(200Hz)"),
                        ("highpass:80", "highpass(80Hz)"), ("declip", "declip(sparse)"),

@@ -2,7 +2,12 @@
 
     earshot bench --engine dehum          # finds 50 or 60 Hz itself
     earshot bench --engine dehum:50       # European mains only
-    earshot bench --engine dehum:50@2     # a wider tracking bandwidth, in Hz
+    earshot bench --engine dehum:50@1     # the first version, 1 Hz wide
+
+Since 2026-12-23 ``dehum`` fits the whole harmonic family at once
+(``earshot.engines.comb``) and falls back on what is described below when it
+does not find three harmonics, as with a lone 50 Hz tone. With a bandwidth
+given, only the first version runs; results stored as ``dehum(50)`` are its.
 
 Hum is the one damage here that needs no model at all: it is a sum of
 sinusoids whose frequencies are known to within a hertz before the file is
@@ -39,7 +44,7 @@ import functools
 
 import numpy as np
 
-from . import EngineError, Loaded, cpu_thread_budget, register
+from . import EngineError, Loaded, comb, cpu_thread_budget, register
 
 # Tracking and averaging happen on a decimated baseband. 10 ms blocks are far
 # shorter than the averaging window, so the decimation costs nothing audible.
@@ -378,6 +383,32 @@ class DehumEngine:
         return (x - estimate).astype(np.float32)
 
 
+class LockedDehumEngine:
+    """The joint fit first, the harmonic-by-harmonic version where it abstains."""
+
+    def __init__(self, nominal: float | None = None):
+        self.nominal = nominal
+        self.name = f"dehum({f'{nominal:g}' if nominal else 'auto'}, locked)"
+        self._single = DehumEngine(nominal)
+        self.found: dict = {}
+
+    def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
+        x = np.asarray(audio, dtype=np.float64).reshape(-1)
+        self.found = {}
+        hum = comb.strongest(x, rate, (self.nominal,) if self.nominal else (50.0, 60.0))
+        if hum is None:
+            # Left for the first version: a tone or two at the bottom. When it
+            # claims only higher harmonics it has mistaken a voice for them;
+            # on the synthetic voice of ``probes`` it subtracted 9, 37, 67, 71.
+            out = self._single.process(audio, rate)
+            if not {1, 2} & set(self._single.found.get("harmonics", ())):
+                return np.array(audio, dtype=np.float32).reshape(-1)
+            self.found = self._single.found
+            return out
+        self.found = {"nominal": hum.nominal, "harmonics": hum.harmonics}
+        return (x - hum.wave).astype(np.float32)
+
+
 @register("dehum")
 def _load(argument: str) -> Loaded:
     """``dehum``, ``dehum:50``, ``dehum:60`` or ``dehum:50@2`` (bandwidth)."""
@@ -389,5 +420,6 @@ def _load(argument: str) -> Loaded:
         raise EngineError(f"dehum takes a frequency and a bandwidth, got {argument!r}")
     if nominal is not None and not 40.0 <= nominal <= 70.0:
         raise EngineError(f"dehum: {nominal:g} Hz is not a mains frequency")
-    return Loaded(DehumEngine(nominal, bandwidth),
+    engine = DehumEngine(nominal, bandwidth) if bandwidth_text else LockedDehumEngine(nominal)
+    return Loaded(engine,
                   notes={"nominal": nominal, "bandwidth_hz": bandwidth})

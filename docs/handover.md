@@ -92,11 +92,12 @@ material on an Apple M2, not from a vendor's claim or a paper.
 | `deepfilternet` | denoise only, PyTorch, `:N` bounds attenuation | yes |
 | `chain:a+b` | engines in series, contract checked between stages | yes |
 | `router:e` | the adaptive one: engine only where the input is empty | yes |
-| `dehum[:50\|60][@bw]` | mains hum and buzz, subtracted per harmonic | on EARS |
+| `dehum[:50\|60][@bw]` | mains hum and buzz, all harmonics fitted at once; with `@bw` the first, per-harmonic version | on EARS |
 | `deplosive[:corner]` | dynamic low band against the speaker's own balance | on EARS |
 | `highpass:N` | the global filter `deplosive` has to beat | on EARS |
 | `declip` | clipped samples rebuilt from a sparse spectrogram and a linear predictor (since 2026-12-23; `declip:cubic` is the first version) | on EARS |
 | `fillgaps` | lost packets up to 80 ms, predicted from the voice on both sides | on EARS |
+| `declick` | digital ticks under about 0.4 ms, same prediction | on EARS |
 | `keepzero:e` | puts a gate's digital silence back after `e` | listening only |
 
 Seven result sets in `results/`, summarised by `earshot scoreboard`.
@@ -623,3 +624,19 @@ Human merge pending; no weights, new service, workflow, release or model run.
 Branch fix/listening-shortcut-ownership from main d88f943; version26.11.25.1. Central inline registry keeps each generated listening page self-contained. Bare Space/arrows/digits operate the active comparison or first comparison, while modifiers, IME, focused text/controls and visible dialogs retain their keys. Actual listener VM test first reproduced Option-Space playback, now passes the modifier/focus/dialog/IME matrix and visible take bounds. Existing listening-page generation and vote tests:9pass. No DSP/model quality change, native plugin build, audio quality or real browser acceptance claim. Own adversarial review traced active comparison, blind visible-order mapping, seek bounds and generated HTML packaging. PR only.
 
 Review follow-up FIND-earshot-43-1: controls now own only native activation, while arrows and take digits still work after a button/seek-bar click. Focused comparison wins over the active/default comparison, so a focused bar seeks its own audio. Text/select/editable fields still own every key. Focused-button/bar VM acceptance reproduced the blocked-arrow regression, then passes. Existing9listeningtests pass; real-browser acceptance still unverified.
+
+## 2026-12-23: hum and ticks without a model
+
+`dehum` is now a joint fit (`engines/comb.py`); `declick` is new. Numbers in
+`results/2026-12-23-dehum-locked-ears.json` and `-declick-ears.json`, from the
+scripts of the same names. Tuned on EARS p001-p003, p004 held out. Added hum
+and added ticks only: no real recording with either has been heard or measured.
+
+- Open in `dehum`: in 11 of 80 fits under 8 dB was removed, the least 3.4 dB.
+  Some are the quietest buzz; the poor fits examined while developing had lost the frequency for part of the file: the best
+  starting track was over 0.1 Hz off somewhere, and refinement does not
+  recover from that. More starts helped (27 of 72 poor fits down to 1 on a
+  separate drift set) and cost time.
+- Open in `declick`: ticks over 0.4 ms, and telling a cable from a mouth.
+- A held musical note is refused by requiring neighbouring harmonics, not by
+  strength; steady tones score as high as hum does.
