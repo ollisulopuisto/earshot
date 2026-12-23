@@ -96,8 +96,9 @@ material on an Apple M2, not from a vendor's claim or a paper.
 | `deplosive[:corner]` | dynamic low band against the speaker's own balance | on EARS |
 | `highpass:N` | the global filter `deplosive` has to beat | on EARS |
 | `declip` | clipped samples rebuilt from a sparse spectrogram and a linear predictor (since 2026-12-23; `declip:cubic` is the first version) | on EARS |
-| `fillgaps` | lost packets up to 80 ms, predicted from the voice on both sides | on EARS |
+| `fillgaps` | lost packets and replayed buffers up to 80 ms, predicted from the voice on both sides | on EARS |
 | `declick` | digital ticks under about 0.4 ms, same prediction | on EARS |
+| `late` | late reverberation turned down, after `wpe` | on EARS, synthetic rooms |
 | `keepzero:e` | puts a gate's digital silence back after `e` | listening only |
 
 Seven result sets in `results/`, summarised by `earshot scoreboard`.
@@ -640,3 +641,18 @@ and added ticks only: no real recording with either has been heard or measured.
 - Open in `declick`: ticks over 0.4 ms, and telling a cable from a mouth.
 - A held musical note is refused by requiring neighbouring harmonics, not by
   strength; steady tones score as high as hum does.
+
+### Congested streams, low bitrates and rooms
+
+`scripts/measure_stream_room.py`, `results/2026-12-23-stream-room-ears.json`.
+
+- **Skipped samples** (a buffer overrun): the lost time cannot be put back
+  without moving everything after it, which the contract forbids. What can go
+  is the tick at the joint; `declick` finds 141 of 253, with 15 false.
+- **Low bitrate**: nothing was built. An equaliser told the original spectrum
+  changes Opus at 12 to 24 kbit/s by 0.03 PESQ or less and makes 6 kbit/s
+  worse. What is missing varies from moment to moment; that is a model's job.
+- **Concealed loss** (the call software has already stretched or faded over
+  it) leaves neither zeros nor an exact replay, so nothing here finds it.
+- **Rooms**: `chain:wpe+late` needs a listening round and real rooms before
+  `route` may use it.

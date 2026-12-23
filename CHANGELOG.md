@@ -26,6 +26,16 @@ written afterwards from `git log`; the commit messages carry the numbers.
   fit lost the drift for part of the file. It costs 0.3 to 0.8 s per second of
   audio on one core. The old engine is `dehum:50@1`. `route` uses the same fit
   to notice buzz too quiet for its previous detector.
+- `fillgaps`, and through it `route`, also replaces buffers that were played
+  again: a stretch equal bit for bit to the one before it. New damage
+  `stutter`. Eight EARS excerpts, one stutter a second: wideband PESQ 3.28 to
+  3.88. No replay was found in the eight undamaged files. A stutter that has
+  since been through a lossy codec is no longer exact and is not found.
+- New engine `late`, for use as `chain:wpe+late`: turns down the reverberation
+  WPE leaves. Close microphone in a 0.6 s room, PESQ 2.00, 2.90 after WPE,
+  3.30 after both; laptop at arm's length 1.37, 1.49, 1.61. Synthetic rooms
+  only, and it costs a dry recording 0.08 beyond WPE's 0.50, so `route` keeps
+  what it had.
 - New engine `declick` and damage `ticks`: digital ticks under about 0.4 ms
   are replaced by what the voice around them predicts. Five ticks a second:
   wideband PESQ 3.15 to 4.18. Crackle of up to 2 ms is barely helped (2.47 to

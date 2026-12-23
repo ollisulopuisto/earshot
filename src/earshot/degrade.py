@@ -515,6 +515,19 @@ def lose_packets(x: np.ndarray, rate: int, loss: float = 0.05, burst: float = 1.
     return y
 
 
+def stutter(x: np.ndarray, rate: int, per_minute: float = 60.0, seed: int = 0):
+    """A starved output buffer: the last 5, 10 or 20 ms are played again, one
+    to three times, over what should have come."""
+    rng = np.random.default_rng(seed)
+    y = np.array(x, dtype=np.float32)
+    for place in np.sort(rng.integers(0, len(y), int(per_minute * len(y) / rate / 60))):
+        size = int(rng.choice([0.005, 0.010, 0.020]) * rate)
+        times = int(rng.integers(1, 4))
+        if place >= size and place + times * size <= len(y):
+            y[place : place + times * size] = np.tile(y[place - size : place], times)
+    return y
+
+
 def tick(x: np.ndarray, rate: int, per_minute: float = 300.0, level_db: float = 0.0,
          longest_ms: float = 0.4, seed: int = 0):
     """Ticks of random shape at random places: crackle from a glitching buffer
@@ -893,6 +906,11 @@ RECIPES: tuple[Damage, ...] = (
         "packet-loss",
         "5 % of 20 ms packets lost, in short bursts, and left as silence",
         ((lose_packets, {}),),
+    ),
+    Damage(
+        "stutter",
+        "a starved buffer: 5 to 20 ms played again up to three times, once a second",
+        ((stutter, {}),),
     ),
     Damage(
         "ticks",

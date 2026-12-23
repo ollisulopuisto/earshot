@@ -211,7 +211,7 @@ benchmarks has not been tested on what actually arrives.
 | [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) | denoise only, native 48 kHz | MIT/Apache-2.0 | **measured** |
 | [Sidon](https://arxiv.org/html/2509.17052v1) | w2v-BERT + HiFi-GAN resynthesis, 250M params | CC BY 4.0 | queued |
 | [Resemble Enhance](https://github.com/resemble-ai/resemble-enhance) | denoiser + enhancer | MIT | queued |
-| `dehum`, `deplosive`, `declip`, `fillgaps`, `declick`, `keepzero` | deterministic repairs, no model | Apache-2.0 (this repo) | **measured** on EARS; see *Repairs that need no model* |
+| `dehum`, `deplosive`, `declip`, `fillgaps`, `declick`, `late`, `keepzero` | deterministic repairs, no model | Apache-2.0 (this repo) | **measured** on EARS; see *Repairs that need no model* |
 | [ClearerVoice-Studio](https://github.com/modelscope/ClearerVoice-Studio) | speech super-resolution to 48 kHz, numpy in/out | Apache-2.0 | queued, with a caveat |
 | [UniPASE](https://github.com/xiaobin-rong/unipase) | WavLM-based resynthesis: denoise, bandwidth extension and packet loss concealment in one model, through 48 kHz | MIT code, Apache-2.0 weights | **wired** (`unipase`, `unipase:noplc`), inference vendored; in the `bwe` listening set, not yet benched. Speaks digital silence at −32.8 dBFS, so `keepzero:unipase` for gated audio |
 | [UniverSR](https://github.com/woongzip1/UniverSR) | flow matching in the complex STFT domain, no vocoder; 8/12/16/24 → 48 kHz, speech-only checkpoint | MIT code, CC BY 4.0 weights | **wired** (`universr`, or `universr:16` for a fixed band); in the `bwe` listening set, not yet benched. About 12 min per 8 s on an M1 Max CPU |

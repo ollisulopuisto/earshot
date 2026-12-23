@@ -26,6 +26,7 @@ import numpy as np
 from . import Loaded, register
 from .declip import _runs
 
+WINDOW = 32  # samples that must match before two places are the same
 MIN_GAP_S = 0.0025  # shorter runs of zeros also occur in quiet audio
 MAX_GAP_S = 0.080
 
@@ -49,17 +50,53 @@ def _rms(x: np.ndarray) -> float:
     return float(np.sqrt(np.mean(np.square(x)))) if len(x) else 0.0
 
 
+def replays(x: np.ndarray, rate: int) -> list[tuple[int, int]]:
+    """Where a buffer is played again instead of the next one arriving.
+
+    A stretch that equals, bit for bit, the one just before it. A voice never
+    does that, not even a held vowel, and neither does noise; silence can, so
+    windows that hold a single value are not counted.
+    """
+    if len(x) < 2 * WINDOW:
+        return []
+    bits = np.ascontiguousarray(x, dtype=np.float32).view(np.uint32).astype(np.uint64)
+    # One hash per window, so that equal windows meet when sorted. An odd
+    # multiplier has an inverse modulo 2**64, which slides the window exactly.
+    odd = 0x9E3779B97F4A7C15
+    power = np.cumprod(np.r_[np.uint64(1), np.full(len(x), odd, np.uint64)])
+    inverse = np.cumprod(np.r_[np.uint64(1), np.full(len(x), pow(odd, -1, 2**64), np.uint64)])
+    total = np.r_[np.uint64(0), np.cumsum((bits + np.uint64(1)) * power[:-1])]
+    code = (total[WINDOW:] - total[:-WINDOW]) * inverse[: len(x) - WINDOW + 1]
+    changes = np.r_[0, np.cumsum(np.diff(x) != 0)]
+    varied = np.flatnonzero(changes[WINDOW - 1 :] - changes[: len(x) - WINDOW + 1] >= WINDOW // 2)
+    order = varied[np.argsort(code[varied], kind="stable")]
+    same = (code[order[1:]] == code[order[:-1]])
+    later, lag = order[1:][same], (order[1:] - order[:-1])[same]
+    near = lag <= MAX_GAP_S * rate
+    lags = np.zeros(len(x), dtype=np.int64)
+    lags[later[near]] = lag[near]
+    found = []
+    edges = np.flatnonzero(np.diff(np.r_[0, lags, 0]))
+    for start, stop in zip(edges[:-1], edges[1:]):
+        back = int(lags[start])
+        length = stop - start + WINDOW - 1
+        if back and length >= max(MIN_GAP_S * rate, 0.9 * back):
+            found.append((int(start), int(start + length)))
+    return found
+
+
 def gaps(audio: np.ndarray, rate: int) -> list[tuple[int, int]]:
-    """(start, stop) of each run of zeros that ``fillgaps`` would fill."""
+    """(start, stop) of each stretch that ``fillgaps`` would fill: a run of
+    zeros or a replayed buffer, inside speech."""
     x = np.asarray(audio, dtype=np.float64).reshape(-1)
     zero = x == 0.0
     sounding = np.count_nonzero(~zero)
-    if not sounding or sounding == len(x):
+    if not sounding:
         return []
     floor = BESIDE_LEVEL * np.sqrt(np.sum(x**2) / sounding)
     beside = int(BESIDE_S * rate)
     found = []
-    for start, stop in _runs(zero):
+    for start, stop in sorted([*map(tuple, _runs(zero)), *replays(x, rate)]):
         if not MIN_GAP_S * rate <= stop - start <= MAX_GAP_S * rate:
             continue
         before, after = x[max(0, start - beside) : start], x[stop : stop + beside]

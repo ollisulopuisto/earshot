@@ -1,0 +1,749 @@
+{
+ "measured": "wideband PESQ on EARS speech; see scripts/measure_stream_room.py",
+ "tuned_on": [
+  "p001",
+  "p002",
+  "p003"
+ ],
+ "held_out": [
+  "p004"
+ ],
+ "rows": [
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "stutter",
+   "pesq": {
+    "damaged": 3.467543601989746,
+    "fillgaps": 3.9235270023345947
+   }
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "stutter",
+   "pesq": {
+    "damaged": 3.390313148498535,
+    "fillgaps": 3.935607433319092
+   }
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "stutter",
+   "pesq": {
+    "damaged": 2.9921116828918457,
+    "fillgaps": 4.201086044311523
+   }
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "stutter",
+   "pesq": {
+    "damaged": 3.2739388942718506,
+    "fillgaps": 3.7057392597198486
+   }
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "stutter",
+   "pesq": {
+    "damaged": 3.328162670135498,
+    "fillgaps": 3.7544219493865967
+   }
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "stutter",
+   "pesq": {
+    "damaged": 3.022996187210083,
+    "fillgaps": 3.868793249130249
+   }
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "stutter",
+   "pesq": {
+    "damaged": 3.326803684234619,
+    "fillgaps": 3.869255304336548
+   }
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "stutter",
+   "pesq": {
+    "damaged": 3.4247517585754395,
+    "fillgaps": 3.8157472610473633
+   }
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "skips",
+   "joints": 32,
+   "found": 15,
+   "elsewhere": 3
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "skips",
+   "joints": 32,
+   "found": 23,
+   "elsewhere": 3
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "skips",
+   "joints": 29,
+   "found": 17,
+   "elsewhere": 1
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "skips",
+   "joints": 32,
+   "found": 21,
+   "elsewhere": 2
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "skips",
+   "joints": 32,
+   "found": 15,
+   "elsewhere": 1
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "skips",
+   "joints": 32,
+   "found": 19,
+   "elsewhere": 2
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "skips",
+   "joints": 32,
+   "found": 15,
+   "elsewhere": 1
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "skips",
+   "joints": 32,
+   "found": 16,
+   "elsewhere": 2
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "opus-6",
+   "pesq": {
+    "damaged": 2.3575165271759033,
+    "eq-ceiling": 2.096480131149292
+   }
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "opus-6",
+   "pesq": {
+    "damaged": 2.4950222969055176,
+    "eq-ceiling": 2.1722371578216553
+   }
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "opus-6",
+   "pesq": {
+    "damaged": 1.8620322942733765,
+    "eq-ceiling": 1.8293224573135376
+   }
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "opus-6",
+   "pesq": {
+    "damaged": 1.6994221210479736,
+    "eq-ceiling": 1.6552562713623047
+   }
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "opus-6",
+   "pesq": {
+    "damaged": 1.8094578981399536,
+    "eq-ceiling": 1.7285289764404297
+   }
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "opus-6",
+   "pesq": {
+    "damaged": 1.9153428077697754,
+    "eq-ceiling": 1.8926576375961304
+   }
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "opus-6",
+   "pesq": {
+    "damaged": 2.4327218532562256,
+    "eq-ceiling": 2.210254430770874
+   }
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "opus-6",
+   "pesq": {
+    "damaged": 2.66064715385437,
+    "eq-ceiling": 2.2987990379333496
+   }
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "opus-12",
+   "pesq": {
+    "damaged": 3.6706247329711914,
+    "eq-ceiling": 3.6510260105133057
+   }
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "opus-12",
+   "pesq": {
+    "damaged": 3.6063108444213867,
+    "eq-ceiling": 3.6409337520599365
+   }
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "opus-12",
+   "pesq": {
+    "damaged": 2.869969606399536,
+    "eq-ceiling": 3.019582986831665
+   }
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "opus-12",
+   "pesq": {
+    "damaged": 2.5510053634643555,
+    "eq-ceiling": 2.6339869499206543
+   }
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "opus-12",
+   "pesq": {
+    "damaged": 3.0161874294281006,
+    "eq-ceiling": 3.0461668968200684
+   }
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "opus-12",
+   "pesq": {
+    "damaged": 3.3132002353668213,
+    "eq-ceiling": 3.3085970878601074
+   }
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "opus-12",
+   "pesq": {
+    "damaged": 3.6983978748321533,
+    "eq-ceiling": 3.66867995262146
+   }
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "opus-12",
+   "pesq": {
+    "damaged": 3.924562931060791,
+    "eq-ceiling": 3.895164728164673
+   }
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "opus-16",
+   "pesq": {
+    "damaged": 3.845205545425415,
+    "eq-ceiling": 3.832014560699463
+   }
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "opus-16",
+   "pesq": {
+    "damaged": 3.7174651622772217,
+    "eq-ceiling": 3.76336932182312
+   }
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "opus-16",
+   "pesq": {
+    "damaged": 3.0922906398773193,
+    "eq-ceiling": 3.176010847091675
+   }
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "opus-16",
+   "pesq": {
+    "damaged": 2.8115222454071045,
+    "eq-ceiling": 2.895068645477295
+   }
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "opus-16",
+   "pesq": {
+    "damaged": 3.241774082183838,
+    "eq-ceiling": 3.2456157207489014
+   }
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "opus-16",
+   "pesq": {
+    "damaged": 3.615992784500122,
+    "eq-ceiling": 3.594787120819092
+   }
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "opus-16",
+   "pesq": {
+    "damaged": 3.919025421142578,
+    "eq-ceiling": 3.930223226547241
+   }
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "opus-16",
+   "pesq": {
+    "damaged": 4.123696327209473,
+    "eq-ceiling": 4.086338520050049
+   }
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "opus-24",
+   "pesq": {
+    "damaged": 4.064972877502441,
+    "eq-ceiling": 4.043076038360596
+   }
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "opus-24",
+   "pesq": {
+    "damaged": 4.005062580108643,
+    "eq-ceiling": 4.004935264587402
+   }
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "opus-24",
+   "pesq": {
+    "damaged": 3.5839624404907227,
+    "eq-ceiling": 3.6791205406188965
+   }
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "opus-24",
+   "pesq": {
+    "damaged": 3.2401282787323,
+    "eq-ceiling": 3.2906501293182373
+   }
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "opus-24",
+   "pesq": {
+    "damaged": 3.5670299530029297,
+    "eq-ceiling": 3.553171157836914
+   }
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "opus-24",
+   "pesq": {
+    "damaged": 3.9888079166412354,
+    "eq-ceiling": 3.9597325325012207
+   }
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "opus-24",
+   "pesq": {
+    "damaged": 4.1225972175598145,
+    "eq-ceiling": 4.124505996704102
+   }
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "opus-24",
+   "pesq": {
+    "damaged": 4.258077144622803,
+    "eq-ceiling": 4.214407444000244
+   }
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "dry",
+   "pesq": {
+    "damaged": 4.643888473510742,
+    "wpe": 4.15227746963501,
+    "wpe+late": 4.059658050537109
+   }
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "dry",
+   "pesq": {
+    "damaged": 4.643888473510742,
+    "wpe": 3.748924732208252,
+    "wpe+late": 3.7083709239959717
+   }
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "dry",
+   "pesq": {
+    "damaged": 4.643888473510742,
+    "wpe": 4.267730236053467,
+    "wpe+late": 4.132524490356445
+   }
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "dry",
+   "pesq": {
+    "damaged": 4.643888473510742,
+    "wpe": 3.921201229095459,
+    "wpe+late": 3.8405182361602783
+   }
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "dry",
+   "pesq": {
+    "damaged": 4.643888473510742,
+    "wpe": 4.29171895980835,
+    "wpe+late": 4.168534278869629
+   }
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "dry",
+   "pesq": {
+    "damaged": 4.643888473510742,
+    "wpe": 4.319849967956543,
+    "wpe+late": 4.234955310821533
+   }
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "dry",
+   "pesq": {
+    "damaged": 4.643888473510742,
+    "wpe": 4.119894981384277,
+    "wpe+late": 4.097618579864502
+   }
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "dry",
+   "pesq": {
+    "damaged": 4.643888473510742,
+    "wpe": 4.331390857696533,
+    "wpe+late": 4.249296188354492
+   }
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "near-0.6s",
+   "pesq": {
+    "damaged": 1.9254121780395508,
+    "wpe": 2.8377022743225098,
+    "wpe+late": 3.2297377586364746
+   }
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "near-0.6s",
+   "pesq": {
+    "damaged": 2.0417184829711914,
+    "wpe": 2.7921111583709717,
+    "wpe+late": 3.13549542427063
+   }
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "near-0.6s",
+   "pesq": {
+    "damaged": 1.9043817520141602,
+    "wpe": 2.8157074451446533,
+    "wpe+late": 3.381138563156128
+   }
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "near-0.6s",
+   "pesq": {
+    "damaged": 2.1143970489501953,
+    "wpe": 2.9198079109191895,
+    "wpe+late": 3.152545928955078
+   }
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "near-0.6s",
+   "pesq": {
+    "damaged": 1.7810297012329102,
+    "wpe": 2.6843223571777344,
+    "wpe+late": 3.2051212787628174
+   }
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "near-0.6s",
+   "pesq": {
+    "damaged": 1.9621708393096924,
+    "wpe": 3.0625603199005127,
+    "wpe+late": 3.503894567489624
+   }
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "near-0.6s",
+   "pesq": {
+    "damaged": 2.0418410301208496,
+    "wpe": 2.9052574634552,
+    "wpe+late": 3.27882719039917
+   }
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "near-0.6s",
+   "pesq": {
+    "damaged": 2.2101974487304688,
+    "wpe": 3.208418130874634,
+    "wpe+late": 3.5181140899658203
+   }
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "near-0.3s",
+   "pesq": {
+    "damaged": 2.3631131649017334,
+    "wpe": 3.4424564838409424,
+    "wpe+late": 3.678983688354492
+   }
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "near-0.3s",
+   "pesq": {
+    "damaged": 2.4102048873901367,
+    "wpe": 3.2624993324279785,
+    "wpe+late": 3.381436586380005
+   }
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "near-0.3s",
+   "pesq": {
+    "damaged": 2.375995397567749,
+    "wpe": 3.499441385269165,
+    "wpe+late": 3.7208659648895264
+   }
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "near-0.3s",
+   "pesq": {
+    "damaged": 2.5264973640441895,
+    "wpe": 3.3802969455718994,
+    "wpe+late": 3.492563486099243
+   }
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "near-0.3s",
+   "pesq": {
+    "damaged": 2.265721321105957,
+    "wpe": 3.468083381652832,
+    "wpe+late": 3.621044635772705
+   }
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "near-0.3s",
+   "pesq": {
+    "damaged": 2.4998698234558105,
+    "wpe": 3.6848835945129395,
+    "wpe+late": 3.860318899154663
+   }
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "near-0.3s",
+   "pesq": {
+    "damaged": 2.6405651569366455,
+    "wpe": 3.5564124584198,
+    "wpe+late": 3.718689203262329
+   }
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "near-0.3s",
+   "pesq": {
+    "damaged": 2.6662344932556152,
+    "wpe": 3.769684314727783,
+    "wpe+late": 3.86409330368042
+   }
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "laptop-0.6s",
+   "pesq": {
+    "damaged": 1.406861662864685,
+    "wpe": 1.4978621006011963,
+    "wpe+late": 1.617130160331726
+   }
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "laptop-0.6s",
+   "pesq": {
+    "damaged": 1.4787349700927734,
+    "wpe": 1.5984394550323486,
+    "wpe+late": 1.691265344619751
+   }
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "laptop-0.6s",
+   "pesq": {
+    "damaged": 1.263128638267517,
+    "wpe": 1.3520922660827637,
+    "wpe+late": 1.4844456911087036
+   }
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "laptop-0.6s",
+   "pesq": {
+    "damaged": 1.394274115562439,
+    "wpe": 1.4980852603912354,
+    "wpe+late": 1.5790210962295532
+   }
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "laptop-0.6s",
+   "pesq": {
+    "damaged": 1.2349287271499634,
+    "wpe": 1.3017466068267822,
+    "wpe+late": 1.3966038227081299
+   }
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "laptop-0.6s",
+   "pesq": {
+    "damaged": 1.360435128211975,
+    "wpe": 1.4603465795516968,
+    "wpe+late": 1.6065263748168945
+   }
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "laptop-0.6s",
+   "pesq": {
+    "damaged": 1.3582473993301392,
+    "wpe": 1.518735647201538,
+    "wpe+late": 1.6578106880187988
+   }
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "laptop-0.6s",
+   "pesq": {
+    "damaged": 1.4619240760803223,
+    "wpe": 1.6947534084320068,
+    "wpe+late": 1.8323837518692017
+   }
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "laptop-0.3s",
+   "pesq": {
+    "damaged": 1.6229832172393799,
+    "wpe": 1.8422207832336426,
+    "wpe+late": 2.066466808319092
+   }
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "laptop-0.3s",
+   "pesq": {
+    "damaged": 1.6641640663146973,
+    "wpe": 1.9068050384521484,
+    "wpe+late": 2.0375332832336426
+   }
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "laptop-0.3s",
+   "pesq": {
+    "damaged": 1.5082547664642334,
+    "wpe": 1.756577968597412,
+    "wpe+late": 1.9252194166183472
+   }
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "laptop-0.3s",
+   "pesq": {
+    "damaged": 1.6442043781280518,
+    "wpe": 1.8426403999328613,
+    "wpe+late": 1.9825983047485352
+   }
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "laptop-0.3s",
+   "pesq": {
+    "damaged": 1.4323310852050781,
+    "wpe": 1.6231508255004883,
+    "wpe+late": 1.8088425397872925
+   }
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "laptop-0.3s",
+   "pesq": {
+    "damaged": 1.6182820796966553,
+    "wpe": 1.8579790592193604,
+    "wpe+late": 2.098015785217285
+   }
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "laptop-0.3s",
+   "pesq": {
+    "damaged": 1.6837812662124634,
+    "wpe": 1.9689198732376099,
+    "wpe+late": 2.13728404045105
+   }
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "laptop-0.3s",
+   "pesq": {
+    "damaged": 1.7300539016723633,
+    "wpe": 2.115943670272827,
+    "wpe+late": 2.241736888885498
+   }
+  }
+ ]
+}

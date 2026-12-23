@@ -5,7 +5,7 @@ import pytest
 
 from earshot import degrade, engines, probes
 from earshot.engines import gate
-from earshot.engines.fillgaps import FillGapsEngine, gaps
+from earshot.engines.fillgaps import FillGapsEngine, gaps, replays
 from earshot.testing import assert_engine_contract
 
 RATE = 16000
@@ -116,3 +116,35 @@ def test_the_route_fills_losses_and_keeps_gated_pauses(monkeypatch):
     route.process(np.clip(y, -top, top), RATE)
     assert route.last_choice == "chain:declip+fillgaps"
     assert np.array_equal(route.process(x, RATE), x) and route.last_choice is None
+
+
+@pytest.mark.parametrize("times", [1, 3])
+def test_a_replayed_buffer_is_found_and_replaced(times):
+    x = _voice(48000)
+    y, size, at = x.copy(), 480, 30000
+    y[at : at + times * size] = np.tile(y[at - size : at], times)
+    (start, stop), = replays(y, 48000)
+    assert start == at and stop == at + times * size
+    out = FillGapsEngine().process(y, 48000)
+    part = slice(at, at + times * size)
+    assert np.sum((out - x)[part] ** 2) < 0.25 * np.sum((y - x)[part] ** 2)
+    out[part] = y[part]
+    assert np.array_equal(out, y)
+
+
+def test_sound_that_only_resembles_itself_is_not_a_replay():
+    t = np.arange(48000) / 48000
+    for x in (_voice(48000), 0.1 * np.sin(2 * np.pi * 173.3 * t).astype(np.float32),
+              np.full(48000, 0.1, np.float32), np.zeros(48000, np.float32),
+              np.random.default_rng(0).choice([-3e-5, 0.0, 3e-5], 48000).astype(np.float32)):
+        assert replays(x, 48000) == []
+
+
+def test_the_route_hears_a_stuttering_buffer():
+    x = _voice(48000, 6.0)
+    y = degrade.by_name("stutter").apply(x, 48000)
+    assert len(replays(y, 48000)) >= 3
+    assert len(y) == len(x)
+    engine = engines.load("route").engine
+    engine.process(y, 48000)
+    assert "fillgaps" in (engine.last_choice or "")
