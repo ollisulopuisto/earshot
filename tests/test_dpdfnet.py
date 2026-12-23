@@ -2,6 +2,7 @@
 
 import numpy as np
 import pytest
+from missing import skip_if_missing
 from scipy import signal
 from test_comb import _voice
 
@@ -12,10 +13,8 @@ RATE = 48000
 
 
 def _engine(spec="dpdfnet"):
-    try:
+    with skip_if_missing(spec):
         return engines.load(spec).engine
-    except engines.EngineError as exc:
-        pytest.skip(f"{spec} unavailable: {exc}")
 
 
 def test_the_weights_are_pinned():

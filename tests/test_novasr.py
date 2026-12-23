@@ -7,6 +7,7 @@ extra or the weights are missing.
 """
 
 import pytest
+from missing import skip_if_missing
 
 from earshot import engines, fetch
 from earshot.engines import novasr
@@ -35,10 +36,8 @@ def test_no_download_names_the_file(tmp_path, monkeypatch):
 
 
 def test_the_real_model_keeps_the_contract():
-    try:
+    with skip_if_missing("novasr"):
         loaded = engines.load("novasr")
-    except engines.EngineError as exc:
-        pytest.skip(f"novasr unavailable here: {exc}")
 
     from earshot.testing import assert_engine_contract
 

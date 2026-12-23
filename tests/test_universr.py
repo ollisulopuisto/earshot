@@ -10,6 +10,7 @@ extra or the weights are missing.
 
 import numpy as np
 import pytest
+from missing import skip_if_missing
 from scipy import signal
 
 from earshot import engines, fetch
@@ -99,12 +100,10 @@ def test_the_real_model_keeps_the_contract():
     upstream's sixteen model passes per call this test was on course for half
     an hour on an M1 Max CPU; like this it took 2 min 45 s. Length and alignment are decided by the wiring
     around the solver, which is the same either way."""
-    try:
+    with skip_if_missing("universr"):
         engine = universr.UniverSREngine(
             16000, ode_steps=1, guidance=None, ode_method="euler"
         )
-    except engines.EngineError as exc:
-        pytest.skip(f"universr unavailable here: {exc}")
 
     from earshot.testing import assert_engine_contract
 
@@ -165,11 +164,9 @@ def test_the_real_model_keeps_the_band_it_was_given():
     this test was speech-band silence and 40-80 Hz rumble (1-3 kHz measured
     49.7 dB down, r -0.09), and the contract kit, which checks length and
     alignment, passed it."""
-    try:
+    with skip_if_missing("universr"):
         engine = universr.UniverSREngine(8000, ode_steps=1, guidance=None,
                                          ode_method="euler")
-    except engines.EngineError as exc:
-        pytest.skip(f"universr unavailable here: {exc}")
     x = _speechlike(seconds=2.0, ceiling_hz=3400.0)
     y = engine.process(x, RATE)
     sos = signal.butter(6, (500.0, 3000.0), btype="band", fs=RATE, output="sos")

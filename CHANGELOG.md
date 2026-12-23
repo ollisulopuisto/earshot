@@ -28,6 +28,10 @@ written afterwards from `git log`; the commit messages carry the numbers.
 - `declip:hidden` does the same for clipping that an MP3 has blurred. Heavy
   clipping goes from 1.73 to 3.04 PESQ, light from 3.81 to 4.18. It fired on none
   of 16 real tracks. Not in `route`, and not heard by anyone yet.
+- The contract check now catches an engine that returns its audio late; one second
+  late used to pass. All engines pass the new check.
+- `preservation`: the four per-octave rows now say, as the overall row does, that
+  removing non-speech is better. The numbers are unchanged.
 - The repairs that need no model can run as one chain, which leaves clean files
   alone but for one inaudible false gap in four: `chain:desaturate+declip:hidden+fillgaps:long+fillgaps:hidden`. Keep
   `desaturate` first; last, it loses most of its effect on heavy overdrive.

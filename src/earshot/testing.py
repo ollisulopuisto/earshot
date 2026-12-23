@@ -25,6 +25,11 @@ generated sweep:
   seconds.
 * **A large DC offset.** Some interfaces produce it. A filter bank that
   assumes zero mean returns a wildly wrong first frame.
+* **Everything returned late.** The right number of samples in the wrong place
+  scores as damage no engine could undo. Until 2026-12-23 nothing here looked,
+  and an engine a whole second late passed. Where the output still is the
+  input's waveform it has to line up to the sample; a resynthesiser shares no
+  waveform, so there the loudness over time has to line up within 10 ms.
 * **State leaking between calls.** Not a determinism requirement — engines
   are allowed to be stochastic, and at least one commercial one is. The
   check separates the two: process the same audio twice to establish how
@@ -52,6 +57,13 @@ RATE = 48000
 LENGTHS = (RATE, RATE + 1, 1024 * 33 + 7, 2048, 511)
 
 
+# How alike two waveforms are at their best offset for one to be the other,
+# treated, and how alike two loudness curves are to have a timing in common.
+SAME_WAVEFORM = 0.75
+SAME_TIMING = 0.8
+LATEST_S = 0.010
+
+
 def _material(n: int, kind: str = "speech") -> np.ndarray:
     rng = np.random.default_rng(17)
     t = np.arange(n) / RATE
@@ -63,6 +75,46 @@ def _material(n: int, kind: str = "speech") -> np.ndarray:
         return (1e-9 * rng.normal(0, 1, n)).astype(np.float32)
     voiced = 0.3 * np.sin(2 * np.pi * 140 * t) * (1 + 0.5 * np.sin(2 * np.pi * 3 * t))
     return (voiced + 0.02 * rng.normal(0, 1, n)).astype(np.float32)
+
+
+def _peak_lag(a: np.ndarray, b: np.ndarray) -> tuple[int, float]:
+    """How many samples ``b`` runs after ``a``, and how alike they are there."""
+    from scipy import signal
+
+    a, b = a - a.mean(), b - b.mean()
+    scale = np.sqrt(np.sum(a**2) * np.sum(b**2))
+    if scale <= 0:
+        return 0, 0.0
+    match = signal.correlate(b, a, method="fft") / scale
+    best = int(np.argmax(match))
+    return int(signal.correlation_lags(len(b), len(a))[best]), float(match[best])
+
+
+def assert_aligned(engine, rate: int = RATE, speech: np.ndarray | None = None) -> None:
+    """Raise ``AssertionError`` if the engine moves the sound in time.
+
+    A denoiser may take the synthetic voice for noise and remove it, and then
+    there is nothing to line up. Give it real ``speech``, where that is a failure.
+    """
+    from scipy import signal
+
+    from .probes import default_material
+
+    x = np.asarray(default_material(rate, 4.0) if speech is None else speech, dtype=np.float64)
+    y = np.asarray(engine.process(x.astype(np.float32), rate), dtype=np.float64)
+    lag, alike = _peak_lag(x, y)
+    if alike > SAME_WAVEFORM:
+        assert lag == 0, f"{engine.name} is {lag} samples late; it has to line up exactly"
+        return
+    sos = signal.butter(4, 30.0, fs=rate, output="sos")
+    lag, alike = _peak_lag(*(signal.sosfiltfilt(sos, np.abs(a)) for a in (x, y)))
+    assert speech is None or alike > SAME_TIMING, (
+        f"{engine.name} returned nothing that can be lined up with the speech it was given")
+    if alike > SAME_TIMING:
+        assert abs(lag) <= LATEST_S * rate, (
+            f"{engine.name} is {1000 * lag / rate:.1f} ms late; "
+            f"{1000 * LATEST_S:g} ms is the most a resynthesiser may move"
+        )
 
 
 def assert_engine_contract(engine, rate: int = RATE) -> None:
@@ -93,6 +145,8 @@ def assert_engine_contract(engine, rate: int = RATE) -> None:
             assert out.dtype.kind == "f", (
                 f"{name} returned {out.dtype} on {kind}/{length}; audio is float"
             )
+
+    assert_aligned(engine, rate)
 
     # Checked before the silence case on purpose: an engine that leaks the
     # previous file also fails "silence in, silence out", and the leak is the

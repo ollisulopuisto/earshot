@@ -137,8 +137,23 @@ Left:
 1. `DEFAULT_ROUTE` is unchanged. Candidates: room to `tonematch:sidon`, clean
    microphones to `chain:dpdfnet+voicetone:moving`, both after the picks above.
 2. Where to put the detector's threshold, or whether to always denoise.
-3. `test_bands_sos_cache_matches_direct_filter_design` failed once in a full
-   local run and passed alone; it compares floats exactly. Cause not found.
+3. The tests were checked by breaking the source on purpose (2026-12-23): one
+   operator or constant at a time in 20 modules, 273 breaks. 170 were noticed at
+   first and 192 after `tests/test_promises.py`. Of the 81 left many change nothing
+   that can be heard or read (guards against dividing by zero, timing), not all:
+   `gate`, `voicetone` and `tonematch` have the most. Found on the way:
+   - `assert_engine_contract` passed an engine that was a second late. It now wants
+     waveforms aligned to the sample and resynthesised speech within 10 ms. Every
+     engine passes, so stored results stand. `tests/test_alignment.py` asks the
+     models on real speech.
+   - `preservation` still marked removing non-speech as worse in its four octave
+     rows, against the owner's decision of 2026-10-03. Only the label was wrong.
+   - Model tests skipped on any `EngineError`, so a broken engine would have gone
+     quiet; and four real-speech tests skipped in every worktree but the first.
+   - The test of the band filters that once failed for no reason compared floats
+     exactly; it now asks for their frequency response.
+   Not run here: `novasr`, `universr`, `deepfilternet` (extras not installed), the
+   native bridge, and the Linux-only memory test, which CI runs.
 4. `fillgaps:hidden` (2026-12-23) finds gaps by a sudden deep drop and return. After
    a 128 kbit/s MP3, 60 ms gaps 2.60 -> 3.37 PESQ and 20 ms gaps 2.89 -> 3.97 on
    four EARS speakers. Found 11 of 20 when the hole holds noise at -30 dB and none

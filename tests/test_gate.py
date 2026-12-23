@@ -17,7 +17,6 @@ from earshot import degrade, engines
 from earshot.engines import gate
 
 RATE = 48000
-EARS_CLEAN = "out/colab-calls/out/kuuntelu-bwe-ears/01-puhdas/00-alkuperainen.wav"
 
 
 @pytest.fixture(autouse=True)
@@ -119,22 +118,17 @@ def test_dnsmos_weights_are_pinned():
 
 
 @pytest.mark.real_speech
-def test_hiss_and_room_reach_the_engine_when_quality_is_available():
+def test_hiss_and_room_reach_the_engine_when_quality_is_available(ears):
     """The first detectors were blind to both (0/5 on pp53). DNSMOS measured
     room at SIG 1.22-2.25 against clean 2.62-3.51, and hiss at BAK
     2.64-3.64 against clean 3.55-3.95 (five pp53 excerpts, 2026-10-04)."""
-    from pathlib import Path
-
     import soundfile as sf
 
     from earshot import quality
 
     if not quality.available():
         pytest.skip("DNSMOS needs onnxruntime and its weights")
-    path = Path(__file__).parent.parent / EARS_CLEAN
-    if not path.exists():
-        pytest.skip("needs a real clean EARS excerpt in out/")
-    x, rate = sf.read(path, dtype="float32")
+    x, rate = sf.read(ears("p008"), dtype="float32")
     assert gate.reasons(x, rate) == []
     assert any("background" in r for r in gate.reasons(degrade.noise(x, rate, snr_db=15.0), rate))
     assert any("speech quality" in r for r in gate.reasons(degrade.reverb(x, rate, rt60=0.6), rate))
@@ -222,23 +216,18 @@ def test_hum_and_buzz_are_routed_to_dehum(monkeypatch):
 
 
 @pytest.mark.real_speech
-def test_a_kitchen_behind_the_voice_reaches_the_engine():
+def test_a_kitchen_behind_the_voice_reaches_the_engine(ears):
     """DNSMOS and flatness both missed real backgrounds (kitchen 0/5 on EARS).
     What a voice isolator would remove finds them: at -12 dB, EARS clean was
     left alone 5/5 and office, kitchen and cafeteria caught 5/5 each
     (2026-10-04)."""
-    from pathlib import Path
-
     import soundfile as sf
 
     from earshot import probes
 
     if gate._isolator() is None or not probes._have("demand"):
         pytest.skip("needs mossformer2 and the DEMAND recordings")
-    path = Path(__file__).parent.parent / EARS_CLEAN
-    if not path.exists():
-        pytest.skip("needs a real clean EARS excerpt in out/")
-    x, rate = sf.read(path, dtype="float32")
+    x, rate = sf.read(ears("p008"), dtype="float32")
     assert not any("isolation" in r for r in gate.reasons(x, rate))
     kitchen = degrade.by_name("kitchen").apply(x, rate)
     assert any("isolation" in r for r in gate.reasons(kitchen, rate))

@@ -10,8 +10,9 @@ every time.
 
 import numpy as np
 import pytest
+from missing import skip_if_missing
 
-from earshot import degrade, engines, probes
+from earshot import degrade, probes
 
 RATE = 48000
 
@@ -21,10 +22,8 @@ def _clean():
 
 
 def _apply(name):
-    try:
+    with skip_if_missing("DEMAND"):
         return degrade.by_name(name).apply(_clean(), RATE)
-    except (engines.EngineError, RuntimeError) as exc:
-        pytest.skip(f"DEMAND unavailable here: {exc}")
 
 
 def test_every_environment_is_pinned():

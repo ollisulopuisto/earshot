@@ -11,6 +11,7 @@ extra or the weights are missing.
 import sys
 
 import pytest
+from missing import skip_if_missing
 
 from earshot import engines, fetch
 from earshot.engines import unipase
@@ -69,10 +70,8 @@ def test_the_real_model_keeps_the_contract_except_in_silence():
     it would make the bench measure the wrapper; ``keepzero:unipase`` is that
     wrapper, named as such. If this starts passing, the model changed.
     """
-    try:
+    with skip_if_missing("unipase"):
         loaded = engines.load("unipase")
-    except engines.EngineError as exc:
-        pytest.skip(f"unipase unavailable here: {exc}")
 
     from earshot.testing import assert_engine_contract
 

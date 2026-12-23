@@ -3,6 +3,7 @@ import pytest
 from scipy import signal
 
 from earshot import engines
+from earshot.engines import desaturate
 from earshot.testing import assert_engine_contract
 
 RATE = 48000
@@ -46,6 +47,26 @@ def test_soft_overdrive_is_undone(curve):
     out = engine.process(y, RATE)
     assert engine.repaired
     assert _error_db(x, out) < _error_db(x, y) - 6
+
+
+def _knee(sharpness):
+    return lambda v: v / (1 + np.abs(v) ** sharpness) ** (1 / sharpness)
+
+
+def test_the_curve_that_is_found_is_the_curve_that_was_used():
+    y = _driven(voice(), _knee(4), 12).astype(np.float64)
+    upper, lower, sharpness = np.exp(desaturate.find_curve(y / np.abs(y).max(), RATE))
+    # The levels are relative to the peak, which 12 dB of drive takes to the top.
+    assert (upper, lower) == pytest.approx((1, 1), abs=0.01)
+    assert sharpness == pytest.approx(4, abs=0.2)
+
+
+def test_the_flattest_parts_are_rebuilt_and_not_turned_around(monkeypatch):
+    x = voice()
+    y = _driven(x, _knee(5), 12)
+    rebuilt = _error_db(x, _load().process(y, RATE))
+    monkeypatch.setattr(desaturate, "TOO_FLAT", 0.9995)
+    assert rebuilt < _error_db(x, _load().process(y, RATE)) - 6  # -36 against -27 dB
 
 
 def test_the_two_sides_may_bend_at_different_levels():

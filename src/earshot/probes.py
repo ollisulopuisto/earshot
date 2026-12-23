@@ -491,7 +491,7 @@ def preservation(loaded: Loaded, rate: int = 48000, seconds: float = 5.0) -> Run
         if window.sum() > rate // 100:
             run.results.append(
                 Result("preservation", f"{low}-{high}Hz",
-                       metrics.suppression(sweep[window], out[window]), "dB", "lower",
+                       metrics.suppression(sweep[window], out[window]), "dB", "higher",
                        "positive means this octave was removed")
             )
     return run

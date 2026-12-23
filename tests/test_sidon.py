@@ -10,6 +10,7 @@ up with the envelope of the input.
 
 import numpy as np
 import pytest
+from missing import skip_if_missing
 from scipy import signal
 
 from earshot import degrade, engines, fetch
@@ -67,10 +68,8 @@ def test_no_download_names_the_files(tmp_path, monkeypatch):
 
 
 def _engine():
-    try:
+    with skip_if_missing("sidon"):
         return engines.load("sidon").engine
-    except engines.EngineError as exc:
-        pytest.skip(f"sidon unavailable here: {exc}")
 
 
 def test_the_real_model_keeps_the_contract():

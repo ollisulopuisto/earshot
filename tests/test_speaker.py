@@ -6,23 +6,19 @@ cannot say whether the voice is the same person's. Speaker similarity can:
 the cosine between speaker embeddings of the clean original and the take.
 """
 
-from pathlib import Path
-
 import numpy as np
 import pytest
 import soundfile as sf
+from missing import skip_if_missing
 
 from earshot import degrade, engines, metrics, probes, speaker
 
 RATE = 48000
-EARS = Path(__file__).parent.parent / "out/colab-calls/out/kuuntelu-bwe-ears"
 
 
 def _available():
-    try:
+    with skip_if_missing("speaker"):
         speaker.embed(np.zeros(RATE, dtype=np.float32) + 1e-3, RATE)
-    except engines.EngineError as exc:
-        pytest.skip(f"speaker model unavailable here: {exc}")
 
 
 def test_the_weights_are_pinned():
@@ -37,13 +33,10 @@ def test_a_voice_is_itself_and_a_gain_change_is_still_itself():
     assert metrics.speaker_similarity(x, 0.25 * x, RATE) > 0.99
 
 
-def test_two_people_are_two_people():
+def test_two_people_are_two_people(ears):
     _available()
-    files = sorted(EARS.glob("*/00-alkuperainen.wav")) if EARS.exists() else []
-    if len(files) < 2:
-        pytest.skip("needs two EARS excerpts from different speakers in out/")
-    a, _ = sf.read(EARS / "01-puhdas/00-alkuperainen.wav", dtype="float32")  # p008
-    b, _ = sf.read(EARS / "02-puhelin-p001/00-alkuperainen.wav", dtype="float32")  # p001
+    a, _ = sf.read(ears("p008"), dtype="float32")
+    b, _ = sf.read(ears("p001"), dtype="float32")
     same = metrics.speaker_similarity(a[: RATE * 4], a[RATE * 4:], RATE)
     other = metrics.speaker_similarity(a, b, RATE)
     assert same > other + 0.2
