@@ -1,0 +1,413 @@
+{
+ "measured": "declick on EARS speech; see scripts/measure_declick.py",
+ "tuned_on": [
+  "p001",
+  "p002",
+  "p003"
+ ],
+ "held_out": [
+  "p004"
+ ],
+ "rows": [
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "clean",
+   "error_before": -120.0,
+   "error_after": -62.6042819370118,
+   "pesq_before": 4.643888473510742,
+   "pesq_after": 4.607853889465332,
+   "repaired": 3,
+   "seconds": 0.1564830167000082
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "clean",
+   "error_before": -120.0,
+   "error_after": -48.989464009209264,
+   "pesq_before": 4.643888473510742,
+   "pesq_after": 4.569031238555908,
+   "repaired": 4,
+   "seconds": 0.14200798409999607
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "clean",
+   "error_before": -120.0,
+   "error_after": -54.59216441537174,
+   "pesq_before": 4.643888473510742,
+   "pesq_after": 4.608444690704346,
+   "repaired": 1,
+   "seconds": 0.09549520900000061
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "clean",
+   "error_before": -120.0,
+   "error_after": -71.53069895252838,
+   "pesq_before": 4.643888473510742,
+   "pesq_after": 4.634978294372559,
+   "repaired": 2,
+   "seconds": 0.1702912458000128
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "clean",
+   "error_before": -120.0,
+   "error_after": -74.96914572102133,
+   "pesq_before": 4.643888473510742,
+   "pesq_after": 4.639913558959961,
+   "repaired": 3,
+   "seconds": 0.14397427059998336
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "clean",
+   "error_before": -120.0,
+   "error_after": -52.75825861454733,
+   "pesq_before": 4.643888473510742,
+   "pesq_after": 4.617575645446777,
+   "repaired": 2,
+   "seconds": 0.12027474049998546
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "clean",
+   "error_before": -120.0,
+   "error_after": -61.697168352255254,
+   "pesq_before": 4.643888473510742,
+   "pesq_after": 4.595877647399902,
+   "repaired": 3,
+   "seconds": 0.1265373196999917
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "clean",
+   "error_before": -120.0,
+   "error_after": -53.56079293174637,
+   "pesq_before": 4.643888473510742,
+   "pesq_after": 4.602187633514404,
+   "repaired": 3,
+   "seconds": 0.18454574740001134
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "ticks",
+   "error_before": -31.563700735152107,
+   "error_after": -36.95142022107418,
+   "pesq_before": 3.0117688179016113,
+   "pesq_after": 4.179076671600342,
+   "repaired": 33,
+   "seconds": 0.0926861585999859
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "ticks",
+   "error_before": -31.816248044168915,
+   "error_after": -36.443499460493996,
+   "pesq_before": 3.020221710205078,
+   "pesq_after": 4.268551826477051,
+   "repaired": 37,
+   "seconds": 0.1118861994999861
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "ticks",
+   "error_before": -32.270720267946636,
+   "error_after": -35.02111734209044,
+   "pesq_before": 3.319283962249756,
+   "pesq_after": 3.8770904541015625,
+   "repaired": 18,
+   "seconds": 0.09369858709999335
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "ticks",
+   "error_before": -32.89418115852967,
+   "error_after": -38.88144698389151,
+   "pesq_before": 3.1003949642181396,
+   "pesq_after": 4.301518440246582,
+   "repaired": 36,
+   "seconds": 0.13968658530000083
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "ticks",
+   "error_before": -32.43749998563438,
+   "error_after": -38.01673045335075,
+   "pesq_before": 2.864912271499634,
+   "pesq_after": 4.173349857330322,
+   "repaired": 38,
+   "seconds": 0.19934730969998782
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "ticks",
+   "error_before": -32.19856595341545,
+   "error_after": -32.81944400310729,
+   "pesq_before": 3.358786106109619,
+   "pesq_after": 4.135523796081543,
+   "repaired": 31,
+   "seconds": 0.11065279450001526
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "ticks",
+   "error_before": -32.239978628962895,
+   "error_after": -36.72385690158313,
+   "pesq_before": 3.11142897605896,
+   "pesq_after": 4.224719047546387,
+   "repaired": 30,
+   "seconds": 0.11933369920000132
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "ticks",
+   "error_before": -32.15958361861031,
+   "error_after": -35.54828705923974,
+   "pesq_before": 3.3867061138153076,
+   "pesq_after": 4.282716274261475,
+   "repaired": 30,
+   "seconds": 0.1416844790000141
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "ticks-15-db-quieter",
+   "error_before": -46.563700737157646,
+   "error_after": -45.02853273455189,
+   "pesq_before": 4.080718517303467,
+   "pesq_after": 4.429344654083252,
+   "repaired": 26,
+   "seconds": 0.13476011870000093
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "ticks-15-db-quieter",
+   "error_before": -46.81624799216665,
+   "error_after": -46.137265229036785,
+   "pesq_before": 4.068106174468994,
+   "pesq_after": 4.552244663238525,
+   "repaired": 25,
+   "seconds": 0.1349349587000006
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "ticks-15-db-quieter",
+   "error_before": -47.270720065526305,
+   "error_after": -47.776128200370344,
+   "pesq_before": 4.144607067108154,
+   "pesq_after": 4.3783793449401855,
+   "repaired": 11,
+   "seconds": 0.11061719470001208
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "ticks-15-db-quieter",
+   "error_before": -47.894180593183265,
+   "error_after": -50.12835711814735,
+   "pesq_before": 4.146603107452393,
+   "pesq_after": 4.585974216461182,
+   "repaired": 19,
+   "seconds": 0.09828364630000123
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "ticks-15-db-quieter",
+   "error_before": -47.437499591752825,
+   "error_after": -50.51593371718638,
+   "pesq_before": 3.9941840171813965,
+   "pesq_after": 4.414572715759277,
+   "repaired": 28,
+   "seconds": 0.10308252150000499
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "ticks-15-db-quieter",
+   "error_before": -47.198565891670164,
+   "error_after": -47.38989218651672,
+   "pesq_before": 4.233470916748047,
+   "pesq_after": 4.473494052886963,
+   "repaired": 16,
+   "seconds": 0.1461053444000072
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "ticks-15-db-quieter",
+   "error_before": -47.23997840043748,
+   "error_after": -49.19759111963229,
+   "pesq_before": 4.1287617683410645,
+   "pesq_after": 4.453899383544922,
+   "repaired": 19,
+   "seconds": 0.0931284669000206
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "ticks-15-db-quieter",
+   "error_before": -47.15958336178036,
+   "error_after": -47.53401069878632,
+   "pesq_before": 4.24749231338501,
+   "pesq_after": 4.492831230163574,
+   "repaired": 19,
+   "seconds": 0.10869497020000836
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "ticks-2-ms",
+   "error_before": -26.998631294527115,
+   "error_after": -28.324549006369292,
+   "pesq_before": 2.3157742023468018,
+   "pesq_after": 2.661517858505249,
+   "repaired": 20,
+   "seconds": 0.11314339769999152
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "ticks-2-ms",
+   "error_before": -27.021968777741435,
+   "error_after": -27.904168775187,
+   "pesq_before": 2.300306797027588,
+   "pesq_after": 2.6237504482269287,
+   "repaired": 24,
+   "seconds": 0.11877288539999427
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "ticks-2-ms",
+   "error_before": -27.910187596365805,
+   "error_after": -28.131305985261253,
+   "pesq_before": 2.61714768409729,
+   "pesq_after": 2.7482919692993164,
+   "repaired": 9,
+   "seconds": 0.1182706946000053
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "ticks-2-ms",
+   "error_before": -28.56706420067237,
+   "error_after": -29.55101389073529,
+   "pesq_before": 2.5603859424591064,
+   "pesq_after": 2.9035708904266357,
+   "repaired": 19,
+   "seconds": 0.15704383459999463
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "ticks-2-ms",
+   "error_before": -27.643220674983446,
+   "error_after": -28.369738793966732,
+   "pesq_before": 2.161559581756592,
+   "pesq_after": 2.3673887252807617,
+   "repaired": 20,
+   "seconds": 0.09866554540001289
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "ticks-2-ms",
+   "error_before": -27.803945261074748,
+   "error_after": -28.49486690403436,
+   "pesq_before": 2.832308292388916,
+   "pesq_after": 3.0293374061584473,
+   "repaired": 16,
+   "seconds": 0.150656509800001
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "ticks-2-ms",
+   "error_before": -27.776481491995007,
+   "error_after": -28.770024951240913,
+   "pesq_before": 2.4474782943725586,
+   "pesq_after": 2.7040438652038574,
+   "repaired": 16,
+   "seconds": 0.08342389250001361
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "ticks-2-ms",
+   "error_before": -27.70098947883113,
+   "error_after": -28.312001452234007,
+   "pesq_before": 2.5564496517181396,
+   "pesq_after": 2.7534496784210205,
+   "repaired": 14,
+   "seconds": 0.10833040289999189
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "ticks-20-a-second",
+   "error_before": -25.090521806137925,
+   "error_after": -27.492075838574827,
+   "pesq_before": 1.9179272651672363,
+   "pesq_after": 2.554760694503784,
+   "repaired": 75,
+   "seconds": 0.11239452669999536
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "ticks-20-a-second",
+   "error_before": -25.441288335733887,
+   "error_after": -28.776055252605705,
+   "pesq_before": 1.9009987115859985,
+   "pesq_after": 2.7460789680480957,
+   "repaired": 100,
+   "seconds": 0.1706379846000118
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "ticks-20-a-second",
+   "error_before": -26.117966158673877,
+   "error_after": -27.864669562683435,
+   "pesq_before": 2.367518424987793,
+   "pesq_after": 2.8882503509521484,
+   "repaired": 51,
+   "seconds": 0.12210422179998659
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "ticks-20-a-second",
+   "error_before": -26.5494927067614,
+   "error_after": -29.389658900600132,
+   "pesq_before": 2.024811267852783,
+   "pesq_after": 2.7423765659332275,
+   "repaired": 96,
+   "seconds": 0.11917402460001085
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "ticks-20-a-second",
+   "error_before": -26.31053201854264,
+   "error_after": -29.285566638961726,
+   "pesq_before": 1.9426887035369873,
+   "pesq_after": 2.4554824829101562,
+   "repaired": 104,
+   "seconds": 0.14992553699999006
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "ticks-20-a-second",
+   "error_before": -25.88385275857171,
+   "error_after": -28.65476471719176,
+   "pesq_before": 2.1121747493743896,
+   "pesq_after": 2.9275734424591064,
+   "repaired": 83,
+   "seconds": 0.15332036039999367
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "ticks-20-a-second",
+   "error_before": -25.80965397369281,
+   "error_after": -28.200687597492383,
+   "pesq_before": 2.1695773601531982,
+   "pesq_after": 2.7365074157714844,
+   "repaired": 74,
+   "seconds": 0.1368200160000015
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "ticks-20-a-second",
+   "error_before": -25.926220342664465,
+   "error_after": -28.47706624709327,
+   "pesq_before": 2.1209299564361572,
+   "pesq_after": 2.9953572750091553,
+   "repaired": 84,
+   "seconds": 0.11696772489999603
+  }
+ ]
+}

@@ -6,6 +6,47 @@ written afterwards from `git log`; the commit messages carry the numbers.
 
 ## [Unreleased]
 
+- `declip` is rebuilt: a sparse spectrogram and a linear predictor instead of
+  a cubic through each plateau. Still no model, and every unclipped sample is
+  still returned exactly. At 12 dB of overload on eight EARS excerpts, wideband
+  PESQ rises by 1.53 instead of 0.78, and the error at the clipped samples
+  falls by 9.1 dB instead of 4.1. It also handles plateaus over 3 ms and rails
+  that differ between the two polarities. It costs more: about 0.6 s per
+  second of heavily overloaded audio on one core, nothing on clean audio. The
+  old engine is `declip:cubic`.
+- New engine `fillgaps`: lost packets of up to 80 ms, left as zeros inside
+  speech, are predicted from the voice on both sides. On eight EARS excerpts
+  with 20 ms gaps wideband PESQ goes from 2.04 to 3.61. `route` uses it; it
+  used to read 1 % of lost packets as gated silence and keep the holes.
+- `dehum` fits all mains harmonics at once, up to 10 kHz, along one drifting
+  frequency. Over ten kinds of hum and buzz on eight EARS excerpts it removes
+  19.7 dB on average instead of 2.8; an ordinary buzz goes from wideband PESQ
+  2.87 to 4.38, where the old engine left it at 2.87. Hum-free speech is still
+  returned bit for bit. The weakest single result was 3.4 dB, where the
+  fit lost the drift for part of the file. It costs 0.3 to 0.8 s per second of
+  audio on one core. The old engine is `dehum:50@1`. `route` uses the same fit
+  to notice buzz too quiet for its previous detector.
+- `fillgaps`, and through it `route`, also replaces buffers that were played
+  again: a stretch equal bit for bit to the one before it. New damage
+  `stutter`. Eight EARS excerpts, one stutter a second: wideband PESQ 3.28 to
+  3.88. No replay was found in the eight undamaged files. A stutter that has
+  since been through a lossy codec is no longer exact and is not found.
+- New engine `late`, for use as `chain:wpe+late`: turns down the reverberation
+  WPE leaves. Close microphone in a 0.6 s room, PESQ 2.00, 2.90 after WPE,
+  3.30 after both; laptop at arm's length 1.37, 1.49, 1.61. Synthetic rooms
+  only, and it costs a dry recording 0.08 beyond WPE's 0.50, so `route` keeps
+  what it had.
+- New engine `declick` and damage `ticks`: digital ticks under about 0.4 ms
+  are replaced by what the voice around them predicts. Five ticks a second:
+  wideband PESQ 3.15 to 4.18. Crackle of up to 2 ms is barely helped (2.47 to
+  2.72). It also takes out two or three natural mouth clicks in ten seconds of
+  clean speech (PESQ 4.61 against 4.64), so `route` does not use it.
+- New damage `packet-loss`. `narrowband-voip` never had any: `dropout` only
+  dips for 2 ms at each end of a hole. That recipe is left alone so that its
+  stored results stay comparable.
+- `route` repairs clipping too light for its 0.3 % threshold when it finds
+  no other damage; such files used to pass through as they were.
+
 ## [v26.12.23.1] - 2026-12-23
 
 - torch is held under 2.16, which removed `torch.jit.load`; Sidon, and the

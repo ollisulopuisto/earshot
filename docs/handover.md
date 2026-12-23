@@ -92,10 +92,13 @@ material on an Apple M2, not from a vendor's claim or a paper.
 | `deepfilternet` | denoise only, PyTorch, `:N` bounds attenuation | yes |
 | `chain:a+b` | engines in series, contract checked between stages | yes |
 | `router:e` | the adaptive one: engine only where the input is empty | yes |
-| `dehum[:50\|60][@bw]` | mains hum and buzz, subtracted per harmonic | on EARS |
+| `dehum[:50\|60][@bw]` | mains hum and buzz, all harmonics fitted at once; with `@bw` the first, per-harmonic version | on EARS |
 | `deplosive[:corner]` | dynamic low band against the speaker's own balance | on EARS |
 | `highpass:N` | the global filter `deplosive` has to beat | on EARS |
-| `declip` | cubic redraw of short plateaus | on EARS |
+| `declip` | clipped samples rebuilt from a sparse spectrogram and a linear predictor (since 2026-12-23; `declip:cubic` is the first version) | on EARS |
+| `fillgaps` | lost packets and replayed buffers up to 80 ms, predicted from the voice on both sides | on EARS |
+| `declick` | digital ticks under about 0.4 ms, same prediction | on EARS |
+| `late` | late reverberation turned down, after `wpe` | on EARS, synthetic rooms |
 | `keepzero:e` | puts a gate's digital silence back after `e` | listening only |
 
 Seven result sets in `results/`, summarised by `earshot scoreboard`.
@@ -377,6 +380,29 @@ probably phase or pitch behaviour of the vocoder. Unresolved: whether
 upstream's CUDA export, which their demo uses, warbles too — it will not
 run on a CPU, so the comparison needs a GPU or the authors' Space.
 
+## 23 December 2026, night: repairs without a model
+
+`declip` was rebuilt and `fillgaps` added; numbers and limits are in the
+README under *Repairs that need no model*. `route` uses both, also for damage
+too light for its thresholds, since neither changes an intact sample. All on
+EARS studio speech, by metrics only: **nobody has listened to either yet**,
+speaker similarity and DNSMOS were not measured, and no model engine was run.
+
+- **To check on the M1:** `route` on real files, `earshot bench` with
+  `overload` and `packet-loss` for speaker similarity, and whether
+  `chain:fillgaps+unipase` beats UniPASE's own concealment.
+- **`narrowband-voip` has no packet loss in it** (`degrade.dropout` only dips
+  at the ends of each hole). Fixing it means running every engine on it again.
+- **Clipping behind a codec: repairable, but not safely found.** Opus rounds
+  the plateaus off, so `declip` sees nothing. Exploratory, four EARS excerpts
+  at 12 dB over, scored against the undamaged speech through the same codec:
+  given the true rail and treating everything above 80 % of it as clipped,
+  PESQ went 2.63 → 3.50 at 64 kbit/s and 2.53 → 2.80 at 24. Finding the rail
+  from the pile-up in the amplitude histogram did not separate: over eight
+  excerpts clean speech scored up to 1.22 and clipped speech at 64 kbit/s as
+  low as 1.07. Not built. A setting the producer turns on by ear would avoid
+  the detector.
+
 ## What is not known, in priority order
 
 **1. ~~Whether any of this holds on real VoIP.~~ Answered — see the README's
@@ -599,3 +625,34 @@ Human merge pending; no weights, new service, workflow, release or model run.
 Branch fix/listening-shortcut-ownership from main d88f943; version26.11.25.1. Central inline registry keeps each generated listening page self-contained. Bare Space/arrows/digits operate the active comparison or first comparison, while modifiers, IME, focused text/controls and visible dialogs retain their keys. Actual listener VM test first reproduced Option-Space playback, now passes the modifier/focus/dialog/IME matrix and visible take bounds. Existing listening-page generation and vote tests:9pass. No DSP/model quality change, native plugin build, audio quality or real browser acceptance claim. Own adversarial review traced active comparison, blind visible-order mapping, seek bounds and generated HTML packaging. PR only.
 
 Review follow-up FIND-earshot-43-1: controls now own only native activation, while arrows and take digits still work after a button/seek-bar click. Focused comparison wins over the active/default comparison, so a focused bar seeks its own audio. Text/select/editable fields still own every key. Focused-button/bar VM acceptance reproduced the blocked-arrow regression, then passes. Existing9listeningtests pass; real-browser acceptance still unverified.
+
+## 2026-12-23: hum and ticks without a model
+
+`dehum` is now a joint fit (`engines/comb.py`); `declick` is new. Numbers in
+`results/2026-12-23-dehum-locked-ears.json` and `-declick-ears.json`, from the
+scripts of the same names. Tuned on EARS p001-p003, p004 held out. Added hum
+and added ticks only: no real recording with either has been heard or measured.
+
+- Open in `dehum`: in 11 of 80 fits under 8 dB was removed, the least 3.4 dB.
+  Some are the quietest buzz; the poor fits examined while developing had lost the frequency for part of the file: the best
+  starting track was over 0.1 Hz off somewhere, and refinement does not
+  recover from that. More starts helped (27 of 72 poor fits down to 1 on a
+  separate drift set) and cost time.
+- Open in `declick`: ticks over 0.4 ms, and telling a cable from a mouth.
+- A held musical note is refused by requiring neighbouring harmonics, not by
+  strength; steady tones score as high as hum does.
+
+### Congested streams, low bitrates and rooms
+
+`scripts/measure_stream_room.py`, `results/2026-12-23-stream-room-ears.json`.
+
+- **Skipped samples** (a buffer overrun): the lost time cannot be put back
+  without moving everything after it, which the contract forbids. What can go
+  is the tick at the joint; `declick` finds 141 of 253, with 15 false.
+- **Low bitrate**: nothing was built. An equaliser told the original spectrum
+  changes Opus at 12 to 24 kbit/s by 0.03 PESQ or less and makes 6 kbit/s
+  worse. What is missing varies from moment to moment; that is a model's job.
+- **Concealed loss** (the call software has already stretched or faded over
+  it) leaves neither zeros nor an exact replay, so nothing here finds it.
+- **Rooms**: `chain:wpe+late` needs a listening round and real rooms before
+  `route` may use it.

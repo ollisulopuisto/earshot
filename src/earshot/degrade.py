@@ -191,7 +191,15 @@ def dropout(
     length_ms: float = 60.0,
     seed: int = 0,
 ):
-    """Packet loss: short holes, tapered so they are gaps and not clicks."""
+    """Short dips. Meant as packet loss, and not that: see below.
+
+    The window falls to zero over two milliseconds, comes straight back, and
+    dips again ``length_ms`` later; the sound between the dips is untouched
+    (found 2026-12-23). ``narrowband-voip`` uses it, so no result stored for
+    that recipe contains packet loss. It is left as it was because more than
+    twenty of them do exist and would stop being comparable. ``lose_packets``
+    is what this was meant to be.
+    """
     y = x.copy()
     count = max(1, int(rate_per_minute * len(x) / rate / 60))
     hole = max(1, int(length_ms * rate / 1000))
@@ -491,6 +499,48 @@ def bursty_loss(packets: int, loss: float = 0.05, burst: float = 2.5, seed: int 
         lost[i] = state
         state = draws[i] >= recover if state else draws[i] < fail
     return lost
+
+
+def lose_packets(x: np.ndarray, rate: int, loss: float = 0.05, burst: float = 1.5,
+                 packet_ms: float = 20.0, seed: int = 0):
+    """Whole packets missing and nothing put in their place: exact zeros.
+
+    What a recorder writes when it stores the stream without the decoder's
+    concealment; ``opus_call`` is the same loss with it.
+    """
+    size = max(1, int(packet_ms * rate / 1000))
+    lost = bursty_loss(-(-len(x) // size), loss, burst, seed)
+    y = np.array(x, dtype=np.float32)
+    y[np.repeat(lost, size)[: len(y)]] = 0.0
+    return y
+
+
+def stutter(x: np.ndarray, rate: int, per_minute: float = 60.0, seed: int = 0):
+    """A starved output buffer: the last 5, 10 or 20 ms are played again, one
+    to three times, over what should have come."""
+    rng = np.random.default_rng(seed)
+    y = np.array(x, dtype=np.float32)
+    for place in np.sort(rng.integers(0, len(y), int(per_minute * len(y) / rate / 60))):
+        size = int(rng.choice([0.005, 0.010, 0.020]) * rate)
+        times = int(rng.integers(1, 4))
+        if place >= size and place + times * size <= len(y):
+            y[place : place + times * size] = np.tile(y[place - size : place], times)
+    return y
+
+
+def tick(x: np.ndarray, rate: int, per_minute: float = 300.0, level_db: float = 0.0,
+         longest_ms: float = 0.4, seed: int = 0):
+    """Ticks of random shape at random places: crackle from a glitching buffer
+    or a bad cable. ``level_db`` is a tick's peak over the speech level."""
+    rng = np.random.default_rng(seed)
+    y = np.array(x, dtype=np.float32)
+    peak = _speech_rms(y, rate) * 10 ** (level_db / 20)
+    longest = max(2, int(longest_ms * rate / 1000))
+    for place in rng.integers(0, max(1, len(y) - longest), int(per_minute * len(y) / rate / 60)):
+        shape = rng.normal(size=int(rng.integers(1, longest)))
+        shape *= peak / np.abs(shape).max()
+        y[place : place + len(shape)] += shape.astype(np.float32)[: len(y) - place]
+    return y
 
 
 def _libopus():
@@ -851,6 +901,21 @@ RECIPES: tuple[Damage, ...] = (
         ((autogain, {"target_db": -20.0}),
          (opus_call, {"bitrate_kbps": 12, "loss": 0.05, "burst": 2.5})),
         needs="ffmpeg+libopus",
+    ),
+    Damage(
+        "packet-loss",
+        "5 % of 20 ms packets lost, in short bursts, and left as silence",
+        ((lose_packets, {}),),
+    ),
+    Damage(
+        "stutter",
+        "a starved buffer: 5 to 20 ms played again up to three times, once a second",
+        ((stutter, {}),),
+    ),
+    Damage(
+        "ticks",
+        "five ticks a second, under 0.4 ms each, peaking at the speech level",
+        ((tick, {}),),
     ),
     Damage(
         "landline",

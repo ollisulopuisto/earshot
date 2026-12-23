@@ -211,7 +211,7 @@ benchmarks has not been tested on what actually arrives.
 | [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) | denoise only, native 48 kHz | MIT/Apache-2.0 | **measured** |
 | [Sidon](https://arxiv.org/html/2509.17052v1) | w2v-BERT + HiFi-GAN resynthesis, 250M params | CC BY 4.0 | queued |
 | [Resemble Enhance](https://github.com/resemble-ai/resemble-enhance) | denoiser + enhancer | MIT | queued |
-| `dehum`, `deplosive`, `declip`, `keepzero` | deterministic repairs, no model | Apache-2.0 (this repo) | **measured** on EARS; see *Repairs that need no model* |
+| `dehum`, `deplosive`, `declip`, `fillgaps`, `declick`, `late`, `keepzero` | deterministic repairs, no model | Apache-2.0 (this repo) | **measured** on EARS; see *Repairs that need no model* |
 | [ClearerVoice-Studio](https://github.com/modelscope/ClearerVoice-Studio) | speech super-resolution to 48 kHz, numpy in/out | Apache-2.0 | queued, with a caveat |
 | [UniPASE](https://github.com/xiaobin-rong/unipase) | WavLM-based resynthesis: denoise, bandwidth extension and packet loss concealment in one model, through 48 kHz | MIT code, Apache-2.0 weights | **wired** (`unipase`, `unipase:noplc`), inference vendored; in the `bwe` listening set, not yet benched. Speaks digital silence at −32.8 dBFS, so `keepzero:unipase` for gated audio |
 | [UniverSR](https://github.com/woongzip1/UniverSR) | flow matching in the complex STFT domain, no vocoder; 8/12/16/24 → 48 kHz, speech-only checkpoint | MIT code, CC BY 4.0 weights | **wired** (`universr`, or `universr:16` for a fixed band); in the `bwe` listening set, not yet benched. About 12 min per 8 s on an M1 Max CPU |
@@ -383,6 +383,9 @@ gate leaves none to estimate from.
 Two other guesses measured wrong. Packet loss inside speech is 0.0 to 0.3 per
 cent, including in the real call — these are endpoint recordings, not captured
 lossy streams — against `dropout` scattering holes uniformly at 20 a minute.
+(Found 2026-12-23: `dropout` never made holes, only a 2 ms dip at each end of
+one, so `narrowband-voip` has no packet loss in it. It is unchanged, to keep
+its stored results comparable; `packet-loss` is a recipe that loses packets.)
 And clipping is single-digit parts per million against `narrowband-voip`
 clipping at −8 dB of headroom.
 
@@ -410,6 +413,10 @@ Bandwidth extension is the answer to band limiting, not to codecs in general,
 and the recipe name was misleading us.
 
 ## Repairs that need no model
+
+(2026-12-23: the `dehum:50` rows below are the first version, now
+`dehum:50@1`. `dehum` has since been rebuilt and removes 19.7 dB where that one
+removes 2.8, over ten kinds of added hum on EARS; see `results/2026-12-23-dehum-locked-ears.json`.)
 
 A planning spec for this project asked for deterministic repairs of hum,
 plosives and sparse clipping before any generative model. They are here as
@@ -459,6 +466,54 @@ than measured ones, and every number below is from EARS studio speech
   under a voice. Chained, the two take out 3.08 dB. The spec's guess that
   stable interference needs no network holds for hum and not, on this
   evidence, for buzz.
+
+**`declip` was rebuilt on 2026-12-23**, so the row above is the first version,
+now `declip:cubic`. The new one finds the sparsest spectrogram that agrees
+with the unclipped samples and keeps the clipped ones beyond the rail, then
+solves the gaps again with a linear predictor and averages the two. Eight EARS
+excerpts, four speakers, five seconds each; improvement over the damaged input
+(`results/2026-12-23-declip-sparse-ears.json`, `scripts/measure_declip.py`):
+
+| damage | error at clipped samples, dB | LSD, dB | wideband PESQ |
+|---|---|---|---|
+| | cubic → new | cubic → new | cubic → new |
+| 3 dB over | +10.6 → **+18.2** | +0.30 → **+0.47** | +0.21 → **+0.29** |
+| 6 dB over | +7.4 → **+13.1** | +0.53 → **+0.85** | +0.38 → **+0.73** |
+| 12 dB over | +4.0 → **+9.1** | +1.17 → **+1.61** | +0.78 → **+1.53** |
+| 18 dB over | +0.7 → **+7.0** | +2.08 → **+2.50** | +0.57 → **+1.62** |
+| 12 dB over on one side, 9 on the other | +0.9 → **+11.0** | +0.52 → **+2.19** | +0.13 → **+1.41** |
+| hiss, then 12 dB over | +1.3 → **+7.3** | +0.35 → **+0.43** | -0.37 → **+0.91** |
+| room, then 12 dB over | +4.1 → **+10.7** | +1.01 → **+1.50** | +0.47 → **+1.34** |
+
+It beat the cubic in 215 of 216 comparisons (one excerpt at 6 dB lost 1.2 dB
+of sample error) and neither engine changed an unclipped sample. On a synthetic
+tone with one smooth spike a period the cubic is as good or better past 6 dB,
+so the gain is specific to speech. Settings were
+chosen on three of the speakers; the fourth, held out, agrees:
+at 12 dB, PESQ +1.20 →
++1.77 and sample error +4.2 → +10.7 dB. Speaker similarity and DNSMOS were not
+measured, and nobody has listened to it yet. PESQ and LSD against the
+original are not a listener.
+
+**`fillgaps` fills lost packets.** A run of exact zeros with speech on both
+sides, up to 80 ms, is solved so that a linear predictor fitted to the 60 ms
+either side is surprised as little as possible. Eight EARS excerpts, one gap
+about every third of a second, so far denser than a real call
+(`results/2026-12-23-fillgaps-ears.json`, `scripts/measure_fillgaps.py`):
+
+| gap | error in the gap against leaving zeros, dB | LSD around it, dB | wideband PESQ |
+|---|---|---|---|
+| 5 ms | 8.3 lower | 3.14 → **1.28** | 2.84 → **4.41** |
+| 10 ms | 6.8 lower | 3.75 → **1.78** | 2.60 → **4.19** |
+| 20 ms | 4.1 lower | 5.26 → **2.35** | 2.04 → **3.61** |
+| 40 ms | 2.1 lower | 6.72 → **3.30** | 1.36 → **2.58** |
+| 60 ms | 1.5 lower | 7.41 → **4.03** | 1.22 → **1.94** |
+| 80 ms | 0.9 lower | 7.88 → **4.53** | 1.17 → **1.62** |
+
+Gated pauses are not filled, and undamaged files come back bit for bit. A
+voice that happens to cross zero at the edge of a gap is sometimes read as a
+fade, and 2 ms of intact sound beside it is then replaced too. Past 40 ms
+this is a graceful fade rather than speech: a lost syllable stays lost.
 
 **`platform-upload` measures nothing on EARS.** Its gate sits 18 dB under
 the speech, calibrated on podcast studio tracks whose room tone is about

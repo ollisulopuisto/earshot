@@ -58,8 +58,15 @@ import time
 import numpy as np
 
 from . import EngineError, Loaded, register
+from .declip import clipped
+from .fillgaps import gaps
 
-KINDS = ("band", "zero", "clip", "hum", "sig", "bak")  # also the route's priority
+KINDS = ("band", "zero", "clip", "gap", "hum", "sig", "bak")  # also the route's priority
+
+# These rebuild only the samples that are damaged and return the rest exactly,
+# so the route may run them on audio with no other finding, however little
+# there is to repair, and may run both.
+EXACT = {"clip": "declip", "gap": "fillgaps"}
 
 BAND_EDGE_HZ = 10000.0
 CLIPPED_PERCENT = 0.3
@@ -132,11 +139,20 @@ def findings(audio: np.ndarray, rate: int) -> list[tuple[str, str]]:
     edge = content_edge(x, rate)
     if edge < BAND_EDGE_HZ:
         found.append(("band", f"band ends at {edge / 1000:.1f} kHz"))
-    clipped = 100.0 * float(np.mean(np.abs(x) >= 0.999 * peak))
-    if clipped >= CLIPPED_PERCENT:
-        found.append(("clip", f"{clipped:.1f} % of samples at the peak"))
+    at_peak = 100.0 * float(np.mean(np.abs(x) >= 0.999 * peak))
+    if at_peak >= CLIPPED_PERCENT:
+        found.append(("clip", f"{at_peak:.1f} % of samples at the peak"))
+    # A lost packet is a hole in a word, a gated pause is meant to be silent;
+    # counted together, 20 lost packets a minute read as gating and were kept.
+    lost = 100.0 * sum(stop - start for start, stop in gaps(x, rate)) / len(x)
+    if lost >= ZERO_PERCENT:
+        found.append(("gap", f"{lost:.1f} % lost inside speech"))
     zeros = 100.0 * float(np.mean(x == 0.0))
-    if zeros >= ZERO_PERCENT:
+    # Packets are lost from pauses too, so the majority decides for the file.
+    # Four EARS speakers, 2026-12-23: with 5-10 % of packets lost, 58-100 % of
+    # the zeros were inside speech; with pauses gated, at most 40 % once zeros
+    # reached ZERO_PERCENT.
+    if zeros >= ZERO_PERCENT and lost < 0.5 * zeros:
         found.append(("zero", f"{zeros:.1f} % exact zero"))
     from .notch import NotchEngine
 
@@ -151,6 +167,17 @@ def findings(audio: np.ndarray, rate: int) -> list[tuple[str, str]]:
         if detected_mains:
             mains, harmonics = max(detected_mains, key=lambda pair: len(pair[1]))
             found.append(("hum", f"mains hum: {mains:.0f} Hz ({len(harmonics)} harmonics)"))
+    if not any(kind == "hum" for kind, _ in found):
+        # The notch needs a harmonic that stands out by itself. A buzz 46 dB
+        # under the speech has none and went unseen on eight EARS excerpts of
+        # eight; fitted together its harmonics were found on all eight, and
+        # nothing was on the same speech clean, noisy or band-limited.
+        from .comb import strongest
+
+        hum = strongest(x.astype(np.float64), rate)
+        if hum:
+            found.append(("hum", f"mains hum: {hum.nominal:.0f} Hz "
+                                 f"({len(hum.harmonics)} harmonics)"))
     isolator = _isolator()
     if isolator is not None and rate == 48000 and len(x) >= rate:
         kept = isolator.process(x, rate)
@@ -211,7 +238,7 @@ def _load(argument: str) -> Loaded:
 # (+0.011/+0.024 on realistic rooms, 2026-10-04) while UniPASE and Sidon
 # cleaned further at -0.09 to -0.11 — the owner's rule puts the voice first;
 # "chain:wpe+unipase" is the stronger alternative. Gated silence keeps its
-# zeros. Clipping: declip alone, +2.01 dB and speaker +0.017 on five EARS
+# zeros. Clipping: declip alone (its first, cubic version), +2.01 dB and speaker +0.017 on five EARS
 # excerpts, where every generative engine made overload worse (UniPASE
 # -0.48, Sidon -0.84 dB). Hiss: unbounded DeepFilterNet, +6.80 dB, and the
 # owner's blind pick on hiss; deepfilternet:12 costs less identity (-0.014
@@ -219,12 +246,14 @@ def _load(argument: str) -> Loaded:
 # Then MossFormer2 (2026-10-04, five EARS excerpts): on hiss +9.07 dB,
 # speaker -0.047, OVRL +0.30 against DeepFilterNet's +8.95 / -0.052 / +0.27 —
 # small margins, against the owner's blind pick, so for the owner's ears to settle.
+# Lost packets: fillgaps, 2026-12-23, results/2026-12-23-fillgaps-ears.json.
 # After WPE on room-laptop: +1.28 dB, speaker +0.008, OVRL +0.81 against WPE
 # alone +0.88 / +0.011 / +0.57. In front of Sidon on calls it added nothing.
 DEFAULT_ROUTE = {
     "band": "sidon",
     "zero": "keepzero:unipase",
     "clip": "declip",
+    "gap": "fillgaps",
     "hum": "dehum",
     "sig": "chain:wpe+mossformer2",
     "bak": "mossformer2",
@@ -251,11 +280,29 @@ class RouteEngine:
         kinds = {kind for kind, _ in found}
         self.last_choice = next((self.rules[k] for k in KINDS if k in kinds and k in self.rules),
                                 None)
+        if self.last_choice in (None, *EXACT.values()):
+            self._add_exact_repairs(x, rate)
         if self.last_choice is None:
             return x.copy()
         if self.last_choice not in self._loaded:
             self._loaded[self.last_choice] = load_engine(self.last_choice).engine
         return np.asarray(self._loaded[self.last_choice].process(x, rate), dtype=np.float32)
+
+    def _add_exact_repairs(self, x: np.ndarray, rate: int) -> None:
+        present = {"clip": int(np.count_nonzero(np.logical_or(*clipped(x, rate)))),
+                   "gap": len(gaps(x, rate))}
+        # Only where the rule still names the exact engine: a model in its
+        # place would touch the whole file for one sample.
+        due = [kind for kind, engine in EXACT.items()
+               if self.rules.get(kind) == engine and present[kind]]
+        if not due:
+            return
+        # Clipping first: a filled gap may peak above the rail and hide it.
+        chosen = [EXACT[kind] for kind in due]
+        self.last_choice = chosen[0] if len(chosen) == 1 else "chain:" + "+".join(chosen)
+        if not self.last_reasons:
+            unit = {"clip": "clipped samples", "gap": "gaps inside speech"}
+            self.last_reasons = [f"{present[kind]} {unit[kind]}" for kind in due]
 
 
 @register("route")

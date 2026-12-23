@@ -1,0 +1,1789 @@
+{
+ "measured": "dehum:50@1 (first) and dehum (locked) on EARS speech with added mains hum; see scripts/measure_dehum.py",
+ "tuned_on": [
+  "p001",
+  "p002",
+  "p003"
+ ],
+ "held_out": [
+  "p004"
+ ],
+ "rows": [
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "hum",
+   "engine": "first",
+   "seconds": 0.15783627900000283,
+   "removed": 4.787473475002929,
+   "pesq_before": 3.451754570007324,
+   "pesq_after": 3.4697072505950928
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "hum",
+   "engine": "locked",
+   "seconds": 0.4755762327999946,
+   "removed": 27.870196914975566,
+   "pesq_before": 3.451754570007324,
+   "pesq_after": 4.59138298034668
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "hum",
+   "engine": "first",
+   "seconds": 0.14015655850000713,
+   "removed": 3.300439241308779,
+   "pesq_before": 3.5363049507141113,
+   "pesq_after": 3.5504672527313232
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "hum",
+   "engine": "locked",
+   "seconds": 0.3561237357999971,
+   "removed": 26.691555548713353,
+   "pesq_before": 3.5363049507141113,
+   "pesq_after": 4.584185600280762
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "hum",
+   "engine": "first",
+   "seconds": 0.17827082689998405,
+   "removed": 7.747204820991403,
+   "pesq_before": 3.4186196327209473,
+   "pesq_after": 3.6585381031036377
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "hum",
+   "engine": "locked",
+   "seconds": 0.5706603254000129,
+   "removed": 26.340378554056038,
+   "pesq_before": 3.4186196327209473,
+   "pesq_after": 4.589796543121338
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "hum",
+   "engine": "first",
+   "seconds": 0.12341058599999996,
+   "removed": 7.606137725402318,
+   "pesq_before": 3.4510223865509033,
+   "pesq_after": 3.619131326675415
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "hum",
+   "engine": "locked",
+   "seconds": 0.2684516707000057,
+   "removed": 24.76874842428908,
+   "pesq_before": 3.4510223865509033,
+   "pesq_after": 4.573321342468262
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "hum",
+   "engine": "first",
+   "seconds": 0.10581041469999945,
+   "removed": 7.760846818042851,
+   "pesq_before": 3.004955530166626,
+   "pesq_after": 3.3782119750976562
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "hum",
+   "engine": "locked",
+   "seconds": 0.5514483315000007,
+   "removed": 30.707032344285672,
+   "pesq_before": 3.004955530166626,
+   "pesq_after": 4.594933986663818
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "hum",
+   "engine": "first",
+   "seconds": 0.1291841328000146,
+   "removed": 7.736848429400429,
+   "pesq_before": 3.5226869583129883,
+   "pesq_after": 3.7010607719421387
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "hum",
+   "engine": "locked",
+   "seconds": 0.4370863209999925,
+   "removed": 25.986247437543177,
+   "pesq_before": 3.5226869583129883,
+   "pesq_after": 4.56677770614624
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "hum",
+   "engine": "first",
+   "seconds": 0.19208623089998583,
+   "removed": 4.736961723500914,
+   "pesq_before": 3.445563793182373,
+   "pesq_after": 3.464280605316162
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "hum",
+   "engine": "locked",
+   "seconds": 0.492326097199998,
+   "removed": 27.217002183676954,
+   "pesq_before": 3.445563793182373,
+   "pesq_after": 4.602072238922119
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "hum",
+   "engine": "first",
+   "seconds": 0.1434829473000036,
+   "removed": 4.774629396806066,
+   "pesq_before": 3.637047052383423,
+   "pesq_after": 3.640885829925537
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "hum",
+   "engine": "locked",
+   "seconds": 0.28718337020000034,
+   "removed": 27.9932835715449,
+   "pesq_before": 3.637047052383423,
+   "pesq_after": 4.584959030151367
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "ground-loop",
+   "engine": "first",
+   "seconds": 0.07849625819999347,
+   "removed": 6.648799788787115,
+   "pesq_before": 3.660700798034668,
+   "pesq_after": 3.6775639057159424
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "ground-loop",
+   "engine": "locked",
+   "seconds": 0.46762843199999227,
+   "removed": 28.007345266799003,
+   "pesq_before": 3.660700798034668,
+   "pesq_after": 4.629784107208252
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "ground-loop",
+   "engine": "first",
+   "seconds": 0.18471627119999995,
+   "removed": 5.202638554964759,
+   "pesq_before": 3.790998697280884,
+   "pesq_after": 3.806915760040283
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "ground-loop",
+   "engine": "locked",
+   "seconds": 0.4739511393999919,
+   "removed": 23.06566793997991,
+   "pesq_before": 3.790998697280884,
+   "pesq_after": 4.539881706237793
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "ground-loop",
+   "engine": "first",
+   "seconds": 0.08870401710000805,
+   "removed": 8.156583794873587,
+   "pesq_before": 3.7125816345214844,
+   "pesq_after": 3.8153223991394043
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "ground-loop",
+   "engine": "locked",
+   "seconds": 0.403385036099985,
+   "removed": 21.38925642258147,
+   "pesq_before": 3.7125816345214844,
+   "pesq_after": 4.558587074279785
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "ground-loop",
+   "engine": "first",
+   "seconds": 0.17033646840000075,
+   "removed": 8.07721926436195,
+   "pesq_before": 3.782531261444092,
+   "pesq_after": 3.824615478515625
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "ground-loop",
+   "engine": "locked",
+   "seconds": 0.543300695999983,
+   "removed": 18.522713398081024,
+   "pesq_before": 3.782531261444092,
+   "pesq_after": 4.505086898803711
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "ground-loop",
+   "engine": "first",
+   "seconds": 0.05121649290001642,
+   "removed": 8.225150048375486,
+   "pesq_before": 3.441983222961426,
+   "pesq_after": 3.597525119781494
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "ground-loop",
+   "engine": "locked",
+   "seconds": 0.6797250120999934,
+   "removed": 28.632804660765622,
+   "pesq_before": 3.441983222961426,
+   "pesq_after": 4.606028079986572
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "ground-loop",
+   "engine": "first",
+   "seconds": 0.14428329920001487,
+   "removed": 8.171869743160652,
+   "pesq_before": 3.7930643558502197,
+   "pesq_after": 3.914665937423706
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "ground-loop",
+   "engine": "locked",
+   "seconds": 0.42893186919998244,
+   "removed": 28.863521509098405,
+   "pesq_before": 3.7930643558502197,
+   "pesq_after": 4.616803169250488
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "ground-loop",
+   "engine": "first",
+   "seconds": 0.07643799159998252,
+   "removed": 6.510331256439894,
+   "pesq_before": 3.6703550815582275,
+   "pesq_after": 3.6858482360839844
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "ground-loop",
+   "engine": "locked",
+   "seconds": 0.7580806928000129,
+   "removed": 26.745713461510746,
+   "pesq_before": 3.6703550815582275,
+   "pesq_after": 4.611117839813232
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "ground-loop",
+   "engine": "first",
+   "seconds": 0.15387578200000007,
+   "removed": 6.628463953882183,
+   "pesq_before": 3.8952817916870117,
+   "pesq_after": 3.906116485595703
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "ground-loop",
+   "engine": "locked",
+   "seconds": 0.405832099700001,
+   "removed": 28.297607556301642,
+   "pesq_before": 3.8952817916870117,
+   "pesq_after": 4.6089277267456055
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "buzz",
+   "engine": "first",
+   "seconds": 0.07591090760001862,
+   "removed": 1.8597990837308966,
+   "pesq_before": 2.9033446311950684,
+   "pesq_after": 2.893812656402588
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "buzz",
+   "engine": "locked",
+   "seconds": 0.29381778629999644,
+   "removed": 21.393377950073898,
+   "pesq_before": 2.9033446311950684,
+   "pesq_after": 4.431927680969238
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "buzz",
+   "engine": "first",
+   "seconds": 0.14371426449999944,
+   "removed": 0.8617185443723252,
+   "pesq_before": 2.6580731868743896,
+   "pesq_after": 2.653996706008911
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "buzz",
+   "engine": "locked",
+   "seconds": 0.4898324037000066,
+   "removed": 20.3439358425277,
+   "pesq_before": 2.6580731868743896,
+   "pesq_after": 4.411917209625244
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "buzz",
+   "engine": "first",
+   "seconds": 0.07255864060000476,
+   "removed": 1.8586905003355465,
+   "pesq_before": 3.197194814682007,
+   "pesq_after": 3.207918167114258
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "buzz",
+   "engine": "locked",
+   "seconds": 0.3411418335999997,
+   "removed": 20.083365133896393,
+   "pesq_before": 3.197194814682007,
+   "pesq_after": 4.392673015594482
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "buzz",
+   "engine": "first",
+   "seconds": 0.10798525349998726,
+   "removed": 1.850752905066599,
+   "pesq_before": 2.7439558506011963,
+   "pesq_after": 2.7430975437164307
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "buzz",
+   "engine": "locked",
+   "seconds": 0.40469667899999423,
+   "removed": 17.874511238293795,
+   "pesq_before": 2.7439558506011963,
+   "pesq_after": 4.38087272644043
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "buzz",
+   "engine": "first",
+   "seconds": 0.04525134860000435,
+   "removed": 1.862521976159088,
+   "pesq_before": 2.6531968116760254,
+   "pesq_after": 2.6548776626586914
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "buzz",
+   "engine": "locked",
+   "seconds": 0.38254127100001367,
+   "removed": 22.728673915512537,
+   "pesq_before": 2.6531968116760254,
+   "pesq_after": 4.396968841552734
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "buzz",
+   "engine": "first",
+   "seconds": 0.09248087840001062,
+   "removed": 1.8644542526188699,
+   "pesq_before": 2.9188718795776367,
+   "pesq_after": 2.922698497772217
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "buzz",
+   "engine": "locked",
+   "seconds": 0.6240950109000096,
+   "removed": 21.90848523863407,
+   "pesq_before": 2.9188718795776367,
+   "pesq_after": 4.389873027801514
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "buzz",
+   "engine": "first",
+   "seconds": 0.08688753850001377,
+   "removed": 1.8345755771818477,
+   "pesq_before": 2.9306719303131104,
+   "pesq_after": 2.9276115894317627
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "buzz",
+   "engine": "locked",
+   "seconds": 0.3637858772000072,
+   "removed": 22.56959718556812,
+   "pesq_before": 2.9306719303131104,
+   "pesq_after": 4.506347179412842
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "buzz",
+   "engine": "first",
+   "seconds": 0.117511354699991,
+   "removed": 1.815021815711394,
+   "pesq_before": 2.9498813152313232,
+   "pesq_after": 2.9354519844055176
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "buzz",
+   "engine": "locked",
+   "seconds": 0.7335499046999985,
+   "removed": 6.474379568989886,
+   "pesq_before": 2.9498813152313232,
+   "pesq_after": 4.142370223999023
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "buzz-60hz",
+   "engine": "first",
+   "seconds": 0.1295453499999894,
+   "removed": 1.8397524272662944,
+   "pesq_before": 2.765570878982544,
+   "pesq_after": 2.755028486251831
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "buzz-60hz",
+   "engine": "locked",
+   "seconds": 0.4177184751999903,
+   "removed": 28.193892597667652,
+   "pesq_before": 2.765570878982544,
+   "pesq_after": 4.490786075592041
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "buzz-60hz",
+   "engine": "first",
+   "seconds": 0.143388528499986,
+   "removed": 2.035761240656651,
+   "pesq_before": 2.578561305999756,
+   "pesq_after": 2.6157660484313965
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "buzz-60hz",
+   "engine": "locked",
+   "seconds": 0.3726823205000073,
+   "removed": 21.766747140380463,
+   "pesq_before": 2.578561305999756,
+   "pesq_after": 4.410600185394287
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "buzz-60hz",
+   "engine": "first",
+   "seconds": 0.12403780370000277,
+   "removed": 1.8716382965819847,
+   "pesq_before": 3.131781816482544,
+   "pesq_after": 3.139460563659668
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "buzz-60hz",
+   "engine": "locked",
+   "seconds": 0.38017094730000733,
+   "removed": 24.75201813395788,
+   "pesq_before": 3.131781816482544,
+   "pesq_after": 4.472778797149658
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "buzz-60hz",
+   "engine": "first",
+   "seconds": 0.12352496060000248,
+   "removed": 1.8335815330548688,
+   "pesq_before": 2.6651601791381836,
+   "pesq_after": 2.6573193073272705
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "buzz-60hz",
+   "engine": "locked",
+   "seconds": 0.427556697,
+   "removed": 25.93098440621505,
+   "pesq_before": 2.6651601791381836,
+   "pesq_after": 4.497596740722656
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "buzz-60hz",
+   "engine": "first",
+   "seconds": 0.05185459950000677,
+   "removed": 1.4921085052983294,
+   "pesq_before": 2.619839906692505,
+   "pesq_after": 2.6056697368621826
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "buzz-60hz",
+   "engine": "locked",
+   "seconds": 0.4945119322999972,
+   "removed": 28.279936195079173,
+   "pesq_before": 2.619839906692505,
+   "pesq_after": 4.4473700523376465
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "buzz-60hz",
+   "engine": "first",
+   "seconds": 0.077572493699995,
+   "removed": 1.8615078625023618,
+   "pesq_before": 2.841240644454956,
+   "pesq_after": 2.852139711380005
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "buzz-60hz",
+   "engine": "locked",
+   "seconds": 0.572814940399985,
+   "removed": 3.4306217543901374,
+   "pesq_before": 2.841240644454956,
+   "pesq_after": 3.591549873352051
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "buzz-60hz",
+   "engine": "first",
+   "seconds": 0.06674817779999102,
+   "removed": 1.8438158219538052,
+   "pesq_before": 2.8537237644195557,
+   "pesq_after": 2.8550713062286377
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "buzz-60hz",
+   "engine": "locked",
+   "seconds": 0.5089889618999905,
+   "removed": 26.109324509813586,
+   "pesq_before": 2.8537237644195557,
+   "pesq_after": 4.439126491546631
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "buzz-60hz",
+   "engine": "first",
+   "seconds": 0.1383349669000154,
+   "removed": 1.8830024778491161,
+   "pesq_before": 2.886751413345337,
+   "pesq_after": 2.8726131916046143
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "buzz-60hz",
+   "engine": "locked",
+   "seconds": 0.6791560755999854,
+   "removed": 23.959114022105055,
+   "pesq_before": 2.886751413345337,
+   "pesq_after": 4.457825183868408
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "buzz-loud-to-8k",
+   "engine": "first",
+   "seconds": 0.5489259671999889,
+   "removed": 1.6594332835511265,
+   "pesq_before": 1.401674747467041,
+   "pesq_after": 1.5336759090423584
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "buzz-loud-to-8k",
+   "engine": "locked",
+   "seconds": 0.8943955535999976,
+   "removed": 23.29650018143201,
+   "pesq_before": 1.401674747467041,
+   "pesq_after": 4.3684868812561035
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "buzz-loud-to-8k",
+   "engine": "first",
+   "seconds": 1.0218714614999953,
+   "removed": 0.7815636870090398,
+   "pesq_before": 1.3544062376022339,
+   "pesq_after": 1.3547699451446533
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "buzz-loud-to-8k",
+   "engine": "locked",
+   "seconds": 1.0777768487999992,
+   "removed": 20.930385367259042,
+   "pesq_before": 1.3544062376022339,
+   "pesq_after": 4.306835651397705
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "buzz-loud-to-8k",
+   "engine": "first",
+   "seconds": 0.4326781293000067,
+   "removed": 2.2201662678124423,
+   "pesq_before": 1.4789881706237793,
+   "pesq_after": 1.6075979471206665
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "buzz-loud-to-8k",
+   "engine": "locked",
+   "seconds": 0.5676223987999947,
+   "removed": 27.337544173425975,
+   "pesq_before": 1.4789881706237793,
+   "pesq_after": 4.319730758666992
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "buzz-loud-to-8k",
+   "engine": "first",
+   "seconds": 1.2996761948000084,
+   "removed": 3.725461235102382,
+   "pesq_before": 1.3700811862945557,
+   "pesq_after": 1.6141583919525146
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "buzz-loud-to-8k",
+   "engine": "locked",
+   "seconds": 0.748674247200006,
+   "removed": 20.451201373470326,
+   "pesq_before": 1.3700811862945557,
+   "pesq_after": 4.256026744842529
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "buzz-loud-to-8k",
+   "engine": "first",
+   "seconds": 0.9782194897000182,
+   "removed": 3.1433146006345636,
+   "pesq_before": 1.2587008476257324,
+   "pesq_after": 1.4660371541976929
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "buzz-loud-to-8k",
+   "engine": "locked",
+   "seconds": 1.2903308655000045,
+   "removed": 24.01366208312406,
+   "pesq_before": 1.2587008476257324,
+   "pesq_after": 4.296618938446045
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "buzz-loud-to-8k",
+   "engine": "first",
+   "seconds": 0.825985839100008,
+   "removed": 3.3277944797484764,
+   "pesq_before": 1.4321848154067993,
+   "pesq_after": 1.638077735900879
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "buzz-loud-to-8k",
+   "engine": "locked",
+   "seconds": 0.28110388169998257,
+   "removed": 27.05401087194186,
+   "pesq_before": 1.4321848154067993,
+   "pesq_after": 4.357333183288574
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "buzz-loud-to-8k",
+   "engine": "first",
+   "seconds": 1.0670662840000205,
+   "removed": 2.3538303030950773,
+   "pesq_before": 1.3960537910461426,
+   "pesq_after": 1.552227258682251
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "buzz-loud-to-8k",
+   "engine": "locked",
+   "seconds": 0.993791816099997,
+   "removed": 26.251616134381344,
+   "pesq_before": 1.3960537910461426,
+   "pesq_after": 4.330234527587891
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "buzz-loud-to-8k",
+   "engine": "first",
+   "seconds": 0.8308526392999965,
+   "removed": 1.896287479852972,
+   "pesq_before": 1.4297622442245483,
+   "pesq_after": 1.5948915481567383
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "buzz-loud-to-8k",
+   "engine": "locked",
+   "seconds": 0.3374852978000035,
+   "removed": 20.516644914226102,
+   "pesq_before": 1.4297622442245483,
+   "pesq_after": 4.351068496704102
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "buzz-10-db-quieter",
+   "engine": "first",
+   "seconds": 0.11798265110001012,
+   "removed": 1.7446782899631097,
+   "pesq_before": 3.5939626693725586,
+   "pesq_after": 3.5869414806365967
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "buzz-10-db-quieter",
+   "engine": "locked",
+   "seconds": 0.33011095490001024,
+   "removed": 14.876383159408206,
+   "pesq_before": 3.5939626693725586,
+   "pesq_after": 4.522973537445068
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "buzz-10-db-quieter",
+   "engine": "first",
+   "seconds": 0.09687657599999966,
+   "removed": 0.0,
+   "pesq_before": 3.37719464302063,
+   "pesq_after": 3.37719464302063
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "buzz-10-db-quieter",
+   "engine": "locked",
+   "seconds": 0.3796329061000051,
+   "removed": 8.323298137627123,
+   "pesq_before": 3.37719464302063,
+   "pesq_after": 4.461822509765625
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "buzz-10-db-quieter",
+   "engine": "first",
+   "seconds": 0.07728110489999836,
+   "removed": 1.6308272334809,
+   "pesq_before": 3.831284523010254,
+   "pesq_after": 3.810089349746704
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "buzz-10-db-quieter",
+   "engine": "locked",
+   "seconds": 0.25487162769998123,
+   "removed": 4.317164629897715,
+   "pesq_before": 3.831284523010254,
+   "pesq_after": 4.498340129852295
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "buzz-10-db-quieter",
+   "engine": "first",
+   "seconds": 0.0893123568999954,
+   "removed": 1.6105208084298797,
+   "pesq_before": 3.4487431049346924,
+   "pesq_after": 3.466132402420044
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "buzz-10-db-quieter",
+   "engine": "locked",
+   "seconds": 0.3560798821999924,
+   "removed": 4.3967762593908235,
+   "pesq_before": 3.4487431049346924,
+   "pesq_after": 4.413633346557617
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "buzz-10-db-quieter",
+   "engine": "first",
+   "seconds": 0.03197534760001872,
+   "removed": 1.6824580861271377,
+   "pesq_before": 3.4438154697418213,
+   "pesq_after": 3.432008981704712
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "buzz-10-db-quieter",
+   "engine": "locked",
+   "seconds": 0.32416955329999836,
+   "removed": 13.7180282193052,
+   "pesq_before": 3.4438154697418213,
+   "pesq_after": 4.47967529296875
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "buzz-10-db-quieter",
+   "engine": "first",
+   "seconds": 0.06361078089998955,
+   "removed": 1.7123943312093937,
+   "pesq_before": 3.5783886909484863,
+   "pesq_after": 3.573638439178467
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "buzz-10-db-quieter",
+   "engine": "locked",
+   "seconds": 0.33575582339999527,
+   "removed": 15.334606368527787,
+   "pesq_before": 3.5783886909484863,
+   "pesq_after": 4.4814534187316895
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "buzz-10-db-quieter",
+   "engine": "first",
+   "seconds": 0.08900640829999702,
+   "removed": 1.068932616045457,
+   "pesq_before": 3.7257251739501953,
+   "pesq_after": 3.723381757736206
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "buzz-10-db-quieter",
+   "engine": "locked",
+   "seconds": 0.24971692379999694,
+   "removed": 10.386960850253026,
+   "pesq_before": 3.7257251739501953,
+   "pesq_after": 4.578566551208496
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "buzz-10-db-quieter",
+   "engine": "first",
+   "seconds": 0.11013816279998992,
+   "removed": 1.6019023717774337,
+   "pesq_before": 3.6566555500030518,
+   "pesq_after": 3.655951499938965
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "buzz-10-db-quieter",
+   "engine": "locked",
+   "seconds": 0.33121104689998904,
+   "removed": 15.58741612051209,
+   "pesq_before": 3.6566555500030518,
+   "pesq_after": 4.501299858093262
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "buzz-fast-drift",
+   "engine": "first",
+   "seconds": 0.07198350609999124,
+   "removed": 1.8780141025436836,
+   "pesq_before": 2.903590679168701,
+   "pesq_after": 2.897303581237793
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "buzz-fast-drift",
+   "engine": "locked",
+   "seconds": 0.3507463260000122,
+   "removed": 23.026314601877054,
+   "pesq_before": 2.903590679168701,
+   "pesq_after": 4.4342451095581055
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "buzz-fast-drift",
+   "engine": "first",
+   "seconds": 0.12784323040000345,
+   "removed": 1.5163569459023132,
+   "pesq_before": 2.646787643432617,
+   "pesq_after": 2.639336109161377
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "buzz-fast-drift",
+   "engine": "locked",
+   "seconds": 0.43142404390000594,
+   "removed": 6.405454539860941,
+   "pesq_before": 2.646787643432617,
+   "pesq_after": 3.917426824569702
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "buzz-fast-drift",
+   "engine": "first",
+   "seconds": 0.085343594699998,
+   "removed": 1.8609966543151875,
+   "pesq_before": 3.190342426300049,
+   "pesq_after": 3.199550151824951
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "buzz-fast-drift",
+   "engine": "locked",
+   "seconds": 0.3572542633000012,
+   "removed": 6.2227943121031695,
+   "pesq_before": 3.190342426300049,
+   "pesq_after": 4.23318338394165
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "buzz-fast-drift",
+   "engine": "first",
+   "seconds": 0.11766831170000387,
+   "removed": 1.8471389098156803,
+   "pesq_before": 2.734039306640625,
+   "pesq_after": 2.7432608604431152
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "buzz-fast-drift",
+   "engine": "locked",
+   "seconds": 0.42313776549999604,
+   "removed": 20.379773181907485,
+   "pesq_before": 2.734039306640625,
+   "pesq_after": 4.401457786560059
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "buzz-fast-drift",
+   "engine": "first",
+   "seconds": 0.04462717179999345,
+   "removed": 1.863726359351702,
+   "pesq_before": 2.6481189727783203,
+   "pesq_after": 2.6513302326202393
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "buzz-fast-drift",
+   "engine": "locked",
+   "seconds": 0.44879721800000427,
+   "removed": 23.860456372546267,
+   "pesq_before": 2.6481189727783203,
+   "pesq_after": 4.360433578491211
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "buzz-fast-drift",
+   "engine": "first",
+   "seconds": 0.07620895820000442,
+   "removed": 1.8561145612173802,
+   "pesq_before": 2.9006917476654053,
+   "pesq_after": 2.9082717895507812
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "buzz-fast-drift",
+   "engine": "locked",
+   "seconds": 0.3564161602000013,
+   "removed": 6.407657877366653,
+   "pesq_before": 2.9006917476654053,
+   "pesq_after": 4.010490417480469
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "buzz-fast-drift",
+   "engine": "first",
+   "seconds": 0.12095110039999782,
+   "removed": 1.0129504941437617,
+   "pesq_before": 2.940734624862671,
+   "pesq_after": 2.93827748298645
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "buzz-fast-drift",
+   "engine": "locked",
+   "seconds": 0.23209270849999938,
+   "removed": 6.865943994873536,
+   "pesq_before": 2.940734624862671,
+   "pesq_after": 4.221457481384277
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "buzz-fast-drift",
+   "engine": "first",
+   "seconds": 0.10584417070001564,
+   "removed": 1.8606741497490142,
+   "pesq_before": 2.954338550567627,
+   "pesq_after": 2.943629264831543
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "buzz-fast-drift",
+   "engine": "locked",
+   "seconds": 0.4279146704000141,
+   "removed": 20.809211909467283,
+   "pesq_before": 2.954338550567627,
+   "pesq_after": 4.411045074462891
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "buzz-gain-ride",
+   "engine": "first",
+   "seconds": 0.08845566310001232,
+   "removed": 1.9173515702074035,
+   "pesq_before": 2.512810707092285,
+   "pesq_after": 2.516949415206909
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "buzz-gain-ride",
+   "engine": "locked",
+   "seconds": 0.3283993323000004,
+   "removed": 14.359755324838801,
+   "pesq_before": 2.512810707092285,
+   "pesq_after": 3.678435802459717
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "buzz-gain-ride",
+   "engine": "first",
+   "seconds": 0.2165229124999996,
+   "removed": 0.9069248422870329,
+   "pesq_before": 2.4200849533081055,
+   "pesq_after": 2.416088342666626
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "buzz-gain-ride",
+   "engine": "locked",
+   "seconds": 0.33829480590000005,
+   "removed": 17.11744324609787,
+   "pesq_before": 2.4200849533081055,
+   "pesq_after": 3.660369396209717
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "buzz-gain-ride",
+   "engine": "first",
+   "seconds": 0.13915846200000032,
+   "removed": 2.755051694082899,
+   "pesq_before": 2.7813076972961426,
+   "pesq_after": 2.8829259872436523
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "buzz-gain-ride",
+   "engine": "locked",
+   "seconds": 0.3373194596000076,
+   "removed": 18.192682735793298,
+   "pesq_before": 2.7813076972961426,
+   "pesq_after": 4.100274085998535
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "buzz-gain-ride",
+   "engine": "first",
+   "seconds": 0.21476597959999708,
+   "removed": 1.8954660238040937,
+   "pesq_before": 2.411083459854126,
+   "pesq_after": 2.421940326690674
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "buzz-gain-ride",
+   "engine": "locked",
+   "seconds": 0.31866718969999963,
+   "removed": 14.934702098236066,
+   "pesq_before": 2.411083459854126,
+   "pesq_after": 3.6675562858581543
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "buzz-gain-ride",
+   "engine": "first",
+   "seconds": 0.09062603499999114,
+   "removed": 1.9221166772563423,
+   "pesq_before": 2.342217206954956,
+   "pesq_after": 2.3625359535217285
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "buzz-gain-ride",
+   "engine": "locked",
+   "seconds": 0.4847466842999893,
+   "removed": 15.63090673423509,
+   "pesq_before": 2.342217206954956,
+   "pesq_after": 3.6781625747680664
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "buzz-gain-ride",
+   "engine": "first",
+   "seconds": 0.11711972220000462,
+   "removed": 1.8745682774849408,
+   "pesq_before": 2.6266565322875977,
+   "pesq_after": 2.638472557067871
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "buzz-gain-ride",
+   "engine": "locked",
+   "seconds": 0.5266306395000129,
+   "removed": 14.668247282573796,
+   "pesq_before": 2.6266565322875977,
+   "pesq_after": 3.655268430709839
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "buzz-gain-ride",
+   "engine": "first",
+   "seconds": 0.18175424450000718,
+   "removed": 1.8655525872003649,
+   "pesq_before": 2.5158331394195557,
+   "pesq_after": 2.514800548553467
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "buzz-gain-ride",
+   "engine": "locked",
+   "seconds": 0.31004787360000136,
+   "removed": 16.988968057430696,
+   "pesq_before": 2.5158331394195557,
+   "pesq_after": 3.922351837158203
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "buzz-gain-ride",
+   "engine": "first",
+   "seconds": 0.207943863100013,
+   "removed": 2.9109829832723157,
+   "pesq_before": 2.627387285232544,
+   "pesq_after": 2.6980607509613037
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "buzz-gain-ride",
+   "engine": "locked",
+   "seconds": 0.9078482316999953,
+   "removed": 5.890557879342672,
+   "pesq_before": 2.627387285232544,
+   "pesq_after": 3.1908979415893555
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "buzz-44k",
+   "engine": "first",
+   "seconds": 0.08482793630000743,
+   "removed": 1.8598296528328615,
+   "pesq_before": 2.9039318561553955,
+   "pesq_after": 2.894381523132324
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "buzz-44k",
+   "engine": "locked",
+   "seconds": 0.5610119408000174,
+   "removed": 21.415670148215614,
+   "pesq_before": 2.9039318561553955,
+   "pesq_after": 4.431324005126953
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "buzz-44k",
+   "engine": "first",
+   "seconds": 0.22702129270001023,
+   "removed": 0.8614766703038574,
+   "pesq_before": 2.6588714122772217,
+   "pesq_after": 2.654721736907959
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "buzz-44k",
+   "engine": "locked",
+   "seconds": 0.8056108445000063,
+   "removed": 20.34396854145676,
+   "pesq_before": 2.6588714122772217,
+   "pesq_after": 4.412690162658691
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "buzz-44k",
+   "engine": "first",
+   "seconds": 0.10459115440000914,
+   "removed": 1.8588469181892724,
+   "pesq_before": 3.197173595428467,
+   "pesq_after": 3.2083396911621094
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "buzz-44k",
+   "engine": "locked",
+   "seconds": 0.7450713682000014,
+   "removed": 20.065090039138656,
+   "pesq_before": 3.197173595428467,
+   "pesq_after": 4.3926167488098145
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "buzz-44k",
+   "engine": "first",
+   "seconds": 0.2297205893000182,
+   "removed": 1.8505962944077106,
+   "pesq_before": 2.744536876678467,
+   "pesq_after": 2.7445263862609863
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "buzz-44k",
+   "engine": "locked",
+   "seconds": 0.8404148002000056,
+   "removed": 17.875710180643626,
+   "pesq_before": 2.744536876678467,
+   "pesq_after": 4.344451427459717
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "buzz-44k",
+   "engine": "first",
+   "seconds": 0.07546623220000584,
+   "removed": 1.740226255716586,
+   "pesq_before": 2.653691053390503,
+   "pesq_after": 2.657806634902954
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "buzz-44k",
+   "engine": "locked",
+   "seconds": 0.9227030659000093,
+   "removed": 22.65018802342919,
+   "pesq_before": 2.653691053390503,
+   "pesq_after": 4.3997673988342285
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "buzz-44k",
+   "engine": "first",
+   "seconds": 0.12850287359999585,
+   "removed": 1.8582421903229567,
+   "pesq_before": 2.919285297393799,
+   "pesq_after": 2.923121213912964
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "buzz-44k",
+   "engine": "locked",
+   "seconds": 0.7763564295000152,
+   "removed": 21.92508404555295,
+   "pesq_before": 2.919285297393799,
+   "pesq_after": 4.391477108001709
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "buzz-44k",
+   "engine": "first",
+   "seconds": 0.1730220792999944,
+   "removed": 1.8265907830340335,
+   "pesq_before": 2.931023359298706,
+   "pesq_after": 2.927584648132324
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "buzz-44k",
+   "engine": "locked",
+   "seconds": 0.7070614846999888,
+   "removed": 22.564143854529057,
+   "pesq_before": 2.931023359298706,
+   "pesq_after": 4.5064473152160645
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "buzz-44k",
+   "engine": "first",
+   "seconds": 0.21202928919999522,
+   "removed": 1.8152098872751576,
+   "pesq_before": 2.950322389602661,
+   "pesq_after": 2.9359230995178223
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "buzz-44k",
+   "engine": "locked",
+   "seconds": 0.4819723578999856,
+   "removed": 6.47290547790245,
+   "pesq_before": 2.950322389602661,
+   "pesq_after": 4.142677307128906
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "buzz-16k",
+   "engine": "first",
+   "seconds": 0.04228310439998495,
+   "removed": 1.8589692369747528,
+   "pesq_before": 2.9035160541534424,
+   "pesq_after": 2.892775774002075
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "buzz-16k",
+   "engine": "locked",
+   "seconds": 0.5178599883000061,
+   "removed": 22.086697278905923,
+   "pesq_before": 2.9035160541534424,
+   "pesq_after": 4.423929214477539
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "buzz-16k",
+   "engine": "first",
+   "seconds": 0.04459906859999592,
+   "removed": 0.8560881861357814,
+   "pesq_before": 2.6586127281188965,
+   "pesq_after": 2.654566764831543
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "buzz-16k",
+   "engine": "locked",
+   "seconds": 0.31413673439999457,
+   "removed": 20.2481550232188,
+   "pesq_before": 2.6586127281188965,
+   "pesq_after": 4.398715496063232
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "buzz-16k",
+   "engine": "first",
+   "seconds": 0.060294143599981,
+   "removed": 1.8587170844838075,
+   "pesq_before": 3.1970865726470947,
+   "pesq_after": 3.2081501483917236
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "buzz-16k",
+   "engine": "locked",
+   "seconds": 0.3518923033999954,
+   "removed": 21.223752414060012,
+   "pesq_before": 3.1970865726470947,
+   "pesq_after": 4.392287254333496
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "buzz-16k",
+   "engine": "first",
+   "seconds": 0.04483235769998828,
+   "removed": 1.8509403227557262,
+   "pesq_before": 2.74517560005188,
+   "pesq_after": 2.7441811561584473
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "buzz-16k",
+   "engine": "locked",
+   "seconds": 0.27276694810000207,
+   "removed": 17.940474227095077,
+   "pesq_before": 2.74517560005188,
+   "pesq_after": 4.372840404510498
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "buzz-16k",
+   "engine": "first",
+   "seconds": 0.016577159700000267,
+   "removed": 1.8623270568695771,
+   "pesq_before": 2.6546778678894043,
+   "pesq_after": 2.6564362049102783
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "buzz-16k",
+   "engine": "locked",
+   "seconds": 0.33967734010000183,
+   "removed": 22.7138304023606,
+   "pesq_before": 2.6546778678894043,
+   "pesq_after": 4.454742431640625
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "buzz-16k",
+   "engine": "first",
+   "seconds": 0.035420039899986475,
+   "removed": 1.8642049801928255,
+   "pesq_before": 2.920698404312134,
+   "pesq_after": 2.9246878623962402
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "buzz-16k",
+   "engine": "locked",
+   "seconds": 0.3419148252000014,
+   "removed": 22.54282479028618,
+   "pesq_before": 2.920698404312134,
+   "pesq_after": 4.41086483001709
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "buzz-16k",
+   "engine": "first",
+   "seconds": 0.03159437570000136,
+   "removed": 1.8343140314799604,
+   "pesq_before": 2.9287452697753906,
+   "pesq_after": 2.9255800247192383
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "buzz-16k",
+   "engine": "locked",
+   "seconds": 0.26745737149999516,
+   "removed": 22.634737356330945,
+   "pesq_before": 2.9287452697753906,
+   "pesq_after": 4.507710933685303
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "buzz-16k",
+   "engine": "first",
+   "seconds": 0.05839604140001029,
+   "removed": 1.8162916332902501,
+   "pesq_before": 2.9508349895477295,
+   "pesq_after": 2.9361722469329834
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "buzz-16k",
+   "engine": "locked",
+   "seconds": 0.5716400519999979,
+   "removed": 6.440885452874507,
+   "pesq_before": 2.9508349895477295,
+   "pesq_after": 4.134199142456055
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "false-clean",
+   "engine": "first",
+   "seconds": 0.07191489079998518,
+   "untouched": true
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "false-clean",
+   "engine": "locked",
+   "seconds": 0.2506581284000049,
+   "untouched": true
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "false-clean",
+   "engine": "first",
+   "seconds": 0.11630253270000139,
+   "untouched": true
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "false-clean",
+   "engine": "locked",
+   "seconds": 0.4792125910999857,
+   "untouched": true
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "false-clean",
+   "engine": "first",
+   "seconds": 0.07737726200000453,
+   "untouched": true
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "false-clean",
+   "engine": "locked",
+   "seconds": 0.31932822140001915,
+   "untouched": true
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "false-clean",
+   "engine": "first",
+   "seconds": 0.09938664910000625,
+   "untouched": true
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "false-clean",
+   "engine": "locked",
+   "seconds": 0.47042490149999594,
+   "untouched": true
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "false-clean",
+   "engine": "first",
+   "seconds": 0.05665387649999047,
+   "untouched": true
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "false-clean",
+   "engine": "locked",
+   "seconds": 0.28906254599999104,
+   "untouched": true
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "false-clean",
+   "engine": "first",
+   "seconds": 0.08369758290000391,
+   "untouched": true
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "false-clean",
+   "engine": "locked",
+   "seconds": 0.2790000232000011,
+   "untouched": true
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "false-clean",
+   "engine": "first",
+   "seconds": 0.10896125869999196,
+   "untouched": true
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "false-clean",
+   "engine": "locked",
+   "seconds": 0.3137833111999953,
+   "untouched": true
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "false-clean",
+   "engine": "first",
+   "seconds": 0.1076631849000023,
+   "untouched": true
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "false-clean",
+   "engine": "locked",
+   "seconds": 0.35428740449999624,
+   "untouched": true
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "false-hiss",
+   "engine": "first",
+   "seconds": 0.03844215309998163,
+   "untouched": true
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "false-hiss",
+   "engine": "locked",
+   "seconds": 0.5287432785000192,
+   "untouched": true
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "false-hiss",
+   "engine": "first",
+   "seconds": 0.06787445110001045,
+   "untouched": true
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "false-hiss",
+   "engine": "locked",
+   "seconds": 0.5028464608000149,
+   "untouched": true
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "false-hiss",
+   "engine": "first",
+   "seconds": 0.051383451200013044,
+   "untouched": true
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "false-hiss",
+   "engine": "locked",
+   "seconds": 0.3205577949000144,
+   "untouched": true
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "false-hiss",
+   "engine": "first",
+   "seconds": 0.05024408249998942,
+   "untouched": true
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "false-hiss",
+   "engine": "locked",
+   "seconds": 0.42402839890000904,
+   "untouched": true
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "false-hiss",
+   "engine": "first",
+   "seconds": 0.02636142450000989,
+   "untouched": true
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "false-hiss",
+   "engine": "locked",
+   "seconds": 0.45921939009999735,
+   "untouched": true
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "false-hiss",
+   "engine": "first",
+   "seconds": 0.06459096969999792,
+   "untouched": true
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "false-hiss",
+   "engine": "locked",
+   "seconds": 0.3230866437000032,
+   "untouched": true
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "false-hiss",
+   "engine": "first",
+   "seconds": 0.062337170900013915,
+   "untouched": true
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "false-hiss",
+   "engine": "locked",
+   "seconds": 0.32783528820000357,
+   "untouched": true
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "false-hiss",
+   "engine": "first",
+   "seconds": 0.044063668299986605,
+   "untouched": true
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "false-hiss",
+   "engine": "locked",
+   "seconds": 0.27909402450000015,
+   "untouched": true
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "false-voip",
+   "engine": "first",
+   "seconds": 0.050665278899987246,
+   "untouched": true
+  },
+  {
+   "excerpt": "p001/emo_contentment_sentences",
+   "case": "false-voip",
+   "engine": "locked",
+   "seconds": 0.26139435770001,
+   "untouched": true
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "false-voip",
+   "engine": "first",
+   "seconds": 0.05809361940000599,
+   "untouched": true
+  },
+  {
+   "excerpt": "p001/emo_neutral_sentences",
+   "case": "false-voip",
+   "engine": "locked",
+   "seconds": 0.3365981314999999,
+   "untouched": true
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "false-voip",
+   "engine": "first",
+   "seconds": 0.02949747229999957,
+   "untouched": true
+  },
+  {
+   "excerpt": "p002/emo_contentment_sentences",
+   "case": "false-voip",
+   "engine": "locked",
+   "seconds": 0.280797124500009,
+   "untouched": true
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "false-voip",
+   "engine": "first",
+   "seconds": 0.05214395430000422,
+   "untouched": true
+  },
+  {
+   "excerpt": "p002/emo_neutral_sentences",
+   "case": "false-voip",
+   "engine": "locked",
+   "seconds": 0.23712166969999088,
+   "untouched": true
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "false-voip",
+   "engine": "first",
+   "seconds": 0.033278451499995754,
+   "untouched": true
+  },
+  {
+   "excerpt": "p003/emo_contentment_sentences",
+   "case": "false-voip",
+   "engine": "locked",
+   "seconds": 0.23640875290000168,
+   "untouched": true
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "false-voip",
+   "engine": "first",
+   "seconds": 0.0275551822999887,
+   "untouched": true
+  },
+  {
+   "excerpt": "p003/emo_neutral_sentences",
+   "case": "false-voip",
+   "engine": "locked",
+   "seconds": 0.2841125173000137,
+   "untouched": true
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "false-voip",
+   "engine": "first",
+   "seconds": 0.04913572810000914,
+   "untouched": true
+  },
+  {
+   "excerpt": "p004/emo_contentment_sentences",
+   "case": "false-voip",
+   "engine": "locked",
+   "seconds": 0.21557350299999598,
+   "untouched": true
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "false-voip",
+   "engine": "first",
+   "seconds": 0.019664627099996324,
+   "untouched": true
+  },
+  {
+   "excerpt": "p004/emo_neutral_sentences",
+   "case": "false-voip",
+   "engine": "locked",
+   "seconds": 0.19975173089999315,
+   "untouched": true
+  }
+ ]
+}
