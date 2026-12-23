@@ -23,8 +23,11 @@ written afterwards from `git log`; the commit messages carry the numbers.
   can also take 2 to 3 dB off a voice's own formants. Not yet judged by ear.
 - New listening set `tone` for both.
 - `fillgaps:hidden` also fills gaps that an MP3 or faint noise has blurred, which
-  `fillgaps` alone cannot see. 102 of 104 test gaps found; one false alarm in 105
+  `fillgaps` alone cannot see. 102 of 104 test gaps found; it fired once in 229
   minutes of real podcast tracks. Not in `route`.
+- `declip:hidden` does the same for clipping that an MP3 has blurred. Heavy
+  clipping goes from 1.73 to 3.04 PESQ, light from 3.81 to 4.18. It fired on none
+  of 16 real tracks. Not in `route`, and not heard by anyone yet.
 - Measured on synthetic dropouts, distortion and rooms (EARS, four speakers):
   `fillgaps` and `declip` beat every model on clean damage and do nothing once an
   MP3 has been made of it. No engine helps with dropouts over 80 ms. `wpe+late+dpdfnet`

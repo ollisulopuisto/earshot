@@ -143,10 +143,16 @@ Left:
    a 128 kbit/s MP3, 60 ms gaps 2.60 -> 3.37 PESQ and 20 ms gaps 2.89 -> 3.97 on
    four EARS speakers. Found 11 of 20 when the hole holds noise at -30 dB and none
    at -20 dB; blurred replays are not found at all. Its limits were set after
-   looking at all four speakers, so none is held out; 15 minutes each of seven
-   podcast tracks gave one detection, not listened to. Not in `route`: the gate
-   would need to know when to ask for it.
-   Next, in order: clipping hidden by an MP3, soft overdrive that keeps the voice,
+   looking at all four speakers, so none is held out; 229 minutes of podcast tracks
+   gave one detection, not listened to.
+   `declip:hidden` (same day) finds the rail where the waveform's peaks pile up:
+   6 dB of clipping through the MP3 3.18 -> 4.25, 14 dB 1.73 -> 3.04 with speaker
+   similarity 0.84 -> 0.90. It misses one of four speakers at 3 dB. No whole track
+   of 16 fired, 4 of 1376 ten-second pieces did. One rail is assumed for the file,
+   so clipping before an automatic gain will be missed. DNSMOS does not move.
+   Both: `scripts/measure_hidden.py`, `results/2026-12-23-hidden-damage-ears.json`.
+   Neither is in `route`: the gate would need to know when to ask for them.
+   Next, in order: soft overdrive that keeps the voice,
    dropouts over 80 ms.
 5. `measure_denoise.py` lets the speaker and DNSMOS models use every core in
    every worker. Capped from outside for this run; not fixed in the script.

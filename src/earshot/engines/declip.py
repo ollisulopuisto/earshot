@@ -2,6 +2,7 @@
 
     earshot bench --engine declip          # sparse, then autoregressive
     earshot bench --engine declip:cubic    # the first version, for old results
+    earshot bench --engine declip:hidden   # also clipping a codec has blurred
 
 A clipped run is a plateau at the rail, with the waveform that should have
 been there cut off. Two things are known about it: every sample outside the
@@ -24,6 +25,11 @@ clipped exactly. A file without clipping comes back bit for bit.
 Averaging beat either stage alone on development speakers. Measured numbers
 are in ``results/2026-12-23-declip-sparse-ears.json``, made by
 ``scripts/measure_declip.py``.
+
+An MP3 made of a clipped file has no flat plateaus left: they wobble around the
+rail by several per cent. ``declip:hidden`` finds the rail by where the peaks of
+the waveform pile up, which a voice's own peaks never do, and takes everything
+near it as cut off.
 
 ``declip:cubic`` draws a cubic through each plateau of up to 3 ms. Results
 stored under the name ``declip`` are its results.
@@ -67,6 +73,22 @@ THRESHOLDS = (1e-1, 1e-4)  # of the largest coefficient, first to last pass
 MOMENTUM = 0.9
 AR_WINDOW_S = 0.0213
 AR_ORDER = 32  # at 48 kHz; scaled down with the rate
+
+# Hidden clipping. Peaks of the waveform are counted in bins this wide, relative
+# to the loudest; one bin holding PILE_UP times its lower neighbours is a rail.
+# On EARS and seven podcast tracks healthy speech stayed at 1.1 or below, and
+# 6 dB of clipping through a 128 kbit/s MP3 gave 3.5 to 15 (2026-12-23).
+PEAK_SPACING_S = 0.0007
+LOWEST_PEAK = 0.3
+PILE_BIN = 0.04
+PILE_UP = 3.0
+MIN_PILED = 20  # peaks; fewer say nothing about how peaks are spread
+# Of the rail: where the wobble of a blurred plateau ends. 0.8, 0.86 and 0.92 were
+# tried on four EARS speakers; at 14 dB the lowest was best on every one.
+BLUR = 0.80
+# 16-bit audio this quiet has under 200 levels to choose from, and its peaks pile
+# up on them. Near-silence in a real call looked clipped until this was added.
+QUIETEST_TOP = 0.005
 
 # Processed in blocks so that a whole episode at once does not need its whole
 # spectrogram in memory.
@@ -264,12 +286,51 @@ def clipped(audio: np.ndarray, rate: int) -> tuple[np.ndarray, np.ndarray]:
     return _at_rail(x, longest), _at_rail(-x, longest)
 
 
+def _blurred_rail(x: np.ndarray, rate: int) -> float | None:
+    """The level at which the upper peaks of ``x`` pile up, if they do."""
+    from scipy.signal import find_peaks
+
+    top = float(np.percentile(x, 99.99)) if len(x) else 0.0
+    if top < QUIETEST_TOP:
+        return None
+    places, _ = find_peaks(x, height=LOWEST_PEAK * top,
+                           distance=max(1, int(PEAK_SPACING_S * rate)))
+    count, edges = np.histogram(x[places] / top, bins=np.arange(LOWEST_PEAK, 1.6, PILE_BIN))
+    fullest = 3 + int(np.argmax(count[3:]))
+    below = max(1.0, float(np.median(count[max(0, fullest - 5) : fullest])))
+    if count[fullest] < MIN_PILED or count[fullest] < PILE_UP * below:
+        return None
+    return top * float(edges[fullest] + PILE_BIN / 2)
+
+
+def hidden_clipped(audio: np.ndarray, rate: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Samples near a rail that a codec has blurred, upper and lower, and the
+    signal with those samples set to the least they can have been."""
+    x = np.array(audio, dtype=np.float64).reshape(-1)
+    longest = max(MIN_RUN, int(MAX_SPARSE_RUN_S * rate))
+    masks = []
+    for sign in (1.0, -1.0):
+        rail = _blurred_rail(sign * x, rate)
+        mask = np.zeros(len(x), dtype=bool)
+        if rail is not None:
+            mask = sign * x >= BLUR * rail
+            for start, stop in _runs(mask.copy()):
+                if stop - start > longest:
+                    mask[start:stop] = False
+            x[mask] = sign * BLUR * rail
+        masks.append(mask)
+    return masks[0], masks[1], x
+
+
 class SparseDeclipEngine:
     # Not "declip": results stored under that name are the cubic's.
     name = "declip(sparse)"
 
-    def __init__(self):
+    def __init__(self, hidden: bool = False):
         self.repaired = 0
+        self.hidden = hidden
+        if hidden:
+            self.name = "declip(hidden)"
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
         x = np.asarray(audio, dtype=np.float64).reshape(-1)
@@ -278,6 +339,8 @@ class SparseDeclipEngine:
         if peak <= 0:
             return x.astype(np.float32)
         high, low = clipped(x, rate)
+        if self.hidden and not (high.any() or low.any()):
+            high, low, x = hidden_clipped(x, rate)
         either = high | low
         if not either.any():
             return np.array(audio, dtype=np.float32).reshape(-1)
@@ -305,6 +368,8 @@ class SparseDeclipEngine:
 
 @register("declip")
 def _load(argument: str) -> Loaded:
-    if argument not in ("", "cubic"):
-        raise EngineError(f"declip takes nothing or 'cubic'; got {argument!r}")
-    return Loaded(DeclipEngine() if argument else SparseDeclipEngine())
+    if argument not in ("", "cubic", "hidden"):
+        raise EngineError(f"declip takes nothing, 'cubic' or 'hidden'; got {argument!r}")
+    if argument == "cubic":
+        return Loaded(DeclipEngine())
+    return Loaded(SparseDeclipEngine(hidden=argument == "hidden"))
