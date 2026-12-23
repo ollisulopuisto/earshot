@@ -46,6 +46,30 @@ with `earshot votes DIR`):
   pitch (its pitch wobble is 0.65–0.81 of the original's). Unknown whether
   upstream's GPU export warbles too: it will not run on a CPU.
 
+**Better denoising, half done** (2026-12-23, PR 64). `dpdfnet` beat
+MossFormer2 on the tuning set: six EARS excerpts (p001–p003), six ESC-50
+noises at 5 and 20 dB, first ten seconds. PESQ / OVRL / speaker similarity:
+
+| | 5 dB | 20 dB |
+|---|---|---|
+| input | 1.11 / 2.12 / .807 | 1.89 / 2.82 / .926 |
+| `mossformer2` | 2.31 / 2.89 / .719 | 3.45 / 3.01 / .887 |
+| DeepFilterNet3 | 2.00 / 2.95 / .648 | 3.00 / 2.97 / .869 |
+| `dpdfnet-small` | 2.45 / 2.98 / .728 | 3.53 / 3.11 / .886 |
+| `dpdfnet` | 2.57 / 2.96 / .754 | 3.62 / 3.10 / .906 |
+| `dpdfnet`, `dpdfnet-small` and `mossformer2` averaged | 2.66 / 2.99 / .758 | 3.70 / 3.02 / .906 |
+
+These came from scratch scripts, so there is no results file for them. Left:
+1. Run `scripts/measure_denoise.py` to the end with `passthrough`, `dpdfnet`,
+   `dpdfnet-small` and `mossformer2`: the held-out speaker p004, DEMAND
+   backgrounds, rooms after WPE. No run has finished yet.
+2. If `dpdfnet` holds up, change `DEFAULT_ROUTE`: `bak` to `dpdfnet`, `sig` to
+   `chain:wpe+dpdfnet`. Until then `route` detects noise with DPDFNet and
+   repairs with MossFormer2, which is a pairing nobody has measured.
+3. Try the new detector (-33 dB above 200 Hz) on clean podcast recordings with
+   some room in them. It was set on eight studio excerpts.
+4. Time the split over cores on a long file, then the changelog entry.
+
 **DPDFNet on a GPU, prepared but not built** (2026-12-23). The ONNX export
 takes one 10 ms frame at a time, so a GPU would only wait. The authors'
 PyTorch model (github.com/ceva-ip/DPDFNet, commit `9bd9844`,
