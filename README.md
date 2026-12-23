@@ -210,6 +210,8 @@ benchmarks has not been tested on what actually arrives.
 | [LavaSR](https://github.com/ysharma3501/LavaSR) | Vocos, bandwidth extension + denoise, 56 MB | Apache-2.0 | **measured** — see below |
 | [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) | denoise only, native 48 kHz | MIT/Apache-2.0 | **measured** |
 | [DPDFNet](https://github.com/ceva-ip/DPDFNet) | denoise only, native 48 kHz, ONNX | Apache-2.0 | **measured** on EARS (`dpdfnet`, `dpdfnet-small`); `route` detects noise with it |
+| `voicetone` | broad tone correction towards an average voice | Apache-2.0 (this repo); target from VCTK 0.92, CC BY 4.0 | **measured** on held-out VCTK speakers; not yet judged by ear |
+| `deresonate` | narrow resonances turned down while they stick out | Apache-2.0 (this repo) | **measured** on EARS with added peaks; not yet judged by ear |
 | [Sidon](https://arxiv.org/html/2509.17052v1) | w2v-BERT + HiFi-GAN resynthesis, 250M params | CC BY 4.0 | queued |
 | [Resemble Enhance](https://github.com/resemble-ai/resemble-enhance) | denoiser + enhancer | MIT | queued |
 | `dehum`, `deplosive`, `declip`, `fillgaps`, `declick`, `late`, `keepzero` | deterministic repairs, no model | Apache-2.0 (this repo) | **measured** on EARS; see *Repairs that need no model* |

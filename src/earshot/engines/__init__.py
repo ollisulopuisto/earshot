@@ -453,6 +453,7 @@ from . import deepfilternet as _deepfilternet  # noqa: E402,F401
 from . import dehum as _dehum  # noqa: E402,F401
 from . import gate as _gate  # noqa: E402,F401
 from . import declick as _declick  # noqa: E402,F401
+from . import deresonate as _deresonate  # noqa: E402,F401
 from . import dpdfnet as _dpdfnet  # noqa: E402,F401
 from . import fillgaps as _fillgaps  # noqa: E402,F401
 from . import late as _late  # noqa: E402,F401
@@ -468,5 +469,6 @@ from . import sidon as _sidon  # noqa: E402,F401
 from . import tonematch as _tonematch  # noqa: E402,F401
 from . import unipase as _unipase  # noqa: E402,F401
 from . import universr as _universr  # noqa: E402,F401
+from . import voicetone as _voicetone  # noqa: E402,F401
 from . import vst3 as _vst3  # noqa: E402,F401
 from . import wpe as _wpe  # noqa: E402,F401

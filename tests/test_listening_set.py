@@ -38,7 +38,7 @@ def _specs(spec):
         yield scheme
 
 
-@pytest.mark.parametrize("name", ["ears", "podcast", "bwe", "bwe-ears", "calls-ears", "body", "versus", "clean-mic", "room-laptop", "dxrevive"])
+@pytest.mark.parametrize("name", ["ears", "podcast", "bwe", "bwe-ears", "calls-ears", "body", "versus", "clean-mic", "room-laptop", "dxrevive", "tone"])
 def test_every_plan_resolves(name):
     plan = _script().SETS[name]
     assert plan.comparisons

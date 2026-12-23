@@ -160,41 +160,41 @@ arviointiin eikä sitä ole viety repoon.</p>
 """
 
 PODCAST = [
-    ("01-puhdas", "nyman a.wav", 15.6, "clean", "Puhdas lähimikrofoni",
+    ("01-puhdas", "guest-a a.wav", 15.6, "clean", "Puhdas lähimikrofoni",
      "Alkuperäinen on jo puhdas. Kuuntele, säilyvätkö matala ääni ja ilmavuus.",
      [("dehum:50", "Hurinanpoisto", ""), ("notch:50", "50 Hz lovi", ""),
       ("deplosive", "Plosiivirajoitin", ""), ("highpass:80", "Ylipäästö 80 Hz", ""),
       ("deepfilternet:12", "DeepFilterNet 12 dB", "")]),
-    ("02-lovi-wancke", "wancke b.wav", 20.0, "clean", "Lovi etävieraan äänessä",
+    ("02-lovi-guest-b", "guest-b b.wav", 20.0, "clean", "Lovi etävieraan äänessä",
      "Tässä lovi heikensi PESQ-tulosta 0,56. Kuuntele äänen ohentumista.",
      [("notch:50", "50 Hz lovi", ""), ("dehum:50", "Hurinanpoisto", "")]),
-    ("03-huone-nyman", "nyman b.wav", 4.0, "room", "Huonekaiku, Nyman",
+    ("03-huone-guest-a", "guest-a b.wav", 4.0, "room", "Huonekaiku, guest-a",
      "Poistuuko kaiku puheen mukana?", [("deepfilternet", "DeepFilterNet", ""),
       ("deepfilternet:20", "DeepFilterNet 20 dB", ""), ("deepfilternet:12", "DeepFilterNet 12 dB", ""),
       ("unipase", "UniPASE", "opetettu myös kaiulla")]),
-    ("04-huone-wancke", "wancke a.wav", 51.6, "room", "Huonekaiku, Wancke",
+    ("04-huone-guest-b", "guest-b a.wav", 51.6, "room", "Huonekaiku, guest-b",
      "Poistuuko kaiku puheen mukana?", [("deepfilternet", "DeepFilterNet", ""),
       ("deepfilternet:20", "DeepFilterNet 20 dB", ""), ("deepfilternet:12", "DeepFilterNet 12 dB", ""),
       ("unipase", "UniPASE", "opetettu myös kaiulla")]),
-    ("05-hurina", "nyman a.wav", 23.6, "hum", "Verkkohurina",
+    ("05-hurina", "guest-a a.wav", 23.6, "hum", "Verkkohurina",
      "Kuuntele taukoja ja matalia vokaaleja.", [("dehum:50", "Hurinanpoisto", ""),
       ("notch:50", "50 Hz lovi", ""), ("highpass:80", "Ylipäästö 80 Hz", ""),
       ("deepfilternet:12", "DeepFilterNet 12 dB", "")]),
-    ("06-maadoitus", "wancke b.wav", 12.0, "ground-loop", "Maadoitussilmukka",
+    ("06-maadoitus", "guest-b b.wav", 12.0, "ground-loop", "Maadoitussilmukka",
      "Kuuntele hurinan lisäksi puheen rungon säilymistä.", [("notch:50", "50 Hz lovi", ""),
       ("dehum:50", "Hurinanpoisto", ""), ("deepfilternet:12", "DeepFilterNet 12 dB", "")]),
-    ("07-kohina", "nyman b.wav", 50.8, "hiss", "Laajakaistainen kohina",
+    ("07-kohina", "guest-a b.wav", 50.8, "hiss", "Laajakaistainen kohina",
      "Kuuntele, säilyykö puhe luonnollisena.", [("deepfilternet", "DeepFilterNet", ""),
       ("deepfilternet:20", "DeepFilterNet 20 dB", ""), ("deepfilternet:12", "DeepFilterNet 12 dB", "")]),
-    ("08-plosiivit", "wancke a.wav", 1.2, "plosive", "Plosiivit",
+    ("08-plosiivit", "guest-b a.wav", 1.2, "plosive", "Plosiivit",
      "Kuuntele pamauksia ja niiden välistä ääntä.", [("deplosive", "Plosiivirajoitin", ""),
       ("highpass:80", "Ylipäästö 80 Hz", "")]),
-    ("09-klippaus", "nyman a.wav", 33.6, "clipped", "Klippaus",
+    ("09-klippaus", "guest-a a.wav", 33.6, "clipped", "Klippaus",
      "Kuuluuko särö, ja auttaako de-clip?", [("declip", "Declip", "")]),
 ]
 
 PODCAST_INTRO = """
-<p>Vertailut on tehty pp53-podcastin nyman- ja wancke-äänitteistä.
+<p>Vertailut on tehty pp53-podcastin guest-a- ja guest-b-äänitteistä.
 Tämä on yksityistä aineistoa: kuuntelusettiä ei saa julkaista eikä jakaa.</p>
 <p>Otot soivat samanaikaisesti. <b>Tasoitus</b> säätää niiden tason vertailua
 varten ja <b>Sokko</b> piilottaa nimet.</p>
@@ -221,24 +221,24 @@ BWE_TAKES_GATED = BWE_TAKES + [
 ]
 
 BWE = [
-    ("01-puhdas", "nyman a.wav", 15.6, "clean", "Puhdas lähimikrofoni: saako kukaan koskea?",
+    ("01-puhdas", "guest-a a.wav", 15.6, "clean", "Puhdas lähimikrofoni: saako kukaan koskea?",
      "Mitään ei puutu. Paras otto on se, jota ei erota alkuperäisestä. "
      "Kuuntele ilmavuutta ja ässiä.", BWE_TAKES),
-    ("02-puhelin-nyman", "nyman b.wav", 50.8, "narrowband-voip",
-     "Huono puhelu, Nyman: 300–3400 Hz, klippaus, pakettihäviö",
+    ("02-puhelin-guest-a", "guest-a b.wav", 50.8, "narrowband-voip",
+     "Huono puhelu, guest-a: 300–3400 Hz, klippaus, pakettihäviö",
      "Keksiminen on ainoa keino. Kuulostaako keksitty yläpää samalta "
      "ihmiseltä kuin alkuperäinen?", BWE_TAKES),
-    ("03-puhelin-wancke", "wancke a.wav", 51.6, "narrowband-voip",
-     "Huono puhelu, Wancke", "Sama vaurio toisella äänellä.", BWE_TAKES),
-    ("04-laajakaista", "wancke b.wav", 20.0, "wideband-voip",
+    ("03-puhelin-guest-b", "guest-b a.wav", 51.6, "narrowband-voip",
+     "Huono puhelu, guest-b", "Sama vaurio toisella äänellä.", BWE_TAKES),
+    ("04-laajakaista", "guest-b b.wav", 20.0, "wideband-voip",
      "Kohtuullinen puhelu: kaista 8 kHz:iin",
      "Tavallisin etävieras. Ässät ja ilmavuus puuttuvat, puhe on kunnossa.",
      BWE_TAKES),
-    ("05-alusta", "nyman a.wav", 23.6, "platform-upload",
+    ("05-alusta", "guest-a a.wav", 23.6, "platform-upload",
      "Etätallennusalusta: kaista 15 kHz:iin, tauot nollaa",
      "Lähes täysikaistainen. UniverSR leikkaa syötteen 12 kHz:iin ennen "
      "keksimistä; reititin palauttaa sen, mikä oli tallessa.", BWE_TAKES_GATED),
-    ("06-aito-puhelu", "../../../material/local/jussi-recording-4_2026-02-24_16-03-42.wav",
+    ("06-aito-puhelu", "../../../material/local/guest-c-recording-4_2026-02-24_16-03-42.wav",
      675.6, "clean", "Aito puhelu, kaista 7,5 kHz:iin",
      "Ainoa aidosti koodekin rajaama äänite. Alkuperäistä ei ole, joten "
      "ensimmäinen otto on puhelu sellaisenaan.", BWE_TAKES_GATED),
@@ -317,15 +317,15 @@ BODY_TAKES = [
     ("chain:unipase+body", "UniPASE → Body", ""),
 ]
 BODY = [
-    ("01-puhelin-nyman", "nyman b.wav", 50.8, "narrowband-voip",
-     "Huono puhelu, Nyman: runko poissa 300 Hz:n alta",
+    ("01-puhelin-guest-a", "guest-a b.wav", 50.8, "narrowband-voip",
+     "Huono puhelu, guest-a: runko poissa 300 Hz:n alta",
      "Mitattuna alapää on 20 dB liian hiljaa. Kuuntele, palaako runko ja "
      "kuulostaako se samalta ihmiseltä vai jytinältä.", BODY_TAKES),
-    ("02-puhelin-wancke", "wancke a.wav", 51.6, "narrowband-voip",
-     "Huono puhelu, Wancke", "Sama vaurio toisella äänellä.", BODY_TAKES),
-    ("03-lankapuhelin", "wancke b.wav", 20.0, "landline",
+    ("02-puhelin-guest-b", "guest-b a.wav", 51.6, "narrowband-voip",
+     "Huono puhelu, guest-b", "Sama vaurio toisella äänellä.", BODY_TAKES),
+    ("03-lankapuhelin", "guest-b b.wav", 20.0, "landline",
      "Lankapuhelin", "300–3400 Hz ja G.711.", BODY_TAKES),
-    ("04-aito-puhelu", "../../../material/local/jussi-recording-4_2026-02-24_16-03-42.wav",
+    ("04-aito-puhelu", "../../../material/local/guest-c-recording-4_2026-02-24_16-03-42.wav",
      675.6, "clean", "Aito puhelu: perustaajuus 30 dB alhaalla",
      "Alkuperäistä ei ole. Puhelun alapää putoaa jyrkästi 200 Hz:n alla; "
      "Body lisää sitä 7,8 dB.", BODY_TAKES),
@@ -340,22 +340,22 @@ VERSUS_TAKES = [
     ("route", "Reititin", "valitsee korjauksen vaurion mukaan, jättää puhtaan rauhaan"),
 ]
 VERSUS = [
-    ("01-puhdas", "nyman a.wav", 15.6, "clean", "Puhdas lähimikrofoni",
+    ("01-puhdas", "guest-a a.wav", 15.6, "clean", "Puhdas lähimikrofoni",
      "Kumpikin heikentää puhdasta mittarilla. Kuuluuko se?", VERSUS_TAKES),
-    ("02-puhelin", "nyman b.wav", 50.8, "narrowband-voip", "Huono puhelu",
+    ("02-puhelin", "guest-a b.wav", 50.8, "narrowband-voip", "Huono puhelu",
      "Sidon palauttaa alapään, UniPASE ei.", VERSUS_TAKES),
-    ("03-voip", "wancke a.wav", 51.6, "voip-call", "VoIP-puhelu, purskeinen pakettihäviö",
+    ("03-voip", "guest-b a.wav", 51.6, "voip-call", "VoIP-puhelu, purskeinen pakettihäviö",
      "Mittarilla Sidon selvästi edellä.", VERSUS_TAKES),
-    ("04-lankapuhelin", "wancke b.wav", 20.0, "landline", "Lankapuhelin",
+    ("04-lankapuhelin", "guest-b b.wav", 20.0, "landline", "Lankapuhelin",
      "Sidon palauttaa rungon mutta muuttaa ääntä eniten.", VERSUS_TAKES),
-    ("05-huone", "nyman b.wav", 4.0, "room-laptop", "Huonekaiku: läppärin mikki käsivarren päässä",
+    ("05-huone", "guest-a b.wav", 4.0, "room-laptop", "Huonekaiku: läppärin mikki käsivarren päässä",
      "Suora ääni ja kaiku yhtä voimakkaat. Generatiiviset siistivät eniten mutta "
      "muuttavat ääntä; reititin käyttää WPE:tä ja MossFormer2:ta.", VERSUS_TAKES),
-    ("06-ylikuormitus", "nyman a.wav", 23.6, "overload", "Ylikuormitettu tulo",
+    ("06-ylikuormitus", "guest-a a.wav", 23.6, "overload", "Ylikuormitettu tulo",
      "Mittarilla UniPASE edellä.", VERSUS_TAKES),
-    ("07-ylikuormitus-puhelu", "wancke a.wav", 30.0, "overload-call",
+    ("07-ylikuormitus-puhelu", "guest-b a.wav", 30.0, "overload-call",
      "Ylikuormitettu mikrofoni puhelussa", "Mittarilla Sidon edellä.", VERSUS_TAKES),
-    ("08-aito-puhelu", "../../../material/local/jussi-recording-4_2026-02-24_16-03-42.wav",
+    ("08-aito-puhelu", "../../../material/local/guest-c-recording-4_2026-02-24_16-03-42.wav",
      675.6, "clean", "Aito puhelu", "Alkuperäistä ei ole: ensimmäinen otto on puhelu itse.",
      VERSUS_TAKES),
 ]
@@ -370,12 +370,12 @@ CLEAN_TAKES = [
     ("mossformer2", "MossFormer2", "vain huonesävy ja tausta pois, oma aaltomuoto jää"),
 ]
 CLEAN_MIC = [
-    ("01-nyman-a", "nyman a.wav", 48.0, "clean", "Nyman, lähimikki", "Mitään ei ole rikottu.", CLEAN_TAKES),
-    ("02-nyman-a2", "nyman a.wav", 70.0, "clean", "Nyman, toinen kohta", "", CLEAN_TAKES),
-    ("03-nyman-b", "nyman b.wav", 24.0, "clean", "Nyman, toinen äänite", "", CLEAN_TAKES),
-    ("04-wancke-a", "wancke a.wav", 64.0, "clean", "Wancke, lähimikki", "", CLEAN_TAKES),
-    ("05-wancke-a2", "wancke a.wav", 20.0, "clean", "Wancke, toinen kohta", "", CLEAN_TAKES),
-    ("06-wancke-b", "wancke b.wav", 72.0, "clean", "Wancke, toinen äänite", "", CLEAN_TAKES),
+    ("01-guest-a-a", "guest-a a.wav", 48.0, "clean", "guest-a, lähimikki", "Mitään ei ole rikottu.", CLEAN_TAKES),
+    ("02-guest-a-a2", "guest-a a.wav", 70.0, "clean", "guest-a, toinen kohta", "", CLEAN_TAKES),
+    ("03-guest-a-b", "guest-a b.wav", 24.0, "clean", "guest-a, toinen äänite", "", CLEAN_TAKES),
+    ("04-guest-b-a", "guest-b a.wav", 64.0, "clean", "guest-b, lähimikki", "", CLEAN_TAKES),
+    ("05-guest-b-a2", "guest-b a.wav", 20.0, "clean", "guest-b, toinen kohta", "", CLEAN_TAKES),
+    ("06-guest-b-b", "guest-b b.wav", 72.0, "clean", "guest-b, toinen äänite", "", CLEAN_TAKES),
 ]
 
 # Room, second round (2026-10-04): in the versus set Sidon beat the route's
@@ -390,9 +390,9 @@ ROOM_TAKES = [
 ROOM_LAPTOP = [
     (f"{i:02d}-{name.split()[0]}-{int(start)}", name, start, "room-laptop",
      "Läppärin mikki käsivarren päässä", "Suora ääni ja kaiku yhtä voimakkaat.", ROOM_TAKES)
-    for i, (name, start) in enumerate([("nyman a.wav", 12.0), ("nyman a.wav", 48.0),
-                                       ("nyman b.wav", 40.0), ("wancke a.wav", 40.0),
-                                       ("wancke b.wav", 20.0), ("wancke b.wav", 56.0)], 1)
+    for i, (name, start) in enumerate([("guest-a a.wav", 12.0), ("guest-a a.wav", 48.0),
+                                       ("guest-a b.wav", 40.0), ("guest-b a.wav", 40.0),
+                                       ("guest-b b.wav", 20.0), ("guest-b b.wav", 56.0)], 1)
 ]
 
 # dxRevive as the yardstick (2026-12-23). On EARS the bench has DPDFNet ahead of
@@ -408,28 +408,55 @@ DX_CLEAN = DX_REFERENCE + [("dpdfnet", "DPDFNet", "vain tausta pois"),
 DX_NOISE = DX_REFERENCE + [("dpdfnet", "DPDFNet", ""), ("mossformer2", "MossFormer2", ""), ("sidon", "Sidon", "")]
 DX_ROOM = DX_REFERENCE + [("chain:wpe+dpdfnet", "WPE → DPDFNet", ""),
                           ("chain:wpe+mossformer2", "WPE → MossFormer2", ""), ("sidon", "Sidon", "")]
-_JUSSI = "../../../material/local/jussi-recording-4_2026-02-24_16-03-42.wav"
+_guest-c = "../../../material/local/guest-c-recording-4_2026-02-24_16-03-42.wav"
 DX = [
-    ("01-aito-puhelu", _JUSSI, 578.75, "clean", "Aito puhelu, huono yhteys ja mikki",
+    ("01-aito-puhelu", _guest-c, 578.75, "clean", "Aito puhelu, huono yhteys ja mikki",
      "Alkuperäistä ei ole: ensimmäinen otto on puhelu itse.", DX_CALL),
-    ("02-aito-puhelu-2", _JUSSI, 1846.25, "clean", "Aito puhelu, toinen kohta", "Alkuperäistä ei ole.", DX_CALL),
+    ("02-aito-puhelu-2", _guest-c, 1846.25, "clean", "Aito puhelu, toinen kohta", "Alkuperäistä ei ole.", DX_CALL),
     ("03-olli", "../../../material/local/olli-recording-5_2026-02-24_17-00-33.wav", 152.0, "clean",
      "Oma mikrofoni sellaisenaan", "Mitään ei ole rikottu. Kuulostaako vielä samalta ihmiseltä?", DX_CLEAN),
-    ("04-puhdas-nyman", "nyman a.wav", 48.0, "clean", "Puhdas lähimikrofoni, Nyman",
+    ("04-puhdas-guest-a", "guest-a a.wav", 48.0, "clean", "Puhdas lähimikrofoni, guest-a",
      "Mitään ei ole rikottu.", DX_CLEAN),
-    ("05-puhdas-wancke", "wancke a.wav", 56.5, "clean", "Puhdas lähimikrofoni, Wancke",
+    ("05-puhdas-guest-b", "guest-b a.wav", 56.5, "clean", "Puhdas lähimikrofoni, guest-b",
      "Mitään ei ole rikottu.", DX_CLEAN),
-    ("06-toimisto", "nyman b.wav", 50.8, "office", "Toimiston taustaääni",
+    ("06-toimisto", "guest-a b.wav", 50.8, "office", "Toimiston taustaääni",
      "Katoaako tausta, ja säilyykö ääni?", DX_NOISE),
-    ("07-kahvila", "wancke b.wav", 20.0, "cafeteria", "Kahvilan hälinä",
+    ("07-kahvila", "guest-b b.wav", 20.0, "cafeteria", "Kahvilan hälinä",
      "Taustalla on muiden puhetta.", DX_NOISE),
-    ("08-huone", "wancke b.wav", 12.5, "room-laptop", "Läppärin mikki käsivarren päässä",
+    ("08-huone", "guest-b b.wav", 12.5, "room-laptop", "Läppärin mikki käsivarren päässä",
      "Mittarilla dxRevive edellä.", DX_ROOM),
+]
+
+# Tone (2026-12-23). In the dxrevive set the owner picked dxRevive 50 on two of three
+# clean microphones, and it had moved the tone where our engines had not. Eight
+# seconds is one window of voicetone:moving, so here voicetone stands for it.
+TONE_CLEAN = [(DXREVIVE + "50", "dxRevive 50", "edellisen kierroksen suosikki"),
+              ("dpdfnet", "DPDFNet", "vain tausta pois"),
+              ("chain:dpdfnet+voicetone", "DPDFNet → sävy", "leveä korjaus kohti keskimääräistä ääntä"),
+              ("chain:dpdfnet+deresonate", "DPDFNet → resonanssit", "kapeat huiput alas, vain kun ne nousevat esiin"),
+              ("chain:dpdfnet+voicetone+deresonate", "DPDFNet → sävy → resonanssit", "")]
+TONE_ROOM = [(DXREVIVE + "50", "dxRevive 50", ""), ("sidon", "Sidon", "viime kierroksen voittaja"),
+             ("tonematch:sidon", "Sidon, sävy palautettu", "syötteen oma sävy takaisin"),
+             ("chain:wpe+dpdfnet+voicetone", "WPE → DPDFNet → sävy", "")]
+_EPISODE = "../../../material/local/{}-recording-5_2026-02-24_17-00-33.wav"
+TONE = [
+    (f"{i:02d}-{name}", source, start, "clean", title, "Kumpi kuulostaa enemmän ihmiseltä hyvässä mikissä?", TONE_CLEAN)
+    for i, (name, source, start, title) in enumerate([
+        ("olli-tumma", _EPISODE.format("olli"), 152.0, "Oma mikki, tumma kohta"),
+        ("olli-tavallinen", _EPISODE.format("olli"), 722.25, "Oma mikki, tavallinen kohta"),
+        ("guest-e", _EPISODE.format("guest-e"), 522.25, "guest-e"),
+        ("guest-d", _EPISODE.format("guest-d"), 710.25, "guest-d"),
+        ("guest-a", "guest-a a.wav", 15.5, "guest-a"),
+        ("guest-b", "guest-b a.wav", 56.5, "guest-b")], 1)
+] + [
+    (f"{i:02d}-huone-{name.split()[0]}", name, start, "room-laptop", "Läppärin mikki käsivarren päässä",
+     "Säilyykö puhuja samana?", TONE_ROOM)
+    for i, (name, start) in enumerate([("guest-b b.wav", 12.5), ("guest-a b.wav", 4.0)], 7)
 ]
 
 BWE_INTRO = """
 <p>Kaistanlaajennus: neljä mallia, kukin yksin ja reitittimen takana.
-Vertailut on tehty pp53-podcastin nyman- ja wancke-äänitteistä sekä yhdestä
+Vertailut on tehty pp53-podcastin guest-a- ja guest-b-äänitteistä sekä yhdestä
 aidosta puhelusta. Yksityistä aineistoa: ei julkaista eikä jaeta.</p>
 <p>Otot soivat samanaikaisesti. <b>Tasoitus</b> säätää niiden tason vertailua
 varten ja <b>Sokko</b> piilottaa nimet.</p>
@@ -452,6 +479,7 @@ SETS = {
     "clean-mic": Plan(CLEAN_MIC, ("Alkuperäinen", "lähimikki sellaisenaan"), BWE_INTRO, "Puhdas lähimikki (yksityinen)"),
     "room-laptop": Plan(ROOM_LAPTOP, ("Alkuperäinen", "ennen kaikua"), BWE_INTRO, "Huonekaiku, toinen kierros (yksityinen)"),
     "dxrevive": Plan(DX, ("Alkuperäinen", "ennen vauriota; aidossa puhelussa puhelu itse"), DX_INTRO, "dxRevive ja omat (yksityinen)"),
+    "tone": Plan(TONE, ("Alkuperäinen", "mikki sellaisenaan, huoneessa ennen kaikua"), DX_INTRO, "Sävy ja resonanssit (yksityinen)"),
     "bwe": Plan(BWE, ("Alkuperäinen", "ennen vauriota; aidossa puhelussa puhelu itse"), BWE_INTRO, "Kaistanlaajennus (yksityinen)"),
 }
 

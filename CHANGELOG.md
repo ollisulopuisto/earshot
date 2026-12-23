@@ -14,6 +14,14 @@ written afterwards from `git log`; the commit messages carry the numbers.
   to process more audio than before.
 - dxRevive 1.2.2 measured beside them: behind on noise, ahead in rooms, and it
   changes the speaker's voice more.
+- New engine `voicetone`: corrects a dull, thin or boxy microphone part of the way
+  towards an average studio voice. `voicetone:moving` follows a speaker who leans
+  away. On speakers it had not seen, with a known colour added, the error fell from
+  3.0 to 2.1 dB; on an already neutral microphone it adds 1.5 dB. Not yet judged by
+  ear, and not used by `route`.
+- New engine `deresonate`: turns narrow resonances down while they stick out. It
+  can also take 2 to 3 dB off a voice's own formants. Not yet judged by ear.
+- New listening set `tone` for both.
 - New listening set `dxrevive`: the plug-in against our engines, blind. It
   needs the plug-in and the private recordings.
 

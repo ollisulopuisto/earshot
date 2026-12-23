@@ -84,10 +84,32 @@ speakers, 88 cases an engine). PESQ / OVRL / speaker similarity:
   the median is -27.9 dB. `route` would therefore denoise most real recordings,
   clean ones included. That may be what the owner wants ("only voices").
 
-Left, and all of it waits for the owner's blind picks in
-`out/kuuntelu-dxrevive` (`listening_set.py --set dxrevive`, port 8785):
-1. `DEFAULT_ROUTE`: `sig` to `chain:wpe+dpdfnet` has numbers behind it; `bak` to
-   `dpdfnet` has none on quality. Unchanged for now.
+**What the owner picked, blind** (`out/kuuntelu-dxrevive`, one set, one listener):
+real call Sidon twice, though dxRevive 50 was close on the first; own microphone
+dxRevive 50; guest-a DPDFNet; guest-b dxRevive 50, with DPDFNet "ok"; office dxRevive
+100; laptop in a room Sidon best, WPE → MossFormer2 worst. No pick for the cafe.
+The owner heard Sidon change the speaker in the room. Measured: 2.5 dB of tone,
+which `tonematch:sidon` takes to 0.3, and speaker similarity 0.81, which it does
+not mend.
+
+**Tone** (2026-12-23). On the owner's microphone dxRevive had moved the tone by up
+to 10 dB and our engines by under 1. Two engines came of it, neither fitted to its
+output: `voicetone` (broad, towards 108 VCTK speakers, `:moving` for a speaker who
+leans away) and `deresonate` (narrow peaks, the owner's suggestion). Both are
+unheard. The owner's tone moves 12 dB above 4.5 kHz within one take, and the clip
+in the first set was from the darkest tenth of it, so it says little about the
+microphone as a whole. Next: picks in `out/kuuntelu-savy`
+(`listening_set.py --set tone`, port 8786).
+
+**Candidates found, not tried:** Inworld Voice Isolator v1.5 (Apache-2.0, 48 kHz;
+says it keeps the main speaker only, which would be a way at microphone leakage)
+and vibr (Apache-2.0, 144M, denoise and dereverberation; eight days old and no
+downloads when found). iZotope RX 12 (April 2026) added a learned breath control
+and a repair assistant.
+
+Left:
+1. `DEFAULT_ROUTE` is unchanged. Candidates: room to `tonematch:sidon`, clean
+   microphones to `chain:dpdfnet+voicetone:moving`, both after the picks above.
 2. Where to put the detector's threshold, or whether to always denoise.
 3. `test_bands_sos_cache_matches_direct_filter_design` failed once in a full
    local run and passed alone; it compares floats exactly. Cause not found.
@@ -285,9 +307,9 @@ and the speaker-similarity question above is unanswered: the picks say
 which sounded best, not which still sounds like its speaker.
 
 **The pp53 set (`out/kuuntelu-bwe`), blind, same day.** Saved picks:
-UniPASE behind the router on the Nyman call, plain UniPASE on the wideband
+UniPASE behind the router on the guest-a call, plain UniPASE on the wideband
 call, `keepzero:unipase` on the real call. The owner's spoken notes named
-four takes terrible or worst (clean microphone, Nyman call, platform, real
+four takes terrible or worst (clean microphone, guest-a call, platform, real
 call), and all four were the broken UniverSR — heard blind, before anyone
 had said it was broken. Everything else on the clean microphone "sounds
 pretty much the same", which is what a clean input should do.
@@ -297,14 +319,14 @@ wrong twice: the page shuffles in JavaScript doubles, and an exact Python
 copy diverges once the product passes 2^53. The saved picks carry the
 real take; trust those, or reproduce the float arithmetic.
 
-**The podcast repairs set (`out/kuuntelu-podcast`), blind.** On the Nyman
+**The podcast repairs set (`out/kuuntelu-podcast`), blind.** On the guest-a
 room the owner's best pick was *the damaged take*: every DeepFilterNet
 setting was worse than doing nothing ("all bad"). On hiss, unbounded
 DeepFilterNet. Nothing on the bench is built for dereverberation;
 UniPASE (trained with reverberation) and VoiceFixer are the next to try.
 
 **The body set (`out/kuuntelu-body`), blind.** Plain UniPASE was picked
-over UniPASE → Body on all three comparisons with a pick (Nyman call,
+over UniPASE → Body on all three comparisons with a pick (guest-a call,
 landline, real call). The body probe says the repair restores most of the
 missing low end (−20 → −5..−8 dB); the ear did not prefer it. Unknown
 whether the synthesised harmonics sound artificial, or whether UniPASE's
@@ -482,8 +504,8 @@ nothing at all in the studio tracks. `platform-upload` models it now.
 
 What remains open here is narrower and still matters:
 
-- **The ground truth is two speakers, not sixteen files.** Only `nyman` and
-  `wancke` are genuinely full-band. Everything else can support unreferenced
+- **The ground truth is two speakers, not sixteen files.** Only `guest-a` and
+  `guest-b` are genuinely full-band. Everything else can support unreferenced
   probes only, because damaging an already-encoded file measures recovery
   toward a ceiling that is not there.
 - **No clean-and-damaged pair of the same speech exists**, and the owner
