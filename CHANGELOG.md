@@ -6,6 +6,12 @@ written afterwards from `git log`; the commit messages carry the numbers.
 
 ## [Unreleased]
 
+## [v26.12.23.2] - 2026-12-23
+
+Repairs for common recording and streaming faults, none of which needs a
+model. Measured on EARS speech with the damage added, not yet on a real
+damaged recording.
+
 - `declip` is rebuilt: a sparse spectrogram and a linear predictor instead of
   a cubic through each plateau. Still no model, and every unclipped sample is
   still returned exactly. At 12 dB of overload on eight EARS excerpts, wideband
