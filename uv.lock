@@ -1,10 +1,12 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.12'",
     "python_full_version < '3.12'",
 ]
+
+[manifest]
 
 [[manifest.dependency-metadata]]
 name = "novasr"
@@ -499,6 +501,9 @@ deepfilternet = [
 dev = [
     { name = "pytest" },
 ]
+dpdfnet = [
+    { name = "onnxruntime" },
+]
 lavasr = [
     { name = "onnxruntime" },
     { name = "pyyaml" },
@@ -554,6 +559,7 @@ requires-dist = [
     { name = "novasr", marker = "extra == 'novasr'", git = "https://github.com/ysharma3501/NovaSR?rev=5e3cb7946c70a537222dc26a24da460aff8b923b" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "omegaconf", marker = "extra == 'unipase'", specifier = ">=2.4.0" },
+    { name = "onnxruntime", marker = "extra == 'dpdfnet'", specifier = ">=1.32.0" },
     { name = "onnxruntime", marker = "extra == 'lavasr'", specifier = ">=1.32.0" },
     { name = "onnxruntime", marker = "extra == 'speaker'", specifier = ">=1.32.0" },
     { name = "pedalboard", marker = "extra == 'vst3'", specifier = ">=0.9.26" },
@@ -582,7 +588,7 @@ requires-dist = [
     { name = "transformers", marker = "extra == 'sidon'", specifier = ">=5.27.1" },
     { name = "universr", marker = "extra == 'universr'", git = "https://github.com/woongzip1/UniverSR?rev=d8636623fe0c0704296239c1d3d3c5b911ecb2e0" },
 ]
-provides-extras = ["vst3", "perceptual", "lavasr", "deepfilternet", "universr", "novasr", "unipase", "sidon", "mossformer2", "wpe", "speaker", "dev"]
+provides-extras = ["vst3", "perceptual", "lavasr", "dpdfnet", "deepfilternet", "universr", "novasr", "unipase", "sidon", "mossformer2", "wpe", "speaker", "dev"]
 
 [[package]]
 name = "einops"

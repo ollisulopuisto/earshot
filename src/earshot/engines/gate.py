@@ -82,26 +82,25 @@ BAK_BELOW = 3.50
 # still. Thin margin on EARS, and only white-ish hiss reads this flat.
 HISS_FLATNESS = 0.54
 # Real backgrounds (office, kitchen, cafeteria) moved neither DNSMOS nor the
-# flatness enough. What a voice isolator would take out does: MossFormer2's
-# removal relative to the input, measured 2026-10-04. EARS: clean at most
-# -19.0 dB, every background at least -10.8 dB; at -12 dB clean 0/5,
-# backgrounds 5/5 each (five unique excerpts; first counted twice). pp53: cafeteria 5/5, kitchen 4/5, office 3/5, and
-# one clean excerpt of five touched — isolating it moved its speaker cosine to
-# 0.874, so this detector is a known cost on rooms with real ambience. A guard
-# refusing isolation that moves cos(input, output) below a threshold does not
-# work: real backgrounds read lower still (0.58-0.98) than that clean case.
-ISOLATE_ABOVE_DB = -12.0
+# flatness enough. What a voice isolator would take out does: DPDFNet's removal
+# relative to the input, above 200 Hz because it also takes the rumble out of
+# clean recordings. Measured 2026-12-23 on eight EARS excerpts: clean at most
+# -37.5 dB, office at least -31.4, kitchen -12.7, cafeteria -8.2. Eight studio
+# excerpts is few, and a clean recording from a live room will read higher.
+# Until then MossFormer2 did this, over the whole band, at -12 dB (2026-10-04).
+ISOLATE_ABOVE_DB = -33.0
+ISOLATE_FROM_HZ = 200.0
 _ISOLATOR = None
 
 
 def _isolator():
-    """MossFormer2, loaded once, or None where it is not installed."""
+    """DPDFNet, loaded once, or None where it is not installed."""
     global _ISOLATOR
     if _ISOLATOR is None:
         try:
             from . import load as load_engine
 
-            _ISOLATOR = load_engine("mossformer2").engine
+            _ISOLATOR = load_engine("dpdfnet").engine
         except EngineError:
             _ISOLATOR = False
     return _ISOLATOR or None
@@ -180,8 +179,12 @@ def findings(audio: np.ndarray, rate: int) -> list[tuple[str, str]]:
                                  f"({len(hum.harmonics)} harmonics)"))
     isolator = _isolator()
     if isolator is not None and rate == 48000 and len(x) >= rate:
-        kept = isolator.process(x, rate)
-        removed = 10 * np.log10(np.mean((x - kept) ** 2) / max(np.mean(x**2), 1e-20) + 1e-20)
+        from scipy.signal import butter, sosfiltfilt
+
+        above = butter(4, ISOLATE_FROM_HZ, "high", fs=rate, output="sos")
+        kept = sosfiltfilt(above, isolator.process(x, rate))
+        voice = sosfiltfilt(above, x)
+        removed = 10 * np.log10(np.mean((voice - kept) ** 2) / max(np.mean(voice**2), 1e-20) + 1e-20)
         if removed > ISOLATE_ABOVE_DB:
             found.append(("bak", f"voice isolation would remove {removed:.1f} dB"))
     flatness = quiet_flatness(x, rate)

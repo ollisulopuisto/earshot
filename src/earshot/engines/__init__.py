@@ -453,6 +453,7 @@ from . import deepfilternet as _deepfilternet  # noqa: E402,F401
 from . import dehum as _dehum  # noqa: E402,F401
 from . import gate as _gate  # noqa: E402,F401
 from . import declick as _declick  # noqa: E402,F401
+from . import dpdfnet as _dpdfnet  # noqa: E402,F401
 from . import fillgaps as _fillgaps  # noqa: E402,F401
 from . import late as _late  # noqa: E402,F401
 from . import keepzero as _keepzero  # noqa: E402,F401

@@ -46,6 +46,22 @@ with `earshot votes DIR`):
   pitch (its pitch wobble is 0.65–0.81 of the original's). Unknown whether
   upstream's GPU export warbles too: it will not run on a CPU.
 
+**DPDFNet on a GPU, prepared but not built** (2026-12-23). The ONNX export
+takes one 10 ms frame at a time, so a GPU would only wait. The authors'
+PyTorch model (github.com/ceva-ip/DPDFNet, commit `9bd9844`,
+`model/dpdfnet_48khz_hr.py` and four files beside it, Apache-2.0; checkpoint
+`checkpoints/dpdfnet8_48khz_hr.pth`) takes whole pieces in a batch. On one EARS
+excerpt with rain its output matches the ONNX one at lag 0, 54 dB down. What is
+left: vendor the five files, keep the STFT and the per-frame normalisation on
+the CPU, send `_pieces`' equal-length pieces as one batch to `EARSHOT_DEVICE`,
+and time it on the Mac before making it anyone's default. On the CPU it is no
+faster than the ONNX path.
+
+**dxRevive, once it is on the Mac Studio.** Allowed: rendering the material of
+`scripts/measure_denoise.py` with it and scoring the renders beside our own
+engines, as blind reference takes and as numbers to beat. Not allowed:
+fitting anything to its output.
+
 **Open, for the owner:**
 1. Put a clip of *your own* voice through the authors' demo
    (huggingface.co/spaces/sarulab-speech/sidon_demo_beta): if it warbles
