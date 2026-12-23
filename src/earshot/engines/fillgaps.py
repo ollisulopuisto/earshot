@@ -1,6 +1,7 @@
 """Lost packets, filled from the voice on either side.
 
-    earshot bench --engine fillgaps
+    earshot bench --engine fillgaps          # exact zeros and exact replays
+    earshot bench --engine fillgaps:hidden   # also gaps a codec has blurred
 
 A remote track with a lost packet holds a run of exact zeros in the middle of
 a word. Sixteen real files had this in up to 0.3 % of their speech (see
@@ -17,13 +18,18 @@ back bit for bit.
 Silence is not a gap. Zeros are filled only when they are short and have
 speech on both sides; a platform's gated pauses stay as they are, and so does
 anything longer than ``MAX_GAP_S``, where filling would be inventing speech.
+
+An MP3 made of such a file leaves no exact zeros, and comfort noise leaves none
+either. ``hidden`` looks for the hole itself: a drop and a return too sudden and
+too deep for a mouth. It is not the default because it is a judgement, where a
+run of zeros is a fact.
 """
 
 from __future__ import annotations
 
 import numpy as np
 
-from . import Loaded, register
+from . import EngineError, Loaded, register
 from .declip import _runs
 
 WINDOW = 32  # samples that must match before two places are the same
@@ -44,6 +50,16 @@ BESIDE_LEVEL = 0.1
 # the next; a voice crossing zero does the first now and then, seldom both.
 FADE_S = 0.002
 FADED = (0.25, 0.6)
+
+# A hidden gap, in levels of 2 ms frames every millisecond. A stop consonant
+# also goes quiet, but over ten milliseconds or so and to a murmur.
+FRAME_S, STEP_S = 0.002, 0.001
+HIDDEN_MIN_S = 0.008  # shorter dips are the pauses between glottal pulses
+HIDDEN_DB = 24.0  # the middle of the hole, under the sound before and after
+EDGE_DB = 20.0  # reached within EDGE_S of either edge
+EDGE_S = 0.004
+SPEECH_DB = 20.0  # both sides within this of the file's louder quarter
+SMEAR_S = 0.002  # what a codec spreads across an edge, solved again as well
 
 
 def _rms(x: np.ndarray) -> float:
@@ -105,6 +121,47 @@ def gaps(audio: np.ndarray, rate: int) -> list[tuple[int, int]]:
     return found
 
 
+def hidden_gaps(audio: np.ndarray, rate: int) -> list[tuple[int, int]]:
+    """(start, stop) of holes in speech that are no longer exact zeros."""
+    x = np.asarray(audio, dtype=np.float64).reshape(-1)
+    step, frame = max(1, int(STEP_S * rate)), max(2, int(FRAME_S * rate))
+    if len(x) < frame + step:
+        return []
+    total = np.r_[0.0, np.cumsum(x**2)]
+    starts = np.arange(0, len(x) - frame, step)
+    level = 10 * np.log10(np.maximum(total[starts + frame] - total[starts], 0) / frame + 1e-12)
+    speech = np.percentile(level, 75) - SPEECH_DB
+    beside, edge = round(BESIDE_S / STEP_S), round(EDGE_S / STEP_S)
+    longest, shortest = round(MAX_GAP_S / STEP_S), round(HIDDEN_MIN_S / STEP_S)
+    # The level beside a frame: a mean of the 10 ms before it, or after it.
+    summed = np.r_[0.0, np.cumsum(level)]
+    mean = (summed[beside:] - summed[:-beside]) / beside
+    found, at = [], beside
+    last = len(level) - beside - edge
+    places = np.arange(beside, max(beside, last))
+    sides = mean[places - beside]
+    for place in places[(sides >= speech) & (level[places + edge] <= sides - EDGE_DB)]:
+        if place < at:
+            continue
+        before = mean[place - beside]
+        at = int(place)
+        low = level[at : at + longest + 2 * edge] < before - EDGE_DB
+        first = int(np.argmax(low))
+        back = np.flatnonzero(~low[first:])
+        if not len(back):
+            continue
+        begin, end = at + first, at + first + int(back[0])
+        if shortest <= end - begin <= longest + edge and end + edge + beside <= len(level):
+            after = mean[end + edge]
+            middle = float(np.median(level[begin:end]))
+            sudden = level[max(0, end - edge) : end].min() <= after - EDGE_DB
+            if after >= speech and sudden and middle <= min(before, after) - HIDDEN_DB:
+                # A frame is low only once all of it is in the hole.
+                found.append((begin * step, min(len(x), (end - 1) * step + frame)))
+                at = end + edge
+    return found
+
+
 def _fades(beside: np.ndarray, step: int) -> bool:
     """Whether ``beside``, read away from the gap, comes up from nothing."""
     level = _rms(beside[2 * step : 10 * step])
@@ -140,12 +197,23 @@ def _solve(frame: np.ndarray, start: int, stop: int, order: int) -> np.ndarray:
 class FillGapsEngine:
     name = "fillgaps"
 
-    def __init__(self):
+    def __init__(self, hidden: bool = False):
         self.filled = 0
+        self.hidden = hidden
+        if hidden:
+            self.name = "fillgaps(hidden)"
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
         x = np.asarray(audio, dtype=np.float64).reshape(-1)
         found = gaps(x, rate)
+        smeared = set()
+        if self.hidden:
+            smear = int(SMEAR_S * rate)
+            for a, b in hidden_gaps(x, rate):
+                a, b = max(0, a - smear), min(len(x), b + smear)
+                if all(b <= start or a >= stop for start, stop in found):
+                    smeared.add((a, b))
+            found = sorted([*found, *smeared])
         self.filled = len(found)
         if not found:
             return np.array(audio, dtype=np.float32).reshape(-1)
@@ -157,8 +225,9 @@ class FillGapsEngine:
             left = max([0, start - context, *(b for a, b in silent
                                               if b < start and (a, b) not in found)])
             right = min([len(x), stop + context, *(a for a, _ in silent if a > stop)])
-            early = _fades(x[max(0, start - 10 * step) : start][::-1], step)
-            late = _fades(x[stop : stop + 10 * step], step)
+            exact = (start, stop) not in smeared
+            early = exact and _fades(x[max(0, start - 10 * step) : start][::-1], step)
+            late = exact and _fades(x[stop : stop + 10 * step], step)
             start, stop = start - fade * early, stop + fade * late
             known = (start - left) + (right - stop)
             order = min(int(ORDER_S * rate), known // 3)
@@ -173,4 +242,6 @@ class FillGapsEngine:
 
 @register("fillgaps")
 def _load(argument: str) -> Loaded:
-    return Loaded(FillGapsEngine())
+    if argument not in ("", "hidden"):
+        raise EngineError(f"fillgaps takes nothing or 'hidden'; got {argument!r}")
+    return Loaded(FillGapsEngine(hidden=argument == "hidden"))

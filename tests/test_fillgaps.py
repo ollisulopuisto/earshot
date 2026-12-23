@@ -5,7 +5,7 @@ import pytest
 
 from earshot import degrade, engines, probes
 from earshot.engines import gate
-from earshot.engines.fillgaps import FillGapsEngine, gaps, replays
+from earshot.engines.fillgaps import FillGapsEngine, gaps, hidden_gaps, replays
 from earshot.testing import assert_engine_contract
 
 RATE = 16000
@@ -148,3 +148,46 @@ def test_the_route_hears_a_stuttering_buffer():
     engine = engines.load("route").engine
     engine.process(y, 48000)
     assert "fillgaps" in (engine.last_choice or "")
+
+
+def _smeared(x, rate, ms):
+    """Gaps as a lossy codec leaves them: no exact zeros, soft edges."""
+    from scipy import signal
+
+    y, lost = _lose(x, rate, ms)
+    soft = signal.sosfiltfilt(signal.butter(4, 0.8, output="sos"), y)
+    noise = np.random.default_rng(3).normal(0, 1e-4, len(x))
+    return (soft + noise).astype(np.float32), lost
+
+
+@pytest.mark.parametrize("ms", [20, 60])
+def test_a_gap_hidden_by_a_codec_is_filled_when_asked(ms):
+    x = _voice(48000)
+    y, lost = _smeared(x, 48000, ms)
+    assert np.array_equal(FillGapsEngine().process(y, 48000), y)
+    engine = FillGapsEngine(hidden=True)
+    out = engine.process(y, 48000)
+    assert engine.filled == 3
+    assert np.sum((out[lost] - x[lost]) ** 2) < 0.25 * np.sum(x[lost] ** 2)
+    near = np.convolve(lost, np.ones(2 * 480 + 1), "same") > 0
+    assert np.array_equal(out[~near], y[~near])
+
+
+def test_a_stop_consonant_is_not_a_hidden_gap():
+    # Closure falls over 12 ms to a murmur 22 dB down, then bursts.
+    x = _voice(48000)
+    y = x.copy()
+    fall = int(0.012 * 48000)
+    for second in (0.4, 0.8):
+        start = int(second * 48000)
+        y[start : start + fall] *= np.geomspace(1, 0.08, fall)
+        y[start + fall : start + 3840] *= 0.08
+    assert hidden_gaps(y, 48000) == []
+    assert np.array_equal(FillGapsEngine(hidden=True).process(y, 48000), y)
+
+
+def test_hidden_mode_keeps_the_contract_and_loads():
+    assert_engine_contract(FillGapsEngine(hidden=True))
+    assert engines.load("fillgaps:hidden").engine.hidden
+    with pytest.raises(engines.EngineError):
+        engines.load("fillgaps:nonsense")

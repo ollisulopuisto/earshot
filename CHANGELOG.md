@@ -22,6 +22,9 @@ written afterwards from `git log`; the commit messages carry the numbers.
 - New engine `deresonate`: turns narrow resonances down while they stick out. It
   can also take 2 to 3 dB off a voice's own formants. Not yet judged by ear.
 - New listening set `tone` for both.
+- `fillgaps:hidden` also fills gaps that an MP3 or faint noise has blurred, which
+  `fillgaps` alone cannot see. 102 of 104 test gaps found; one false alarm in 105
+  minutes of real podcast tracks. Not in `route`.
 - Measured on synthetic dropouts, distortion and rooms (EARS, four speakers):
   `fillgaps` and `declip` beat every model on clean damage and do nothing once an
   MP3 has been made of it. No engine helps with dropouts over 80 ms. `wpe+late+dpdfnet`

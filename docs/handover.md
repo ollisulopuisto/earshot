@@ -139,7 +139,14 @@ Left:
 2. Where to put the detector's threshold, or whether to always denoise.
 3. `test_bands_sos_cache_matches_direct_filter_design` failed once in a full
    local run and passed alone; it compares floats exactly. Cause not found.
-4. In order: gaps and clipping hidden by an MP3, soft overdrive that keeps the voice,
+4. `fillgaps:hidden` (2026-12-23) finds gaps by a sudden deep drop and return. After
+   a 128 kbit/s MP3, 60 ms gaps 2.60 -> 3.37 PESQ and 20 ms gaps 2.89 -> 3.97 on
+   four EARS speakers. Found 11 of 20 when the hole holds noise at -30 dB and none
+   at -20 dB; blurred replays are not found at all. Its limits were set after
+   looking at all four speakers, so none is held out; 15 minutes each of seven
+   podcast tracks gave one detection, not listened to. Not in `route`: the gate
+   would need to know when to ask for it.
+   Next, in order: clipping hidden by an MP3, soft overdrive that keeps the voice,
    dropouts over 80 ms.
 5. `measure_denoise.py` lets the speaker and DNSMOS models use every core in
    every worker. Capped from outside for this run; not fixed in the script.
