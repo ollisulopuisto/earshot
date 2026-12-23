@@ -10,7 +10,7 @@ followed by ``wpe``, then the engine). An existing OUT is added to, so engines
 that need separate installations can share a file.
 
 ``speaker`` is the cosine of the speaker embeddings of the clean file and the
-output; ``sig``, ``bak`` and ``ovrl`` are DNSMOS.
+output; ``seconds`` is per second of audio on one core with the others busy; ``sig``, ``bak`` and ``ovrl`` are DNSMOS.
 """
 
 import argparse
@@ -19,9 +19,11 @@ import os
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
 from pathlib import Path
 
-for _name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+# One process per core already; torch must not start its own threads on top.
+for _name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "EARSHOT_NUM_THREADS"):
     os.environ.setdefault(_name, "1")
 
 import numpy as np
@@ -34,6 +36,13 @@ CASES = {"clean": None, "room-near": None, "room-laptop": None}
 for _place in ("OOFFICE", "DKITCHEN", "PCAFETER", "white"):
     for _snr in (20.0, 5.0):
         CASES[f"{_place.lower()}-{_snr:g}db"] = (_place, _snr)
+
+
+@lru_cache(maxsize=None)
+def _engine(spec):
+    engine = engines.load(spec).engine
+    engine.process(np.random.default_rng(0).standard_normal(48000).astype(np.float32) / 50, 48000)
+    return engine
 
 
 def _damaged(x, rate, case):
@@ -55,8 +64,7 @@ def measure(job):
     voice = speaker.embed(x, rate)
     rows = []
     for spec in specs:
-        engine = engines.load(spec).engine
-        engine.process(y[:rate], rate)  # the first call pays for loading
+        engine = _engine(spec)
         started = time.perf_counter()
         out = engine.process(y, rate)
         rows.append({"excerpt": f"{path.parent.name}/{path.stem}", "case": case, "engine": spec,
@@ -78,9 +86,18 @@ def main():
         sys.exit(f"no SPEAKER/SPEAKER/NAME.wav under {args.ears}")
     old = json.loads(args.out.read_text())["rows"] if args.out and args.out.exists() else []
     rows = [r for r in old if r["engine"] not in args.engine]
+    def save():
+        if args.out:
+            args.out.write_text(json.dumps({
+                "measured": "denoisers on EARS speech; see scripts/measure_denoise.py",
+                "rows": rows}, indent=1) + "\n")
+
+    jobs = [(f, c, args.engine) for c in CASES for f in files]
     with ProcessPoolExecutor(args.jobs) as pool:
-        for part in pool.map(measure, [(f, c, args.engine) for c in CASES for f in files]):
+        for done, part in enumerate(pool.map(measure, jobs), 1):
             rows += part
+            save()
+            print(f"{done}/{len(jobs)}", file=sys.stderr, flush=True)
     keys = ("pesq", "sig", "bak", "ovrl", "speaker", "seconds")
     print(f"{'':16}{'':16}" + "".join(f"{key:>9}" for key in keys))
     for case in CASES:
@@ -88,10 +105,6 @@ def main():
             of = [r for r in rows if (r["case"], r["engine"]) == (case, engine)]
             print(f"{case:16}{engine:16}" + "".join(
                 f"{np.mean([r[key] for r in of]):9.3f}" for key in keys))
-    if args.out:
-        args.out.write_text(json.dumps({
-            "measured": "denoisers on EARS speech; see scripts/measure_denoise.py",
-            "rows": rows}, indent=1) + "\n")
 
 
 if __name__ == "__main__":
