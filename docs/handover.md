@@ -214,6 +214,15 @@ the owner picked, except the owner's own microphone, which is left alone and whe
 was preferred. Left: `route` judges a file as a whole, and the detectors run twice when a
 repair was made.
 
+**Our chain beat dxRevive 50 on clean microphones** (`out/kuuntelu-savy`, blind, one listener,
+25 December). `chain:dpdfnet+voicetone+deresonate` was best on both clips of the owner's own
+microphone, where dxRevive 50 had won every earlier round, and on guest A;
+`chain:dpdfnet+deresonate` on another guest; dxRevive 50 on a third, after some hesitation.
+One clip has no pick. In both laptop rooms `tonematch:sidon` won, over dxRevive 50 and plain
+Sidon; RE-USE was not in that set. Next: the same chains on `reuse:laughter`, and rooms
+against `wpe+reuse:laughter` (`out/kuuntelu-aamu`, port 8791). Only then a default for clean
+microphones, which `route` still leaves alone.
+
 **Bleed between tracks** (the owner, 24 December: "yes they do"). Measured in 4 s windows
 where one speaker is alone, five minutes a session, against the same windows with the
 other track moved 47 s; scratch scripts `out/bench/bleed2.py` and `duck.py`, not in the
@@ -246,8 +255,8 @@ downloads when found). iZotope RX 12 (April 2026) added a learned breath control
 and a repair assistant.
 
 Left:
-1. The clean microphone, where dxRevive 50 still beats leaving it alone. Candidate:
-   `chain:reuse:laughter+voicetone:moving`; picks in `out/kuuntelu-savy` first.
+1. The clean microphone, where leaving it alone loses to `chain:dpdfnet+voicetone+deresonate`
+   and to dxRevive 50. Waiting for `out/kuuntelu-aamu`.
 2. Where to put the detector's threshold, or whether to always denoise.
 3. The tests were checked by breaking the source on purpose (2026-12-23): one
    operator or constant at a time in 20 modules, 273 breaks. 170 were noticed at

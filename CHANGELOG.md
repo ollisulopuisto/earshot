@@ -53,10 +53,12 @@ written afterwards from `git log`; the commit messages carry the numbers.
 - New engine `voicetone`: corrects a dull, thin or boxy microphone part of the way
   towards an average studio voice. `voicetone:moving` follows a speaker who leans
   away. On speakers it had not seen, with a known colour added, the error fell from
-  3.0 to 2.1 dB; on an already neutral microphone it adds 1.5 dB. Not yet judged by
-  ear, and not used by `route`.
+  3.0 to 2.1 dB; on an already neutral microphone it adds 1.5 dB. Not
+  used by `route` yet.
 - New engine `deresonate`: turns narrow resonances down while they stick out. It
-  can also take 2 to 3 dB off a voice's own formants. Not yet judged by ear.
+  can also take 2 to 3 dB off a voice's own formants. After
+  `dpdfnet` and `voicetone` it was preferred to dxRevive, blind, on three of five clean
+  microphone clips.
 - New listening set `tone` for both.
 - `fillgaps:hidden` also fills gaps that an MP3 or faint noise has blurred, which
   `fillgaps` alone cannot see. 102 of 104 test gaps found; it fired once in 229
