@@ -5,7 +5,7 @@ from contextlib import contextmanager
 import pytest
 
 # What earshot.fetch says when weights are not in the cache and cannot be had.
-NOT_FETCHED = ("downloading is disabled", "could not fetch")
+NOT_FETCHED = ("downloading is disabled", "could not fetch", "is fetched for Apple Macs only")
 
 
 def _is_missing(error: BaseException | None) -> bool:

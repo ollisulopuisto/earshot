@@ -37,3 +37,15 @@ def test_no_test_skips_on_any_engine_error():
             if isinstance(node, ast.ExceptHandler) and "EngineError" in ast.unparse(node.type or node):
                 assert "pytest.skip(" not in ast.unparse(node), (
                     f"{path.name}:{node.lineno}: use missing.skip_if_missing")
+
+
+@pytest.mark.parametrize("spec", ["reuse", "sidon:cpp"])
+def test_a_program_not_offered_for_this_system_is_a_skip(monkeypatch, spec):
+    """CI is Linux, where audio.cpp is not fetched. Seen red there on 2026-12-24."""
+    from earshot import engines
+    from earshot.engines import audiocpp
+
+    monkeypatch.delenv("EARSHOT_AUDIOCPP", raising=False)
+    monkeypatch.setattr(audiocpp.platform, "system", lambda: "Linux")
+    with pytest.raises(pytest.skip.Exception), skip_if_missing(spec):
+        engines.load(spec)
