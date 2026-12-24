@@ -10,8 +10,9 @@ written afterwards from `git log`; the commit messages carry the numbers.
   120 ms dropouts and on heavy clipping, with the voice kept closer to the speaker
   than `sidon` keeps it. PESQ in a 0.6 s room goes from 1.69 to 3.75 near the
   microphone and from 1.42 to 3.46 far from it; cafeteria noise from 1.14 to 2.22.
-  Three cautions: it makes calls with lost packets slightly worse, it takes one to
-  two seconds per second of audio, and it deleted a four-second laugh. Not in
+  Two cautions: it makes calls with lost packets slightly worse, and it deleted a
+  four-second laugh. An hour of one speaker's track takes about 20 minutes on an M1 Max:
+  long silences are skipped, and silence always stays silent. Not in
   `route`, and not judged by ear yet. Fetches 86 MB; Apple Macs only, unless
   `EARSHOT_AUDIOCPP` names your own build of audio.cpp.
 - `reuse:laughter`: the same model trained to keep laughter, and the one to try first.

@@ -88,6 +88,55 @@ def test_a_result_of_another_length_is_an_error(monkeypatch):
         _pretend(monkeypatch, short).process(np.ones(RATE, np.float32), RATE)
 
 
+def _echoing(sizes, gain=0.5):
+    def does(command, **_):
+        x, rate = sf.read(command[command.index("--audio") + 1], dtype="float32")
+        sizes.append(len(x))
+        sf.write(command[command.index("--out") + 1], x * gain, rate, subtype="FLOAT")
+        return subprocess.CompletedProcess(command, 0, "", "")
+    return does
+
+
+def _speech_with_a_pause(pause_db):
+    x = np.random.default_rng(0).normal(0, 0.05, 20 * RATE).astype(np.float32)
+    x[5 * RATE: 15 * RATE] *= 10 ** (pause_db / 20)
+    return x
+
+
+def test_long_silence_costs_nothing_and_stays_as_it_was(monkeypatch):
+    sizes = []
+    x = _speech_with_a_pause(-60)
+    y = _pretend(monkeypatch, _echoing(sizes)).process(x, RATE)
+    assert len(sizes) == 2 and sum(sizes) < 11.5 * RATE
+    np.testing.assert_array_equal(y[6 * RATE: 14 * RATE], x[6 * RATE: 14 * RATE])
+    np.testing.assert_allclose(y[: 5 * RATE], x[: 5 * RATE] / 2, atol=1e-6)
+    np.testing.assert_allclose(y[15 * RATE:], x[15 * RATE:] / 2, atol=1e-6)
+    assert np.abs(np.diff(y[5 * RATE + 100: 15 * RATE - 100])).max() < 1e-3, "a click at a seam"
+
+
+def test_a_sound_made_up_in_a_short_pause_is_left_out(monkeypatch):
+    """RE-USE put a sound of -33 dBFS where a real track had -87 (2026-12-24)."""
+    x = np.random.default_rng(0).normal(0, 0.05, 6 * RATE).astype(np.float32)
+    x[2 * RATE: 3 * RATE] *= 1e-3
+
+    def invents(command, **_):
+        y, rate = sf.read(command[command.index("--audio") + 1], dtype="float32")
+        y[int(2.5 * rate): int(2.6 * rate)] += 0.02
+        sf.write(command[command.index("--out") + 1], y, rate, subtype="FLOAT")
+        return subprocess.CompletedProcess(command, 0, "", "")
+
+    np.testing.assert_allclose(_pretend(monkeypatch, invents).process(x, RATE), x, atol=1e-6)
+
+
+def test_quiet_speech_is_not_taken_for_silence(monkeypatch):
+    sizes = []
+    x = _speech_with_a_pause(-25)
+    _pretend(monkeypatch, _echoing(sizes)).process(x, RATE)
+    assert sizes == [len(x)]
+    _pretend(monkeypatch, _echoing(sizes)).process(x * 10 ** (-35 / 20), RATE)
+    assert sizes[1:] == [len(x)], "a quiet recording has quiet speech"
+
+
 def test_silence_and_scraps_never_reach_the_program(monkeypatch):
     def never(*_, **__):
         raise AssertionError("the program was started")

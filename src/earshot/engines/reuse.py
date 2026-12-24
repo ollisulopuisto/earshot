@@ -44,6 +44,14 @@ CHUNK_S = 8
 OVERLAP_S = 1
 SHORTEST_S = 0.025  # the model refuses 20 ms and less
 RATES = (8000, 48000)
+# Nothing is said this far under the loud parts, nor this quietly at all. In eight real
+# podcast tracks 26 to 59 % of the time was under -65 dBFS for over 1.5 s (2026-12-24).
+SILENT_DB, UNDER_LOUD_DB = -65.0, 45.0
+# Seconds of silence that end a stretch, and of margin around it. The first pair is for
+# what is sent to the model: starting it again costs as much as half a second of sound.
+# The second is for what is used of its answer, as it can make up sounds in silence.
+SENT, USED = (2.0, 0.5), (0.4, 0.15)
+FADE_S = 0.02
 TURN_HZ = (800, 1600)  # the bass is turned back below, nothing above
 
 
@@ -67,6 +75,22 @@ def turn_back(x: np.ndarray, y: np.ndarray, rate: int) -> np.ndarray:
     return full[size // 2: size // 2 + len(y)].astype(np.float32)
 
 
+def spoken(x: np.ndarray, rate: int, pause: float, margin: float) -> list[tuple[int, int]]:
+    """The stretches between silences of ``pause`` seconds, as sample ranges."""
+    hop = max(1, rate // 20)
+    n = -(-len(x) // hop)
+    power = np.add.reduceat(np.asarray(x, dtype=np.float64) ** 2, np.arange(0, len(x), hop)) / hop
+    level = 10 * np.log10(power + 1e-12)
+    loud = np.flatnonzero(level > min(SILENT_DB, np.percentile(level, 95) - UNDER_LOUD_DB))
+    if not len(loud):
+        return []
+    margin = round(margin * 20)
+    breaks = np.flatnonzero(np.diff(loud) > pause * 20)
+    starts, ends = loud[np.r_[0, breaks + 1]], loud[np.r_[breaks, len(loud) - 1]] + 1
+    return [(max(0, a - margin) * hop, len(x) if b + margin >= n else (b + margin) * hop)
+            for a, b in zip(starts, ends, strict=True)]
+
+
 class ReuseEngine:
     def __init__(self, command: str, model, name: str):
         self.command, self.model, self.name = command, model, name
@@ -77,6 +101,23 @@ class ReuseEngine:
             return x.copy()
         if not RATES[0] <= rate <= RATES[1]:
             raise EngineError(f"{self.name} takes 8 to 48 kHz, not {rate} Hz")
+        out = x.copy()
+        made = x.copy()
+        for a, b in spoken(x, rate, *SENT):
+            made[a:b] = self._convert(x[a:b], rate)
+        for a, b in spoken(x, rate, *USED):
+            weight = np.ones(b - a, dtype=np.float32)
+            fade = np.linspace(0, 1, min(int(FADE_S * rate), b - a), dtype=np.float32)
+            if a > 0:
+                weight[: len(fade)] = fade
+            if b < len(x):
+                weight[len(weight) - len(fade):] *= fade[::-1]
+            out[a:b] += weight * (made[a:b] - x[a:b])
+        return turn_back(x, out, rate) if self.name == "reuse:laughter" else out
+
+    def _convert(self, x: np.ndarray, rate: int) -> np.ndarray:
+        if len(x) <= SHORTEST_S * rate:
+            return x
         options = {}
         if len(x) > CHUNK_S * rate:
             options = {"audio_chunk_duration_sec": CHUNK_S, "audio_chunk_overlap_sec": OVERLAP_S}
@@ -84,7 +125,7 @@ class ReuseEngine:
         if out.shape != x.shape or out_rate != rate:
             raise EngineError(f"{self.name} returned {len(out)} samples at {out_rate} Hz "
                               f"for {len(x)} at {rate} Hz")
-        return turn_back(x, out, rate) if self.name == "reuse:laughter" else out
+        return out
 
 
 @register("reuse")

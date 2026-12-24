@@ -148,7 +148,13 @@ best before -> `reuse`, similarity of `reuse` in brackets:
   from 10, `dpdfnet` from 16, `reuse` from 13, `reuse:laughter` from 4. Nobody has yet
   said which of them are laughs. Next: the owner's ears on them, then `reuse:laughter`
   in place of `mossformer2` in `route`, if its speed is acceptable.
-- 60 s took 74 s on an otherwise idle M1 Max. No jump in the sound at the joins
+- Speed (M1 Max, nothing else running): 0.40 s per second of sound, whatever the length
+  from 4 s up. An earlier 1.2 was measured on a busy machine. Pieces side by side gain
+  under 15 %; the CPU takes 9.4. Pauses over 2 s are not sent, which leaves 44 to 90 %
+  of eight real tracks, about 0.32 s per second by estimate.
+- **It makes up sounds in silence:** -33 dBFS where a real track had -87. What it returns
+  in stretches under -65 dBFS (or 45 dB under the loud parts) is therefore not used.
+- No jump in the sound at the joins
   between eight-second pieces was seen in one 60 s recording.
 - `sidon:cpp`: 120 s in 33 s against 106 s for `sidon`, waveforms correlated 0.957 to
   0.997 on eight EARS clips (silence added after the speech changes what Sidon says
