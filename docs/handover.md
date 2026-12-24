@@ -18,7 +18,8 @@ the state.
 
 **What exists.** `route` is the current answer: it measures each input and
 sends each damage to the engine that measured best on it, and passes clean
-audio through untouched. Defaults (`earshot.engines.gate.DEFAULT_ROUTE`):
+audio through untouched. Defaults on Apple Macs since 24 December: see *What the owner
+picked, 24 December*. Elsewhere (`earshot.engines.gate.DEFAULT_ROUTE`):
 missing band → `sidon`; room → `chain:wpe+mossformer2`; clipping → `declip`;
 hiss and backgrounds → `mossformer2`; gated silence → `keepzero:unipase`.
 Its detectors: band edge, clipping, exact zeros, DNSMOS SIG, quiet-frame
@@ -201,13 +202,17 @@ PESQ ranked calls the wrong way round, so no score should choose an engine there
 / similarity, now -> with the picks: room 0.6 s 6 dB 1.86 / .957 -> 3.75 / .982, 0 dB 1.62 /
 .938 -> 3.57 / .973; cafeteria 1.97 / .718 -> 2.28 / .817; office 3.39 / .928 -> 3.55 /
 .953; `voip` 2.60 / .735 -> 2.48 / .811; `opus loss` 2.08 / .882 -> 1.94 / .868; clean, gaps
-and clipping unchanged. `DEFAULT_ROUTE` is not changed: it waits for the owner's word, and
-needs a fallback where audio.cpp is not offered (CI, Linux).
+and clipping unchanged. The owner said yes to these as the default the same
+evening: `gate.PICKED_ROUTE`, where audio.cpp can run; `DEFAULT_ROUTE` stays for the rest.
 
-**`route` can answer the smallest problem and leave the largest.** The first finding in
-`KINDS` order decides alone. The owner's laptop-in-a-room clip has 1.3 % exact zeros, a weak
-hum and a bad room; the zeros or the hum win, and the room is not treated. Next: do the
-exact repairs first, then choose one model for what is left.
+**`route` used to answer the smallest problem and leave the largest** (fixed 24 December).
+The first finding decided alone, so the owner's laptop-in-a-room clip, with 1.3 % exact
+zeros and a weak hum, kept its echo. Now `declip`, `fillgaps` and `dehum` run first, the
+detectors look again, and one model takes what is left; exact zeros decide only when
+nothing else is wrong. The eight real clips of `out/kuuntelu-dxrevive` now all go to what
+the owner picked, except the owner's own microphone, which is left alone and where dxRevive 50
+was preferred. Left: `route` judges a file as a whole, and the detectors run twice when a
+repair was made.
 
 **How to choose** (put to the owner 24 December, not decided): automatic by damage, one
 choice a speaker for the whole episode, with the reason shown and a short blind
@@ -224,8 +229,8 @@ downloads when found). iZotope RX 12 (April 2026) added a learned breath control
 and a repair assistant.
 
 Left:
-1. `DEFAULT_ROUTE` is unchanged. Candidates: room to `tonematch:sidon`, clean
-   microphones to `chain:dpdfnet+voicetone:moving`, both after the picks above.
+1. The clean microphone, where dxRevive 50 still beats leaving it alone. Candidate:
+   `chain:reuse:laughter+voicetone:moving`; picks in `out/kuuntelu-savy` first.
 2. Where to put the detector's threshold, or whether to always denoise.
 3. The tests were checked by breaking the source on purpose (2026-12-23): one
    operator or constant at a time in 20 modules, 273 breaks. 170 were noticed at

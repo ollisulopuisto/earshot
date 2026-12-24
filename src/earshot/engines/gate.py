@@ -61,12 +61,17 @@ from . import EngineError, Loaded, register
 from .declip import clipped
 from .fillgaps import gaps
 
-KINDS = ("band", "zero", "clip", "gap", "hum", "sig", "bak")  # also the route's priority
+# In the order the route lets them choose a model. Zeros last: any engine that treats
+# something worse is preferred to one that only guards silence.
+KINDS = ("band", "clip", "gap", "hum", "sig", "bak", "zero")
 
 # These rebuild only the samples that are damaged and return the rest exactly,
 # so the route may run them on audio with no other finding, however little
-# there is to repair, and may run both.
+# there is to repair, and may run both. Clipping first: a filled gap may peak above the
+# rail and hide it.
 EXACT = {"clip": "declip", "gap": "fillgaps"}
+# These leave the voice as it was, so a model may still follow them.
+REPAIRS = {**EXACT, "hum": "dehum"}
 
 BAND_EDGE_HZ = 10000.0
 CLIPPED_PERCENT = 0.3
@@ -261,11 +266,27 @@ DEFAULT_ROUTE = {
     "sig": "chain:wpe+mossformer2",
     "bak": "mossformer2",
 }
+# The owner's blind picks of 2026-12-24 (docs/handover.md), for computers that can run
+# audio.cpp: RE-USE then Sidon on real calls, WPE then RE-USE in a room, and the
+# RE-USE that keeps laughter, where MossFormer2 removed some.
+PICKED_ROUTE = {
+    **DEFAULT_ROUTE,
+    "band": "chain:reuse:laughter+sidon:cpp",
+    "sig": "chain:wpe+reuse:laughter",
+    "bak": "reuse:laughter",
+}
+
+
+def default_route() -> dict[str, str]:
+    from . import audiocpp
+
+    return dict(PICKED_ROUTE if audiocpp.offered() else DEFAULT_ROUTE)
 
 
 class RouteEngine:
-    """The gate, with a choice: the first finding in ``KINDS`` order picks
-    the engine; no finding passes the input through untouched."""
+    """The gate, with a choice: first the repairs that leave the voice alone, then one
+    model for what is still wrong, by the first finding in ``KINDS`` order. With no
+    finding the input passes through untouched."""
 
     def __init__(self, rules: dict[str, str]):
         self.rules = dict(rules)
@@ -275,43 +296,54 @@ class RouteEngine:
         self.last_reasons: list[str] = []
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
-        from . import load as load_engine
-
         x = np.asarray(audio, dtype=np.float32).reshape(-1)
         found = findings(x, rate)
         self.last_reasons = [why for _, why in found]
         kinds = {kind for kind, _ in found}
-        self.last_choice = next((self.rules[k] for k in KINDS if k in kinds and k in self.rules),
-                                None)
-        if self.last_choice in (None, *EXACT.values()):
-            self._add_exact_repairs(x, rate)
-        if self.last_choice is None:
-            return x.copy()
-        if self.last_choice not in self._loaded:
-            self._loaded[self.last_choice] = load_engine(self.last_choice).engine
-        return np.asarray(self._loaded[self.last_choice].process(x, rate), dtype=np.float32)
+        steps = self._repairs(x, rate, kinds)
+        out = x.copy()
+        for spec in steps:
+            out = self._run(spec, out, rate)
+        rest = {k: spec for k, spec in self.rules.items() if REPAIRS.get(k) != spec}
+        if steps and kinds & rest.keys():  # the repair may have been all it needed
+            kinds = {kind for kind, _ in findings(out, rate)}
+        model = next((rest[k] for k in KINDS if k in kinds and k in rest), None)
+        if model:
+            out = self._run(model, out, rate)
+            steps.append(model)
+        self.last_choice = _joined(steps)
+        return out
 
-    def _add_exact_repairs(self, x: np.ndarray, rate: int) -> None:
+    def _run(self, spec: str, x: np.ndarray, rate: int) -> np.ndarray:
+        from . import load as load_engine
+
+        if spec not in self._loaded:
+            self._loaded[spec] = load_engine(spec).engine
+        return np.asarray(self._loaded[spec].process(x, rate), dtype=np.float32)
+
+    def _repairs(self, x: np.ndarray, rate: int, kinds: set[str]) -> list[str]:
+        """The repairs that are due, the exact ones however little there is to repair."""
         present = {"clip": int(np.count_nonzero(np.logical_or(*clipped(x, rate)))),
                    "gap": len(gaps(x, rate))}
         # Only where the rule still names the exact engine: a model in its
         # place would touch the whole file for one sample.
-        due = [kind for kind, engine in EXACT.items()
-               if self.rules.get(kind) == engine and present[kind]]
-        if not due:
-            return
-        # Clipping first: a filled gap may peak above the rail and hide it.
-        chosen = [EXACT[kind] for kind in due]
-        self.last_choice = chosen[0] if len(chosen) == 1 else "chain:" + "+".join(chosen)
-        if not self.last_reasons:
-            unit = {"clip": "clipped samples", "gap": "gaps inside speech"}
-            self.last_reasons = [f"{present[kind]} {unit[kind]}" for kind in due]
+        due = [kind for kind, engine in REPAIRS.items()
+               if self.rules.get(kind) == engine and (present.get(kind) or kind in kinds)]
+        unit = {"clip": "clipped samples", "gap": "gaps inside speech"}
+        self.last_reasons += [f"{present[kind]} {unit[kind]}" for kind in due if kind not in kinds]
+        return [REPAIRS[kind] for kind in due]
+
+
+def _joined(steps: list[str]) -> str | None:
+    if len(steps) < 2:
+        return steps[0] if steps else None
+    return "chain:" + "+".join(spec.removeprefix("chain:") for spec in steps)
 
 
 @register("route")
 def _load_route(argument: str) -> Loaded:
     """``route`` (the measured defaults) or ``route:band=sidon,sig=unipase``."""
-    rules = dict(DEFAULT_ROUTE)
+    rules = default_route()
     if argument:
         rules = {}
         for part in argument.split(","):

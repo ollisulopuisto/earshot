@@ -36,6 +36,12 @@ PROGRAM_SHA256 = "2706206f3b862b46d18ca08d52427ce840ef799f615d9ce43a4caf3b00155f
 _HANDED_ON = ("PATH", "HOME", "TMPDIR", "LANG", "LD_LIBRARY_PATH", "CUDA_VISIBLE_DEVICES")
 
 
+def offered() -> bool:
+    """Whether this computer can run it: an Apple Mac, or a build of your own is named."""
+    return bool(os.environ.get("EARSHOT_AUDIOCPP")) or (
+        platform.system(), platform.machine()) == ("Darwin", "arm64")
+
+
 def program() -> str:
     """The path of ``audiocpp_cli``, fetched if this is a Mac that can run it."""
     own = os.environ.get("EARSHOT_AUDIOCPP")
@@ -43,7 +49,7 @@ def program() -> str:
         if not os.access(own, os.X_OK):
             raise EngineError(f"EARSHOT_AUDIOCPP is not a program that can be run: {own}")
         return own
-    if (platform.system(), platform.machine()) != ("Darwin", "arm64"):
+    if not offered():
         raise EngineError(
             "audio.cpp is fetched for Apple Macs only; build or download audiocpp_cli "
             "(https://github.com/0xShug0/audio.cpp) and set EARSHOT_AUDIOCPP to its path")

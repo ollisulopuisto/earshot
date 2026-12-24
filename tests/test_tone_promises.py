@@ -87,13 +87,14 @@ def test_the_gate_reads_both_dnsmos_scores(monkeypatch, sig, bak, kinds):
 
 
 def test_a_model_the_route_chose_is_not_replaced_by_a_small_repair(monkeypatch):
-    """A clipped sample in a file that needs a model must not send it to declip."""
+    """A clipped sample in a file that needs a model must not send it to declip alone."""
     monkeypatch.setattr(gate, "findings", lambda x, rate: [("band", "band ends at 4 kHz")])
     t = np.arange(RATE) / RATE
     x = np.clip(1.2 * np.sin(2 * np.pi * 200 * t), -1, 1).astype(np.float32)
     route = engines.load("route:band=passthrough,clip=declip").engine
-    assert np.array_equal(route.process(x, RATE), x)
-    assert route.last_choice == "passthrough"
+    y = route.process(x, RATE)
+    assert route.last_choice == "chain:declip+passthrough"
+    assert np.array_equal(y[np.abs(x) < 0.99], x[np.abs(x) < 0.99])
 
 
 def test_the_route_repairs_a_few_clipped_samples_in_a_clean_file(monkeypatch):

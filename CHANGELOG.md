@@ -6,28 +6,34 @@ written afterwards from `git log`; the commit messages carry the numbers.
 
 ## [Unreleased]
 
+- **`route` has new defaults on Apple Macs, from the owner's blind picks.** Calls go
+  through `reuse:laughter` and then `sidon:cpp`, rooms through `wpe` and
+  `reuse:laughter`, noise through `reuse:laughter`. In a 0.6 s room PESQ goes from 1.86
+  to 3.75 near the microphone and from 1.62 to 3.57 far from it. Calls score slightly
+  lower than before and were preferred by ear. The first use fetches about 1.1 GB.
+  Elsewhere nothing changes, unless `EARSHOT_AUDIOCPP` names a build of audio.cpp.
+- **`route` no longer stops at the first damage it finds.** It repairs clipping, lost
+  packets and hum first, measures again, and then runs one model for what is left. A
+  few exact zeros or a weak hum used to keep a recording's echo from being treated.
 - New engine `reuse` (NVIDIA RE-USE): the best score so far in rooms, in noise, on
   120 ms dropouts and on heavy clipping, with the voice kept closer to the speaker
   than `sidon` keeps it. PESQ in a 0.6 s room goes from 1.69 to 3.75 near the
   microphone and from 1.42 to 3.46 far from it; cafeteria noise from 1.14 to 2.22.
   Two cautions: it makes calls with lost packets slightly worse, and it deleted a
   four-second laugh. An hour of one speaker's track takes about 20 minutes on an M1 Max:
-  long silences are skipped, and silence always stays silent. Not in
-  `route`, and not judged by ear yet. Fetches 86 MB; Apple Macs only, unless
+  long silences are skipped, and silence always stays silent. Fetches 86 MB; Apple Macs only, unless
   `EARSHOT_AUDIOCPP` names your own build of audio.cpp.
 - `reuse:laughter`: the same model trained to keep laughter, and the one to try first.
   It scores as `reuse` does, better on calls (PESQ 3.05 against 2.89). Of 18 loud
   moments in real podcast tracks that a denoiser deletes, it took under 3 dB from 14
   where `reuse` did so for 4. On wrapped-around digital overload it is clearly worse than `reuse`.
-- Known problem: `mossformer2`, which `route` uses for noise, and `dpdfnet` can delete
-  laughter and other loud sounds that are not words. Not fixed yet.
-- Known problem: `route` treats only the first damage it finds. A recording with a few
-  exact zeros or a weak hum can keep its echo. Not fixed yet.
-- Measured: RE-USE and Sidon combined. It helps on calls only; elsewhere `reuse` alone
-  scores best. Nothing to run yet.
+- Known problem: `mossformer2`, which `route` still uses for noise where audio.cpp is
+  not offered, and `dpdfnet` can delete laughter and other loud sounds.
+- Measured: the spectra of RE-USE and Sidon blended. Best on calls by the numbers, but
+  plain Sidon was preferred by ear, so there is nothing to run.
 - `sidon:cpp`: the same Sidon on the Mac's GPU, without PyTorch. Two minutes of audio
   took 33 s instead of 106 and the result is nearly the same. Fetches 984 MB. `sidon`
-  itself is unchanged, and `route` still uses that one.
+  itself is unchanged.
 - **`earshot listen --serve` now opens the page to this machine only.** It used to
   serve the recordings to every network the machine was on, without a password. To
   listen from another device add `--host` with an address, such as this machine's

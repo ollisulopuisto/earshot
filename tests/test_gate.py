@@ -167,6 +167,55 @@ def test_route_sends_each_damage_to_its_engine(monkeypatch):
     assert route.last_choice == "declip"
 
 
+def _told(monkeypatch, *answers):
+    """The detectors give these answers in turn; engines say what they were given."""
+    order, answers = [], iter(answers)
+
+    class Engine:
+        def __init__(self, name):
+            self.name = name
+
+        def process(self, audio, rate):
+            order.append(self.name)
+            return np.asarray(audio, dtype=np.float32) * 0.5
+
+    monkeypatch.setattr(engines, "load", lambda spec: engines.Loaded(Engine(spec)))
+    monkeypatch.setattr(gate, "findings", lambda x, rate: [(k, k) for k in next(answers)])
+    return order
+
+
+RULES = {"band": "sidon", "zero": "unipase", "clip": "declip", "gap": "fillgaps",
+         "hum": "dehum", "sig": "wpe", "bak": "reuse"}
+
+
+@pytest.mark.parametrize(("first", "then", "engines_run"), [
+    (("zero", "hum", "bak", "sig"), ("zero", "bak", "sig"), ["dehum", "wpe"]),  # the owner's laptop
+    (("zero", "bak"), (), ["reuse"]),
+    (("clip", "bak"), (), ["declip"]),  # the clipping was the whole problem
+    (("clip", "band"), ("band",), ["declip", "sidon"]),
+    (("zero",), (), ["unipase"]),
+])
+def test_a_small_fault_does_not_hide_a_large_one(monkeypatch, first, then, engines_run):
+    """Until 2026-12-24 the first finding decided alone, so a weak hum or 1.3 % of
+    zeros kept the echo of a laptop across a room."""
+    order = _told(monkeypatch, first, then)
+    route = gate.RouteEngine(RULES)
+    route.process(_voice(), RATE)
+    assert order == engines_run
+    assert route.last_choice == ("chain:" if len(order) > 1 else "") + "+".join(order)
+
+
+def test_the_picks_are_the_default_only_where_they_can_run(monkeypatch):
+    from earshot.engines import audiocpp
+
+    monkeypatch.delenv("EARSHOT_AUDIOCPP", raising=False)
+    monkeypatch.setattr(audiocpp.platform, "system", lambda: "Linux")
+    assert gate.default_route()["band"] == "sidon"
+    assert not any("reuse" in spec or "cpp" in spec for spec in gate.default_route().values())
+    monkeypatch.setenv("EARSHOT_AUDIOCPP", "/bin/echo")
+    assert gate.default_route()["band"] == "chain:reuse:laughter+sidon:cpp"
+
+
 def test_route_parses_its_spec_and_refuses_unknown_damage():
     loaded = engines.load("route:band=passthrough,clip=passthrough")
     assert loaded.engine.rules == {"band": "passthrough", "clip": "passthrough"}
@@ -198,7 +247,7 @@ def test_hum_and_buzz_are_routed_to_dehum(monkeypatch):
         return engines.Loaded(made[spec])
 
     monkeypatch.setattr(engines, "load", fake_load)
-    route = gate.RouteEngine(gate.DEFAULT_ROUTE)
+    route = gate.RouteEngine(gate.default_route())
     x = _voice(6.0)
 
     # Clean audio is untouched
