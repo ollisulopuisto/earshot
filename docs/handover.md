@@ -189,6 +189,30 @@ combining helps:
   profile from the clean stretches of an episode; fine-tuning RE-USE on lost packets,
   laughter and Finnish, never on dxRevive's output.
 
+**What the owner picked, 24 December** (`out/kuuntelu-ilta`, one listener, blind but where
+noted): real calls RE-USE -> Sidon best (the second with names showing) and `reuse` alone
+worst, twice; plain Sidon over every blend of the two spectra, so those are dropped. Own
+microphone dxRevive 50; guest B `reuse` best and dxRevive 50 worst. Laptop in a room
+WPE -> RE-USE, and `reuse` over Sidon (names showing). Laughter: `reuse:laughter` on the
+owner's clip and on a moment from a guest's track; DPDFNet in cafeteria noise.
+PESQ ranked calls the wrong way round, so no score should choose an engine there.
+
+`route` with those picks, on nine damages (`results/2026-12-24-route-picks-ears.json`), PESQ
+/ similarity, now -> with the picks: room 0.6 s 6 dB 1.86 / .957 -> 3.75 / .982, 0 dB 1.62 /
+.938 -> 3.57 / .973; cafeteria 1.97 / .718 -> 2.28 / .817; office 3.39 / .928 -> 3.55 /
+.953; `voip` 2.60 / .735 -> 2.48 / .811; `opus loss` 2.08 / .882 -> 1.94 / .868; clean, gaps
+and clipping unchanged. `DEFAULT_ROUTE` is not changed: it waits for the owner's word, and
+needs a fallback where audio.cpp is not offered (CI, Linux).
+
+**`route` can answer the smallest problem and leave the largest.** The first finding in
+`KINDS` order decides alone. The owner's laptop-in-a-room clip has 1.3 % exact zeros, a weak
+hum and a bad room; the zeros or the hum win, and the room is not treated. Next: do the
+exact repairs first, then choose one model for what is left.
+
+**How to choose** (put to the owner 24 December, not decided): automatic by damage, one
+choice a speaker for the whole episode, with the reason shown and a short blind
+comparison to overrule it, remembered per speaker.
+
 **Do not run two pools of generative models at once on the 32 GB Mac Studio.** Twelve
 workers panicked it on 2026-12-23. `measure_synthetic.py` has a guard; the older
 `measure_*.py` do not.

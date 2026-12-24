@@ -21,6 +21,8 @@ written afterwards from `git log`; the commit messages carry the numbers.
   where `reuse` did so for 4. On wrapped-around digital overload it is clearly worse than `reuse`.
 - Known problem: `mossformer2`, which `route` uses for noise, and `dpdfnet` can delete
   laughter and other loud sounds that are not words. Not fixed yet.
+- Known problem: `route` treats only the first damage it finds. A recording with a few
+  exact zeros or a weak hum can keep its echo. Not fixed yet.
 - Measured: RE-USE and Sidon combined. It helps on calls only; elsewhere `reuse` alone
   scores best. Nothing to run yet.
 - `sidon:cpp`: the same Sidon on the Mac's GPU, without PyTorch. Two minutes of audio
