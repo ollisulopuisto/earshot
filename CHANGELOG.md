@@ -14,6 +14,8 @@ written afterwards from `git log`; the commit messages carry the numbers.
   two seconds per second of audio, and it deleted a four-second laugh. Not in
   `route`, and not judged by ear yet. Fetches 86 MB; Apple Macs only, unless
   `EARSHOT_AUDIOCPP` names your own build of audio.cpp.
+- Measured: RE-USE and Sidon combined. It helps on calls only; elsewhere `reuse` alone
+  scores best. Nothing to run yet.
 - `sidon:cpp`: the same Sidon on the Mac's GPU, without PyTorch. Two minutes of audio
   took 33 s instead of 106 and the result is nearly the same. Fetches 984 MB. `sidon`
   itself is unchanged, and `route` still uses that one.

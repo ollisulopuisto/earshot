@@ -148,6 +148,33 @@ best before -> `reuse`, similarity of `reuse` in brackets:
   would also lift the cap on torch.
 - Heard by nobody yet: private blind page `out/kuuntelu-ilta`, port 8790.
 
+**RE-USE and Sidon combined** (2026-12-24, `results/2026-12-24-fusion-ears.json`: 28
+clips, seven damages, 12 combinations; from scratch scripts in `out/bench`, not in the
+repo). Means over the seven, PESQ / speaker similarity: `reuse` 3.19 / .916, Sidon 2.48 /
+.819, dxRevive 50 2.45 / .828. Calls are the exception, and the only place where
+combining helps:
+
+| | `voip` PESQ / sim. | `opus loss` PESQ / sim. |
+|---|---|---|
+| untreated | 2.38 / .71 | 2.04 / .91 |
+| `reuse` | 2.89 / .86 | 1.92 / .89 |
+| Sidon | 2.57 / .74 | 2.09 / .88 |
+| dxRevive 50 | 2.34 / .69 | 2.15 / .87 |
+| `reuse` moved towards Sidon's levels, at most 6 dB | 3.00 / .86 | 2.19 / .88 |
+
+- The last row: STFT 2048/512; Sidon runs on the output of `reuse`; its smoothed power
+  sets a gain on the `reuse` spectrum, phase kept. It lost to plain `reuse` on 20 of 28
+  clips, all but two of its wins being calls.
+- Sidon's magnitudes with the phase of `reuse` beat plain Sidon on 27 of 28 clips in
+  PESQ and 25 in similarity. Whether that also stops the warble is for the ear.
+- Filling only the holes `reuse` leaves, with Sidon, and the median of four Sidon
+  readings gained nothing over `reuse`.
+- Prior art trains its fusion: arXiv 2601.19113 (URGENT 2026, third), 2505.24576.
+- To hear: the last three comparisons in `out/kuuntelu-ilta`. An engine only if picked.
+- Ideas after that: keep loud voiced sound that a model removes (laughter); a voice
+  profile from the clean stretches of an episode; fine-tuning RE-USE on lost packets,
+  laughter and Finnish, never on dxRevive's output.
+
 **Do not run two pools of generative models at once on the 32 GB Mac Studio.** Twelve
 workers panicked it on 2026-12-23. `measure_synthetic.py` has a guard; the older
 `measure_*.py` do not.
