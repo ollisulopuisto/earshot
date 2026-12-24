@@ -214,6 +214,23 @@ the owner picked, except the owner's own microphone, which is left alone and whe
 was preferred. Left: `route` judges a file as a whole, and the detectors run twice when a
 repair was made.
 
+**Bleed between tracks** (the owner, 24 December: "yes they do"). Measured in 4 s windows
+where one speaker is alone, five minutes a session, against the same windows with the
+other track moved 47 s; scratch scripts `out/bench/bleed2.py` and `duck.py`, not in the
+repo. Private recordings, so no result file.
+- Two microphones on one interface: 14 to 16 dB under the own voice, 6 to 7 ms late.
+- Remote sessions: two clear pairs of the twelve that could be measured, 29 dB under at 93 ms
+  and 39 dB under at 235 ms, probably loudspeakers or open headphones. A third is likely
+  (29 dB, 234 ms). The rest was no louder match than chance: a guest's own sounds.
+- Subtracting the other track with a linear filter would remove 3 dB on the interface and
+  under 2 dB remotely.
+- Turning down, bin by bin, what the other track predicts: 12.0 and 7.4 dB off the bleed
+  on the interface, 3.0 and 4.2 dB remotely, learned on the first half and measured on the
+  second. The own voice changed by 0.01 dB at most (medians), but there were only 2 to 24 s
+  of it alone. Unheard. Next: look for prior art (interference reduction, automatic
+  mixers), a damage recipe with known truth, then a command that takes all the tracks of a
+  session, since an engine gets one track only.
+
 **How to choose** (put to the owner 24 December, not decided): automatic by damage, one
 choice a speaker for the whole episode, with the reason shown and a short blind
 comparison to overrule it, remembered per speaker.
