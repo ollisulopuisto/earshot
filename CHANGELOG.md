@@ -14,6 +14,12 @@ written afterwards from `git log`; the commit messages carry the numbers.
   two seconds per second of audio, and it deleted a four-second laugh. Not in
   `route`, and not judged by ear yet. Fetches 86 MB; Apple Macs only, unless
   `EARSHOT_AUDIOCPP` names your own build of audio.cpp.
+- `reuse:laughter`: the same model trained to keep laughter, and the one to try first.
+  It scores as `reuse` does, better on calls (PESQ 3.05 against 2.89). Of 18 loud
+  moments in real podcast tracks that a denoiser deletes, it took under 3 dB from 14
+  where `reuse` did so for 4. On wrapped-around digital overload it is clearly worse than `reuse`.
+- Known problem: `mossformer2`, which `route` uses for noise, and `dpdfnet` can delete
+  laughter and other loud sounds that are not words. Not fixed yet.
 - Measured: RE-USE and Sidon combined. It helps on calls only; elsewhere `reuse` alone
   scores best. Nothing to run yet.
 - `sidon:cpp`: the same Sidon on the Mac's GPU, without PyTorch. Two minutes of audio

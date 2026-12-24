@@ -137,9 +137,17 @@ best before -> `reuse`, similarity of `reuse` in brackets:
   scale on the owner's own microphone, came back 50 dB down; `dpdfnet` removed it too.
   One clip, found by measurement and not confirmed by ear. Before `reuse` or any
   denoiser goes further into `route`, laughter needs a detector or a test set.
-- NVIDIA's `laughter` weights kept that clip, but return the bass of real calls 0.4 to
-  0.8 ms late, so they fail the contract and are not wired. Their rows are in the
-  results. If the owner prefers them by ear, look at correcting the phase.
+- NVIDIA's `laughter` weights keep it: `reuse:laughter`. They return the bass of real
+  calls 0.4 to 0.8 ms late, which `turn_back` measures against the input and undoes
+  with one fixed filter below 1.6 kHz; both calls then line up to the sample. On 28
+  clips it scores as `reuse` does (3.22 / .918 against 3.19 / .916), calls 3.05 against
+  2.89, but wrapped overload 2.30 against 3.41.
+- **`route` may be deleting laughter today** (`results/2026-12-24-laughter.json`). In 8
+  minutes of each of 5 private tracks there were 28 loud moments, 31 s, that
+  `dpdfnet-small` took over 12 dB from. Of the 18 longest `mossformer2` took over 5 dB
+  from 10, `dpdfnet` from 16, `reuse` from 13, `reuse:laughter` from 4. Nobody has yet
+  said which of them are laughs. Next: the owner's ears on them, then `reuse:laughter`
+  in place of `mossformer2` in `route`, if its speed is acceptable.
 - 60 s took 74 s on an otherwise idle M1 Max. No jump in the sound at the joins
   between eight-second pieces was seen in one 60 s recording.
 - `sidon:cpp`: 120 s in 33 s against 106 s for `sidon`, waveforms correlated 0.957 to

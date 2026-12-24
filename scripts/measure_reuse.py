@@ -5,8 +5,8 @@
 WORK_DIR as in measure_synthetic.py, whose cases and clips these are, so the rows
 compare with results/2026-12-23-synthetic-damage-ears.json. Real noise and clean
 speech are added, with two denoisers run beside it. One clip at a time: RE-USE
-takes the GPU and over 4 GB. A rerun carries on from OUT. The stored rows also hold
-RE-USE's laughter variant, which was dropped for moving the bass.
+takes the GPU and over 4 GB. A rerun carries on from OUT. The stored
+``reuse:laughter`` rows are from before the engine turned the bass back.
 """
 
 import argparse
@@ -66,7 +66,7 @@ def main():
             for kind, cases in SETS.items():
                 beside = ("passthrough", "dpdfnet", "mossformer2") if kind == "added" else ()
                 for case in cases:
-                    want = [s for s in dict.fromkeys((*beside, *(args.engine or ("reuse",))))
+                    want = [s for s in dict.fromkeys((*beside, *(args.engine or ("reuse", "reuse:laughter"))))
                             if (kind, case, path.parent.name, s) not in done]
                     if not want:
                         continue

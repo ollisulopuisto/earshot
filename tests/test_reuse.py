@@ -8,6 +8,7 @@ import numpy as np
 import pytest
 import soundfile as sf
 from missing import skip_if_missing
+from scipy import signal
 
 from earshot import engines, fetch
 from earshot.engines import audiocpp, reuse
@@ -16,14 +17,33 @@ RATE = 48000
 
 
 def test_the_files_are_pinned():
-    for asset in (audiocpp.PROGRAM, reuse.MODEL):
+    for asset in (audiocpp.PROGRAM, *reuse.MODELS.values()):
         assert len(asset.sha256) == 64, asset.name
         assert "/resolve/main/" not in asset.url and "latest" not in asset.url, asset.name
 
 
-def test_the_model_that_moves_the_bass_is_refused():
-    with pytest.raises(engines.EngineError, match="no argument"):
-        engines.load("reuse:laughter")
+def test_an_unknown_model_is_refused():
+    with pytest.raises(engines.EngineError, match="laughter"):
+        engines.load("reuse:singing")
+
+
+def test_a_turned_bass_is_turned_back():
+    """What the laughter model does to calls: the bass late, the rest in place."""
+    x = np.random.default_rng(0).normal(0, 0.1, 3 * RATE)
+    f = np.fft.rfftfreq(len(x), 1 / RATE)
+    late = 0.0008 * np.exp(-((f / 250) ** 2))  # seconds
+    turned = np.fft.irfft(np.fft.rfft(x) * np.exp(-2j * np.pi * f * late), len(x))
+    back = reuse.turn_back(x, turned, RATE)
+    bass = signal.butter(4, 300, fs=RATE, output="sos")
+    error = [np.std(signal.sosfiltfilt(bass, y - x)[RATE:-RATE]) / np.std(
+        signal.sosfiltfilt(bass, x)) for y in (turned, back)]
+    assert error[0] > 0.3 and error[1] < 0.1
+
+
+def test_turning_back_leaves_alone_what_was_in_place():
+    x = np.random.default_rng(0).normal(0, 0.1, RATE).astype(np.float32)
+    np.testing.assert_allclose(reuse.turn_back(x, x, RATE), x, atol=1e-5)
+    assert not reuse.turn_back(x, np.zeros_like(x), RATE).any()
 
 
 def test_no_download_names_the_files(tmp_path, monkeypatch):
@@ -77,11 +97,12 @@ def test_silence_and_scraps_never_reach_the_program(monkeypatch):
         assert np.array_equal(engine.process(x, RATE), x)
 
 
-def test_the_real_model_keeps_the_contract():
+@pytest.mark.parametrize("spec", ["reuse", "reuse:laughter"])
+def test_the_real_model_keeps_the_contract(spec):
     from earshot.testing import assert_engine_contract
 
-    with skip_if_missing("reuse"):
-        engine = engines.load("reuse").engine
+    with skip_if_missing(spec):
+        engine = engines.load(spec).engine
     assert_engine_contract(engine)
 
 
