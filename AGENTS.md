@@ -63,6 +63,10 @@ scoreboard`. Post the numbers in the PR too, but the file is the record.
 voice is a person: having the file is not the same as being allowed to
 publish it.
 
+The repo is public, so guests are `guest-a`, `guest-b` and so on in code, docs,
+results and commit messages. `names.json` beside the recordings maps a label to
+the real file name and is never committed. A new guest gets the next letter.
+
 ## Vendored code
 
 `src/earshot/vendor/` holds third-party source copied in under its own

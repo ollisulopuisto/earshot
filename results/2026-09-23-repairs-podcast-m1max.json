@@ -1,6 +1,6 @@
 {
   "earshot": "0.1.0",
-  "material": "6 excerpts of 10 s from clean, 2 speakers (nyman, wancke)",
+  "material": "6 excerpts of 10 s from clean, 2 speakers (guest-a, guest-b)",
   "machine": {
     "platform": "macOS-15.7.9-arm64-arm-64bit-Mach-O",
     "processor": "arm",
@@ -10,8 +10,8 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -260,8 +260,8 @@
     {
       "engine": "deepfilternet",
       "damage": "clean",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -510,8 +510,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "clean",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -760,8 +760,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "clean",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -1010,8 +1010,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "clean",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -1260,8 +1260,8 @@
     {
       "engine": "dehum(50)",
       "damage": "clean",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -1510,8 +1510,8 @@
     {
       "engine": "deplosive",
       "damage": "clean",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -1760,8 +1760,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "clean",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -2010,8 +2010,8 @@
     {
       "engine": "declip",
       "damage": "clean",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -2260,8 +2260,8 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -2510,8 +2510,8 @@
     {
       "engine": "deepfilternet",
       "damage": "clean",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -2760,8 +2760,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "clean",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -3010,8 +3010,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "clean",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -3260,8 +3260,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "clean",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -3510,8 +3510,8 @@
     {
       "engine": "dehum(50)",
       "damage": "clean",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -3760,8 +3760,8 @@
     {
       "engine": "deplosive",
       "damage": "clean",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -4010,8 +4010,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "clean",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -4260,8 +4260,8 @@
     {
       "engine": "declip",
       "damage": "clean",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -4510,8 +4510,8 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -4760,8 +4760,8 @@
     {
       "engine": "deepfilternet",
       "damage": "clean",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -5010,8 +5010,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "clean",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -5260,8 +5260,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "clean",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -5510,8 +5510,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "clean",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -5760,8 +5760,8 @@
     {
       "engine": "dehum(50)",
       "damage": "clean",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -6010,8 +6010,8 @@
     {
       "engine": "deplosive",
       "damage": "clean",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -6260,8 +6260,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "clean",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -6510,8 +6510,8 @@
     {
       "engine": "declip",
       "damage": "clean",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -6760,8 +6760,8 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -7010,8 +7010,8 @@
     {
       "engine": "deepfilternet",
       "damage": "clean",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -7260,8 +7260,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "clean",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -7510,8 +7510,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "clean",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -7760,8 +7760,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "clean",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -8010,8 +8010,8 @@
     {
       "engine": "dehum(50)",
       "damage": "clean",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -8260,8 +8260,8 @@
     {
       "engine": "deplosive",
       "damage": "clean",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -8510,8 +8510,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "clean",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -8760,8 +8760,8 @@
     {
       "engine": "declip",
       "damage": "clean",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -9010,8 +9010,8 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -9260,8 +9260,8 @@
     {
       "engine": "deepfilternet",
       "damage": "clean",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -9510,8 +9510,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "clean",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -9760,8 +9760,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "clean",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -10010,8 +10010,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "clean",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -10260,8 +10260,8 @@
     {
       "engine": "dehum(50)",
       "damage": "clean",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -10510,8 +10510,8 @@
     {
       "engine": "deplosive",
       "damage": "clean",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -10760,8 +10760,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "clean",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -11010,8 +11010,8 @@
     {
       "engine": "declip",
       "damage": "clean",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -11260,8 +11260,8 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -11510,8 +11510,8 @@
     {
       "engine": "deepfilternet",
       "damage": "clean",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -11760,8 +11760,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "clean",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -12010,8 +12010,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "clean",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -12260,8 +12260,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "clean",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -12510,8 +12510,8 @@
     {
       "engine": "dehum(50)",
       "damage": "clean",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -12760,8 +12760,8 @@
     {
       "engine": "deplosive",
       "damage": "clean",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -13010,8 +13010,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "clean",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -13260,8 +13260,8 @@
     {
       "engine": "declip",
       "damage": "clean",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -13510,8 +13510,8 @@
     {
       "engine": "passthrough",
       "damage": "room",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -13760,8 +13760,8 @@
     {
       "engine": "deepfilternet",
       "damage": "room",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -14010,8 +14010,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "room",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -14260,8 +14260,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "room",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -14510,8 +14510,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "room",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -14760,8 +14760,8 @@
     {
       "engine": "dehum(50)",
       "damage": "room",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -15010,8 +15010,8 @@
     {
       "engine": "deplosive",
       "damage": "room",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -15260,8 +15260,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "room",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -15510,8 +15510,8 @@
     {
       "engine": "declip",
       "damage": "room",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -15760,8 +15760,8 @@
     {
       "engine": "passthrough",
       "damage": "room",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -16010,8 +16010,8 @@
     {
       "engine": "deepfilternet",
       "damage": "room",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -16260,8 +16260,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "room",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -16510,8 +16510,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "room",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -16760,8 +16760,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "room",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -17010,8 +17010,8 @@
     {
       "engine": "dehum(50)",
       "damage": "room",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -17260,8 +17260,8 @@
     {
       "engine": "deplosive",
       "damage": "room",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -17510,8 +17510,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "room",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -17760,8 +17760,8 @@
     {
       "engine": "declip",
       "damage": "room",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -18010,8 +18010,8 @@
     {
       "engine": "passthrough",
       "damage": "room",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -18260,8 +18260,8 @@
     {
       "engine": "deepfilternet",
       "damage": "room",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -18510,8 +18510,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "room",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -18760,8 +18760,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "room",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -19010,8 +19010,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "room",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -19260,8 +19260,8 @@
     {
       "engine": "dehum(50)",
       "damage": "room",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -19510,8 +19510,8 @@
     {
       "engine": "deplosive",
       "damage": "room",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -19760,8 +19760,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "room",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -20010,8 +20010,8 @@
     {
       "engine": "declip",
       "damage": "room",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -20260,8 +20260,8 @@
     {
       "engine": "passthrough",
       "damage": "room",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -20510,8 +20510,8 @@
     {
       "engine": "deepfilternet",
       "damage": "room",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -20760,8 +20760,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "room",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -21010,8 +21010,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "room",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -21260,8 +21260,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "room",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -21510,8 +21510,8 @@
     {
       "engine": "dehum(50)",
       "damage": "room",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -21760,8 +21760,8 @@
     {
       "engine": "deplosive",
       "damage": "room",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -22010,8 +22010,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "room",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -22260,8 +22260,8 @@
     {
       "engine": "declip",
       "damage": "room",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -22510,8 +22510,8 @@
     {
       "engine": "passthrough",
       "damage": "room",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -22760,8 +22760,8 @@
     {
       "engine": "deepfilternet",
       "damage": "room",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -23010,8 +23010,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "room",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -23260,8 +23260,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "room",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -23510,8 +23510,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "room",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -23760,8 +23760,8 @@
     {
       "engine": "dehum(50)",
       "damage": "room",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -24010,8 +24010,8 @@
     {
       "engine": "deplosive",
       "damage": "room",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -24260,8 +24260,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "room",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -24510,8 +24510,8 @@
     {
       "engine": "declip",
       "damage": "room",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -24760,8 +24760,8 @@
     {
       "engine": "passthrough",
       "damage": "room",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -25010,8 +25010,8 @@
     {
       "engine": "deepfilternet",
       "damage": "room",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -25260,8 +25260,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "room",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -25510,8 +25510,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "room",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -25760,8 +25760,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "room",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -26010,8 +26010,8 @@
     {
       "engine": "dehum(50)",
       "damage": "room",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -26260,8 +26260,8 @@
     {
       "engine": "deplosive",
       "damage": "room",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -26510,8 +26510,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "room",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -26760,8 +26760,8 @@
     {
       "engine": "declip",
       "damage": "room",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -27010,8 +27010,8 @@
     {
       "engine": "passthrough",
       "damage": "hiss",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -27260,8 +27260,8 @@
     {
       "engine": "deepfilternet",
       "damage": "hiss",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -27510,8 +27510,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "hiss",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -27760,8 +27760,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "hiss",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -28010,8 +28010,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "hiss",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -28260,8 +28260,8 @@
     {
       "engine": "dehum(50)",
       "damage": "hiss",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -28510,8 +28510,8 @@
     {
       "engine": "deplosive",
       "damage": "hiss",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -28760,8 +28760,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "hiss",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -29010,8 +29010,8 @@
     {
       "engine": "declip",
       "damage": "hiss",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -29260,8 +29260,8 @@
     {
       "engine": "passthrough",
       "damage": "hiss",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -29510,8 +29510,8 @@
     {
       "engine": "deepfilternet",
       "damage": "hiss",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -29760,8 +29760,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "hiss",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -30010,8 +30010,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "hiss",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -30260,8 +30260,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "hiss",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -30510,8 +30510,8 @@
     {
       "engine": "dehum(50)",
       "damage": "hiss",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -30760,8 +30760,8 @@
     {
       "engine": "deplosive",
       "damage": "hiss",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -31010,8 +31010,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "hiss",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -31260,8 +31260,8 @@
     {
       "engine": "declip",
       "damage": "hiss",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -31510,8 +31510,8 @@
     {
       "engine": "passthrough",
       "damage": "hiss",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -31760,8 +31760,8 @@
     {
       "engine": "deepfilternet",
       "damage": "hiss",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -32010,8 +32010,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "hiss",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -32260,8 +32260,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "hiss",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -32510,8 +32510,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "hiss",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -32760,8 +32760,8 @@
     {
       "engine": "dehum(50)",
       "damage": "hiss",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -33010,8 +33010,8 @@
     {
       "engine": "deplosive",
       "damage": "hiss",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -33260,8 +33260,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "hiss",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -33510,8 +33510,8 @@
     {
       "engine": "declip",
       "damage": "hiss",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -33760,8 +33760,8 @@
     {
       "engine": "passthrough",
       "damage": "hiss",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -34010,8 +34010,8 @@
     {
       "engine": "deepfilternet",
       "damage": "hiss",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -34260,8 +34260,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "hiss",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -34510,8 +34510,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "hiss",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -34760,8 +34760,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "hiss",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -35010,8 +35010,8 @@
     {
       "engine": "dehum(50)",
       "damage": "hiss",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -35260,8 +35260,8 @@
     {
       "engine": "deplosive",
       "damage": "hiss",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -35510,8 +35510,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "hiss",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -35760,8 +35760,8 @@
     {
       "engine": "declip",
       "damage": "hiss",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -36010,8 +36010,8 @@
     {
       "engine": "passthrough",
       "damage": "hiss",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -36260,8 +36260,8 @@
     {
       "engine": "deepfilternet",
       "damage": "hiss",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -36510,8 +36510,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "hiss",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -36760,8 +36760,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "hiss",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -37010,8 +37010,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "hiss",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -37260,8 +37260,8 @@
     {
       "engine": "dehum(50)",
       "damage": "hiss",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -37510,8 +37510,8 @@
     {
       "engine": "deplosive",
       "damage": "hiss",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -37760,8 +37760,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "hiss",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -38010,8 +38010,8 @@
     {
       "engine": "declip",
       "damage": "hiss",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -38260,8 +38260,8 @@
     {
       "engine": "passthrough",
       "damage": "hiss",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -38510,8 +38510,8 @@
     {
       "engine": "deepfilternet",
       "damage": "hiss",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -38760,8 +38760,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "hiss",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -39010,8 +39010,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "hiss",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -39260,8 +39260,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "hiss",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -39510,8 +39510,8 @@
     {
       "engine": "dehum(50)",
       "damage": "hiss",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -39760,8 +39760,8 @@
     {
       "engine": "deplosive",
       "damage": "hiss",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -40010,8 +40010,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "hiss",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -40260,8 +40260,8 @@
     {
       "engine": "declip",
       "damage": "hiss",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -40510,8 +40510,8 @@
     {
       "engine": "passthrough",
       "damage": "ground-loop",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -40790,8 +40790,8 @@
     {
       "engine": "deepfilternet",
       "damage": "ground-loop",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -41070,8 +41070,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "ground-loop",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -41350,8 +41350,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "ground-loop",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -41630,8 +41630,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "ground-loop",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -41910,8 +41910,8 @@
     {
       "engine": "dehum(50)",
       "damage": "ground-loop",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -42190,8 +42190,8 @@
     {
       "engine": "deplosive",
       "damage": "ground-loop",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -42470,8 +42470,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "ground-loop",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -42750,8 +42750,8 @@
     {
       "engine": "declip",
       "damage": "ground-loop",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -43030,8 +43030,8 @@
     {
       "engine": "passthrough",
       "damage": "ground-loop",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -43310,8 +43310,8 @@
     {
       "engine": "deepfilternet",
       "damage": "ground-loop",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -43590,8 +43590,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "ground-loop",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -43870,8 +43870,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "ground-loop",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -44150,8 +44150,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "ground-loop",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -44430,8 +44430,8 @@
     {
       "engine": "dehum(50)",
       "damage": "ground-loop",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -44710,8 +44710,8 @@
     {
       "engine": "deplosive",
       "damage": "ground-loop",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -44990,8 +44990,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "ground-loop",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -45270,8 +45270,8 @@
     {
       "engine": "declip",
       "damage": "ground-loop",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -45550,8 +45550,8 @@
     {
       "engine": "passthrough",
       "damage": "ground-loop",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -45830,8 +45830,8 @@
     {
       "engine": "deepfilternet",
       "damage": "ground-loop",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -46110,8 +46110,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "ground-loop",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -46390,8 +46390,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "ground-loop",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -46670,8 +46670,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "ground-loop",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -46950,8 +46950,8 @@
     {
       "engine": "dehum(50)",
       "damage": "ground-loop",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -47230,8 +47230,8 @@
     {
       "engine": "deplosive",
       "damage": "ground-loop",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -47510,8 +47510,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "ground-loop",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -47790,8 +47790,8 @@
     {
       "engine": "declip",
       "damage": "ground-loop",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -48070,8 +48070,8 @@
     {
       "engine": "passthrough",
       "damage": "ground-loop",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -48350,8 +48350,8 @@
     {
       "engine": "deepfilternet",
       "damage": "ground-loop",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -48630,8 +48630,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "ground-loop",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -48910,8 +48910,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "ground-loop",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -49190,8 +49190,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "ground-loop",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -49470,8 +49470,8 @@
     {
       "engine": "dehum(50)",
       "damage": "ground-loop",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -49750,8 +49750,8 @@
     {
       "engine": "deplosive",
       "damage": "ground-loop",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -50030,8 +50030,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "ground-loop",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -50310,8 +50310,8 @@
     {
       "engine": "declip",
       "damage": "ground-loop",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -50590,8 +50590,8 @@
     {
       "engine": "passthrough",
       "damage": "ground-loop",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -50870,8 +50870,8 @@
     {
       "engine": "deepfilternet",
       "damage": "ground-loop",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -51150,8 +51150,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "ground-loop",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -51430,8 +51430,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "ground-loop",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -51710,8 +51710,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "ground-loop",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -51990,8 +51990,8 @@
     {
       "engine": "dehum(50)",
       "damage": "ground-loop",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -52270,8 +52270,8 @@
     {
       "engine": "deplosive",
       "damage": "ground-loop",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -52550,8 +52550,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "ground-loop",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -52830,8 +52830,8 @@
     {
       "engine": "declip",
       "damage": "ground-loop",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -53110,8 +53110,8 @@
     {
       "engine": "passthrough",
       "damage": "ground-loop",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -53390,8 +53390,8 @@
     {
       "engine": "deepfilternet",
       "damage": "ground-loop",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -53670,8 +53670,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "ground-loop",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -53950,8 +53950,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "ground-loop",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -54230,8 +54230,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "ground-loop",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -54510,8 +54510,8 @@
     {
       "engine": "dehum(50)",
       "damage": "ground-loop",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -54790,8 +54790,8 @@
     {
       "engine": "deplosive",
       "damage": "ground-loop",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -55070,8 +55070,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "ground-loop",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -55350,8 +55350,8 @@
     {
       "engine": "declip",
       "damage": "ground-loop",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -55630,8 +55630,8 @@
     {
       "engine": "passthrough",
       "damage": "hum",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -55910,8 +55910,8 @@
     {
       "engine": "deepfilternet",
       "damage": "hum",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -56190,8 +56190,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "hum",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -56470,8 +56470,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "hum",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -56750,8 +56750,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "hum",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -57030,8 +57030,8 @@
     {
       "engine": "dehum(50)",
       "damage": "hum",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -57310,8 +57310,8 @@
     {
       "engine": "deplosive",
       "damage": "hum",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -57590,8 +57590,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "hum",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -57870,8 +57870,8 @@
     {
       "engine": "declip",
       "damage": "hum",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -58150,8 +58150,8 @@
     {
       "engine": "passthrough",
       "damage": "hum",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -58430,8 +58430,8 @@
     {
       "engine": "deepfilternet",
       "damage": "hum",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -58710,8 +58710,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "hum",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -58990,8 +58990,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "hum",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -59270,8 +59270,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "hum",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -59550,8 +59550,8 @@
     {
       "engine": "dehum(50)",
       "damage": "hum",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -59830,8 +59830,8 @@
     {
       "engine": "deplosive",
       "damage": "hum",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -60110,8 +60110,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "hum",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -60390,8 +60390,8 @@
     {
       "engine": "declip",
       "damage": "hum",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -60670,8 +60670,8 @@
     {
       "engine": "passthrough",
       "damage": "hum",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -60950,8 +60950,8 @@
     {
       "engine": "deepfilternet",
       "damage": "hum",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -61230,8 +61230,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "hum",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -61510,8 +61510,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "hum",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -61790,8 +61790,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "hum",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -62070,8 +62070,8 @@
     {
       "engine": "dehum(50)",
       "damage": "hum",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -62350,8 +62350,8 @@
     {
       "engine": "deplosive",
       "damage": "hum",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -62630,8 +62630,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "hum",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -62910,8 +62910,8 @@
     {
       "engine": "declip",
       "damage": "hum",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -63190,8 +63190,8 @@
     {
       "engine": "passthrough",
       "damage": "hum",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -63470,8 +63470,8 @@
     {
       "engine": "deepfilternet",
       "damage": "hum",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -63750,8 +63750,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "hum",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -64030,8 +64030,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "hum",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -64310,8 +64310,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "hum",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -64590,8 +64590,8 @@
     {
       "engine": "dehum(50)",
       "damage": "hum",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -64870,8 +64870,8 @@
     {
       "engine": "deplosive",
       "damage": "hum",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -65150,8 +65150,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "hum",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -65430,8 +65430,8 @@
     {
       "engine": "declip",
       "damage": "hum",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -65710,8 +65710,8 @@
     {
       "engine": "passthrough",
       "damage": "hum",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -65990,8 +65990,8 @@
     {
       "engine": "deepfilternet",
       "damage": "hum",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -66270,8 +66270,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "hum",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -66550,8 +66550,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "hum",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -66830,8 +66830,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "hum",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -67110,8 +67110,8 @@
     {
       "engine": "dehum(50)",
       "damage": "hum",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -67390,8 +67390,8 @@
     {
       "engine": "deplosive",
       "damage": "hum",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -67670,8 +67670,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "hum",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -67950,8 +67950,8 @@
     {
       "engine": "declip",
       "damage": "hum",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -68230,8 +68230,8 @@
     {
       "engine": "passthrough",
       "damage": "hum",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -68510,8 +68510,8 @@
     {
       "engine": "deepfilternet",
       "damage": "hum",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -68790,8 +68790,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "hum",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -69070,8 +69070,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "hum",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -69350,8 +69350,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "hum",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -69630,8 +69630,8 @@
     {
       "engine": "dehum(50)",
       "damage": "hum",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -69910,8 +69910,8 @@
     {
       "engine": "deplosive",
       "damage": "hum",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -70190,8 +70190,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "hum",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -70470,8 +70470,8 @@
     {
       "engine": "declip",
       "damage": "hum",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -70750,8 +70750,8 @@
     {
       "engine": "passthrough",
       "damage": "plosive",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -71000,8 +71000,8 @@
     {
       "engine": "deepfilternet",
       "damage": "plosive",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -71250,8 +71250,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "plosive",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -71500,8 +71500,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "plosive",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -71750,8 +71750,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "plosive",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -72000,8 +72000,8 @@
     {
       "engine": "dehum(50)",
       "damage": "plosive",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -72250,8 +72250,8 @@
     {
       "engine": "deplosive",
       "damage": "plosive",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -72500,8 +72500,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "plosive",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -72750,8 +72750,8 @@
     {
       "engine": "declip",
       "damage": "plosive",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -73000,8 +73000,8 @@
     {
       "engine": "passthrough",
       "damage": "plosive",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -73250,8 +73250,8 @@
     {
       "engine": "deepfilternet",
       "damage": "plosive",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -73500,8 +73500,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "plosive",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -73750,8 +73750,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "plosive",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -74000,8 +74000,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "plosive",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -74250,8 +74250,8 @@
     {
       "engine": "dehum(50)",
       "damage": "plosive",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -74500,8 +74500,8 @@
     {
       "engine": "deplosive",
       "damage": "plosive",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -74750,8 +74750,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "plosive",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -75000,8 +75000,8 @@
     {
       "engine": "declip",
       "damage": "plosive",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -75250,8 +75250,8 @@
     {
       "engine": "passthrough",
       "damage": "plosive",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -75500,8 +75500,8 @@
     {
       "engine": "deepfilternet",
       "damage": "plosive",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -75750,8 +75750,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "plosive",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -76000,8 +76000,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "plosive",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -76250,8 +76250,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "plosive",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -76500,8 +76500,8 @@
     {
       "engine": "dehum(50)",
       "damage": "plosive",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -76750,8 +76750,8 @@
     {
       "engine": "deplosive",
       "damage": "plosive",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -77000,8 +77000,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "plosive",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -77250,8 +77250,8 @@
     {
       "engine": "declip",
       "damage": "plosive",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -77500,8 +77500,8 @@
     {
       "engine": "passthrough",
       "damage": "plosive",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -77750,8 +77750,8 @@
     {
       "engine": "deepfilternet",
       "damage": "plosive",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -78000,8 +78000,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "plosive",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -78250,8 +78250,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "plosive",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -78500,8 +78500,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "plosive",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -78750,8 +78750,8 @@
     {
       "engine": "dehum(50)",
       "damage": "plosive",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -79000,8 +79000,8 @@
     {
       "engine": "deplosive",
       "damage": "plosive",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -79250,8 +79250,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "plosive",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -79500,8 +79500,8 @@
     {
       "engine": "declip",
       "damage": "plosive",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -79750,8 +79750,8 @@
     {
       "engine": "passthrough",
       "damage": "plosive",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -80000,8 +80000,8 @@
     {
       "engine": "deepfilternet",
       "damage": "plosive",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -80250,8 +80250,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "plosive",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -80500,8 +80500,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "plosive",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -80750,8 +80750,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "plosive",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -81000,8 +81000,8 @@
     {
       "engine": "dehum(50)",
       "damage": "plosive",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -81250,8 +81250,8 @@
     {
       "engine": "deplosive",
       "damage": "plosive",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -81500,8 +81500,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "plosive",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -81750,8 +81750,8 @@
     {
       "engine": "declip",
       "damage": "plosive",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -82000,8 +82000,8 @@
     {
       "engine": "passthrough",
       "damage": "plosive",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -82250,8 +82250,8 @@
     {
       "engine": "deepfilternet",
       "damage": "plosive",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -82500,8 +82500,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "plosive",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -82750,8 +82750,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "plosive",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -83000,8 +83000,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "plosive",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -83250,8 +83250,8 @@
     {
       "engine": "dehum(50)",
       "damage": "plosive",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -83500,8 +83500,8 @@
     {
       "engine": "deplosive",
       "damage": "plosive",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -83750,8 +83750,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "plosive",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -84000,8 +84000,8 @@
     {
       "engine": "declip",
       "damage": "plosive",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -84250,8 +84250,8 @@
     {
       "engine": "passthrough",
       "damage": "clipped",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -84500,8 +84500,8 @@
     {
       "engine": "deepfilternet",
       "damage": "clipped",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -84750,8 +84750,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "clipped",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -85000,8 +85000,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "clipped",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -85250,8 +85250,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "clipped",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -85500,8 +85500,8 @@
     {
       "engine": "dehum(50)",
       "damage": "clipped",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -85750,8 +85750,8 @@
     {
       "engine": "deplosive",
       "damage": "clipped",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -86000,8 +86000,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "clipped",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -86250,8 +86250,8 @@
     {
       "engine": "declip",
       "damage": "clipped",
-      "material": "nyman a.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -86500,8 +86500,8 @@
     {
       "engine": "passthrough",
       "damage": "clipped",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -86750,8 +86750,8 @@
     {
       "engine": "deepfilternet",
       "damage": "clipped",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -87000,8 +87000,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "clipped",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -87250,8 +87250,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "clipped",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -87500,8 +87500,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "clipped",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -87750,8 +87750,8 @@
     {
       "engine": "dehum(50)",
       "damage": "clipped",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -88000,8 +88000,8 @@
     {
       "engine": "deplosive",
       "damage": "clipped",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -88250,8 +88250,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "clipped",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -88500,8 +88500,8 @@
     {
       "engine": "declip",
       "damage": "clipped",
-      "material": "nyman b.wav @ 50s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 50s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -88750,8 +88750,8 @@
     {
       "engine": "passthrough",
       "damage": "clipped",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -89000,8 +89000,8 @@
     {
       "engine": "deepfilternet",
       "damage": "clipped",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -89250,8 +89250,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "clipped",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -89500,8 +89500,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "clipped",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -89750,8 +89750,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "clipped",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -90000,8 +90000,8 @@
     {
       "engine": "dehum(50)",
       "damage": "clipped",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -90250,8 +90250,8 @@
     {
       "engine": "deplosive",
       "damage": "clipped",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -90500,8 +90500,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "clipped",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -90750,8 +90750,8 @@
     {
       "engine": "declip",
       "damage": "clipped",
-      "material": "wancke a.wav @ 30s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 30s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -91000,8 +91000,8 @@
     {
       "engine": "passthrough",
       "damage": "clipped",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -91250,8 +91250,8 @@
     {
       "engine": "deepfilternet",
       "damage": "clipped",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -91500,8 +91500,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "clipped",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -91750,8 +91750,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "clipped",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -92000,8 +92000,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "clipped",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -92250,8 +92250,8 @@
     {
       "engine": "dehum(50)",
       "damage": "clipped",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -92500,8 +92500,8 @@
     {
       "engine": "deplosive",
       "damage": "clipped",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -92750,8 +92750,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "clipped",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -93000,8 +93000,8 @@
     {
       "engine": "declip",
       "damage": "clipped",
-      "material": "wancke b.wav @ 20s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 20s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -93250,8 +93250,8 @@
     {
       "engine": "passthrough",
       "damage": "clipped",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -93500,8 +93500,8 @@
     {
       "engine": "deepfilternet",
       "damage": "clipped",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -93750,8 +93750,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "clipped",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -94000,8 +94000,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "clipped",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -94250,8 +94250,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "clipped",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -94500,8 +94500,8 @@
     {
       "engine": "dehum(50)",
       "damage": "clipped",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -94750,8 +94750,8 @@
     {
       "engine": "deplosive",
       "damage": "clipped",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -95000,8 +95000,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "clipped",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -95250,8 +95250,8 @@
     {
       "engine": "declip",
       "damage": "clipped",
-      "material": "nyman a.wav @ 70s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 70s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -95500,8 +95500,8 @@
     {
       "engine": "passthrough",
       "damage": "clipped",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -95750,8 +95750,8 @@
     {
       "engine": "deepfilternet",
       "damage": "clipped",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -96000,8 +96000,8 @@
     {
       "engine": "deepfilternet@20dB",
       "damage": "clipped",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -96250,8 +96250,8 @@
     {
       "engine": "deepfilternet@12dB",
       "damage": "clipped",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -96500,8 +96500,8 @@
     {
       "engine": "notch(50Hz)",
       "damage": "clipped",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -96750,8 +96750,8 @@
     {
       "engine": "dehum(50)",
       "damage": "clipped",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -97000,8 +97000,8 @@
     {
       "engine": "deplosive",
       "damage": "clipped",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -97250,8 +97250,8 @@
     {
       "engine": "highpass(80Hz)",
       "damage": "clipped",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -97500,8 +97500,8 @@
     {
       "engine": "declip",
       "damage": "clipped",
-      "material": "nyman b.wav @ 60s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 60s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",

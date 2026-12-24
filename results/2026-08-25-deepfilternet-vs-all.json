@@ -1,6 +1,6 @@
 {
   "earshot": "0.1.0",
-  "material": "4 excerpts of 10 s from peter peter 53 usa sota - 2026-08-18, 2 speakers (nyman, wancke)",
+  "material": "4 excerpts of 10 s from peter peter 53 usa sota - 2026-08-18, 2 speakers (guest-a, guest-b)",
   "machine": {
     "platform": "macOS-15.7.7-arm64-arm-64bit",
     "processor": "arm"
@@ -9,8 +9,8 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -259,8 +259,8 @@
     {
       "engine": "deepfilternet",
       "damage": "clean",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -509,8 +509,8 @@
     {
       "engine": "lavasr",
       "damage": "clean",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -759,8 +759,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "clean",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -1009,8 +1009,8 @@
     {
       "engine": "chain(deepfilternet → router(lavasr))",
       "damage": "clean",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -1259,8 +1259,8 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "clean",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -1509,8 +1509,8 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -1759,8 +1759,8 @@
     {
       "engine": "deepfilternet",
       "damage": "clean",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -2009,8 +2009,8 @@
     {
       "engine": "lavasr",
       "damage": "clean",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -2259,8 +2259,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "clean",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -2509,8 +2509,8 @@
     {
       "engine": "chain(deepfilternet → router(lavasr))",
       "damage": "clean",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -2759,8 +2759,8 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "clean",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -3009,8 +3009,8 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -3259,8 +3259,8 @@
     {
       "engine": "deepfilternet",
       "damage": "clean",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -3509,8 +3509,8 @@
     {
       "engine": "lavasr",
       "damage": "clean",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -3759,8 +3759,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "clean",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -4009,8 +4009,8 @@
     {
       "engine": "chain(deepfilternet → router(lavasr))",
       "damage": "clean",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -4259,8 +4259,8 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "clean",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -4509,8 +4509,8 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -4759,8 +4759,8 @@
     {
       "engine": "deepfilternet",
       "damage": "clean",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -5009,8 +5009,8 @@
     {
       "engine": "lavasr",
       "damage": "clean",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -5259,8 +5259,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "clean",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -5509,8 +5509,8 @@
     {
       "engine": "chain(deepfilternet → router(lavasr))",
       "damage": "clean",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -5759,8 +5759,8 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "clean",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -6009,8 +6009,8 @@
     {
       "engine": "passthrough",
       "damage": "hiss",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -6259,8 +6259,8 @@
     {
       "engine": "deepfilternet",
       "damage": "hiss",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -6509,8 +6509,8 @@
     {
       "engine": "lavasr",
       "damage": "hiss",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -6759,8 +6759,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "hiss",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -7009,8 +7009,8 @@
     {
       "engine": "chain(deepfilternet → router(lavasr))",
       "damage": "hiss",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -7259,8 +7259,8 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "hiss",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -7509,8 +7509,8 @@
     {
       "engine": "passthrough",
       "damage": "hiss",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -7759,8 +7759,8 @@
     {
       "engine": "deepfilternet",
       "damage": "hiss",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -8009,8 +8009,8 @@
     {
       "engine": "lavasr",
       "damage": "hiss",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -8259,8 +8259,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "hiss",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -8509,8 +8509,8 @@
     {
       "engine": "chain(deepfilternet → router(lavasr))",
       "damage": "hiss",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -8759,8 +8759,8 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "hiss",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -9009,8 +9009,8 @@
     {
       "engine": "passthrough",
       "damage": "hiss",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -9259,8 +9259,8 @@
     {
       "engine": "deepfilternet",
       "damage": "hiss",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -9509,8 +9509,8 @@
     {
       "engine": "lavasr",
       "damage": "hiss",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -9759,8 +9759,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "hiss",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -10009,8 +10009,8 @@
     {
       "engine": "chain(deepfilternet → router(lavasr))",
       "damage": "hiss",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -10259,8 +10259,8 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "hiss",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -10509,8 +10509,8 @@
     {
       "engine": "passthrough",
       "damage": "hiss",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -10759,8 +10759,8 @@
     {
       "engine": "deepfilternet",
       "damage": "hiss",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -11009,8 +11009,8 @@
     {
       "engine": "lavasr",
       "damage": "hiss",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -11259,8 +11259,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "hiss",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -11509,8 +11509,8 @@
     {
       "engine": "chain(deepfilternet → router(lavasr))",
       "damage": "hiss",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -11759,8 +11759,8 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "hiss",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -12009,8 +12009,8 @@
     {
       "engine": "passthrough",
       "damage": "room",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -12259,8 +12259,8 @@
     {
       "engine": "deepfilternet",
       "damage": "room",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -12509,8 +12509,8 @@
     {
       "engine": "lavasr",
       "damage": "room",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -12759,8 +12759,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "room",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -13009,8 +13009,8 @@
     {
       "engine": "chain(deepfilternet → router(lavasr))",
       "damage": "room",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -13259,8 +13259,8 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "room",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -13509,8 +13509,8 @@
     {
       "engine": "passthrough",
       "damage": "room",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -13759,8 +13759,8 @@
     {
       "engine": "deepfilternet",
       "damage": "room",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -14009,8 +14009,8 @@
     {
       "engine": "lavasr",
       "damage": "room",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -14259,8 +14259,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "room",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -14509,8 +14509,8 @@
     {
       "engine": "chain(deepfilternet → router(lavasr))",
       "damage": "room",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -14759,8 +14759,8 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "room",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -15009,8 +15009,8 @@
     {
       "engine": "passthrough",
       "damage": "room",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -15259,8 +15259,8 @@
     {
       "engine": "deepfilternet",
       "damage": "room",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -15509,8 +15509,8 @@
     {
       "engine": "lavasr",
       "damage": "room",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -15759,8 +15759,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "room",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -16009,8 +16009,8 @@
     {
       "engine": "chain(deepfilternet → router(lavasr))",
       "damage": "room",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -16259,8 +16259,8 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "room",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -16509,8 +16509,8 @@
     {
       "engine": "passthrough",
       "damage": "room",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -16759,8 +16759,8 @@
     {
       "engine": "deepfilternet",
       "damage": "room",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -17009,8 +17009,8 @@
     {
       "engine": "lavasr",
       "damage": "room",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -17259,8 +17259,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "room",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -17509,8 +17509,8 @@
     {
       "engine": "chain(deepfilternet → router(lavasr))",
       "damage": "room",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -17759,8 +17759,8 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "room",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -18009,8 +18009,8 @@
     {
       "engine": "passthrough",
       "damage": "narrowband-voip",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -18259,8 +18259,8 @@
     {
       "engine": "deepfilternet",
       "damage": "narrowband-voip",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -18509,8 +18509,8 @@
     {
       "engine": "lavasr",
       "damage": "narrowband-voip",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -18759,8 +18759,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "narrowband-voip",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -19009,8 +19009,8 @@
     {
       "engine": "chain(deepfilternet → router(lavasr))",
       "damage": "narrowband-voip",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -19259,8 +19259,8 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "narrowband-voip",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 400s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 400s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -19509,8 +19509,8 @@
     {
       "engine": "passthrough",
       "damage": "narrowband-voip",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -19759,8 +19759,8 @@
     {
       "engine": "deepfilternet",
       "damage": "narrowband-voip",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -20009,8 +20009,8 @@
     {
       "engine": "lavasr",
       "damage": "narrowband-voip",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -20259,8 +20259,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "narrowband-voip",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -20509,8 +20509,8 @@
     {
       "engine": "chain(deepfilternet → router(lavasr))",
       "damage": "narrowband-voip",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -20759,8 +20759,8 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "narrowband-voip",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 420s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 420s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -21009,8 +21009,8 @@
     {
       "engine": "passthrough",
       "damage": "narrowband-voip",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -21259,8 +21259,8 @@
     {
       "engine": "deepfilternet",
       "damage": "narrowband-voip",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -21509,8 +21509,8 @@
     {
       "engine": "lavasr",
       "damage": "narrowband-voip",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -21759,8 +21759,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "narrowband-voip",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -22009,8 +22009,8 @@
     {
       "engine": "chain(deepfilternet → router(lavasr))",
       "damage": "narrowband-voip",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -22259,8 +22259,8 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "narrowband-voip",
-      "material": "wancke a Track1-Combo 1 [mix].wav @ 520s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1 [mix].wav @ 520s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -22509,8 +22509,8 @@
     {
       "engine": "passthrough",
       "damage": "narrowband-voip",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -22759,8 +22759,8 @@
     {
       "engine": "deepfilternet",
       "damage": "narrowband-voip",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -23009,8 +23009,8 @@
     {
       "engine": "lavasr",
       "damage": "narrowband-voip",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -23259,8 +23259,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "narrowband-voip",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -23509,8 +23509,8 @@
     {
       "engine": "chain(deepfilternet → router(lavasr))",
       "damage": "narrowband-voip",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -23759,8 +23759,8 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "narrowband-voip",
-      "material": "wancke b Track1-Combo 1 [mix].wav @ 420s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1 [mix].wav @ 420s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",

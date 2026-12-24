@@ -1,6 +1,6 @@
 {
   "earshot": "0.1.0",
-  "material": "3 excerpts of 8 s from clean, 2 speakers (nyman, wancke)",
+  "material": "3 excerpts of 8 s from clean, 2 speakers (guest-a, guest-b)",
   "machine": {
     "platform": "macOS-15.7.9-arm64-arm-64bit-Mach-O",
     "processor": "arm",
@@ -10,8 +10,8 @@
     {
       "engine": "sidon",
       "damage": "narrowband-voip",
-      "material": "nyman a.wav @ 48s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 48s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -320,8 +320,8 @@
     {
       "engine": "sidon",
       "damage": "narrowband-voip",
-      "material": "nyman b.wav @ 8s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 8s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -630,8 +630,8 @@
     {
       "engine": "sidon",
       "damage": "narrowband-voip",
-      "material": "wancke a.wav @ 64s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 64s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -940,8 +940,8 @@
     {
       "engine": "sidon",
       "damage": "wideband-voip",
-      "material": "nyman a.wav @ 48s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 48s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -1250,8 +1250,8 @@
     {
       "engine": "sidon",
       "damage": "wideband-voip",
-      "material": "nyman b.wav @ 8s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 8s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -1560,8 +1560,8 @@
     {
       "engine": "sidon",
       "damage": "wideband-voip",
-      "material": "wancke a.wav @ 64s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 64s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -1870,8 +1870,8 @@
     {
       "engine": "sidon",
       "damage": "voip-call",
-      "material": "nyman a.wav @ 48s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 48s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -2180,8 +2180,8 @@
     {
       "engine": "sidon",
       "damage": "voip-call",
-      "material": "nyman b.wav @ 8s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 8s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -2490,8 +2490,8 @@
     {
       "engine": "sidon",
       "damage": "voip-call",
-      "material": "wancke a.wav @ 64s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 64s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -2800,8 +2800,8 @@
     {
       "engine": "sidon",
       "damage": "landline",
-      "material": "nyman a.wav @ 48s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 48s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -3110,8 +3110,8 @@
     {
       "engine": "sidon",
       "damage": "landline",
-      "material": "nyman b.wav @ 8s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 8s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -3420,8 +3420,8 @@
     {
       "engine": "sidon",
       "damage": "landline",
-      "material": "wancke a.wav @ 64s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 64s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -3730,8 +3730,8 @@
     {
       "engine": "sidon",
       "damage": "overload-call",
-      "material": "nyman a.wav @ 48s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 48s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -4040,8 +4040,8 @@
     {
       "engine": "sidon",
       "damage": "overload-call",
-      "material": "nyman b.wav @ 8s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 8s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -4350,8 +4350,8 @@
     {
       "engine": "sidon",
       "damage": "overload-call",
-      "material": "wancke a.wav @ 64s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 64s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",

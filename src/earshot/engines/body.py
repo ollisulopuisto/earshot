@@ -44,7 +44,7 @@ ALREADY_THERE_DB = 6.0
 # speech. Measured 2026-10-03 with this module's own pitch_track and
 # frame_energies:
 #
-#   pp53 studio tracks (nyman, wancke), 6 min, 1911 voiced frames: -2.0 dB
+#   pp53 studio tracks (guest-a, guest-b), 6 min, 1911 voiced frames: -2.0 dB
 #   EARS (p001, p002, p008), 40 s, 1321 voiced frames:              +1.4 dB
 #
 # Flat on purpose. Split by pitch, the medians moved between -5 and +6 dB

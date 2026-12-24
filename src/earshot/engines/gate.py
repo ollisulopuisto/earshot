@@ -10,7 +10,7 @@ gate measures the input first and passes it through, bit for bit, unless a
 detector fires.
 
 The detectors are the ones measured to separate damage from clean pp53
-audio (three excerpts of Nyman and Wancke, 2026-10-03):
+audio (three excerpts of guest A and guest B, 2026-10-03):
 
 * **missing band** — content edge under ``BAND_EDGE_HZ``. Clean measured
   11.0–14.5 kHz, the call damages 3.6–9.3 kHz. The margin is small: a dull

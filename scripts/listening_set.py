@@ -138,6 +138,17 @@ EARS = [
 ]
 
 
+def locate(source: Path, speaker_file: str) -> Path:
+    """The recording behind a label. Guests are ``guest-a`` and so on here because
+    the repo is public; ``names.json`` beside the recordings says which file each
+    one is, and is never committed."""
+    names = source / "names.json"
+    if names.exists():
+        for label, name in json.loads(names.read_text(encoding="utf-8")).items():
+            speaker_file = speaker_file.replace(label, name)
+    return source / speaker_file
+
+
 @dataclass(frozen=True)
 class Plan:
     comparisons: list
@@ -168,11 +179,11 @@ PODCAST = [
     ("02-lovi-guest-b", "guest-b b.wav", 20.0, "clean", "Lovi etävieraan äänessä",
      "Tässä lovi heikensi PESQ-tulosta 0,56. Kuuntele äänen ohentumista.",
      [("notch:50", "50 Hz lovi", ""), ("dehum:50", "Hurinanpoisto", "")]),
-    ("03-huone-guest-a", "guest-a b.wav", 4.0, "room", "Huonekaiku, guest-a",
+    ("03-huone-guest-a", "guest-a b.wav", 4.0, "room", "Huonekaiku, Vieras A",
      "Poistuuko kaiku puheen mukana?", [("deepfilternet", "DeepFilterNet", ""),
       ("deepfilternet:20", "DeepFilterNet 20 dB", ""), ("deepfilternet:12", "DeepFilterNet 12 dB", ""),
       ("unipase", "UniPASE", "opetettu myös kaiulla")]),
-    ("04-huone-guest-b", "guest-b a.wav", 51.6, "room", "Huonekaiku, guest-b",
+    ("04-huone-guest-b", "guest-b a.wav", 51.6, "room", "Huonekaiku, Vieras B",
      "Poistuuko kaiku puheen mukana?", [("deepfilternet", "DeepFilterNet", ""),
       ("deepfilternet:20", "DeepFilterNet 20 dB", ""), ("deepfilternet:12", "DeepFilterNet 12 dB", ""),
       ("unipase", "UniPASE", "opetettu myös kaiulla")]),
@@ -194,7 +205,7 @@ PODCAST = [
 ]
 
 PODCAST_INTRO = """
-<p>Vertailut on tehty pp53-podcastin guest-a- ja guest-b-äänitteistä.
+<p>Vertailut on tehty pp53-podcastin vieraiden A ja B äänitteistä.
 Tämä on yksityistä aineistoa: kuuntelusettiä ei saa julkaista eikä jakaa.</p>
 <p>Otot soivat samanaikaisesti. <b>Tasoitus</b> säätää niiden tason vertailua
 varten ja <b>Sokko</b> piilottaa nimet.</p>
@@ -225,11 +236,11 @@ BWE = [
      "Mitään ei puutu. Paras otto on se, jota ei erota alkuperäisestä. "
      "Kuuntele ilmavuutta ja ässiä.", BWE_TAKES),
     ("02-puhelin-guest-a", "guest-a b.wav", 50.8, "narrowband-voip",
-     "Huono puhelu, guest-a: 300–3400 Hz, klippaus, pakettihäviö",
+     "Huono puhelu, Vieras A: 300–3400 Hz, klippaus, pakettihäviö",
      "Keksiminen on ainoa keino. Kuulostaako keksitty yläpää samalta "
      "ihmiseltä kuin alkuperäinen?", BWE_TAKES),
     ("03-puhelin-guest-b", "guest-b a.wav", 51.6, "narrowband-voip",
-     "Huono puhelu, guest-b", "Sama vaurio toisella äänellä.", BWE_TAKES),
+     "Huono puhelu, Vieras B", "Sama vaurio toisella äänellä.", BWE_TAKES),
     ("04-laajakaista", "guest-b b.wav", 20.0, "wideband-voip",
      "Kohtuullinen puhelu: kaista 8 kHz:iin",
      "Tavallisin etävieras. Ässät ja ilmavuus puuttuvat, puhe on kunnossa.",
@@ -318,11 +329,11 @@ BODY_TAKES = [
 ]
 BODY = [
     ("01-puhelin-guest-a", "guest-a b.wav", 50.8, "narrowband-voip",
-     "Huono puhelu, guest-a: runko poissa 300 Hz:n alta",
+     "Huono puhelu, Vieras A: runko poissa 300 Hz:n alta",
      "Mitattuna alapää on 20 dB liian hiljaa. Kuuntele, palaako runko ja "
      "kuulostaako se samalta ihmiseltä vai jytinältä.", BODY_TAKES),
     ("02-puhelin-guest-b", "guest-b a.wav", 51.6, "narrowband-voip",
-     "Huono puhelu, guest-b", "Sama vaurio toisella äänellä.", BODY_TAKES),
+     "Huono puhelu, Vieras B", "Sama vaurio toisella äänellä.", BODY_TAKES),
     ("03-lankapuhelin", "guest-b b.wav", 20.0, "landline",
      "Lankapuhelin", "300–3400 Hz ja G.711.", BODY_TAKES),
     ("04-aito-puhelu", "../../../material/local/guest-c-recording-4_2026-02-24_16-03-42.wav",
@@ -370,12 +381,12 @@ CLEAN_TAKES = [
     ("mossformer2", "MossFormer2", "vain huonesävy ja tausta pois, oma aaltomuoto jää"),
 ]
 CLEAN_MIC = [
-    ("01-guest-a-a", "guest-a a.wav", 48.0, "clean", "guest-a, lähimikki", "Mitään ei ole rikottu.", CLEAN_TAKES),
-    ("02-guest-a-a2", "guest-a a.wav", 70.0, "clean", "guest-a, toinen kohta", "", CLEAN_TAKES),
-    ("03-guest-a-b", "guest-a b.wav", 24.0, "clean", "guest-a, toinen äänite", "", CLEAN_TAKES),
-    ("04-guest-b-a", "guest-b a.wav", 64.0, "clean", "guest-b, lähimikki", "", CLEAN_TAKES),
-    ("05-guest-b-a2", "guest-b a.wav", 20.0, "clean", "guest-b, toinen kohta", "", CLEAN_TAKES),
-    ("06-guest-b-b", "guest-b b.wav", 72.0, "clean", "guest-b, toinen äänite", "", CLEAN_TAKES),
+    ("01-guest-a-a", "guest-a a.wav", 48.0, "clean", "Vieras A, lähimikki", "Mitään ei ole rikottu.", CLEAN_TAKES),
+    ("02-guest-a-a2", "guest-a a.wav", 70.0, "clean", "Vieras A, toinen kohta", "", CLEAN_TAKES),
+    ("03-guest-a-b", "guest-a b.wav", 24.0, "clean", "Vieras A, toinen äänite", "", CLEAN_TAKES),
+    ("04-guest-b-a", "guest-b a.wav", 64.0, "clean", "Vieras B, lähimikki", "", CLEAN_TAKES),
+    ("05-guest-b-a2", "guest-b a.wav", 20.0, "clean", "Vieras B, toinen kohta", "", CLEAN_TAKES),
+    ("06-guest-b-b", "guest-b b.wav", 72.0, "clean", "Vieras B, toinen äänite", "", CLEAN_TAKES),
 ]
 
 # Room, second round (2026-10-04): in the versus set Sidon beat the route's
@@ -408,16 +419,16 @@ DX_CLEAN = DX_REFERENCE + [("dpdfnet", "DPDFNet", "vain tausta pois"),
 DX_NOISE = DX_REFERENCE + [("dpdfnet", "DPDFNet", ""), ("mossformer2", "MossFormer2", ""), ("sidon", "Sidon", "")]
 DX_ROOM = DX_REFERENCE + [("chain:wpe+dpdfnet", "WPE → DPDFNet", ""),
                           ("chain:wpe+mossformer2", "WPE → MossFormer2", ""), ("sidon", "Sidon", "")]
-_guest-c = "../../../material/local/guest-c-recording-4_2026-02-24_16-03-42.wav"
+_CALL = "../../../material/local/guest-c-recording-4_2026-02-24_16-03-42.wav"
 DX = [
-    ("01-aito-puhelu", _guest-c, 578.75, "clean", "Aito puhelu, huono yhteys ja mikki",
+    ("01-aito-puhelu", _CALL, 578.75, "clean", "Aito puhelu, huono yhteys ja mikki",
      "Alkuperäistä ei ole: ensimmäinen otto on puhelu itse.", DX_CALL),
-    ("02-aito-puhelu-2", _guest-c, 1846.25, "clean", "Aito puhelu, toinen kohta", "Alkuperäistä ei ole.", DX_CALL),
+    ("02-aito-puhelu-2", _CALL, 1846.25, "clean", "Aito puhelu, toinen kohta", "Alkuperäistä ei ole.", DX_CALL),
     ("03-olli", "../../../material/local/olli-recording-5_2026-02-24_17-00-33.wav", 152.0, "clean",
      "Oma mikrofoni sellaisenaan", "Mitään ei ole rikottu. Kuulostaako vielä samalta ihmiseltä?", DX_CLEAN),
-    ("04-puhdas-guest-a", "guest-a a.wav", 48.0, "clean", "Puhdas lähimikrofoni, guest-a",
+    ("04-puhdas-guest-a", "guest-a a.wav", 48.0, "clean", "Puhdas lähimikrofoni, Vieras A",
      "Mitään ei ole rikottu.", DX_CLEAN),
-    ("05-puhdas-guest-b", "guest-b a.wav", 56.5, "clean", "Puhdas lähimikrofoni, guest-b",
+    ("05-puhdas-guest-b", "guest-b a.wav", 56.5, "clean", "Puhdas lähimikrofoni, Vieras B",
      "Mitään ei ole rikottu.", DX_CLEAN),
     ("06-toimisto", "guest-a b.wav", 50.8, "office", "Toimiston taustaääni",
      "Katoaako tausta, ja säilyykö ääni?", DX_NOISE),
@@ -444,10 +455,10 @@ TONE = [
     for i, (name, source, start, title) in enumerate([
         ("olli-tumma", _EPISODE.format("olli"), 152.0, "Oma mikki, tumma kohta"),
         ("olli-tavallinen", _EPISODE.format("olli"), 722.25, "Oma mikki, tavallinen kohta"),
-        ("guest-e", _EPISODE.format("guest-e"), 522.25, "guest-e"),
-        ("guest-d", _EPISODE.format("guest-d"), 710.25, "guest-d"),
-        ("guest-a", "guest-a a.wav", 15.5, "guest-a"),
-        ("guest-b", "guest-b a.wav", 56.5, "guest-b")], 1)
+        ("guest-e", _EPISODE.format("guest-e"), 522.25, "Vieras E"),
+        ("guest-d", _EPISODE.format("guest-d"), 710.25, "Vieras D"),
+        ("guest-a", "guest-a a.wav", 15.5, "Vieras A"),
+        ("guest-b", "guest-b a.wav", 56.5, "Vieras B")], 1)
 ] + [
     (f"{i:02d}-huone-{name.split()[0]}", name, start, "room-laptop", "Läppärin mikki käsivarren päässä",
      "Säilyykö puhuja samana?", TONE_ROOM)
@@ -456,7 +467,7 @@ TONE = [
 
 BWE_INTRO = """
 <p>Kaistanlaajennus: neljä mallia, kukin yksin ja reitittimen takana.
-Vertailut on tehty pp53-podcastin guest-a- ja guest-b-äänitteistä sekä yhdestä
+Vertailut on tehty pp53-podcastin vieraiden A ja B äänitteistä sekä yhdestä
 aidosta puhelusta. Yksityistä aineistoa: ei julkaista eikä jaeta.</p>
 <p>Otot soivat samanaikaisesti. <b>Tasoitus</b> säätää niiden tason vertailua
 varten ja <b>Sokko</b> piilottaa nimet.</p>
@@ -517,7 +528,7 @@ def main(
         if only and folder not in only:
             continue
         started = time.time()
-        clean, rate = sf.read(source / speaker_file, dtype="float32",
+        clean, rate = sf.read(locate(source, speaker_file), dtype="float32",
                               start=int(start * 48000), frames=int(SECONDS * 48000))
         recipe = (recipe_name if isinstance(recipe_name, degrade.Damage)
                   else degrade.by_name(recipe_name))

@@ -1,6 +1,6 @@
 {
   "earshot": "0.1.0",
-  "material": "4 excerpts of 10 s from clean_src, 2 speakers (nyman, wancke)",
+  "material": "4 excerpts of 10 s from clean_src, 2 speakers (guest-a, guest-b)",
   "machine": {
     "platform": "macOS-15.7.7-arm64-arm-64bit-Mach-O",
     "processor": "arm",
@@ -10,8 +10,8 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "nyman a Track2-Combo 2.wav @ 690s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2.wav @ 690s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -260,8 +260,8 @@
     {
       "engine": "lavasr",
       "damage": "clean",
-      "material": "nyman a Track2-Combo 2.wav @ 690s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2.wav @ 690s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -510,8 +510,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "clean",
-      "material": "nyman a Track2-Combo 2.wav @ 690s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2.wav @ 690s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -760,8 +760,8 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "nyman b Track2-Combo 2.wav @ 90s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2.wav @ 90s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -1010,8 +1010,8 @@
     {
       "engine": "lavasr",
       "damage": "clean",
-      "material": "nyman b Track2-Combo 2.wav @ 90s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2.wav @ 90s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -1260,8 +1260,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "clean",
-      "material": "nyman b Track2-Combo 2.wav @ 90s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2.wav @ 90s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -1510,8 +1510,8 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "wancke a Track1-Combo 1.wav @ 270s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1.wav @ 270s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -1760,8 +1760,8 @@
     {
       "engine": "lavasr",
       "damage": "clean",
-      "material": "wancke a Track1-Combo 1.wav @ 270s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1.wav @ 270s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -2010,8 +2010,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "clean",
-      "material": "wancke a Track1-Combo 1.wav @ 270s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1.wav @ 270s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -2260,8 +2260,8 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "wancke b Track1-Combo 1.wav @ 1850s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1.wav @ 1850s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -2510,8 +2510,8 @@
     {
       "engine": "lavasr",
       "damage": "clean",
-      "material": "wancke b Track1-Combo 1.wav @ 1850s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1.wav @ 1850s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -2760,8 +2760,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "clean",
-      "material": "wancke b Track1-Combo 1.wav @ 1850s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1.wav @ 1850s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -3010,8 +3010,8 @@
     {
       "engine": "passthrough",
       "damage": "hiss",
-      "material": "nyman a Track2-Combo 2.wav @ 690s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2.wav @ 690s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -3260,8 +3260,8 @@
     {
       "engine": "lavasr",
       "damage": "hiss",
-      "material": "nyman a Track2-Combo 2.wav @ 690s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2.wav @ 690s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -3510,8 +3510,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "hiss",
-      "material": "nyman a Track2-Combo 2.wav @ 690s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2.wav @ 690s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -3760,8 +3760,8 @@
     {
       "engine": "passthrough",
       "damage": "hiss",
-      "material": "nyman b Track2-Combo 2.wav @ 90s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2.wav @ 90s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -4010,8 +4010,8 @@
     {
       "engine": "lavasr",
       "damage": "hiss",
-      "material": "nyman b Track2-Combo 2.wav @ 90s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2.wav @ 90s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -4260,8 +4260,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "hiss",
-      "material": "nyman b Track2-Combo 2.wav @ 90s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2.wav @ 90s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -4510,8 +4510,8 @@
     {
       "engine": "passthrough",
       "damage": "hiss",
-      "material": "wancke a Track1-Combo 1.wav @ 270s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1.wav @ 270s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -4760,8 +4760,8 @@
     {
       "engine": "lavasr",
       "damage": "hiss",
-      "material": "wancke a Track1-Combo 1.wav @ 270s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1.wav @ 270s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -5010,8 +5010,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "hiss",
-      "material": "wancke a Track1-Combo 1.wav @ 270s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1.wav @ 270s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -5260,8 +5260,8 @@
     {
       "engine": "passthrough",
       "damage": "hiss",
-      "material": "wancke b Track1-Combo 1.wav @ 1850s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1.wav @ 1850s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -5510,8 +5510,8 @@
     {
       "engine": "lavasr",
       "damage": "hiss",
-      "material": "wancke b Track1-Combo 1.wav @ 1850s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1.wav @ 1850s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -5760,8 +5760,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "hiss",
-      "material": "wancke b Track1-Combo 1.wav @ 1850s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1.wav @ 1850s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -6010,8 +6010,8 @@
     {
       "engine": "passthrough",
       "damage": "room",
-      "material": "nyman a Track2-Combo 2.wav @ 690s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2.wav @ 690s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -6260,8 +6260,8 @@
     {
       "engine": "lavasr",
       "damage": "room",
-      "material": "nyman a Track2-Combo 2.wav @ 690s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2.wav @ 690s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -6510,8 +6510,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "room",
-      "material": "nyman a Track2-Combo 2.wav @ 690s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2.wav @ 690s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -6760,8 +6760,8 @@
     {
       "engine": "passthrough",
       "damage": "room",
-      "material": "nyman b Track2-Combo 2.wav @ 90s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2.wav @ 90s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -7010,8 +7010,8 @@
     {
       "engine": "lavasr",
       "damage": "room",
-      "material": "nyman b Track2-Combo 2.wav @ 90s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2.wav @ 90s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -7260,8 +7260,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "room",
-      "material": "nyman b Track2-Combo 2.wav @ 90s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2.wav @ 90s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -7510,8 +7510,8 @@
     {
       "engine": "passthrough",
       "damage": "room",
-      "material": "wancke a Track1-Combo 1.wav @ 270s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1.wav @ 270s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -7760,8 +7760,8 @@
     {
       "engine": "lavasr",
       "damage": "room",
-      "material": "wancke a Track1-Combo 1.wav @ 270s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1.wav @ 270s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -8010,8 +8010,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "room",
-      "material": "wancke a Track1-Combo 1.wav @ 270s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1.wav @ 270s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -8260,8 +8260,8 @@
     {
       "engine": "passthrough",
       "damage": "room",
-      "material": "wancke b Track1-Combo 1.wav @ 1850s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1.wav @ 1850s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -8510,8 +8510,8 @@
     {
       "engine": "lavasr",
       "damage": "room",
-      "material": "wancke b Track1-Combo 1.wav @ 1850s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1.wav @ 1850s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -8760,8 +8760,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "room",
-      "material": "wancke b Track1-Combo 1.wav @ 1850s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1.wav @ 1850s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -9010,8 +9010,8 @@
     {
       "engine": "passthrough",
       "damage": "wideband-voip",
-      "material": "nyman a Track2-Combo 2.wav @ 690s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2.wav @ 690s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -9260,8 +9260,8 @@
     {
       "engine": "lavasr",
       "damage": "wideband-voip",
-      "material": "nyman a Track2-Combo 2.wav @ 690s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2.wav @ 690s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -9510,8 +9510,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "wideband-voip",
-      "material": "nyman a Track2-Combo 2.wav @ 690s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2.wav @ 690s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -9760,8 +9760,8 @@
     {
       "engine": "passthrough",
       "damage": "wideband-voip",
-      "material": "nyman b Track2-Combo 2.wav @ 90s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2.wav @ 90s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -10010,8 +10010,8 @@
     {
       "engine": "lavasr",
       "damage": "wideband-voip",
-      "material": "nyman b Track2-Combo 2.wav @ 90s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2.wav @ 90s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -10260,8 +10260,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "wideband-voip",
-      "material": "nyman b Track2-Combo 2.wav @ 90s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2.wav @ 90s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -10510,8 +10510,8 @@
     {
       "engine": "passthrough",
       "damage": "wideband-voip",
-      "material": "wancke a Track1-Combo 1.wav @ 270s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1.wav @ 270s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -10760,8 +10760,8 @@
     {
       "engine": "lavasr",
       "damage": "wideband-voip",
-      "material": "wancke a Track1-Combo 1.wav @ 270s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1.wav @ 270s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -11010,8 +11010,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "wideband-voip",
-      "material": "wancke a Track1-Combo 1.wav @ 270s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1.wav @ 270s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -11260,8 +11260,8 @@
     {
       "engine": "passthrough",
       "damage": "wideband-voip",
-      "material": "wancke b Track1-Combo 1.wav @ 1850s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1.wav @ 1850s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -11510,8 +11510,8 @@
     {
       "engine": "lavasr",
       "damage": "wideband-voip",
-      "material": "wancke b Track1-Combo 1.wav @ 1850s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1.wav @ 1850s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -11760,8 +11760,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "wideband-voip",
-      "material": "wancke b Track1-Combo 1.wav @ 1850s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1.wav @ 1850s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -12010,8 +12010,8 @@
     {
       "engine": "passthrough",
       "damage": "platform-upload",
-      "material": "nyman a Track2-Combo 2.wav @ 690s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2.wav @ 690s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -12260,8 +12260,8 @@
     {
       "engine": "lavasr",
       "damage": "platform-upload",
-      "material": "nyman a Track2-Combo 2.wav @ 690s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2.wav @ 690s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -12510,8 +12510,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "platform-upload",
-      "material": "nyman a Track2-Combo 2.wav @ 690s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2.wav @ 690s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -12760,8 +12760,8 @@
     {
       "engine": "passthrough",
       "damage": "platform-upload",
-      "material": "nyman b Track2-Combo 2.wav @ 90s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2.wav @ 90s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -13010,8 +13010,8 @@
     {
       "engine": "lavasr",
       "damage": "platform-upload",
-      "material": "nyman b Track2-Combo 2.wav @ 90s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2.wav @ 90s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -13260,8 +13260,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "platform-upload",
-      "material": "nyman b Track2-Combo 2.wav @ 90s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2.wav @ 90s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -13510,8 +13510,8 @@
     {
       "engine": "passthrough",
       "damage": "platform-upload",
-      "material": "wancke a Track1-Combo 1.wav @ 270s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1.wav @ 270s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -13760,8 +13760,8 @@
     {
       "engine": "lavasr",
       "damage": "platform-upload",
-      "material": "wancke a Track1-Combo 1.wav @ 270s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1.wav @ 270s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -14010,8 +14010,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "platform-upload",
-      "material": "wancke a Track1-Combo 1.wav @ 270s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1.wav @ 270s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -14260,8 +14260,8 @@
     {
       "engine": "passthrough",
       "damage": "platform-upload",
-      "material": "wancke b Track1-Combo 1.wav @ 1850s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1.wav @ 1850s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -14510,8 +14510,8 @@
     {
       "engine": "lavasr",
       "damage": "platform-upload",
-      "material": "wancke b Track1-Combo 1.wav @ 1850s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1.wav @ 1850s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -14760,8 +14760,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "platform-upload",
-      "material": "wancke b Track1-Combo 1.wav @ 1850s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1.wav @ 1850s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -15010,8 +15010,8 @@
     {
       "engine": "passthrough",
       "damage": "narrowband-voip",
-      "material": "nyman a Track2-Combo 2.wav @ 690s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2.wav @ 690s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -15260,8 +15260,8 @@
     {
       "engine": "lavasr",
       "damage": "narrowband-voip",
-      "material": "nyman a Track2-Combo 2.wav @ 690s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2.wav @ 690s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -15510,8 +15510,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "narrowband-voip",
-      "material": "nyman a Track2-Combo 2.wav @ 690s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2.wav @ 690s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -15760,8 +15760,8 @@
     {
       "engine": "passthrough",
       "damage": "narrowband-voip",
-      "material": "nyman b Track2-Combo 2.wav @ 90s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2.wav @ 90s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -16010,8 +16010,8 @@
     {
       "engine": "lavasr",
       "damage": "narrowband-voip",
-      "material": "nyman b Track2-Combo 2.wav @ 90s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2.wav @ 90s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -16260,8 +16260,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "narrowband-voip",
-      "material": "nyman b Track2-Combo 2.wav @ 90s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2.wav @ 90s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -16510,8 +16510,8 @@
     {
       "engine": "passthrough",
       "damage": "narrowband-voip",
-      "material": "wancke a Track1-Combo 1.wav @ 270s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1.wav @ 270s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -16760,8 +16760,8 @@
     {
       "engine": "lavasr",
       "damage": "narrowband-voip",
-      "material": "wancke a Track1-Combo 1.wav @ 270s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1.wav @ 270s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -17010,8 +17010,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "narrowband-voip",
-      "material": "wancke a Track1-Combo 1.wav @ 270s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1.wav @ 270s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -17260,8 +17260,8 @@
     {
       "engine": "passthrough",
       "damage": "narrowband-voip",
-      "material": "wancke b Track1-Combo 1.wav @ 1850s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1.wav @ 1850s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -17510,8 +17510,8 @@
     {
       "engine": "lavasr",
       "damage": "narrowband-voip",
-      "material": "wancke b Track1-Combo 1.wav @ 1850s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1.wav @ 1850s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -17760,8 +17760,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "narrowband-voip",
-      "material": "wancke b Track1-Combo 1.wav @ 1850s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1.wav @ 1850s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -18010,8 +18010,8 @@
     {
       "engine": "passthrough",
       "damage": "opus-16k",
-      "material": "nyman a Track2-Combo 2.wav @ 690s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2.wav @ 690s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -18260,8 +18260,8 @@
     {
       "engine": "lavasr",
       "damage": "opus-16k",
-      "material": "nyman a Track2-Combo 2.wav @ 690s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2.wav @ 690s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -18510,8 +18510,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "opus-16k",
-      "material": "nyman a Track2-Combo 2.wav @ 690s",
-      "speaker": "nyman",
+      "material": "guest-a a Track2-Combo 2.wav @ 690s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -18760,8 +18760,8 @@
     {
       "engine": "passthrough",
       "damage": "opus-16k",
-      "material": "nyman b Track2-Combo 2.wav @ 90s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2.wav @ 90s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -19010,8 +19010,8 @@
     {
       "engine": "lavasr",
       "damage": "opus-16k",
-      "material": "nyman b Track2-Combo 2.wav @ 90s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2.wav @ 90s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -19260,8 +19260,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "opus-16k",
-      "material": "nyman b Track2-Combo 2.wav @ 90s",
-      "speaker": "nyman",
+      "material": "guest-a b Track2-Combo 2.wav @ 90s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -19510,8 +19510,8 @@
     {
       "engine": "passthrough",
       "damage": "opus-16k",
-      "material": "wancke a Track1-Combo 1.wav @ 270s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1.wav @ 270s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -19760,8 +19760,8 @@
     {
       "engine": "lavasr",
       "damage": "opus-16k",
-      "material": "wancke a Track1-Combo 1.wav @ 270s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1.wav @ 270s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -20010,8 +20010,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "opus-16k",
-      "material": "wancke a Track1-Combo 1.wav @ 270s",
-      "speaker": "wancke",
+      "material": "guest-b a Track1-Combo 1.wav @ 270s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -20260,8 +20260,8 @@
     {
       "engine": "passthrough",
       "damage": "opus-16k",
-      "material": "wancke b Track1-Combo 1.wav @ 1850s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1.wav @ 1850s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -20510,8 +20510,8 @@
     {
       "engine": "lavasr",
       "damage": "opus-16k",
-      "material": "wancke b Track1-Combo 1.wav @ 1850s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1.wav @ 1850s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -20760,8 +20760,8 @@
     {
       "engine": "router(lavasr)",
       "damage": "opus-16k",
-      "material": "wancke b Track1-Combo 1.wav @ 1850s",
-      "speaker": "wancke",
+      "material": "guest-b b Track1-Combo 1.wav @ 1850s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",

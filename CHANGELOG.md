@@ -10,6 +10,8 @@ written afterwards from `git log`; the commit messages carry the numbers.
   serve the recordings to every network the machine was on, without a password. To
   listen from another device add `--host` with an address, such as this machine's
   Tailscale address.
+- Podcast guests are labelled `guest-a`, `guest-b` and so on in results, docs and
+  listening sets. The numbers are unchanged.
 - The listening page takes picks only from itself, and answers malformed requests
   instead of holding them open.
 - New denoisers `dpdfnet` and `dpdfnet-small`, which need no PyTorch. On real

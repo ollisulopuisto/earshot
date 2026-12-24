@@ -86,7 +86,7 @@ speakers, 88 cases an engine). PESQ / OVRL / speaker similarity:
 
 **What the owner picked, blind** (`out/kuuntelu-dxrevive`, one set, one listener):
 real call Sidon twice, though dxRevive 50 was close on the first; own microphone
-dxRevive 50; guest-a DPDFNet; guest-b dxRevive 50, with DPDFNet "ok"; office dxRevive
+dxRevive 50; guest A DPDFNet; guest B dxRevive 50, with DPDFNet "ok"; office dxRevive
 100; laptop in a room Sidon best, WPE → MossFormer2 worst. No pick for the cafe.
 The owner heard Sidon change the speaker in the room. Measured: 2.5 dB of tone,
 which `tonematch:sidon` takes to 0.3, and speaker similarity 0.81, which it does
@@ -247,9 +247,11 @@ by default (now this machine only, `--host ADDRESS` for more), another website c
 put picks in `votes.jsonl`, a negative Content-Length held a thread for ever, and
 the workflows did not limit their token. Clean: no keys or audio in the git history,
 93 locked packages with one known hole (Pillow's `ImageMath`, not used here, no fix
-out). Open, for the owner: `main` has no branch protection, and podcast guests are
-named in public files and in PR 64. Accepted: Sidon's TorchScript and the pinned
-checkpoints can run code by design, so their checksums are what protects us.
+out). Podcast guests are now `guest-a` to `guest-e` in every file; `names.json` beside
+the recordings (never committed) says who. Git history and the pushed branch of
+PR 64 still name them. Open, for the owner: `main` has no branch protection.
+Accepted: Sidon's TorchScript and the pinned checkpoints can run code by design, so
+their checksums are what protects us.
 
 **Listening pages** (`earshot listen DIR --serve PORT --host ADDRESS` keeps picks):
 `out/kuuntelu-versus` (8782), `out/kuuntelu-puhdas-ja-huone` (8783),
@@ -400,9 +402,9 @@ and the speaker-similarity question above is unanswered: the picks say
 which sounded best, not which still sounds like its speaker.
 
 **The pp53 set (`out/kuuntelu-bwe`), blind, same day.** Saved picks:
-UniPASE behind the router on the guest-a call, plain UniPASE on the wideband
+UniPASE behind the router on the guest A call, plain UniPASE on the wideband
 call, `keepzero:unipase` on the real call. The owner's spoken notes named
-four takes terrible or worst (clean microphone, guest-a call, platform, real
+four takes terrible or worst (clean microphone, guest A call, platform, real
 call), and all four were the broken UniverSR — heard blind, before anyone
 had said it was broken. Everything else on the clean microphone "sounds
 pretty much the same", which is what a clean input should do.
@@ -412,14 +414,14 @@ wrong twice: the page shuffles in JavaScript doubles, and an exact Python
 copy diverges once the product passes 2^53. The saved picks carry the
 real take; trust those, or reproduce the float arithmetic.
 
-**The podcast repairs set (`out/kuuntelu-podcast`), blind.** On the guest-a
+**The podcast repairs set (`out/kuuntelu-podcast`), blind.** On the guest A
 room the owner's best pick was *the damaged take*: every DeepFilterNet
 setting was worse than doing nothing ("all bad"). On hiss, unbounded
 DeepFilterNet. Nothing on the bench is built for dereverberation;
 UniPASE (trained with reverberation) and VoiceFixer are the next to try.
 
 **The body set (`out/kuuntelu-body`), blind.** Plain UniPASE was picked
-over UniPASE → Body on all three comparisons with a pick (guest-a call,
+over UniPASE → Body on all three comparisons with a pick (guest A call,
 landline, real call). The body probe says the repair restores most of the
 missing low end (−20 → −5..−8 dB); the ear did not prefer it. Unknown
 whether the synthesised harmonics sound artificial, or whether UniPASE's
