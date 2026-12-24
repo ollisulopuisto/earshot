@@ -1,0 +1,2645 @@
+{
+ "measured": "RE-USE through audio.cpp on EARS p001-p004, first 8 s of emo_neutral_sentences; seconds are per second of audio",
+ "rows": [
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p001",
+   "engine": "passthrough",
+   "seconds": 2.089574991259724e-05,
+   "pesq": 4.643888473510742,
+   "voice": 0.9999999403953552,
+   "ovrl": 3.0965433921833667
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p001",
+   "engine": "dpdfnet",
+   "seconds": 0.7480121509997844,
+   "pesq": 4.514327049255371,
+   "voice": 0.9957044720649719,
+   "ovrl": 3.2723757335004753
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p001",
+   "engine": "mossformer2",
+   "seconds": 0.9712891978742846,
+   "pesq": 4.5081915855407715,
+   "voice": 0.9997865557670593,
+   "ovrl": 3.0636653821899826
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 2.7047792292496524,
+   "pesq": 4.360616207122803,
+   "voice": 0.991590678691864,
+   "ovrl": 3.3077057578574522
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 3.1088085521250832,
+   "pesq": 4.2999067306518555,
+   "voice": 0.9954403042793274,
+   "ovrl": 3.2932161943251232
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p001",
+   "engine": "passthrough",
+   "seconds": 4.628650003724033e-05,
+   "pesq": 2.1159019470214844,
+   "voice": 0.943179190158844,
+   "ovrl": 2.8690153284636835
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p001",
+   "engine": "dpdfnet",
+   "seconds": 1.3266646978745484,
+   "pesq": 3.0817935466766357,
+   "voice": 0.9033304452896118,
+   "ovrl": 3.1199484132589395
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p001",
+   "engine": "mossformer2",
+   "seconds": 1.1048000625005443,
+   "pesq": 3.234170436859131,
+   "voice": 0.8938348293304443,
+   "ovrl": 3.055884276108378
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 1.9091230156245729,
+   "pesq": 3.350032091140747,
+   "voice": 0.9227299690246582,
+   "ovrl": 3.2248568994846734
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 2.4280547031248716,
+   "pesq": 3.4097166061401367,
+   "voice": 0.903770387172699,
+   "ovrl": 3.1671704486794785
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p001",
+   "engine": "passthrough",
+   "seconds": 2.491149916750146e-05,
+   "pesq": 1.1519262790679932,
+   "voice": 0.6811760663986206,
+   "ovrl": 1.2408546899735742
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p001",
+   "engine": "dpdfnet",
+   "seconds": 1.6524839062503816,
+   "pesq": 1.7160499095916748,
+   "voice": 0.6341721415519714,
+   "ovrl": 2.7183047021419173
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p001",
+   "engine": "mossformer2",
+   "seconds": 1.2246546458754892,
+   "pesq": 1.7759325504302979,
+   "voice": 0.6569430828094482,
+   "ovrl": 2.7714041807872563
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 1.6809408541248558,
+   "pesq": 1.9275791645050049,
+   "voice": 0.7137288451194763,
+   "ovrl": 3.1277050843719656
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 1.9447131874994739,
+   "pesq": 2.0470211505889893,
+   "voice": 0.7409775257110596,
+   "ovrl": 2.996568587595529
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p001",
+   "engine": "passthrough",
+   "seconds": 4.909375002171146e-05,
+   "pesq": 1.0853488445281982,
+   "voice": 0.7362386584281921,
+   "ovrl": 1.7599479179404078
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p001",
+   "engine": "dpdfnet",
+   "seconds": 1.4524574843753726,
+   "pesq": 2.095411777496338,
+   "voice": 0.5021572113037109,
+   "ovrl": 2.8853096136326415
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p001",
+   "engine": "mossformer2",
+   "seconds": 0.9601182761252858,
+   "pesq": 2.3402175903320312,
+   "voice": 0.570326566696167,
+   "ovrl": 2.739734921077788
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 1.514215562499885,
+   "pesq": 2.221364974975586,
+   "voice": 0.6499019861221313,
+   "ovrl": 3.1727447523408245
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 1.4944751042503412,
+   "pesq": 2.4142494201660156,
+   "voice": 0.6692825555801392,
+   "ovrl": 3.124284229011419
+  },
+  {
+   "set": "glitch",
+   "case": "gap20",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 1.8629552238753604,
+   "pesq": 3.9701428413391113,
+   "voice": 0.9848402738571167,
+   "ovrl": 3.291779485510287
+  },
+  {
+   "set": "glitch",
+   "case": "gap20",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 2.3673036562495327,
+   "pesq": 3.873070478439331,
+   "voice": 0.9920762777328491,
+   "ovrl": 3.2380485346708636
+  },
+  {
+   "set": "glitch",
+   "case": "gap60",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 2.2342098281242215,
+   "pesq": 3.0360445976257324,
+   "voice": 0.9861233830451965,
+   "ovrl": 3.260057288554372
+  },
+  {
+   "set": "glitch",
+   "case": "gap60",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 2.2522624166249443,
+   "pesq": 3.0335371494293213,
+   "voice": 0.9918057918548584,
+   "ovrl": 3.24890970883394
+  },
+  {
+   "set": "glitch",
+   "case": "gap120",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 2.5632783906257828,
+   "pesq": 3.7170398235321045,
+   "voice": 0.9819424152374268,
+   "ovrl": 3.301101876976437
+  },
+  {
+   "set": "glitch",
+   "case": "gap120",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 2.234467291625151,
+   "pesq": 3.6353390216827393,
+   "voice": 0.9891300201416016,
+   "ovrl": 3.289478651775749
+  },
+  {
+   "set": "glitch",
+   "case": "gap250",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 2.48334969275038,
+   "pesq": 3.0692594051361084,
+   "voice": 0.9741150736808777,
+   "ovrl": 3.2975870925786412
+  },
+  {
+   "set": "glitch",
+   "case": "gap250",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 3.117508796874972,
+   "pesq": 2.9133498668670654,
+   "voice": 0.9839801788330078,
+   "ovrl": 3.279896811775006
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+mp3",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 2.737101546874328,
+   "pesq": 3.088428020477295,
+   "voice": 0.9809781908988953,
+   "ovrl": 3.286598622164422
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+mp3",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 4.193409698000323,
+   "pesq": 3.0945425033569336,
+   "voice": 0.9875292778015137,
+   "ovrl": 3.2550119245453764
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+noise",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 2.547216775999914,
+   "pesq": 2.9359278678894043,
+   "voice": 0.9795962572097778,
+   "ovrl": 3.298034924496516
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+noise",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 3.5644474167502267,
+   "pesq": 2.89957857131958,
+   "voice": 0.9868968725204468,
+   "ovrl": 3.2704536105499105
+  },
+  {
+   "set": "glitch",
+   "case": "repeats",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 3.1799817656246887,
+   "pesq": 3.8222312927246094,
+   "voice": 0.989054799079895,
+   "ovrl": 3.2673172634038266
+  },
+  {
+   "set": "glitch",
+   "case": "repeats",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 4.636275807250058,
+   "pesq": 3.8998889923095703,
+   "voice": 0.9945752620697021,
+   "ovrl": 3.292681994752229
+  },
+  {
+   "set": "glitch",
+   "case": "repeats+mp3",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 2.863269562500136,
+   "pesq": 3.760117292404175,
+   "voice": 0.9851495623588562,
+   "ovrl": 3.2765365369189836
+  },
+  {
+   "set": "glitch",
+   "case": "repeats+mp3",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 3.4988897864996034,
+   "pesq": 3.946683883666992,
+   "voice": 0.9893926978111267,
+   "ovrl": 3.2866889930837
+  },
+  {
+   "set": "glitch",
+   "case": "opus loss",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 2.8023230625003634,
+   "pesq": 1.8292419910430908,
+   "voice": 0.8846629858016968,
+   "ovrl": 3.082157643714741
+  },
+  {
+   "set": "glitch",
+   "case": "opus loss",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 3.6844009478754742,
+   "pesq": 1.8145740032196045,
+   "voice": 0.8899706602096558,
+   "ovrl": 3.083009880149123
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/6dB",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 3.7539520781256215,
+   "pesq": 3.732548713684082,
+   "voice": 0.9777958989143372,
+   "ovrl": 3.132378155950978
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/6dB",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 4.383093198000097,
+   "pesq": 3.6933860778808594,
+   "voice": 0.9849181175231934,
+   "ovrl": 3.1400979636314976
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/0dB",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 3.760556609374362,
+   "pesq": 3.6809093952178955,
+   "voice": 0.9759325981140137,
+   "ovrl": 3.114564013883233
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/0dB",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 3.6985640833745492,
+   "pesq": 3.6835339069366455,
+   "voice": 0.9748565554618835,
+   "ovrl": 3.0981127557670463
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/6dB",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 2.4279899687498983,
+   "pesq": 3.6250672340393066,
+   "voice": 0.971921443939209,
+   "ovrl": 3.0464430252101513
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/6dB",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 2.228207755125368,
+   "pesq": 3.6660592555999756,
+   "voice": 0.9772006869316101,
+   "ovrl": 2.9434493197467804
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/0dB",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 2.0512968176244613,
+   "pesq": 3.3832192420959473,
+   "voice": 0.9534131288528442,
+   "ovrl": 3.048067992393407
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/0dB",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 2.614882026124178,
+   "pesq": 3.4072792530059814,
+   "voice": 0.9536005258560181,
+   "ovrl": 2.996472656898131
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/6dB",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 2.860279182375052,
+   "pesq": 3.5634844303131104,
+   "voice": 0.9579557180404663,
+   "ovrl": 3.205639842347171
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/6dB",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 4.013446124999973,
+   "pesq": 3.5276784896850586,
+   "voice": 0.958549439907074,
+   "ovrl": 3.167118498128608
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/0dB",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 5.013570062499639,
+   "pesq": 3.1592352390289307,
+   "voice": 0.9422073364257812,
+   "ovrl": 3.128651609104054
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/0dB",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 4.822434979125319,
+   "pesq": 3.069242238998413,
+   "voice": 0.9419774413108826,
+   "ovrl": 3.060052700388958
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 6",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 4.5182753437493375,
+   "pesq": 3.5863468647003174,
+   "voice": 0.9662277102470398,
+   "ovrl": 3.290754939359521
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 6",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 2.997254869875178,
+   "pesq": 3.3557612895965576,
+   "voice": 0.9684576988220215,
+   "ovrl": 3.304870171510324
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 14",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 2.044908505249623,
+   "pesq": 3.8323378562927246,
+   "voice": 0.9275842308998108,
+   "ovrl": 3.3819373165341937
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 14",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 2.4227678802499213,
+   "pesq": 4.018601417541504,
+   "voice": 0.9029076099395752,
+   "ovrl": 3.386408968472923
+  },
+  {
+   "set": "distortion",
+   "case": "A tube 12",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 2.298326692624869,
+   "pesq": 3.163759469985962,
+   "voice": 0.9462328553199768,
+   "ovrl": 3.3105612225368906
+  },
+  {
+   "set": "distortion",
+   "case": "A tube 12",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 2.487704942624987,
+   "pesq": 4.083186626434326,
+   "voice": 0.9255974292755127,
+   "ovrl": 3.367041879273458
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 6",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 2.4223118593754407,
+   "pesq": 3.5816633701324463,
+   "voice": 0.9714118838310242,
+   "ovrl": 3.2973829190604627
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 6",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 3.306743500000266,
+   "pesq": 4.258092403411865,
+   "voice": 0.9680599570274353,
+   "ovrl": 3.3079669321330067
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 14",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 3.432425900999988,
+   "pesq": 4.066216945648193,
+   "voice": 0.9030799269676208,
+   "ovrl": 3.379734312321228
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 14",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 6.08682483325083,
+   "pesq": 4.0589680671691895,
+   "voice": 0.8971270322799683,
+   "ovrl": 3.3628548326429732
+  },
+  {
+   "set": "distortion",
+   "case": "D clip14+mp3",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 4.636585999999625,
+   "pesq": 4.057488441467285,
+   "voice": 0.915147602558136,
+   "ovrl": 3.3896401517399126
+  },
+  {
+   "set": "distortion",
+   "case": "D clip14+mp3",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 3.244301432249813,
+   "pesq": 4.073575973510742,
+   "voice": 0.9002178311347961,
+   "ovrl": 3.3608101352122963
+  },
+  {
+   "set": "distortion",
+   "case": "D wrap 3",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 2.2382238541249535,
+   "pesq": 3.1623194217681885,
+   "voice": 0.9728604555130005,
+   "ovrl": 3.2916438371597705
+  },
+  {
+   "set": "distortion",
+   "case": "D wrap 3",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 1.4123455052504141,
+   "pesq": 2.4819939136505127,
+   "voice": 0.9538155794143677,
+   "ovrl": 3.188517225204317
+  },
+  {
+   "set": "distortion",
+   "case": "D 8 bit",
+   "excerpt": "p001",
+   "engine": "reuse",
+   "seconds": 1.7971890364997307,
+   "pesq": 3.93192195892334,
+   "voice": 0.9533448815345764,
+   "ovrl": 3.258061233111122
+  },
+  {
+   "set": "distortion",
+   "case": "D 8 bit",
+   "excerpt": "p001",
+   "engine": "reuse:laughter",
+   "seconds": 2.489493078124724,
+   "pesq": 3.9418482780456543,
+   "voice": 0.958309531211853,
+   "ovrl": 3.2509020380243316
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p002",
+   "engine": "passthrough",
+   "seconds": 2.3895750018709805e-05,
+   "pesq": 4.643888473510742,
+   "voice": 1.0,
+   "ovrl": 2.542180274819262
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p002",
+   "engine": "dpdfnet",
+   "seconds": 0.6532920572499279,
+   "pesq": 4.445755958557129,
+   "voice": 0.9941046237945557,
+   "ovrl": 2.898875268844044
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p002",
+   "engine": "mossformer2",
+   "seconds": 0.5965086146252361,
+   "pesq": 4.389029026031494,
+   "voice": 0.9966639876365662,
+   "ovrl": 2.872842288449728
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 3.0671894478746253,
+   "pesq": 4.259770393371582,
+   "voice": 0.9867888689041138,
+   "ovrl": 2.986239701020254
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 4.3912274427493685,
+   "pesq": 4.364909648895264,
+   "voice": 0.991147518157959,
+   "ovrl": 2.9071043653825006
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p002",
+   "engine": "passthrough",
+   "seconds": 2.5484375328233e-05,
+   "pesq": 1.8575589656829834,
+   "voice": 0.9429181814193726,
+   "ovrl": 2.534117353544295
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p002",
+   "engine": "dpdfnet",
+   "seconds": 0.8350274947506477,
+   "pesq": 3.357639789581299,
+   "voice": 0.9215052127838135,
+   "ovrl": 2.7055103265747746
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p002",
+   "engine": "mossformer2",
+   "seconds": 1.0901504895000471,
+   "pesq": 3.2934093475341797,
+   "voice": 0.9262381196022034,
+   "ovrl": 2.754915864704258
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 4.496804224000698,
+   "pesq": 3.373626232147217,
+   "voice": 0.9492278099060059,
+   "ovrl": 2.8867851195885565
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 4.26197137500003,
+   "pesq": 3.394559383392334,
+   "voice": 0.9590244293212891,
+   "ovrl": 2.815741075703731
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p002",
+   "engine": "passthrough",
+   "seconds": 1.8755249584501144e-05,
+   "pesq": 1.122930645942688,
+   "voice": 0.7212045192718506,
+   "ovrl": 1.0900876064391893
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p002",
+   "engine": "dpdfnet",
+   "seconds": 0.7590543593742041,
+   "pesq": 1.6315760612487793,
+   "voice": 0.6230345964431763,
+   "ovrl": 2.152754025801665
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p002",
+   "engine": "mossformer2",
+   "seconds": 0.9832749738752682,
+   "pesq": 1.8598992824554443,
+   "voice": 0.6923575401306152,
+   "ovrl": 2.292670682587379
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 2.7044249009995838,
+   "pesq": 1.7572987079620361,
+   "voice": 0.7959995269775391,
+   "ovrl": 2.7307638666335916
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 3.3120062135003536,
+   "pesq": 1.7988550662994385,
+   "voice": 0.8039894104003906,
+   "ovrl": 2.5989558475498216
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p002",
+   "engine": "passthrough",
+   "seconds": 8.416624950768892e-06,
+   "pesq": 1.0784069299697876,
+   "voice": 0.6145355105400085,
+   "ovrl": 1.9707760372292928
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p002",
+   "engine": "dpdfnet",
+   "seconds": 0.6500799062496299,
+   "pesq": 1.9821374416351318,
+   "voice": 0.48947980999946594,
+   "ovrl": 2.58498222758568
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p002",
+   "engine": "mossformer2",
+   "seconds": 0.7523636926252948,
+   "pesq": 2.066757917404175,
+   "voice": 0.4488062858581543,
+   "ovrl": 2.4225059014111006
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 2.9423033125003712,
+   "pesq": 2.0476980209350586,
+   "voice": 0.5773224830627441,
+   "ovrl": 2.8288902762037345
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 3.2586557551248916,
+   "pesq": 2.222377061843872,
+   "voice": 0.6037664413452148,
+   "ovrl": 2.8250642341776304
+  },
+  {
+   "set": "glitch",
+   "case": "gap20",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 3.247876510374226,
+   "pesq": 3.404543876647949,
+   "voice": 0.9797840118408203,
+   "ovrl": 2.909381719727711
+  },
+  {
+   "set": "glitch",
+   "case": "gap20",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 4.5660302394999235,
+   "pesq": 3.478038787841797,
+   "voice": 0.9835519790649414,
+   "ovrl": 2.793197477981224
+  },
+  {
+   "set": "glitch",
+   "case": "gap60",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 3.7002051250001387,
+   "pesq": 3.1229588985443115,
+   "voice": 0.9820982217788696,
+   "ovrl": 2.847665819471618
+  },
+  {
+   "set": "glitch",
+   "case": "gap60",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 2.424872713624609,
+   "pesq": 3.0405027866363525,
+   "voice": 0.9861646294593811,
+   "ovrl": 2.8956699450263517
+  },
+  {
+   "set": "glitch",
+   "case": "gap120",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 3.2352648333753677,
+   "pesq": 3.3819360733032227,
+   "voice": 0.9733721017837524,
+   "ovrl": 2.924032159386215
+  },
+  {
+   "set": "glitch",
+   "case": "gap120",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 2.3567167551245802,
+   "pesq": 3.3766791820526123,
+   "voice": 0.9797998666763306,
+   "ovrl": 2.912596206061725
+  },
+  {
+   "set": "glitch",
+   "case": "gap250",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 2.924881916625054,
+   "pesq": 3.287233591079712,
+   "voice": 0.9738867282867432,
+   "ovrl": 2.897056658918531
+  },
+  {
+   "set": "glitch",
+   "case": "gap250",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 2.7353745573745982,
+   "pesq": 3.4012773036956787,
+   "voice": 0.9801554679870605,
+   "ovrl": 2.8618103455037724
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+mp3",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 3.115845463500591,
+   "pesq": 3.288581371307373,
+   "voice": 0.9739232063293457,
+   "ovrl": 2.8820829570848963
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+mp3",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 1.9788413177502662,
+   "pesq": 3.082611560821533,
+   "voice": 0.9809165596961975,
+   "ovrl": 2.8569601780825615
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+noise",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 1.8577940521254277,
+   "pesq": 3.4049601554870605,
+   "voice": 0.9790889620780945,
+   "ovrl": 2.974997172585369
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+noise",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 2.293768599000032,
+   "pesq": 3.2910921573638916,
+   "voice": 0.9841552376747131,
+   "ovrl": 2.926132627057428
+  },
+  {
+   "set": "glitch",
+   "case": "repeats",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 1.6626147656252215,
+   "pesq": 3.050022840499878,
+   "voice": 0.982940137386322,
+   "ovrl": 2.8285138151872564
+  },
+  {
+   "set": "glitch",
+   "case": "repeats",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 1.5481865832498443,
+   "pesq": 3.4832632541656494,
+   "voice": 0.986626923084259,
+   "ovrl": 2.7700425665662807
+  },
+  {
+   "set": "glitch",
+   "case": "repeats+mp3",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 1.6620328958751998,
+   "pesq": 2.9445135593414307,
+   "voice": 0.973360002040863,
+   "ovrl": 2.799731934020195
+  },
+  {
+   "set": "glitch",
+   "case": "repeats+mp3",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 1.7929220156256633,
+   "pesq": 3.432892322540283,
+   "voice": 0.9786984920501709,
+   "ovrl": 2.691989331803399
+  },
+  {
+   "set": "glitch",
+   "case": "opus loss",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 1.6699334843751785,
+   "pesq": 1.802757740020752,
+   "voice": 0.9002978801727295,
+   "ovrl": 3.1164665848964326
+  },
+  {
+   "set": "glitch",
+   "case": "opus loss",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 1.9827088437505154,
+   "pesq": 1.7904123067855835,
+   "voice": 0.8949662446975708,
+   "ovrl": 2.957370571436299
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/6dB",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 1.9121399531250063,
+   "pesq": 3.3037683963775635,
+   "voice": 0.9749119281768799,
+   "ovrl": 2.7790732957297406
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/6dB",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 1.9836596978748275,
+   "pesq": 3.8027217388153076,
+   "voice": 0.9805502891540527,
+   "ovrl": 2.903604978010133
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/0dB",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 1.7415454531255818,
+   "pesq": 3.3675124645233154,
+   "voice": 0.9610448479652405,
+   "ovrl": 2.9156997803181186
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/0dB",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 1.7348240729997997,
+   "pesq": 3.577263355255127,
+   "voice": 0.9726256132125854,
+   "ovrl": 3.0187441989779518
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/6dB",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 1.6775551509999787,
+   "pesq": 3.4967944622039795,
+   "voice": 0.9658598303794861,
+   "ovrl": 3.0035185244443467
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/6dB",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 1.6757682082497922,
+   "pesq": 3.6113944053649902,
+   "voice": 0.9741543531417847,
+   "ovrl": 3.007613296483285
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/0dB",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 1.7280874636244334,
+   "pesq": 3.039947271347046,
+   "voice": 0.948681652545929,
+   "ovrl": 2.8331738223061924
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/0dB",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 1.7977518646248427,
+   "pesq": 3.2989065647125244,
+   "voice": 0.9599052667617798,
+   "ovrl": 2.8799412944626424
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/6dB",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 1.7431273593747392,
+   "pesq": 3.305737257003784,
+   "voice": 0.9536848068237305,
+   "ovrl": 3.010109014685578
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/6dB",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 1.8627923957492385,
+   "pesq": 3.4564857482910156,
+   "voice": 0.9645612239837646,
+   "ovrl": 3.0111768060656283
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/0dB",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 1.8633682603749548,
+   "pesq": 2.775090217590332,
+   "voice": 0.9300358295440674,
+   "ovrl": 2.770366096837111
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/0dB",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 1.8827179166255519,
+   "pesq": 2.965703248977661,
+   "voice": 0.9439944624900818,
+   "ovrl": 2.740929077146899
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 6",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 2.2008893802503735,
+   "pesq": 3.742716073989868,
+   "voice": 0.9642906188964844,
+   "ovrl": 2.8755211689733295
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 6",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 1.1596128228748057,
+   "pesq": 4.125763893127441,
+   "voice": 0.9576025605201721,
+   "ovrl": 2.8051141236445796
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 14",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 1.7275656249994427,
+   "pesq": 3.4080402851104736,
+   "voice": 0.8869009613990784,
+   "ovrl": 2.8915145488864105
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 14",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 2.103027270874918,
+   "pesq": 3.4930992126464844,
+   "voice": 0.8581676483154297,
+   "ovrl": 2.662473976802129
+  },
+  {
+   "set": "distortion",
+   "case": "A tube 12",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 2.421713979125343,
+   "pesq": 3.911653518676758,
+   "voice": 0.9390697479248047,
+   "ovrl": 2.855196179317186
+  },
+  {
+   "set": "distortion",
+   "case": "A tube 12",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 2.380493323000337,
+   "pesq": 3.9434549808502197,
+   "voice": 0.9290381669998169,
+   "ovrl": 2.755975051530714
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 6",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 2.2331993645002512,
+   "pesq": 4.059969902038574,
+   "voice": 0.9673376083374023,
+   "ovrl": 2.9525793739039754
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 6",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 2.1734549322500243,
+   "pesq": 4.202857971191406,
+   "voice": 0.9522836804389954,
+   "ovrl": 2.9258501787157796
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 14",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 1.9741542552501414,
+   "pesq": 3.2272837162017822,
+   "voice": 0.8411703109741211,
+   "ovrl": 2.913539118015707
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 14",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 1.9301723386251979,
+   "pesq": 3.3139944076538086,
+   "voice": 0.8028918504714966,
+   "ovrl": 2.880900103956237
+  },
+  {
+   "set": "distortion",
+   "case": "D clip14+mp3",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 1.667420932375535,
+   "pesq": 3.290607213973999,
+   "voice": 0.8409535884857178,
+   "ovrl": 2.9138294136452108
+  },
+  {
+   "set": "distortion",
+   "case": "D clip14+mp3",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 1.5992354427498867,
+   "pesq": 3.3084421157836914,
+   "voice": 0.8127336502075195,
+   "ovrl": 2.787661146403211
+  },
+  {
+   "set": "distortion",
+   "case": "D wrap 3",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 1.552162775999932,
+   "pesq": 2.701894998550415,
+   "voice": 0.9150329232215881,
+   "ovrl": 3.046141609483209
+  },
+  {
+   "set": "distortion",
+   "case": "D wrap 3",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 1.3530173697499777,
+   "pesq": 1.427095651626587,
+   "voice": 0.8460327982902527,
+   "ovrl": 2.6030452021986776
+  },
+  {
+   "set": "distortion",
+   "case": "D 8 bit",
+   "excerpt": "p002",
+   "engine": "reuse",
+   "seconds": 1.4175609791245734,
+   "pesq": 4.0730133056640625,
+   "voice": 0.9708877205848694,
+   "ovrl": 2.9262126524658663
+  },
+  {
+   "set": "distortion",
+   "case": "D 8 bit",
+   "excerpt": "p002",
+   "engine": "reuse:laughter",
+   "seconds": 1.4747359687498829,
+   "pesq": 4.177567958831787,
+   "voice": 0.9775397181510925,
+   "ovrl": 2.8548879811668155
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p003",
+   "engine": "passthrough",
+   "seconds": 3.3635375075391494e-05,
+   "pesq": 4.643888473510742,
+   "voice": 1.0,
+   "ovrl": 3.192043258218479
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p003",
+   "engine": "dpdfnet",
+   "seconds": 0.48467929687467404,
+   "pesq": 4.4433722496032715,
+   "voice": 0.9950318336486816,
+   "ovrl": 3.1794417466744256
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p003",
+   "engine": "mossformer2",
+   "seconds": 0.3779490259994418,
+   "pesq": 4.558863639831543,
+   "voice": 0.9998157024383545,
+   "ovrl": 3.1445837589865535
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 0.4673275104996719,
+   "pesq": 4.484816551208496,
+   "voice": 0.9959461092948914,
+   "ovrl": 3.26351231028874
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 1.0947120624996387,
+   "pesq": 4.414560794830322,
+   "voice": 0.9970824718475342,
+   "ovrl": 3.227914132702104
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p003",
+   "engine": "passthrough",
+   "seconds": 2.1031250071246177e-05,
+   "pesq": 1.927132487297058,
+   "voice": 0.9644839763641357,
+   "ovrl": 3.0362643274554997
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p003",
+   "engine": "dpdfnet",
+   "seconds": 0.683324999999968,
+   "pesq": 3.348842144012451,
+   "voice": 0.9492542743682861,
+   "ovrl": 3.1173360095628455
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p003",
+   "engine": "mossformer2",
+   "seconds": 0.39061358862545603,
+   "pesq": 3.4580776691436768,
+   "voice": 0.950843334197998,
+   "ovrl": 3.1329470268871273
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 0.4724738593758957,
+   "pesq": 3.597024440765381,
+   "voice": 0.9720812439918518,
+   "ovrl": 3.235134833727107
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 1.1057752968754357,
+   "pesq": 3.5484976768493652,
+   "voice": 0.9703977704048157,
+   "ovrl": 3.1879514150674075
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p003",
+   "engine": "passthrough",
+   "seconds": 4.206249923299765e-05,
+   "pesq": 1.1143064498901367,
+   "voice": 0.7636382579803467,
+   "ovrl": 1.4025776059284811
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p003",
+   "engine": "dpdfnet",
+   "seconds": 0.7434619739997288,
+   "pesq": 2.2330691814422607,
+   "voice": 0.7383614778518677,
+   "ovrl": 2.4550801651465983
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p003",
+   "engine": "mossformer2",
+   "seconds": 0.4242602240001361,
+   "pesq": 2.1995596885681152,
+   "voice": 0.7695227265357971,
+   "ovrl": 2.6847719172328306
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 0.4763776926256469,
+   "pesq": 2.482355833053589,
+   "voice": 0.8742879629135132,
+   "ovrl": 3.157704320115825
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 1.2891858021248481,
+   "pesq": 2.5151734352111816,
+   "voice": 0.8806586861610413,
+   "ovrl": 3.0396433287081215
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p003",
+   "engine": "passthrough",
+   "seconds": 9.389587557961931e-05,
+   "pesq": 1.0705784559249878,
+   "voice": 0.7393969297409058,
+   "ovrl": 2.3604997739004565
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p003",
+   "engine": "dpdfnet",
+   "seconds": 1.2094162968751334,
+   "pesq": 2.636531114578247,
+   "voice": 0.6766365766525269,
+   "ovrl": 2.833505702971201
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p003",
+   "engine": "mossformer2",
+   "seconds": 0.9543110572494697,
+   "pesq": 2.649662733078003,
+   "voice": 0.7080075740814209,
+   "ovrl": 2.9122861691384765
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 0.6346795207491596,
+   "pesq": 2.8944711685180664,
+   "voice": 0.783997654914856,
+   "ovrl": 3.2039951021014117
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 2.3502525260000766,
+   "pesq": 3.0428481101989746,
+   "voice": 0.8069453239440918,
+   "ovrl": 3.1941958105771433
+  },
+  {
+   "set": "glitch",
+   "case": "gap20",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 2.760739546874902,
+   "pesq": 3.331035614013672,
+   "voice": 0.9913681745529175,
+   "ovrl": 2.9241031800937725
+  },
+  {
+   "set": "glitch",
+   "case": "gap20",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 2.6723529947503266,
+   "pesq": 3.0767059326171875,
+   "voice": 0.9876809120178223,
+   "ovrl": 2.909430128406314
+  },
+  {
+   "set": "glitch",
+   "case": "gap60",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 2.7303674218755987,
+   "pesq": 3.186525344848633,
+   "voice": 0.9895527362823486,
+   "ovrl": 3.1004004112712065
+  },
+  {
+   "set": "glitch",
+   "case": "gap60",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 2.591136833375458,
+   "pesq": 3.1645660400390625,
+   "voice": 0.9902399182319641,
+   "ovrl": 2.9738778391657457
+  },
+  {
+   "set": "glitch",
+   "case": "gap120",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 2.021662390624442,
+   "pesq": 3.360929250717163,
+   "voice": 0.986914873123169,
+   "ovrl": 3.2257576098468266
+  },
+  {
+   "set": "glitch",
+   "case": "gap120",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 1.8812248906251625,
+   "pesq": 3.2225656509399414,
+   "voice": 0.9887433648109436,
+   "ovrl": 3.188992416580542
+  },
+  {
+   "set": "glitch",
+   "case": "gap250",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 1.9912785468750371,
+   "pesq": 3.3026444911956787,
+   "voice": 0.9815719127655029,
+   "ovrl": 3.044722816061489
+  },
+  {
+   "set": "glitch",
+   "case": "gap250",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 1.6839386927504165,
+   "pesq": 3.049165964126587,
+   "voice": 0.9843690395355225,
+   "ovrl": 3.049428938794765
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+mp3",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 1.423057536374472,
+   "pesq": 3.310072660446167,
+   "voice": 0.987089991569519,
+   "ovrl": 3.0319263711431215
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+mp3",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 1.2899466458748066,
+   "pesq": 3.30945086479187,
+   "voice": 0.9895233511924744,
+   "ovrl": 2.973412739127851
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+noise",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 1.0958931458753796,
+   "pesq": 3.3624072074890137,
+   "voice": 0.9911943674087524,
+   "ovrl": 3.1870633147246714
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+noise",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 1.034588630250255,
+   "pesq": 3.4034433364868164,
+   "voice": 0.9909749031066895,
+   "ovrl": 3.1610794345475486
+  },
+  {
+   "set": "glitch",
+   "case": "repeats",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 1.034650208374842,
+   "pesq": 3.4120612144470215,
+   "voice": 0.9936825037002563,
+   "ovrl": 3.2361951243323746
+  },
+  {
+   "set": "glitch",
+   "case": "repeats",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 1.0320328489997337,
+   "pesq": 3.341196298599243,
+   "voice": 0.9947792291641235,
+   "ovrl": 3.182651763412935
+  },
+  {
+   "set": "glitch",
+   "case": "repeats+mp3",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 1.092463552125082,
+   "pesq": 3.4281725883483887,
+   "voice": 0.9919791221618652,
+   "ovrl": 3.1637238900589333
+  },
+  {
+   "set": "glitch",
+   "case": "repeats+mp3",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 1.0944469947498874,
+   "pesq": 3.3438267707824707,
+   "voice": 0.9926854372024536,
+   "ovrl": 3.14895051759285
+  },
+  {
+   "set": "glitch",
+   "case": "opus loss",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 1.2198484323753291,
+   "pesq": 2.002589702606201,
+   "voice": 0.8982213735580444,
+   "ovrl": 3.338247253930066
+  },
+  {
+   "set": "glitch",
+   "case": "opus loss",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 1.3485389166253299,
+   "pesq": 2.019343852996826,
+   "voice": 0.8967028260231018,
+   "ovrl": 3.3651906387974413
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/6dB",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 1.4754460103749807,
+   "pesq": 4.064951419830322,
+   "voice": 0.9856035709381104,
+   "ovrl": 3.212775651659194
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/6dB",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 1.3008907708745028,
+   "pesq": 3.980011224746704,
+   "voice": 0.9872843623161316,
+   "ovrl": 3.1661516952052535
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/0dB",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 1.8534339739999268,
+   "pesq": 4.015560626983643,
+   "voice": 0.9836855530738831,
+   "ovrl": 3.248292752266557
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/0dB",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 2.8144500625003275,
+   "pesq": 3.8542799949645996,
+   "voice": 0.986650824546814,
+   "ovrl": 3.2115028702555732
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/6dB",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 3.1179838332500367,
+   "pesq": 3.956024646759033,
+   "voice": 0.9762542843818665,
+   "ovrl": 3.2360798843079017
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/6dB",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 2.9334272917503768,
+   "pesq": 3.847517251968384,
+   "voice": 0.9819414615631104,
+   "ovrl": 3.149795975369066
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/0dB",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 2.3112426355000935,
+   "pesq": 3.6101012229919434,
+   "voice": 0.9703273177146912,
+   "ovrl": 3.240610328534498
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/0dB",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 2.1766008490003514,
+   "pesq": 3.518503427505493,
+   "voice": 0.9723199009895325,
+   "ovrl": 3.2434735788416367
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/6dB",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 2.0071100676250353,
+   "pesq": 3.808713912963867,
+   "voice": 0.9768654704093933,
+   "ovrl": 3.220128561119456
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/6dB",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 1.9999669531252948,
+   "pesq": 3.725076198577881,
+   "voice": 0.9805978536605835,
+   "ovrl": 3.1563880132019677
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/0dB",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 1.93305596350001,
+   "pesq": 3.5350492000579834,
+   "voice": 0.960442841053009,
+   "ovrl": 3.160850826674381
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/0dB",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 1.7374011093752415,
+   "pesq": 3.4782559871673584,
+   "voice": 0.9648364186286926,
+   "ovrl": 3.086562006463539
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 6",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 1.4886434999998528,
+   "pesq": 3.400479316711426,
+   "voice": 0.9615163803100586,
+   "ovrl": 3.2390044429810962
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 6",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 1.4834385521253353,
+   "pesq": 4.271856784820557,
+   "voice": 0.9750804901123047,
+   "ovrl": 3.243651267086638
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 14",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 1.2867424010000832,
+   "pesq": 3.91705060005188,
+   "voice": 0.9353313446044922,
+   "ovrl": 3.3198784410868116
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 14",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 1.4191052187497917,
+   "pesq": 4.006835460662842,
+   "voice": 0.9282378554344177,
+   "ovrl": 3.275837850058559
+  },
+  {
+   "set": "distortion",
+   "case": "A tube 12",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 1.2981040261247472,
+   "pesq": 4.040682792663574,
+   "voice": 0.969136118888855,
+   "ovrl": 3.274310491198698
+  },
+  {
+   "set": "distortion",
+   "case": "A tube 12",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 1.4177482552495349,
+   "pesq": 4.155420303344727,
+   "voice": 0.9569397568702698,
+   "ovrl": 3.2458027732296713
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 6",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 1.473134380124975,
+   "pesq": 4.298815727233887,
+   "voice": 0.986611008644104,
+   "ovrl": 3.2656510088064015
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 6",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 1.86409580200052,
+   "pesq": 4.424495697021484,
+   "voice": 0.9834694266319275,
+   "ovrl": 3.230036865803889
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 14",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 2.2350592917500762,
+   "pesq": 4.05769157409668,
+   "voice": 0.9357542991638184,
+   "ovrl": 3.3292533609323125
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 14",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 2.424287203125459,
+   "pesq": 4.156190395355225,
+   "voice": 0.9279744625091553,
+   "ovrl": 3.2803564139073345
+  },
+  {
+   "set": "distortion",
+   "case": "D clip14+mp3",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 2.7455758228743434,
+   "pesq": 4.0610833168029785,
+   "voice": 0.9230345487594604,
+   "ovrl": 3.3320164354222297
+  },
+  {
+   "set": "distortion",
+   "case": "D clip14+mp3",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 3.0130425884999568,
+   "pesq": 4.15875768661499,
+   "voice": 0.9264594912528992,
+   "ovrl": 3.274498032743494
+  },
+  {
+   "set": "distortion",
+   "case": "D wrap 3",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 2.2332700104998366,
+   "pesq": 3.750173330307007,
+   "voice": 0.975043773651123,
+   "ovrl": 3.29000056366996
+  },
+  {
+   "set": "distortion",
+   "case": "D wrap 3",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 1.792440171875569,
+   "pesq": 1.8207015991210938,
+   "voice": 0.9476125240325928,
+   "ovrl": 3.146633890467334
+  },
+  {
+   "set": "distortion",
+   "case": "D 8 bit",
+   "excerpt": "p003",
+   "engine": "reuse",
+   "seconds": 1.7958052708745527,
+   "pesq": 3.899045705795288,
+   "voice": 0.9855086803436279,
+   "ovrl": 3.2298804227851
+  },
+  {
+   "set": "distortion",
+   "case": "D 8 bit",
+   "excerpt": "p003",
+   "engine": "reuse:laughter",
+   "seconds": 1.5418794895003884,
+   "pesq": 4.017750263214111,
+   "voice": 0.9868449568748474,
+   "ovrl": 3.2130732788749112
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p004",
+   "engine": "passthrough",
+   "seconds": 5.130249519424979e-06,
+   "pesq": 4.643888473510742,
+   "voice": 1.0,
+   "ovrl": 3.332172216499103
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p004",
+   "engine": "dpdfnet",
+   "seconds": 0.43568581250019633,
+   "pesq": 4.561479091644287,
+   "voice": 0.9955319762229919,
+   "ovrl": 3.3904533814556688
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p004",
+   "engine": "mossformer2",
+   "seconds": 0.36464851050004654,
+   "pesq": 4.635834693908691,
+   "voice": 0.9997977614402771,
+   "ovrl": 3.331471472641236
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 0.461879229124861,
+   "pesq": 4.601489543914795,
+   "voice": 0.9979761838912964,
+   "ovrl": 3.382824650704077
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 1.1925832136248573,
+   "pesq": 4.547036170959473,
+   "voice": 0.9986097812652588,
+   "ovrl": 3.345582776344103
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p004",
+   "engine": "passthrough",
+   "seconds": 4.813024952454725e-05,
+   "pesq": 2.2993483543395996,
+   "voice": 0.9616605639457703,
+   "ovrl": 3.171842674676617
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p004",
+   "engine": "dpdfnet",
+   "seconds": 0.7830315261253418,
+   "pesq": 3.64943790435791,
+   "voice": 0.9582279920578003,
+   "ovrl": 3.3405053383265297
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p004",
+   "engine": "mossformer2",
+   "seconds": 0.42553784887513757,
+   "pesq": 3.5711822509765625,
+   "voice": 0.9413120150566101,
+   "ovrl": 3.3805034333141406
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 0.47156152599927736,
+   "pesq": 3.799067497253418,
+   "voice": 0.9730820059776306,
+   "ovrl": 3.372398100815406
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 1.171847031249854,
+   "pesq": 3.863783597946167,
+   "voice": 0.9774433374404907,
+   "ovrl": 3.3602469838283184
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p004",
+   "engine": "passthrough",
+   "seconds": 2.2401000023819506e-05,
+   "pesq": 1.161511778831482,
+   "voice": 0.7978655099868774,
+   "ovrl": 1.1515299411808613
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p004",
+   "engine": "dpdfnet",
+   "seconds": 0.7156388593748488,
+   "pesq": 2.124803066253662,
+   "voice": 0.8335047364234924,
+   "ovrl": 3.2071655601270193
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p004",
+   "engine": "mossformer2",
+   "seconds": 0.3938509582494589,
+   "pesq": 2.042396068572998,
+   "voice": 0.7527332901954651,
+   "ovrl": 3.1206573138615874
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 0.47605855212441384,
+   "pesq": 2.7188854217529297,
+   "voice": 0.8769418597221375,
+   "ovrl": 3.3535381495409538
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 1.0990472865005358,
+   "pesq": 2.783270835876465,
+   "voice": 0.8930063247680664,
+   "ovrl": 3.319932807511435
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p004",
+   "engine": "passthrough",
+   "seconds": 5.128124939801637e-05,
+   "pesq": 1.0862573385238647,
+   "voice": 0.6521400213241577,
+   "ovrl": 2.0318893196270635
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p004",
+   "engine": "dpdfnet",
+   "seconds": 0.750192484375475,
+   "pesq": 2.6867949962615967,
+   "voice": 0.7090529203414917,
+   "ovrl": 3.18377202120027
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p004",
+   "engine": "mossformer2",
+   "seconds": 0.4322727968747131,
+   "pesq": 2.6819345951080322,
+   "voice": 0.6757006049156189,
+   "ovrl": 3.175001528251457
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 0.461376630124505,
+   "pesq": 2.910344123840332,
+   "voice": 0.7240633964538574,
+   "ovrl": 3.3616585911100145
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 1.5137688750000962,
+   "pesq": 3.0229673385620117,
+   "voice": 0.7617486715316772,
+   "ovrl": 3.3170410244381516
+  },
+  {
+   "set": "glitch",
+   "case": "gap20",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 1.954583739499867,
+   "pesq": 3.605628728866577,
+   "voice": 0.9935492277145386,
+   "ovrl": 3.384522686638882
+  },
+  {
+   "set": "glitch",
+   "case": "gap20",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 1.8988388176258013,
+   "pesq": 3.3686187267303467,
+   "voice": 0.9945055246353149,
+   "ovrl": 3.303815521515748
+  },
+  {
+   "set": "glitch",
+   "case": "gap60",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 2.6495274427506956,
+   "pesq": 3.322072744369507,
+   "voice": 0.9917548894882202,
+   "ovrl": 3.344627026622347
+  },
+  {
+   "set": "glitch",
+   "case": "gap60",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 2.8830352916256743,
+   "pesq": 3.256209373474121,
+   "voice": 0.9928919672966003,
+   "ovrl": 3.3095703661999103
+  },
+  {
+   "set": "glitch",
+   "case": "gap120",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 2.9434138228753,
+   "pesq": 3.751934289932251,
+   "voice": 0.9921001195907593,
+   "ovrl": 3.351940833156174
+  },
+  {
+   "set": "glitch",
+   "case": "gap120",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 2.8976330677496662,
+   "pesq": 3.6945443153381348,
+   "voice": 0.9912855625152588,
+   "ovrl": 3.3014551785020285
+  },
+  {
+   "set": "glitch",
+   "case": "gap250",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 2.962445354124611,
+   "pesq": 3.3534233570098877,
+   "voice": 0.988028347492218,
+   "ovrl": 3.334446184384337
+  },
+  {
+   "set": "glitch",
+   "case": "gap250",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 2.817476677124432,
+   "pesq": 3.2825982570648193,
+   "voice": 0.9878456592559814,
+   "ovrl": 3.3187868108008254
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+mp3",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 1.795396208249258,
+   "pesq": 3.4631175994873047,
+   "voice": 0.9897493124008179,
+   "ovrl": 3.303578768402498
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+mp3",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 1.6891503333754372,
+   "pesq": 3.243736743927002,
+   "voice": 0.9899360537528992,
+   "ovrl": 3.284060037056237
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+noise",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 1.54239326037532,
+   "pesq": 3.4503555297851562,
+   "voice": 0.9941866993904114,
+   "ovrl": 3.38546427582444
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+noise",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 1.4792378749998534,
+   "pesq": 3.4472193717956543,
+   "voice": 0.9948844313621521,
+   "ovrl": 3.3672417842860667
+  },
+  {
+   "set": "glitch",
+   "case": "repeats",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 1.2250702239998645,
+   "pesq": 3.517359972000122,
+   "voice": 0.9927228689193726,
+   "ovrl": 3.3692709168386554
+  },
+  {
+   "set": "glitch",
+   "case": "repeats",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 1.2882475989999875,
+   "pesq": 3.5588951110839844,
+   "voice": 0.9938822388648987,
+   "ovrl": 3.340063303347716
+  },
+  {
+   "set": "glitch",
+   "case": "repeats+mp3",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 1.1018597968750328,
+   "pesq": 3.4594976902008057,
+   "voice": 0.990749716758728,
+   "ovrl": 3.324969905349774
+  },
+  {
+   "set": "glitch",
+   "case": "repeats+mp3",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 1.2281896823751595,
+   "pesq": 3.5927650928497314,
+   "voice": 0.9917461276054382,
+   "ovrl": 3.3444502796803746
+  },
+  {
+   "set": "glitch",
+   "case": "opus loss",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 1.0965088646253207,
+   "pesq": 2.0473482608795166,
+   "voice": 0.8928928971290588,
+   "ovrl": 3.375831728561489
+  },
+  {
+   "set": "glitch",
+   "case": "opus loss",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 1.1583327396247114,
+   "pesq": 2.0399811267852783,
+   "voice": 0.9005057215690613,
+   "ovrl": 3.3738885547697923
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/6dB",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 1.4226224635003746,
+   "pesq": 4.047196865081787,
+   "voice": 0.9911642074584961,
+   "ovrl": 3.340879881260803
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/6dB",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 1.6628347968753587,
+   "pesq": 4.058403968811035,
+   "voice": 0.9925909042358398,
+   "ovrl": 3.330463989596677
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/0dB",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 1.922783833374524,
+   "pesq": 4.0768022537231445,
+   "voice": 0.9840956330299377,
+   "ovrl": 3.3502145782300494
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/0dB",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 1.731649453125101,
+   "pesq": 4.087947845458984,
+   "voice": 0.985527515411377,
+   "ovrl": 3.329454630074562
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/6dB",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 2.1161150052503217,
+   "pesq": 3.910938262939453,
+   "voice": 0.9812229871749878,
+   "ovrl": 3.3257397751119733
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/6dB",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 2.45177264574977,
+   "pesq": 3.9266207218170166,
+   "voice": 0.985248327255249,
+   "ovrl": 3.312380237603416
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/0dB",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 2.7443360312499863,
+   "pesq": 3.7899169921875,
+   "voice": 0.9754964113235474,
+   "ovrl": 3.362121946029057
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/0dB",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 2.317530567624999,
+   "pesq": 3.749753952026367,
+   "voice": 0.9752605557441711,
+   "ovrl": 3.32998334408422
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/6dB",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 2.3634266874996683,
+   "pesq": 3.8837223052978516,
+   "voice": 0.9786858558654785,
+   "ovrl": 3.3207019819519368
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/6dB",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 2.4553565363758025,
+   "pesq": 3.9051451683044434,
+   "voice": 0.9813869595527649,
+   "ovrl": 3.3174536337951275
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/0dB",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 2.3020800677504667,
+   "pesq": 3.5947091579437256,
+   "voice": 0.9546205401420593,
+   "ovrl": 3.2921697588698864
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/0dB",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 1.9266484010004206,
+   "pesq": 3.623670816421509,
+   "voice": 0.9650468826293945,
+   "ovrl": 3.3413141974866263
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 6",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 1.617574156250157,
+   "pesq": 3.345182418823242,
+   "voice": 0.9640129804611206,
+   "ovrl": 3.371996387080158
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 6",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 1.6121431041246979,
+   "pesq": 3.9783456325531006,
+   "voice": 0.9770232439041138,
+   "ovrl": 3.3569819167970105
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 14",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 1.7391133125001943,
+   "pesq": 4.085933685302734,
+   "voice": 0.9454078674316406,
+   "ovrl": 3.412522975215904
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 14",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 1.6727465000003576,
+   "pesq": 4.177990913391113,
+   "voice": 0.9429637789726257,
+   "ovrl": 3.435458410110362
+  },
+  {
+   "set": "distortion",
+   "case": "A tube 12",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 1.542046588499943,
+   "pesq": 3.4448251724243164,
+   "voice": 0.9598968029022217,
+   "ovrl": 3.4038170280915097
+  },
+  {
+   "set": "distortion",
+   "case": "A tube 12",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 1.5444754011250552,
+   "pesq": 4.357963562011719,
+   "voice": 0.9722636342048645,
+   "ovrl": 3.4058094689388376
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 6",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 1.4728461041258925,
+   "pesq": 3.221665382385254,
+   "voice": 0.9834051132202148,
+   "ovrl": 3.387164024463391
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 6",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 1.478727671874367,
+   "pesq": 4.481587886810303,
+   "voice": 0.988896369934082,
+   "ovrl": 3.37778339323703
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 14",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 1.472524833375246,
+   "pesq": 4.151195049285889,
+   "voice": 0.9463225603103638,
+   "ovrl": 3.4305074132753752
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 14",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 1.3509282291242926,
+   "pesq": 4.2125396728515625,
+   "voice": 0.940918505191803,
+   "ovrl": 3.42523376788808
+  },
+  {
+   "set": "distortion",
+   "case": "D clip14+mp3",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 1.2882342187494942,
+   "pesq": 4.162442207336426,
+   "voice": 0.9403682947158813,
+   "ovrl": 3.4083234724967393
+  },
+  {
+   "set": "distortion",
+   "case": "D clip14+mp3",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 1.2973305728755804,
+   "pesq": 4.237894058227539,
+   "voice": 0.9329763054847717,
+   "ovrl": 3.4103853783209606
+  },
+  {
+   "set": "distortion",
+   "case": "D wrap 3",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 1.3513960624995889,
+   "pesq": 4.028769016265869,
+   "voice": 0.9882391691207886,
+   "ovrl": 3.4175714049719352
+  },
+  {
+   "set": "distortion",
+   "case": "D wrap 3",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 1.4771318072498616,
+   "pesq": 3.4665133953094482,
+   "voice": 0.9856185913085938,
+   "ovrl": 3.3279839248834433
+  },
+  {
+   "set": "distortion",
+   "case": "D 8 bit",
+   "excerpt": "p004",
+   "engine": "reuse",
+   "seconds": 1.5509893906246361,
+   "pesq": 3.9981353282928467,
+   "voice": 0.9875942468643188,
+   "ovrl": 3.376372433178544
+  },
+  {
+   "set": "distortion",
+   "case": "D 8 bit",
+   "excerpt": "p004",
+   "engine": "reuse:laughter",
+   "seconds": 1.9349328750004133,
+   "pesq": 4.051738739013672,
+   "voice": 0.9889578223228455,
+   "ovrl": 3.3811625370924796
+  }
+ ]
+}

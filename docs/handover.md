@@ -123,6 +123,31 @@ guide the same method reaches 2.21, so little is left in it. It costs a clean fi
 `wpe+late+dpdfnet`. Not an engine yet: waits for picks in `out/kuuntelu-huone`
 (port 8787, private). The rooms are decaying noise, not measured ones.
 
+**RE-USE** (2026-12-24, `scripts/measure_reuse.py`,
+`results/2026-12-24-reuse-ears.json`, same clips and cases as above). PESQ, untreated ->
+best before -> `reuse`, similarity of `reuse` in brackets:
+- Rooms 0.6 s: 6 dB 1.69 -> 2.94 -> 3.75 (.97), 0 dB 1.42 -> 2.79 -> 3.46 (.96).
+  Best in all six rooms.
+- Noise at 5 dB: office 2.05 -> 3.39 -> 3.53, cafeteria 1.14 -> 1.97 -> 2.22 (.82),
+  white 1.08 -> 2.43 -> 2.52. Clean file 4.64 -> 4.43, where `mossformer2` keeps 4.52.
+- 120 ms gaps 2.93 -> 3.36 -> 3.55; heavy clipping 1.75 -> 3.58 -> 3.88, after an MP3
+  1.73 -> 3.04 -> 3.89. `fillgaps` (20 ms gaps), `desaturate` and light `declip` stay
+  ahead on their own damage. Lost Opus packets: 2.04 -> 1.92, worse than nothing.
+- **It takes laughter for noise.** What is probably a laugh, four seconds near full
+  scale on the owner's own microphone, came back 50 dB down; `dpdfnet` removed it too.
+  One clip, found by measurement and not confirmed by ear. Before `reuse` or any
+  denoiser goes further into `route`, laughter needs a detector or a test set.
+- NVIDIA's `laughter` weights kept that clip, but return the bass of real calls 0.4 to
+  0.8 ms late, so they fail the contract and are not wired. Their rows are in the
+  results. If the owner prefers them by ear, look at correcting the phase.
+- 60 s took 74 s on an otherwise idle M1 Max. No jump in the sound at the joins
+  between eight-second pieces was seen in one 60 s recording.
+- `sidon:cpp`: 120 s in 33 s against 106 s for `sidon`, waveforms correlated 0.957 to
+  0.997 on eight EARS clips (silence added after the speech changes what Sidon says
+  before it, so the two never match exactly). A possible replacement in `route`; that
+  would also lift the cap on torch.
+- Heard by nobody yet: private blind page `out/kuuntelu-ilta`, port 8790.
+
 **Do not run two pools of generative models at once on the 32 GB Mac Studio.** Twelve
 workers panicked it on 2026-12-23. `measure_synthetic.py` has a guard; the older
 `measure_*.py` do not.

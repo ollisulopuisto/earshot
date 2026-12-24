@@ -6,6 +6,17 @@ written afterwards from `git log`; the commit messages carry the numbers.
 
 ## [Unreleased]
 
+- New engine `reuse` (NVIDIA RE-USE): the best score so far in rooms, in noise, on
+  120 ms dropouts and on heavy clipping, with the voice kept closer to the speaker
+  than `sidon` keeps it. PESQ in a 0.6 s room goes from 1.69 to 3.75 near the
+  microphone and from 1.42 to 3.46 far from it; cafeteria noise from 1.14 to 2.22.
+  Three cautions: it makes calls with lost packets slightly worse, it takes one to
+  two seconds per second of audio, and it deleted a four-second laugh. Not in
+  `route`, and not judged by ear yet. Fetches 86 MB; Apple Macs only, unless
+  `EARSHOT_AUDIOCPP` names your own build of audio.cpp.
+- `sidon:cpp`: the same Sidon on the Mac's GPU, without PyTorch. Two minutes of audio
+  took 33 s instead of 106 and the result is nearly the same. Fetches 984 MB. `sidon`
+  itself is unchanged, and `route` still uses that one.
 - **`earshot listen --serve` now opens the page to this machine only.** It used to
   serve the recordings to every network the machine was on, without a password. To
   listen from another device add `--host` with an address, such as this machine's

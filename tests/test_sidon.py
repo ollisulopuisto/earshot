@@ -22,7 +22,7 @@ RATE = 48000
 def test_the_weights_are_pinned_to_a_commit():
     names = {asset.name.rsplit("/", 1)[1] for asset in sidon.ASSETS}
     assert {"feature_extractor_cpu.pt", "decoder_cpu.pt", "preprocessor_config.json"} <= names
-    for asset in sidon.ASSETS:
+    for asset in (*sidon.ASSETS, sidon.CPP_MODEL):
         assert len(asset.sha256) == 64, asset.name
         assert "/resolve/main/" not in asset.url, asset.name
 
@@ -67,15 +67,38 @@ def test_no_download_names_the_files(tmp_path, monkeypatch):
     assert "feature_extractor_cpu.pt" in str(caught.value)
 
 
-def _engine():
-    with skip_if_missing("sidon"):
-        return engines.load("sidon").engine
+def test_the_audiocpp_result_is_brought_back_in_time_and_level(monkeypatch):
+    """That build leaves its 10 ms of padding in and its input scaled to a 0.9 peak."""
+    def model(command, family, path, audio, rate, **_):
+        late = np.concatenate([np.zeros(sidon.PAD_DELAY, np.float32), audio])
+        return late[: len(audio)] * 0.9 / np.abs(audio).max(), rate
+
+    monkeypatch.setattr(sidon.audiocpp, "convert", model)
+    x = np.random.default_rng(0).normal(0, 0.05, RATE).astype(np.float32)
+    out = sidon.SidonCppEngine("program", "model").process(x, RATE)
+    np.testing.assert_allclose(out, x, atol=1e-6)
 
 
-def test_the_real_model_keeps_the_contract():
+def _engine(spec="sidon"):
+    with skip_if_missing(spec):
+        return engines.load(spec).engine
+
+
+@pytest.mark.parametrize("spec", ["sidon", "sidon:cpp"])
+def test_the_real_model_keeps_the_contract(spec):
     from earshot.testing import assert_engine_contract
 
-    assert_engine_contract(_engine())
+    assert_engine_contract(_engine(spec))
+
+
+def test_both_builds_say_the_same():
+    """0.989 on 2026-12-24. With half a second of padding instead of 10 ms it was 0.886:
+    how much silence follows changes how Sidon speaks all of it."""
+    from earshot import probes
+
+    x = degrade.by_name("narrowband-voip").apply(probes.default_material(RATE, 4.0), RATE)
+    a, b = (_engine(s).process(x, RATE) for s in ("sidon", "sidon:cpp"))
+    assert np.corrcoef(a, b)[0, 1] > 0.97
 
 
 def test_the_speech_stays_where_it_was():

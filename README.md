@@ -212,7 +212,8 @@ benchmarks has not been tested on what actually arrives.
 | [DPDFNet](https://github.com/ceva-ip/DPDFNet) | denoise only, native 48 kHz, ONNX | Apache-2.0 | **measured** on EARS (`dpdfnet`, `dpdfnet-small`); `route` detects noise with it |
 | `voicetone` | broad tone correction towards an average voice | Apache-2.0 (this repo); target from VCTK 0.92, CC BY 4.0 | **measured** on held-out VCTK speakers; not yet judged by ear |
 | `deresonate` | narrow resonances turned down while they stick out | Apache-2.0 (this repo) | **measured** on EARS with added peaks; not yet judged by ear |
-| [Sidon](https://arxiv.org/html/2509.17052v1) | w2v-BERT + HiFi-GAN resynthesis, 250M params | CC BY 4.0 | queued |
+| [RE-USE](https://huggingface.co/nvidia/RE-USE) | one model for noise, rooms, clipping and dropouts that corrects the recording instead of speaking it again, 9.6M parameters | weights OpenMDW-1.1 (NemotronLabs release; the first one is non-commercial); run by [audio.cpp](https://github.com/0xShug0/audio.cpp), Apache-2.0 | **measured** on EARS (`reuse`), `results/2026-12-24-reuse-ears.json`; not judged by ear, not in `route`. Slow, and it can delete laughter |
+| [Sidon](https://arxiv.org/html/2509.17052v1) | w2v-BERT + HiFi-GAN resynthesis, 250M params | CC BY 4.0 paper; MIT code and weights | **wired** (`sidon`; `sidon:cpp` runs the same weights through audio.cpp, no torch); `route` uses it for a missing band |
 | [Resemble Enhance](https://github.com/resemble-ai/resemble-enhance) | denoiser + enhancer | MIT | queued |
 | `fillgaps:hidden`, `declip:hidden` | the same two repairs for damage an MP3 has blurred, no model | Apache-2.0 (this repo) | **measured** on EARS, `results/2026-12-23-hidden-damage-ears.json`; not heard |
 | `fillgaps:long` | losses of 80 to 250 ms, by the same prediction | Apache-2.0 (this repo) | **measured** on EARS and 16 private tracks, `results/2026-12-23-long-gaps-ears.json`; not heard |
