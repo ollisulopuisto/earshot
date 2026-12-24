@@ -242,7 +242,16 @@ other voices stay local. Gemma runs on this Mac 00:00–07:00 Helsinki: no
 heavy jobs then. Check the CI run after pushing — local runs have every
 model installed and hid a red CI for a day.
 
-**Listening pages** (`earshot listen DIR --serve PORT` keeps picks):
+**Security audit, 2026-12-24.** Fixed: listening pages were served to every network
+by default (now this machine only, `--host ADDRESS` for more), another website could
+put picks in `votes.jsonl`, a negative Content-Length held a thread for ever, and
+the workflows did not limit their token. Clean: no keys or audio in the git history,
+93 locked packages with one known hole (Pillow's `ImageMath`, not used here, no fix
+out). Open, for the owner: `main` has no branch protection, and podcast guests are
+named in public files and in PR 64. Accepted: Sidon's TorchScript and the pinned
+checkpoints can run code by design, so their checksums are what protects us.
+
+**Listening pages** (`earshot listen DIR --serve PORT --host ADDRESS` keeps picks):
 `out/kuuntelu-versus` (8782), `out/kuuntelu-puhdas-ja-huone` (8783),
 `out/kuuntelu-sidon-savy` (8784).
 

@@ -488,13 +488,16 @@ VOTE_LIMIT = 4096
 VOTE_FIELDS = ("comparison", "file", "label", "shown_as", "blind")
 
 
-def serve(directory: Path, port: int = 8000, host: str = "0.0.0.0"):
+def serve(directory: Path, port: int = 8000, host: str = "127.0.0.1"):
     """Serve a listening set, and keep the takes picked as best.
 
     A plain file server cannot hear a pick, so this adds one endpoint:
     ``POST /vote`` appends the pick to ``votes.jsonl`` beside the page, with
     the real take behind the blind label and the time in UTC. Returns the
     server; the caller runs ``serve_forever``.
+
+    Only this machine can open it unless ``host`` names another address: the
+    takes are people's voices and there is no password.
     """
     import datetime
     import functools
@@ -508,7 +511,17 @@ def serve(directory: Path, port: int = 8000, host: str = "0.0.0.0"):
             if self.path.rstrip("/") != "/vote":
                 self.send_error(404)
                 return
-            length = int(self.headers.get("Content-Length") or 0)
+            # A browser says which site a request comes from. Without this any
+            # page the listener has open could put picks in the file.
+            origin = self.headers.get("Origin")
+            if origin and origin.partition("://")[2] != self.headers.get("Host"):
+                self.send_error(403)
+                return
+            length = self.headers.get("Content-Length") or ""
+            if not (length.isascii() and length.isdigit()):
+                self.send_error(400)  # reading -1 bytes would wait for ever
+                return
+            length = int(length)
             if length > VOTE_LIMIT:
                 self.send_error(413)
                 return

@@ -3,6 +3,7 @@
 import json
 
 import numpy as np
+import pytest
 import soundfile as sf
 
 from earshot import listen, probes
@@ -154,3 +155,47 @@ def test_listening_shortcuts_keep_modified_and_control_keys_with_host():
     if not node:
         pytest.skip("Node.js required for actual listening-page handler acceptance")
     subprocess.run([node, str(Path(__file__).with_name("listen_shortcuts.mjs"))], check=True)
+
+
+@pytest.fixture
+def ask(tmp_path):
+    """Send one raw request to a server on this machine; the status it answers with."""
+    import socket
+    import threading
+
+    server = listen.serve(tmp_path, port=0)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    def send(*headers, body=b""):
+        with socket.create_connection(server.server_address[:2], timeout=5) as c:
+            c.sendall("\r\n".join(["POST /vote HTTP/1.1", *headers, "", ""]).encode() + body)
+            return int(c.recv(100).split()[1])
+
+    yield send
+    server.shutdown()
+    server.server_close()
+
+
+VOTE = json.dumps({"comparison": "a", "file": "a/01.wav", "label": "L", "shown_as": "Otto A",
+                   "blind": True}).encode()
+
+
+def test_only_this_machine_can_listen_unless_told_otherwise(tmp_path):
+    """The recordings are people's voices; until 2026-12-24 every network got them."""
+    server = listen.serve(tmp_path, port=0)
+    server.server_close()
+    assert server.server_address[0] == "127.0.0.1"
+
+
+@pytest.mark.parametrize("length", ["-1", "abc", "", "5000"])
+def test_a_length_that_makes_no_sense_is_answered(ask, tmp_path, length):
+    assert ask("Host: here:1", f"Content-Length: {length}", body=VOTE) in (400, 413)
+    assert not (tmp_path / "votes.jsonl").exists()
+
+
+def test_another_site_cannot_vote(ask, tmp_path):
+    length = f"Content-Length: {len(VOTE)}"
+    assert ask("Host: here:1", "Origin: http://elsewhere.example", length, body=VOTE) == 403
+    assert not (tmp_path / "votes.jsonl").exists()
+    assert ask("Host: here:1", "Origin: http://here:1", length, body=VOTE) == 204
+    assert ask("Host: here:1", length, body=VOTE) == 204

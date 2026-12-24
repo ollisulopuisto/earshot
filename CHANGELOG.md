@@ -6,6 +6,12 @@ written afterwards from `git log`; the commit messages carry the numbers.
 
 ## [Unreleased]
 
+- **`earshot listen --serve` now opens the page to this machine only.** It used to
+  serve the recordings to every network the machine was on, without a password. To
+  listen from another device add `--host` with an address, such as this machine's
+  Tailscale address.
+- The listening page takes picks only from itself, and answers malformed requests
+  instead of holding them open.
 - New denoisers `dpdfnet` and `dpdfnet-small`, which need no PyTorch. On real
   office, kitchen and cafeteria noise they score level with `mossformer2`, and
   better in rooms after `wpe`. `gate` and `route` now detect background noise

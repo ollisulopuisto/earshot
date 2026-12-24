@@ -113,6 +113,9 @@ def main(argv: list[str] | None = None) -> int:
     listen.add_argument("--title", default="Earshot-kuuntelu")
     listen.add_argument("--serve", type=int, metavar="PORT",
                         help="serve the page and keep best-take picks in votes.jsonl")
+    listen.add_argument("--host", default="127.0.0.1", metavar="ADDRESS",
+                        help="address to serve on; only this machine can open the page "
+                             "unless you give another, such as this machine's Tailscale address")
     listen.add_argument("--no-build", action="store_true",
                         help="serve the page as it is, keeping its title and intro")
     listen.set_defaults(func=_listen)
@@ -263,8 +266,8 @@ def _listen(args) -> int:
     if not getattr(args, "no_build", False):
         print(f"wrote {listen.build(directory, title=args.title)}")
     if getattr(args, "serve", None):
-        server = listen.serve(directory, port=args.serve)
-        print(f"serving {directory} on port {args.serve}; picks go to {directory / 'votes.jsonl'}")
+        server = listen.serve(directory, port=args.serve, host=args.host)
+        print(f"serving {directory} at http://{args.host}:{args.serve}/; picks go to {directory / 'votes.jsonl'}")
         try:
             server.serve_forever()
         except KeyboardInterrupt:
