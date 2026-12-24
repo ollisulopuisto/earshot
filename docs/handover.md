@@ -139,9 +139,11 @@ Left:
 2. Where to put the detector's threshold, or whether to always denoise.
 3. The tests were checked by breaking the source on purpose (2026-12-23): one
    operator or constant at a time in 20 modules, 273 breaks. 170 were noticed at
-   first and 192 after `tests/test_promises.py`. Of the 81 left many change nothing
-   that can be heard or read (guards against dividing by zero, timing), not all:
-   `gate`, `voicetone` and `tonematch` have the most. Found on the way:
+   first, 192 after `tests/test_promises.py` and 204 after
+   `tests/test_tone_promises.py` (2026-12-24: `gate`, `voicetone`, `tonematch`; the 7
+   left there cannot be heard). Of the 62 left elsewhere many change nothing that can
+   be heard or read (guards against dividing by zero, timing), not all: `degrade`,
+   `declip` and `fillgaps` have not been gone through. Found on the way:
    - `assert_engine_contract` passed an engine that was a second late. It now wants
      waveforms aligned to the sample and resynthesised speech within 10 ms. Every
      engine passes, so stored results stand. `tests/test_alignment.py` asks the
