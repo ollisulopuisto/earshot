@@ -27,6 +27,14 @@ written afterwards from `git log`; the commit messages carry the numbers.
   line, then dropped real "mm" replies. This concerned 83 of 160 minutes in five real
   tracks. Files restored with `reuse`, or with `route` where it chose RE-USE, are worth
   restoring again.
+- **Restoring takes less time and memory.** Taking out room echo (`wpe`) needs 1 GB for a
+  minute of sound where it took about 11 by calculation, in a fifth of the time; making sure that a
+  recording has no hum takes a third of the time, and looking for replayed buffers a
+  ninth. The results are the same.
+- Restoring several files at once could also make `gate` send a clean file to the model
+  and `deplosive` cut a harmless bump, because of the file beside it.
+- `late`, `declick` and `passthrough` refuse an option they do not have instead of running
+  as if it were not there, and the bench names the recordings it could not read.
 - **A listening page can no longer be read by other websites.** A site open in the same
   browser could reach the recordings while they were being served. Open the page by
   address, by a short or `.local` name, or by the name given with `--host`; other names

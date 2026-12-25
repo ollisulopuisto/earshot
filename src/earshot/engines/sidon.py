@@ -29,6 +29,7 @@ import time
 
 import numpy as np
 
+from ..audio import fit_length, resample
 from ..fetch import Asset, ensure, ensure_all
 from . import (
     EngineError,
@@ -151,16 +152,8 @@ class SidonEngine:
 def _fit(out: np.ndarray, rate: int, n: int) -> np.ndarray:
     """From 48 kHz to ``n`` samples at ``rate``."""
     if rate != OUTPUT_RATE:
-        from math import gcd
-
-        from scipy import signal
-
-        factor = gcd(OUTPUT_RATE, int(rate))
-        out = signal.resample_poly(out, rate // factor, OUTPUT_RATE // factor).astype(
-            np.float32)
-    if len(out) >= n:
-        return np.ascontiguousarray(out[:n])
-    return np.concatenate([out, np.zeros(n - len(out), dtype=np.float32)])
+        out = resample(out, OUTPUT_RATE, rate)
+    return fit_length(out, n)
 
 
 class SidonCppEngine:

@@ -387,6 +387,12 @@ other voices stay local. Gemma runs on this Mac 00:00–07:00 Helsinki: no
 heavy jobs then. Check the CI run after pushing — local runs have every
 model installed and hid a red CI for a day.
 
+**Faster, and less code, 2026-12-25.** One core, old and new by turns: `wpe` 8.4 → 1.7 s
+for 10 s of sound and 1.06 GB for a minute (the old one: 11 GB by the size of its arrays);
+`dehum` on a minute without hum 15.9 → 6.5 billion processor cycles; `fillgaps`' search
+for replays 1.32 → 0.15 s a minute. Outputs agree to -120 dB or better. One resampler and
+one way to fit a length instead of a dozen copies, and code that nothing ran is gone.
+
 **Sounds made up in silence, 2026-12-25.** The first whole track restored (a 56-minute
 call, `route` → RE-USE → Sidon) had lost twelve short "mm" replies that no 10-second clip
 had shown. Cause: `reuse.spoken` put silence 45 dB under the minute's 95th percentile, and
