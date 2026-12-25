@@ -387,6 +387,16 @@ other voices stay local. Gemma runs on this Mac 00:00–07:00 Helsinki: no
 heavy jobs then. Check the CI run after pushing — local runs have every
 model installed and hid a red CI for a day.
 
+**Second security pass, 2026-12-25.** Fixed, each with a test that failed first: another
+website could read a served listening page by pointing its own name at this computer (DNS
+rebinding); Colab runs left a packed copy of the voices here and, after Ctrl-C, a running
+VM with the originals; AudioSR's worker was handed every exported token; two downloads
+wrote into one file and a dead connection hung for ever. CI's actions are pinned to
+commits. The plug-in's WAV reader took 40,000 damaged files under sanitizers without a
+fault. Open: AudioSR itself has not run since its environment was cut down; its libraries
+may download on their own whatever `EARSHOT_NO_DOWNLOAD` says; the listening page loads
+its fonts from Google; the plug-in leaves a recording in `/tmp` if the DAW crashes.
+
 **Security audit, 2026-12-24.** Fixed: listening pages were served to every network
 by default (now this machine only, `--host ADDRESS` for more), another website could
 put picks in `votes.jsonl`, a negative Content-Length held a thread for ever, and

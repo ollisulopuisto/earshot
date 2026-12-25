@@ -21,6 +21,20 @@ written afterwards from `git log`; the commit messages carry the numbers.
   several voices in it gets the one model most of it needs.
 - Restoring several files at once could leave mains hum in one of them, or treat hum in
   one that had none: they shared one note of what had been found.
+- **A listening page can no longer be read by other websites.** A site open in the same
+  browser could reach the recordings while they were being served. Open the page by
+  address, by a short or `.local` name, or by the name given with `--host`; other names
+  are refused.
+- Model downloads no longer hang on a dead connection, are tried again when one breaks,
+  and can run in two processes at once.
+- AudioSR no longer receives the access tokens exported in your shell. Not yet run with
+  AudioSR itself.
+- One malformed pick can no longer break `earshot votes`, and odd characters in a label no
+  longer stop the listening page.
+- An interrupted first use of the background-noise recordings no longer spoils later
+  measurements.
+- Colab runs leave no packed copy of uploaded recordings on this computer, and Ctrl-C
+  stops the VM.
 - **`route` has new defaults on Apple Macs, from the owner's blind picks.** Calls go
   through `reuse:laughter` and then `sidon:cpp`, rooms through `wpe` and
   `reuse:laughter`, noise through `reuse:laughter`. In a 0.6 s room PESQ goes from 1.86
