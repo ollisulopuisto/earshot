@@ -52,6 +52,18 @@ WORKER = Path(__file__).with_name("audiosr_worker.py")
 OUTPUT_RATE = 48000
 DEFAULT_STEPS = 50
 SEED = 42
+# The worker runs AudioSR's own dependencies, which have no use for the tokens
+# and keys in this shell. What it does need: where things are, which GPU, how
+# many threads, where models are kept, and how to reach the network.
+_HANDED_ON = (
+    "PATH", "HOME", "TMPDIR", "LANG", "LC_ALL", "LD_LIBRARY_PATH",
+    "CUDA_VISIBLE_DEVICES", "PYTORCH_CUDA_ALLOC_CONF", "PYTORCH_ENABLE_MPS_FALLBACK",
+    "OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",
+    "HF_HOME", "HF_HUB_CACHE", "HUGGINGFACE_HUB_CACHE", "TRANSFORMERS_CACHE", "TORCH_HOME",
+    "XDG_CACHE_HOME", "HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE",
+    "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "no_proxy",
+    "SSL_CERT_FILE", "REQUESTS_CA_BUNDLE",
+)
 
 
 class AudioSREngine:
@@ -77,7 +89,8 @@ class AudioSREngine:
             # A notebook kernel exports its inline plotting backend, and
             # AudioSR's older matplotlib refuses that name at import — the
             # fourth Colab run died of it. AudioSR draws nothing anyway.
-            env={**os.environ, "MPLBACKEND": "Agg"},
+            env={**{k: os.environ[k] for k in _HANDED_ON if k in os.environ},
+                 "MPLBACKEND": "Agg"},
         )
         if self._reply() != "ready":
             self.close()
