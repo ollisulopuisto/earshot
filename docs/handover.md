@@ -239,7 +239,9 @@ after WPE, and 1.9 to 3.8 dB with Sidon, which says the words anew (four real 10
 not for calls; the report says which, for each file.
 
 Left here:
-1. A whole episode, timed and listened to. Everything so far was short clips.
+1. A whole episode, timed on a quiet computer and listened to. The 56-minute call took 77
+   minutes beside other heavy work (load average 10 to 160) and 2.6 GB; five minutes of it
+   took 242 s while the load rose from 12 to 101. Nobody has listened to it.
 2. A merged pull request and a version to pin.
 3. The podcast repo asks for the nightly GPU pause (00:00 to 07:00 Helsinki) to be
    enforced here. It is a rule of one computer, so the owner decides where it lives.
@@ -392,6 +394,7 @@ for 10 s of sound and 1.06 GB for a minute (the old one: 11 GB by the size of it
 `dehum` on a minute without hum 15.9 → 6.5 billion processor cycles; `fillgaps`' search
 for replays 1.32 → 0.15 s a minute. Outputs agree to -120 dB or better. One resampler and
 one way to fit a length instead of a dozen copies, and code that nothing ran is gone.
+NovaSR and UniverSR lost their own copies too and have not run since: not installed here.
 
 Not merged: `declip` drawing its 10 s blocks side by side. Same output, but no gain could be
 shown on a busy computer (8 s clip: 3.3 to 5.5 s of processor time before, 3.3 to 4.6
@@ -404,7 +407,9 @@ for someone who mostly listens that percentile is silence too. RE-USE got all of
 made sounds of up to -20 dBFS where the recording had -101. It now measures from the
 loudest fifth of a second. In six of that call's minutes, original sounds over -45 dBFS
 that the result lacked went from 15 to 1, and made-up sound from 5.1 to 0.7 s, what is
-left at -39 dBFS or less. Tried and dropped: putting back whatever Sidon left out
+left at -39 dBFS or less. Over the whole call, in the finished file:
+lost sounds 20 to 5 (each 0.22 s or less), made-up sound 9.5 to 1.0 s, the loudest at -40 dBFS.
+Not yet heard by anyone. Tried and dropped: putting back whatever Sidon left out
 (`keepvoice`); after the fix, two of the four sounds it brought back were made up.
 Lesson: clips for listening are full of speech, so check whole tracks as well.
 
