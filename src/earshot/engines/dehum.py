@@ -86,12 +86,18 @@ SEARCH_HZ = 1.0
 
 def _moving_average(z: np.ndarray, length: int) -> np.ndarray:
     """Centred boxcar of odd length, edges averaged over what exists."""
-    half = length // 2
+    n, half = len(z), length // 2
     c = np.concatenate(([0], np.cumsum(z)))
-    idx = np.arange(len(z))
-    lo = np.maximum(0, idx - half)
-    hi = np.minimum(len(z), idx + half + 1)
-    return (c[hi] - c[lo]) / (hi - lo)
+    if n < length:
+        idx = np.arange(n)
+        lo = np.maximum(0, idx - half)
+        hi = np.minimum(n, idx + half + 1)
+        return (c[hi] - c[lo]) / (hi - lo)
+    rising = np.arange(half + 1, length)
+    return np.concatenate([
+        c[half + 1 : length] / rising,
+        (c[length:] - c[:-length]) / length,
+        (c[n] - c[n - 2 * half : n - half]) / rising[::-1]])
 
 
 def _blocks(shifted: np.ndarray, block: int) -> np.ndarray:
@@ -168,8 +174,8 @@ class DehumEngine:
 
     # --------------------------------------------------------------- survey
 
-    def _survey(self, x: np.ndarray, rate: int, nominal: float) -> list[int]:
-        """Harmonics that stand out of the long-term spectrum.
+    def _survey(self, x: np.ndarray, rate: int, nominals) -> dict[float, list[int]]:
+        """Per mains frequency, the harmonics that stand out of the long-term spectrum.
 
         Done first, and cheaply, because everything after depends on it. The
         first version tracked the mains frequency on the first eight
@@ -194,8 +200,12 @@ class DehumEngine:
         quiet = x
         segment = min(len(quiet), int(2 * rate))
         f, p = signal.welch(quiet, rate, nperseg=segment)
-        resolution = f[1] - f[0]
         level = 10 * np.log10(p + 1e-30)
+        return {nominal: self._standing_out(f, level, rate, nominal) for nominal in nominals}
+
+    @staticmethod
+    def _standing_out(f: np.ndarray, level: np.ndarray, rate: int, nominal: float) -> list[int]:
+        resolution = f[1] - f[0]
         found = []
         top = min(TOP_HZ, rate / 2 * 0.9)
         k = 1
@@ -203,12 +213,13 @@ class DehumEngine:
             centre = k * nominal
             # The peak may sit anywhere the drift can take the k-th harmonic.
             reach = max(2 * resolution, k * 0.3)
-            near = np.abs(f - centre) <= reach
-            ring = (np.abs(f - centre) > reach + resolution) & (
-                np.abs(f - centre) <= reach + 12.0)
-            if near.any() and ring.sum() >= 4:
-                if level[near].max() - np.median(level[ring]) >= PROMINENCE_DB:
-                    found.append(k)
+            around = slice(*np.searchsorted(f, (centre - reach - 13.0, centre + reach + 13.0)))
+            away, here = np.abs(f[around] - centre), level[around]
+            near = away <= reach
+            ring = (away > reach + resolution) & (away <= reach + 12.0)
+            if (near.any() and ring.sum() >= 4
+                    and here[near].max() - np.median(here[ring]) >= PROMINENCE_DB):
+                found.append(k)
             k += 1
         return found
 
@@ -281,9 +292,12 @@ class DehumEngine:
         out, self.found = self.treat(audio, rate)
         return out
 
-    def treat(self, audio: np.ndarray, rate: int) -> tuple[np.ndarray, dict]:
+    def treat(self, audio: np.ndarray, rate: int, first: int = 0) -> tuple[np.ndarray, dict]:
         """The result and what was found. ``found`` on the engine is for a reader of one
-        recording; files restored side by side share the engine."""
+        recording; files restored side by side share the engine.
+
+        A recording with none of its ``first`` harmonics, if any are asked for, is
+        returned as it came, without the work of looking at the higher ones."""
         x = np.asarray(audio, dtype=np.float64).reshape(-1)
         n = len(x)
         if n < rate // 2 or not np.any(x):
@@ -301,17 +315,15 @@ class DehumEngine:
 
         sos = signal.butter(4, 20.0 / (rate / 2), btype="high", output="sos")
         centred = signal.sosfiltfilt(sos, x - x.mean())
-        if self.nominal:
-            nominal = self.nominal
-            harmonics = self._survey(centred, rate, nominal)
-        else:
-            surveys = {f: self._survey(centred, rate, f) for f in (50.0, 60.0)}
-            nominal = max(surveys, key=lambda f: len(surveys[f]))
-            harmonics = surveys[nominal]
-        if not harmonics:
-            # Nothing stands out: a recording without hum is returned as it
-            # came, not with a thousand tiny subtractions of the voice.
-            return x.astype(np.float32), {"nominal": nominal, "harmonics": []}
+        surveys = self._survey(centred, rate, (self.nominal,) if self.nominal else (50.0, 60.0))
+        nominal = max(surveys, key=lambda f: len(surveys[f]))
+        harmonics = surveys[nominal]
+        # Nothing stands out: a recording without hum is returned as it
+        # came, not with a thousand tiny subtractions of the voice.
+        nothing = x.astype(np.float32), {"nominal": nominal, "harmonics": []}
+        lowest = [k for k in harmonics if k <= first]
+        if not harmonics or (first and not lowest):
+            return nothing
 
         frequency = self._track(centred, rate, nominal, harmonics)
         phase = 2 * np.pi * np.cumsum(frequency) / rate
@@ -364,18 +376,15 @@ class DehumEngine:
             harm_est = 2 * np.real((re + 1j * im) * np.conj(rotation))
             return k, harm_est
 
-        workers = max(1, min(cpu_thread_budget(), len(harmonics)))
-        if workers == 1 or len(harmonics) <= 1:
-            results = [eval_harmonic(k) for k in harmonics]
-        else:
-            with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-                results = list(pool.map(eval_harmonic, harmonics))
+        with concurrent.futures.ThreadPoolExecutor(cpu_thread_budget()) as pool:
+            results = list(pool.map(eval_harmonic, lowest))
+            if first and not any(results):
+                return nothing
+            results += pool.map(eval_harmonic, harmonics[len(lowest):])
 
-        for res in results:
-            if res is not None:
-                k, harm_est = res
-                estimate += harm_est
-                treated.append(k)
+        for k, harm_est in filter(None, results):
+            estimate += harm_est
+            treated.append(k)
 
         return (x - estimate).astype(np.float32), {
             "nominal": nominal, "harmonics": treated, "mean_frequency": float(frequency.mean())}
@@ -398,10 +407,9 @@ class LockedDehumEngine:
             # Left for the first version: a tone or two at the bottom. When it
             # claims only higher harmonics it has mistaken a voice for them;
             # on the synthetic voice of ``probes`` it subtracted 9, 37, 67, 71.
-            out, found = self._single.treat(audio, rate)
-            if not {1, 2} & set(found.get("harmonics", ())):
-                return np.array(audio, dtype=np.float32).reshape(-1)
-            self.found = found
+            out, found = self._single.treat(audio, rate, 2)
+            if found.get("harmonics"):
+                self.found = found
             return out
         self.found = {"nominal": hum.nominal, "harmonics": hum.harmonics}
         return (x - hum.wave).astype(np.float32)
