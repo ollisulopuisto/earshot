@@ -166,9 +166,9 @@ def ask(tmp_path):
     server = listen.serve(tmp_path, port=0)
     threading.Thread(target=server.serve_forever, daemon=True).start()
 
-    def send(*headers, body=b""):
+    def send(*headers, body=b"", line="POST /vote HTTP/1.1"):
         with socket.create_connection(server.server_address[:2], timeout=5) as c:
-            c.sendall("\r\n".join(["POST /vote HTTP/1.1", *headers, "", ""]).encode() + body)
+            c.sendall("\r\n".join([line, *headers, "", ""]).encode() + body)
             return int(c.recv(100).split()[1])
 
     yield send
@@ -199,3 +199,62 @@ def test_another_site_cannot_vote(ask, tmp_path):
     assert not (tmp_path / "votes.jsonl").exists()
     assert ask("Host: here:1", "Origin: http://here:1", length, body=VOTE) == 204
     assert ask("Host: here:1", length, body=VOTE) == 204
+
+
+@pytest.mark.parametrize("name", ["rebound.example", "rebound.example:80", "127.0.0.1.rebound.example",
+                                  "rebound.example.", "[", "a@rebound.example"])
+def test_another_sites_name_does_not_open_the_recordings(ask, tmp_path, name):
+    """DNS rebinding: a site the listener has open points its own name at
+    127.0.0.1, and the browser then lets that site read what is served here.
+    Only the Host header tells: it still says the site's name."""
+    (tmp_path / "take.wav").write_bytes(b"a voice")
+    assert ask(f"Host: {name}", line="GET /take.wav HTTP/1.1") == 403
+    assert ask(f"Host: {name}", line="HEAD /take.wav HTTP/1.1") == 403
+    assert ask(f"Host: {name}", f"Origin: http://{name}", f"Content-Length: {len(VOTE)}",
+               body=VOTE) == 403
+    assert not (tmp_path / "votes.jsonl").exists()
+
+
+@pytest.mark.parametrize("name", ["localhost:8000", "127.0.0.1:8000", "[::1]:8000", "192.168.1.20:8000",
+                                  "100.64.0.7", "studio:8000", "Studio.local:8000"])
+def test_this_machines_own_names_open_the_page(ask, tmp_path, name):
+    (tmp_path / "take.wav").write_bytes(b"a voice")
+    assert ask(f"Host: {name}", line="GET /take.wav HTTP/1.1") == 200
+
+
+def test_a_full_name_opens_the_page_when_it_is_served_under_it():
+    assert listen._is_ours("Studio.example:8000", host="studio.example")
+    assert not listen._is_ours("studio.example:8000", host="0.0.0.0")
+
+
+@pytest.mark.parametrize("wrong", [{"comparison": []}, {"comparison": 3}, {"file": None},
+                                   {"label": {}}, {"shown_as": 1}, {"blind": "yes"}, {"page": []}])
+def test_a_pick_of_the_wrong_kind_is_refused(ask, tmp_path, wrong):
+    """One pick whose comparison was a list was kept, and from then on
+    `earshot votes` could not read any of them."""
+    body = json.dumps({**json.loads(VOTE), **wrong}).encode()
+    assert ask("Host: here:1", f"Content-Length: {len(body)}", body=body) == 400
+    assert listen.votes(tmp_path) == []
+
+
+def test_a_pick_cannot_write_to_the_terminal_that_lists_it(ask, tmp_path, capsys):
+    """`earshot votes` prints labels; an escape sequence in one is a command
+    to the terminal. Dropped rather than refused, so no pick is lost."""
+    body = json.dumps({**json.loads(VOTE), "label": "\x1b]0;hello\x07 \ud800\x9b2J5\u00a0dB"}).encode()
+    assert ask("Host: here:1", f"Content-Length: {len(body)}", body=body) == 204
+    assert main(["votes", str(tmp_path)]) == 0
+    out = capsys.readouterr().out
+    assert "]0;hello 2J5\u00a0dB" in out
+    assert not any(c in out for c in "\x1b\x07\x9b")
+
+
+@pytest.fixture
+def impatient(monkeypatch):
+    monkeypatch.setattr(listen, "SILENCE_S", 0.2)
+
+
+def test_a_silent_connection_is_closed(impatient, ask):
+    """Each connection holds a thread. One that promised a pick and never sent
+    it held its thread for as long as it liked."""
+    with pytest.raises((IndexError, ConnectionResetError)):  # closed without an answer
+        ask("Host: here:1", "Content-Length: 100", body=b"{")

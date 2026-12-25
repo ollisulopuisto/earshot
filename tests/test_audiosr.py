@@ -79,8 +79,8 @@ def test_the_pipe_keeps_the_contract(tmp_path, monkeypatch):
 
 
 def test_the_worker_gets_its_settings_and_no_tokens(tmp_path, monkeypatch):
-    """AudioSR brings some eighty packages of its own era; whatever is exported
-    in the shell that started earshot was theirs to read."""
+    """AudioSR brings its own old dependencies; whatever was exported in the
+    shell that started earshot was theirs to read."""
     kept = {"HF_HOME": "/models", "HF_HUB_OFFLINE": "1", "CUDA_VISIBLE_DEVICES": "1",
             "OMP_NUM_THREADS": "2", "HTTPS_PROXY": "http://127.0.0.1:9"}
     withheld = ["HF_TOKEN", "GITHUB_TOKEN", "AWS_SECRET_ACCESS_KEY", "PYTHONPATH"]
