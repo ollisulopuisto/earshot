@@ -393,6 +393,10 @@ for 10 s of sound and 1.06 GB for a minute (the old one: 11 GB by the size of it
 for replays 1.32 → 0.15 s a minute. Outputs agree to -120 dB or better. One resampler and
 one way to fit a length instead of a dozen copies, and code that nothing ran is gone.
 
+Not merged: `declip` drawing its 10 s blocks side by side. Same output, but no gain could be
+shown on a busy computer (8 s clip: 3.3 to 5.5 s of processor time before, 3.3 to 4.6
+after). To measure on more than one block when the computer is quiet.
+
 **Sounds made up in silence, 2026-12-25.** The first whole track restored (a 56-minute
 call, `route` → RE-USE → Sidon) had lost twelve short "mm" replies that no 10-second clip
 had shown. Cause: `reuse.spoken` put silence 45 dB under the minute's 95th percentile, and
