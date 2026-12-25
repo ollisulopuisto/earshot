@@ -22,7 +22,6 @@ for _name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
 
 import numpy as np
 from measure_declip import _pesq
-from scipy.signal import resample_poly
 
 from earshot import audio, degrade, engines
 
@@ -67,8 +66,7 @@ def measure(job):
     x, file_rate = audio.read(path)
     x = x[: SECONDS * file_rate]
     if rate != file_rate:
-        common = np.gcd(rate, file_rate)
-        x = resample_poly(x, rate // common, file_rate // common).astype(np.float32)
+        x = audio.resample(x, file_rate, rate)
     damaged = np.asarray(damage(x, rate), dtype=np.float32)
     rows = []
     for spec in ENGINES:

@@ -28,7 +28,6 @@ for _name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
     os.environ.setdefault(_name, "1")  # before numpy: one process per core instead
 
 import numpy as np
-from scipy.signal import resample_poly
 
 from earshot import audio, degrade, engines, metrics
 
@@ -69,8 +68,8 @@ def _pesq(reference, x, rate):
         from pesq import pesq
     except ImportError:
         return None
-    up, down = {48000: (1, 3), 44100: (160, 441), 16000: (1, 1)}[rate]
-    return float(pesq(16000, resample_poly(reference, up, down), resample_poly(x, up, down), "wb"))
+    return float(pesq(16000, audio.resample(reference, rate, 16000),
+                      audio.resample(x, rate, 16000), "wb"))
 
 
 def measure(job):
@@ -78,8 +77,7 @@ def measure(job):
     rate, before, clip = CASES[case]
     x, file_rate = _loudest(path)
     if rate != file_rate:
-        common = np.gcd(rate, file_rate)
-        x = resample_poly(x, rate // common, file_rate // common).astype(np.float32)
+        x = audio.resample(x, file_rate, rate)
     heard = np.asarray(before(x, rate) if before else x, dtype=np.float32)
     damaged = np.asarray(clip(heard, rate) if clip else heard, dtype=np.float32)
     rows = []
