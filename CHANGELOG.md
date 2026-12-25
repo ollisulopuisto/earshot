@@ -4,7 +4,11 @@ What each version contains, for whoever runs the bench or restores a file
 with it. Versions are CalVer (`vYY.MM.DD.N`). Entries up to v26.10.02.1 were
 written afterwards from `git log`; the commit messages carry the numbers.
 
-## [Unreleased]
+## [v26.12.25.1] - 2026-12-25
+
+Restoration with RE-USE and Sidon on Apple Macs, with the model chosen per file, and an
+interface for other programs. A whole 56-minute call has been restored and measured, but
+nobody has listened to the result yet.
 
 - **Other programs can run `earshot restore`.** `--progress` prints `PROGRESS 40 …` lines
   and one line of JSON per file: the model chosen and why, the repairs made, whether
