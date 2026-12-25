@@ -163,9 +163,13 @@ class DeplosiveEngine:
 
         hot = held > 3.0
         edges = np.diff(np.concatenate(([0], hot.astype(np.int8), [0])))
-        for start, stop in zip(np.flatnonzero(edges == 1), np.flatnonzero(edges == -1)):
-            self.events.append((start * frame / rate, stop * frame / rate))
-        if not self.events:
+        # Kept here until it has been acted on: `restore` runs several files through
+        # one engine, and the attribute may hold another file's by now.
+        events = [(start * frame / rate, stop * frame / rate)
+                  for start, stop in zip(np.flatnonzero(edges == 1),
+                                         np.flatnonzero(edges == -1), strict=True)]
+        self.events = events
+        if not events:
             return x.astype(np.float32)
 
         centres = (np.arange(len(held)) + 0.5) * frame

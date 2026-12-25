@@ -68,6 +68,17 @@ def test_clean_full_band_audio_is_passed_through_untouched():
     assert inner.calls == 0
 
 
+def test_a_clean_file_is_not_judged_by_the_file_beside_it():
+    """`restore` hands several files to one engine at once. What it remembers of
+    the last verdict is for reading afterwards: another file's may already be there."""
+    class Shared(gate.GateEngine):
+        last_reasons = property(lambda self: ["another file's"], lambda self, _: None)
+
+    inner, x = Marker(), _voice()
+    np.testing.assert_array_equal(Shared(inner).process(x, RATE), x)
+    assert inner.calls == 0
+
+
 @pytest.mark.parametrize("damage", ["telephone band", "landline", "wideband-voip"])
 def test_a_missing_band_sends_it_to_the_engine(damage):
     """A plain telephone band, not narrowband-voip: that recipe clips after

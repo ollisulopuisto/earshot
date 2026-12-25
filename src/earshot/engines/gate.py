@@ -222,8 +222,10 @@ class GateEngine:
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
         x = np.asarray(audio, dtype=np.float32).reshape(-1)
-        self.last_reasons = reasons(x, rate)
-        if not self.last_reasons:
+        # Decided on this call's own answer: `restore` runs several files through
+        # one engine, and the attribute may hold another file's by now.
+        self.last_reasons = why = reasons(x, rate)
+        if not why:
             return x.copy()
         return np.asarray(self.inner.process(x, rate), dtype=np.float32)
 

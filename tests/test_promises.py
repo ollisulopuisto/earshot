@@ -273,6 +273,29 @@ def test_deplosive_says_when():
     assert start / RATE + 0.05 < last < start / RATE + 0.4
 
 
+def test_deplosive_is_not_told_of_a_pop_in_the_file_beside_it(monkeypatch):
+    """`restore` hands several files to one engine at once. Here a file with a pop
+    is done in the middle of one with a bump too small to be a pop, which has to
+    come back bit for bit, as it does alone."""
+    t = np.arange(int(0.2 * RATE)) / RATE
+    burst = np.exp(-t / 0.04) * np.sin(2 * np.pi * 45 * t)
+    small, loud = (probes.default_material(RATE, 3.0) for _ in range(2))
+    small[RATE : RATE + len(t)] += (0.006 * burst).astype(np.float32)
+    loud[RATE : RATE + len(t)] += (0.5 * burst).astype(np.float32)
+    engine, whole = plosive.DeplosiveEngine(), plosive._levels
+    np.testing.assert_array_equal(engine.process(small, RATE), small)
+
+    def interrupted(*args):
+        monkeypatch.setattr(plosive, "_levels", whole)  # once
+        engine.process(loud, RATE)
+        assert engine.events
+        return whole(*args)
+
+    monkeypatch.setattr(plosive, "_levels", interrupted)
+    np.testing.assert_array_equal(engine.process(small, RATE), small)
+    assert engine.events == []
+
+
 # --- the gate: lost packets against gated pauses, where the majority decides
 
 @pytest.mark.parametrize(("in_speech", "in_pauses", "expected"), [(3, 1, "gap"), (1, 3, "zero")])
