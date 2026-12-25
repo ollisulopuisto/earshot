@@ -92,8 +92,7 @@ class DeresonateEngine:
         for start in range(0, len(x), step):
             a, b = max(0, start - margin), min(len(x), start + step + margin)
             piece = x[a:b].astype(np.float64)
-            short = max(0, n - len(piece))
-            freqs, _, z = signal.stft(np.pad(piece, (0, short)), rate, window=window, nperseg=n, noverlap=n - hop)
+            freqs, _, z = signal.stft(piece, rate, window=window, nperseg=n, noverlap=n - hop)
             power = np.abs(z) ** 2
             z *= 10 ** (-self._cut_db(power, freqs, rate / hop) / 20)
             _, y = signal.istft(z, rate, window=window, nperseg=n, noverlap=n - hop)

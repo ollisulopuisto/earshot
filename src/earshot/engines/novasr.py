@@ -52,7 +52,7 @@ class NovaSREngine:
 
     name = "novasr"
 
-    def __init__(self, device: str | None = None):
+    def __init__(self):
         try:
             import torch  # noqa: F401
             from NovaSR import FastSR
@@ -65,9 +65,8 @@ class NovaSREngine:
         (path,) = ensure_all(ASSETS)
         try:
             self.model = FastSR(ckpt_path=str(path), half=False)
-            target_device = device or torch_device()
             if hasattr(self.model, "to"):
-                self.model.to(target_device)
+                self.model.to(torch_device())
         except Exception as exc:
             raise EngineError(f"could not start NovaSR: {exc}") from exc
 

@@ -215,9 +215,9 @@ def reasons(audio: np.ndarray, rate: int) -> list[str]:
 
 
 class GateEngine:
-    def __init__(self, inner, inner_name: str | None = None):
+    def __init__(self, inner):
         self.inner = inner
-        self.name = f"gate({inner_name or getattr(inner, 'name', 'engine')})"
+        self.name = f"gate({inner.name})"
         self.last_reasons: list[str] = []
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
@@ -239,7 +239,7 @@ def _load(argument: str) -> Loaded:
         raise EngineError("gate needs an engine, e.g. gate:sidon")
     started = time.perf_counter()
     inner = load_engine(argument)
-    return Loaded(GateEngine(inner.engine, inner.engine.name),
+    return Loaded(GateEngine(inner.engine),
                   load_seconds=time.perf_counter() - started,
                   notes={"inner": argument, "band_edge_hz": BAND_EDGE_HZ,
                          "clipped_percent": CLIPPED_PERCENT, "zero_percent": ZERO_PERCENT})

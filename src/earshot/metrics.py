@@ -317,21 +317,6 @@ def suppression(before: np.ndarray, after: np.ndarray) -> float:
     return rms_db(before) - rms_db(np.asarray(after)[: len(before)])
 
 
-def spectral_tilt(x: np.ndarray, rate: int, low: float = 200.0, high: float = 8000.0):
-    """Slope of the average spectrum in dB per octave.
-
-    A crude but stable measure of "dull" versus "bright". Restoration that
-    only adds a high shelf shows up here and nowhere else.
-    """
-    freqs, power = signal.welch(np.asarray(x), rate, nperseg=4096)
-    mask = (freqs >= low) & (freqs <= min(high, rate / 2 * 0.99)) & (power > 0)
-    if mask.sum() < 8:
-        return float("nan")
-    octaves = np.log2(freqs[mask] / low)
-    decibels = 10 * np.log10(power[mask])
-    return float(np.polyfit(octaves, decibels, 1)[0])
-
-
 BODY_BAND_HZ = (80.0, 250.0)
 SPEECH_BAND_HZ = (300.0, 3000.0)
 

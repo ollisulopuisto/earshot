@@ -80,7 +80,7 @@ OUTPUT_RATE = 48000
 class LavaSREngine:
     """LavaSR behind the engine contract."""
 
-    def __init__(self, denoise: bool = False, threads: int | None = None):
+    def __init__(self, denoise: bool = False):
         try:
             import onnxruntime  # noqa: F401
         except ImportError as exc:  # pragma: no cover - depends on the extra
@@ -99,14 +99,13 @@ class LavaSREngine:
         config = Path(lavasr_core.__file__).parent / "lavasr_config.yaml"
         self.denoise = denoise
         self.name = "lavasr+denoise" if denoise else "lavasr"
-        thread_count = threads if threads is not None and threads > 0 else cpu_thread_budget()
         try:
             self.model = lavasr_core.LavaSR(
                 config=str(config),
                 denoiser_onnx=str(paths["lavasr/denoiser_core_legacy_fixed63.onnx"]),
                 enhancer_backbone_onnx=str(paths["lavasr/enhancer_backbone.onnx"]),
                 enhancer_spec_head_onnx=str(paths["lavasr/enhancer_spec_head.onnx"]),
-                ort_intra_op_num_threads=thread_count,
+                ort_intra_op_num_threads=cpu_thread_budget(),
                 ort_inter_op_num_threads=1,
             )
         except Exception as exc:

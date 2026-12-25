@@ -83,10 +83,10 @@ def _split(x: np.ndarray, rate: int, corner: float):
     return low, x - low
 
 
-def _highpass(x: np.ndarray, rate: int, corner: float, order: int = 4) -> np.ndarray:
+def _highpass(x: np.ndarray, rate: int, corner: float) -> np.ndarray:
     from scipy import signal
 
-    sos = _butter_sos(order, corner / (rate / 2), "high")
+    sos = _butter_sos(4, corner / (rate / 2), "high")
     # Zero-phase, so the output lines up with the input sample for sample.
     return signal.sosfiltfilt(sos, x)
 

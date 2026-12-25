@@ -131,7 +131,6 @@ class UniverSREngine:
     def __init__(
         self,
         fixed_rate: int | None = None,
-        device: str | None = None,
         ode_steps: int = ODE_STEPS,
         guidance: float | None = GUIDANCE,
         ode_method: str = "midpoint",
@@ -148,7 +147,7 @@ class UniverSREngine:
         paths = ensure_all(ASSETS)
         folder = Path(paths[0]).parent
         try:
-            self.model = UniverSR.from_pretrained(str(folder), device=device or torch_device())
+            self.model = UniverSR.from_pretrained(str(folder), device=torch_device())
         except Exception as exc:
             raise EngineError(f"could not start UniverSR: {exc}") from exc
         self._configure(fixed_rate, ode_steps, guidance, ode_method)

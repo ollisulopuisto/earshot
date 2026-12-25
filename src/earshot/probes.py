@@ -464,8 +464,6 @@ def preservation(loaded: Loaded, rate: int = 48000, seconds: float = 5.0) -> Run
     second person's laugh in it. The bench states the number and leaves the
     judgement to whoever knows the material.
     """
-    from scipy import signal as _signal
-
     run = Run(engine=loaded.engine.name, damage="sweep")
     t = np.arange(int(seconds * rate)) / rate
     sweep = (0.2 * _signal.chirp(t, 100, seconds, 16000, method="logarithmic")).astype(
@@ -562,8 +560,6 @@ def default_material(rate: int = 48000, seconds: float = 12.0) -> np.ndarray:
     the dynamics and band metrics mean something, and enough silence that
     the noise floor is measurable.
     """
-    from scipy import signal as _signal
-
     rng = np.random.default_rng(11)
     n = int(seconds * rate)
     t = np.arange(n) / rate

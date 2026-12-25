@@ -232,13 +232,10 @@ def scoreboard(files: list) -> str:
     that a comparison rather than a pile, and it is generated rather than
     edited so it cannot drift from the numbers it claims to summarise.
     """
-    import json as _json
-    from pathlib import Path as _Path
-
     rows: list[tuple[str, str, str, dict]] = []
     left_out: list[str] = []
     for name in files:
-        data = _json.loads(_Path(name).read_text(encoding="utf-8"))
+        data = json.loads(Path(name).read_text(encoding="utf-8"))
         # results/ also holds records that are not bench runs: timing
         # measurements, and three hand-made summaries from 2026-10-04 that
         # are bare lists of already-averaged rows. The lists crashed this
@@ -247,14 +244,14 @@ def scoreboard(files: list) -> str:
         # no excerpts behind it is not a bench row - so they are named
         # underneath it instead of dropped quietly.
         if not isinstance(data, dict) or not isinstance(data.get("runs"), list):
-            left_out.append(_Path(name).name)
+            left_out.append(Path(name).name)
             continue
         recorded = data.get("machine", {})
         # Results stored before the CPU was recorded only have ``processor``,
         # and dropping them from the summary would lose every number measured
         # so far. They stay, labelled with what they actually carry.
         machine = recorded.get("cpu") or recorded.get("processor", "?")
-        merged = aggregate([_run_from(r) for r in data.get("runs", [])])
+        merged = aggregate([_run_from(r) for r in data["runs"]])
         for run in merged:
             if run.damage in ("sweep", "speed") or run.skipped or run.failed:
                 continue

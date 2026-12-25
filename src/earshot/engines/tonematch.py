@@ -83,9 +83,9 @@ def match_gain(reference: np.ndarray, output: np.ndarray, rate: int,
 
 
 class ToneMatchEngine:
-    def __init__(self, inner, inner_name: str | None = None):
+    def __init__(self, inner):
         self.inner = inner
-        self.name = f"tonematch({inner_name or getattr(inner, 'name', 'engine')})"
+        self.name = f"tonematch({inner.name})"
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
         from .universr import content_edge
@@ -111,6 +111,6 @@ def _load(argument: str) -> Loaded:
         raise EngineError("tonematch needs an engine, e.g. tonematch:sidon")
     started = time.perf_counter()
     inner = load_engine(argument)
-    return Loaded(ToneMatchEngine(inner.engine, inner.engine.name),
+    return Loaded(ToneMatchEngine(inner.engine),
                   load_seconds=time.perf_counter() - started,
                   notes={"inner": argument, "limit_db": LIMIT_DB})

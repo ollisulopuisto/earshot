@@ -197,16 +197,11 @@ def test_a_chain_needs_two_stages():
     assert isinstance(engines.load("chain:passthrough+passthrough").engine, chain.ChainEngine)
 
 
-# --- the measuring tools: levels, slopes and speed against a known answer
+# --- the measuring tools: levels and speed against a known answer
 
-def test_suppression_and_tilt_read_what_was_put_in():
+def test_suppression_reads_what_was_put_in():
     x = np.random.default_rng(2).standard_normal(4 * RATE)
     assert metrics.suppression(x, 0.1 * x) == pytest.approx(20, abs=1e-6)
-    spectrum, f = np.fft.rfft(x), np.fft.rfftfreq(len(x), 1 / RATE)
-    for per_octave in (-6.0, 3.0):
-        slope = (np.maximum(f, 20) / 1000) ** (per_octave / (20 * np.log10(2)))
-        tilted = np.fft.irfft(spectrum * slope, len(x))
-        assert metrics.spectral_tilt(tilted, RATE) == pytest.approx(per_octave, abs=0.1)
 
 
 def test_throughput_is_seconds_of_audio_per_second():

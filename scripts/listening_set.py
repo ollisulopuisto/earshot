@@ -502,7 +502,6 @@ def _release(loaded: engines.Loaded) -> None:
         close()
     del loaded
     import gc
-    import sys
 
     gc.collect()
     torch = sys.modules.get("torch")
