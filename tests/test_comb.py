@@ -152,3 +152,27 @@ def test_the_gate_hears_a_buzz_no_single_harmonic_gives_away():
 def test_the_first_version_is_still_there():
     assert engines.load("dehum:50@1").engine.name == "dehum(50)"
     assert engines.load("dehum:50").engine.name == "dehum(50, locked)"
+
+
+def test_reconstructing_a_mains_cycle_ignores_frames_with_zero_weight(monkeypatch):
+    nominal = 50.0
+    phase = np.linspace(0, 180 * nominal, 180 * 2000)
+    centres = np.arange(4, phase[-1], comb.HOP)
+    lines = np.full((len(centres), 3), 0.01 + 0.005j)
+    weight = np.full_like(lines.real, 1e5)
+    evidence = np.full(3, comb.EVIDENCE * 2)
+    # Start at the end of the fit so this counts only the reconstruction work.
+    monkeypatch.setattr(comb, "fit", lambda *_: (phase, evidence, (centres, lines, weight)))
+    sizes, exp = [], np.exp
+
+    def count_exp(x):
+        sizes.append(x.size)
+        return exp(x)
+
+    monkeypatch.setattr(comb.np, "exp", count_exp)
+    hum = comb._estimate(None, nominal)
+    assert hum.harmonics == [1, 2, 3]
+    assert hum.wave.shape == phase.shape and np.isfinite(hum.wave).all()
+    assert np.max(np.abs(hum.wave)) > 0.02
+    radius = 40 * comb.STRENGTH_S * nominal / 2
+    assert max(sizes) <= int(2 * radius / comb.HOP) + 1
