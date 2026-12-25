@@ -36,6 +36,7 @@ import types
 
 import numpy as np
 
+from ..audio import fit_length
 from ..fetch import Asset, ensure_all
 from . import (
     EngineError,
@@ -174,9 +175,7 @@ class UniPASEEngine:
         # Upstream pads or trims to the input length itself; this only
         # guards the contract if that ever changes.
         out = np.asarray(out.reshape(-1).cpu().numpy(), dtype=np.float32)
-        if len(out) >= len(x):
-            return np.ascontiguousarray(out[: len(x)])
-        return np.concatenate([out, np.zeros(len(x) - len(out), dtype=np.float32)])
+        return fit_length(out, len(x))
 
 
 @register("unipase")

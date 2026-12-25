@@ -53,6 +53,7 @@ import time
 
 import numpy as np
 
+from ..audio import fit_length
 from . import EngineError, Loaded, check_contract, register
 
 # Analysis window for the edge. Long enough to average over a syllable,
@@ -119,7 +120,7 @@ class RouterEngine:
             if margin_db == CLIFF_DB
             else f"router({inner.engine.name}@{margin_db:g}dB)"
         )
-        self.edges: list[float] = []  # viimeisimmän ajon reunat, mittausta varten
+        self.edges: list[float] = []  # of the last run, for looking at
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
         from scipy import signal as sig
@@ -156,9 +157,7 @@ class RouterEngine:
             blended, rate, nperseg=FRAME, noverlap=FRAME - HOP, window=window
         )
         out = np.asarray(out, dtype=np.float32).reshape(-1)
-        if len(out) >= len(x):
-            return np.ascontiguousarray(out[: len(x)])
-        return np.concatenate([out, np.zeros(len(x) - len(out), dtype=np.float32)])
+        return fit_length(out, len(x))
 
     def _band_edge(self, X: np.ndarray, freqs: np.ndarray, rate: int) -> np.ndarray:
         """Highest frequency per frame that still holds content, in Hz.

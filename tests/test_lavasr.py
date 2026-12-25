@@ -14,6 +14,7 @@ import pytest
 from missing import skip_if_missing
 
 from earshot import engines, fetch
+from earshot.audio import resample
 from earshot.engines import lavasr
 
 
@@ -70,10 +71,8 @@ def test_the_resampler_round_trip_keeps_the_length_within_a_few_samples():
     for rate in (48000, 44100, 32000):
         n = rate * 3
         x = np.zeros(n, dtype=np.float32)
-        down = lavasr._resample(x, rate, lavasr.MODEL_RATE)
-        back = lavasr._resample(
-            np.zeros(len(down) * 3, dtype=np.float32), lavasr.OUTPUT_RATE, rate
-        )
+        down = resample(x, rate, lavasr.MODEL_RATE)
+        back = resample(np.zeros(len(down) * 3, dtype=np.float32), lavasr.OUTPUT_RATE, rate)
         assert abs(len(back) - n) < 0.01 * rate, rate
 
 

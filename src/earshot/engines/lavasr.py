@@ -29,6 +29,7 @@ from pathlib import Path
 
 import numpy as np
 
+from ..audio import fit_length, resample
 from ..fetch import Asset, ensure_all
 from . import EngineError, Loaded, cpu_thread_budget, register
 
@@ -113,8 +114,7 @@ class LavaSREngine:
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
         x = np.asarray(audio, dtype=np.float32).reshape(-1)
-        wanted = len(x)
-        if wanted == 0:
+        if len(x) == 0:
             return x
 
         # A signal shorter than the model's own window comes back empty or
@@ -125,34 +125,13 @@ class LavaSREngine:
         if len(padded) * MODEL_RATE // max(rate, 1) < floor:
             padded = np.concatenate([x, np.zeros(rate, dtype=np.float32)])
 
-        down = _resample(padded, rate, MODEL_RATE)
+        down = resample(padded, rate, MODEL_RATE)
         try:
             out = self.model.enhance(down, apply_denoise=self.denoise)
         except Exception as exc:
             raise EngineError(f"LavaSR failed: {exc}") from exc
         out = np.asarray(out, dtype=np.float32).reshape(-1)
-        back = _resample(out, OUTPUT_RATE, rate)
-
-        # Resampling twice lands within a few samples of the original length;
-        # the contract wants it exact, so trim or pad the tail. Doing it at
-        # the tail rather than the head keeps the start aligned, which is
-        # what every probe compares.
-        if len(back) >= wanted:
-            return np.ascontiguousarray(back[:wanted])
-        return np.concatenate([back, np.zeros(wanted - len(back), dtype=np.float32)])
-
-
-def _resample(x: np.ndarray, source: int, target: int) -> np.ndarray:
-    from math import gcd
-
-    from scipy import signal
-
-    if source == target:
-        return np.asarray(x, dtype=np.float32)
-    factor = gcd(int(source), int(target))
-    return signal.resample_poly(x, target // factor, source // factor).astype(
-        np.float32
-    )
+        return fit_length(resample(out, OUTPUT_RATE, rate), len(x))
 
 
 @register("lavasr")

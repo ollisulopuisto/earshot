@@ -36,6 +36,7 @@ from pathlib import Path
 
 import numpy as np
 
+from ..audio import fit_length, resample
 from ..fetch import Asset, ensure_all
 from . import (
     EngineError,
@@ -197,7 +198,7 @@ class UniverSREngine:
         # way was rumble (1-3 kHz 49.7 dB down, measured 2026-10-03). So the
         # input goes down to the band's rate first, which is the same low-pass
         # upstream applies to a 48 kHz file, done here instead of there.
-        source = _resample(x, rate, band)
+        source = resample(x, rate, band)
         try:
             out = self.model.enhance(
                 torch.from_numpy(np.ascontiguousarray(source)),
@@ -217,23 +218,8 @@ class UniverSREngine:
                 torch.cuda.empty_cache()
         out = np.asarray(out.reshape(-1).cpu().numpy(), dtype=np.float32)
         if rate != MODEL_RATE:
-            out = _resample(out, MODEL_RATE, rate)
-        # The inverse STFT can land a frame short; the tail is where to pad,
-        # so the start stays aligned.
-        if len(out) >= len(x):
-            return np.ascontiguousarray(out[: len(x)])
-        return np.concatenate([out, np.zeros(len(x) - len(out), dtype=np.float32)])
-
-
-def _resample(x: np.ndarray, source: int, target: int) -> np.ndarray:
-    from math import gcd
-
-    from scipy import signal
-
-    factor = gcd(int(source), int(target))
-    return signal.resample_poly(x, target // factor, source // factor).astype(
-        np.float32
-    )
+            out = resample(out, MODEL_RATE, rate)
+        return fit_length(out, len(x))
 
 
 @register("universr")

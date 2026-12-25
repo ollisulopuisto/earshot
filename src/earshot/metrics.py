@@ -25,6 +25,8 @@ from functools import lru_cache
 import numpy as np
 from scipy import signal
 
+from .audio import resample
+
 
 def rms_db(x: np.ndarray) -> float:
     return float(20 * np.log10(np.sqrt(np.mean(np.asarray(x) ** 2)) + 1e-12))
@@ -239,7 +241,11 @@ def dynamics(x: np.ndarray, rate: int, fraction: float = 0.2) -> Dynamics:
         levels = 20 * np.log10(np.sqrt(means).astype(np.float64) + 1e-12)
     else:
         levels = np.array([rms_db(arr)])
-    take = max(1, int(count * fraction))
+    return _loud_and_quiet(levels, fraction)
+
+
+def _loud_and_quiet(levels: np.ndarray, fraction: float) -> Dynamics:
+    take = max(1, int(len(levels) * fraction))
     order = np.argsort(levels)
     return Dynamics(
         speech=float(levels[order[-take:]].mean()),
@@ -299,12 +305,7 @@ class DynamicsMeter:
             # Shorter than one frame: dynamics() scores the whole signal as
             # a single short frame, so the carry - everything seen - is it.
             levels = np.array([rms_db(self._carry)])
-        take = max(1, int(len(levels) * self._fraction))
-        order = np.argsort(levels)
-        return Dynamics(
-            speech=float(levels[order[-take:]].mean()),
-            floor=float(levels[order[:take]].mean()),
-        )
+        return _loud_and_quiet(levels, self._fraction)
 
 
 def suppression(before: np.ndarray, after: np.ndarray) -> float:
@@ -414,17 +415,6 @@ def repeatability(first: np.ndarray, second: np.ndarray) -> float:
 PESQ_RATE = 16000
 
 
-def _resampled(x: np.ndarray, rate: int, target: int) -> np.ndarray:
-    if rate == target:
-        return np.asarray(x, dtype=np.float64)
-    from math import gcd
-
-    factor = gcd(int(rate), int(target))
-    return signal.resample_poly(
-        np.asarray(x, dtype=np.float64), target // factor, rate // factor
-    )
-
-
 def perceptual_available() -> bool:
     try:
         import pesq  # noqa: F401
@@ -451,8 +441,8 @@ def perceptual(reference: np.ndarray, degraded: np.ndarray, rate: int) -> dict:
     from pystoi import stoi as _stoi
 
     n = min(len(reference), len(degraded))
-    ref = _resampled(np.asarray(reference)[:n], rate, PESQ_RATE)
-    deg = _resampled(np.asarray(degraded)[:n], rate, PESQ_RATE)
+    ref, deg = (resample(np.asarray(x, dtype=np.float64)[:n], rate, PESQ_RATE)
+                for x in (reference, degraded))
     out: dict = {}
     try:
         out["pesq"] = float(_pesq(PESQ_RATE, ref, deg, "wb"))

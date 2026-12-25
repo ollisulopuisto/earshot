@@ -37,3 +37,25 @@ def length_of(path: str | Path) -> tuple[int, int]:
     """A file's samples and sample rate without reading its audio."""
     info = sf.info(str(path))
     return info.frames, info.samplerate
+
+
+def resample(x: np.ndarray, source: int, target: int) -> np.ndarray:
+    """``x`` at another sample rate, in the precision it came in."""
+    from math import gcd
+
+    from scipy import signal
+
+    factor = gcd(int(source), int(target))
+    return signal.resample_poly(x, target // factor, source // factor)
+
+
+def fit_length(x: np.ndarray, n: int) -> np.ndarray:
+    """``x`` as exactly ``n`` samples.
+
+    Resampling there and back, or an inverse STFT, lands a few samples off. It is
+    the tail that is cut or padded, so that the start stays aligned.
+    """
+    if len(x) >= n:
+        return np.ascontiguousarray(x[:n])
+    return np.concatenate([x, np.zeros(n - len(x), dtype=x.dtype)])
+

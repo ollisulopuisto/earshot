@@ -23,6 +23,7 @@ import time
 
 import numpy as np
 
+from ..audio import fit_length, resample
 from ..fetch import Asset, ensure_all
 from . import (
     EngineError,
@@ -76,7 +77,7 @@ class NovaSREngine:
         x = np.asarray(audio, dtype=np.float32).reshape(-1)
         if len(x) == 0:
             return x
-        down = _resample(x, rate, MODEL_RATE)
+        down = resample(x, rate, MODEL_RATE)
         try:
             out = self.model.infer(
                 # FastSR moves itself to CUDA when it sees one; the input
@@ -89,23 +90,8 @@ class NovaSREngine:
             raise EngineError(f"NovaSR failed: {exc}") from exc
         out = np.asarray(out.reshape(-1).cpu().numpy(), dtype=np.float32)
         if rate != OUTPUT_RATE:
-            out = _resample(out, OUTPUT_RATE, rate)
-        # Resampling twice lands within a few samples; fix the tail so the
-        # start stays aligned.
-        if len(out) >= len(x):
-            return np.ascontiguousarray(out[: len(x)])
-        return np.concatenate([out, np.zeros(len(x) - len(out), dtype=np.float32)])
-
-
-def _resample(x: np.ndarray, source: int, target: int) -> np.ndarray:
-    from math import gcd
-
-    from scipy import signal
-
-    factor = gcd(int(source), int(target))
-    return signal.resample_poly(x, target // factor, source // factor).astype(
-        np.float32
-    )
+            out = resample(out, OUTPUT_RATE, rate)
+        return fit_length(out, len(x))
 
 
 @register("novasr")
