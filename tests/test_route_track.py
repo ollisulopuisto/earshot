@@ -5,11 +5,11 @@ from itertools import pairwise
 import numpy as np
 import pytest
 import soundfile as sf
+from test_gate import _voice
 
 from earshot import cli, degrade, engines
 from earshot.engines import gate
 from earshot.engines import route as route_engine
-from tests.test_gate import _voice
 
 RATE = 48000
 SPEC = "route:band=passthrough:3"  # adds 3 dB, so where it ran can be read off the level
