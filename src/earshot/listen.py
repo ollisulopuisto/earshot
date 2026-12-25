@@ -86,7 +86,9 @@ def build(directory: Path, title: str = "Earshot-kuuntelu", intro: str = "") -> 
     data = manifest(directory)
     page = TEMPLATE.replace("__TITLE__", html.escape(title))
     page = page.replace("__INTRO__", intro)
-    page = page.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
+    # No "<" at all: "</script" in a label ends the script, and "<!--<script"
+    # makes the browser read past the end of it.
+    page = page.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))
     target = directory / "index.html"
     target.write_text(page, encoding="utf-8")
     return target

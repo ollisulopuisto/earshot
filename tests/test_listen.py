@@ -258,3 +258,16 @@ def test_a_silent_connection_is_closed(impatient, ask):
     it held its thread for as long as it liked."""
     with pytest.raises((IndexError, ConnectionResetError)):  # closed without an answer
         ask("Host: here:1", "Content-Length: 100", body=b"{")
+
+
+def test_a_label_cannot_break_the_page(tmp_path):
+    """After "<!--<script" a browser reads past the closing </script> tag, so
+    nothing on the page ran."""
+    folder = _set(tmp_path)
+    about = json.loads((folder / "hum" / "about.json").read_text())
+    about["title"] = "<!--<script>"
+    (folder / "hum" / "about.json").write_text(json.dumps(about))
+    page = listen.build(folder).read_text(encoding="utf-8")
+    line = next(x for x in page.splitlines() if x.startswith("const DATA = "))
+    assert "<" not in line
+    assert json.loads(line.removeprefix("const DATA = ").rstrip(";"))[0]["title"] == "<!--<script>"
