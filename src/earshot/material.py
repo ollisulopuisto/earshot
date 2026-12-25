@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -159,7 +160,8 @@ def _from_one(path: Path, seconds: float, count: int, seed: int) -> list[Excerpt
     """Candidate excerpts from one recording, best first, spread apart."""
     try:
         whole, rate = audio_io.read(path)
-    except Exception:
+    except Exception as exc:  # whatever is wrong with one file, the others are measured
+        print(f"skipped {path}: {exc}", file=sys.stderr)
         return []
     window = int(seconds * rate)
     if len(whole) < window:
