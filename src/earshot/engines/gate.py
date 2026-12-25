@@ -46,9 +46,6 @@ learned quality estimate (DNSMOS background, UTMOS) is the next detector.
 Clean audio was never touched. Hiss at 20 dB SNR is the weak spot held out.
 (First recorded as ten EARS excerpts: the two EARS listening sets share the
 same five, so every one was counted twice. Proportions unchanged.)
-
-The decision is for the whole input. Applied to an episode, run it through
-``process_in_chunks`` so a guest's segment and the host's are judged apart.
 """
 
 from __future__ import annotations
@@ -58,20 +55,7 @@ import time
 import numpy as np
 
 from . import EngineError, Loaded, register
-from .declip import clipped
 from .fillgaps import gaps
-
-# In the order the route lets them choose a model. Zeros last: any engine that treats
-# something worse is preferred to one that only guards silence.
-KINDS = ("band", "clip", "gap", "hum", "sig", "bak", "zero")
-
-# These rebuild only the samples that are damaged and return the rest exactly,
-# so the route may run them on audio with no other finding, however little
-# there is to repair, and may run both. Clipping first: a filled gap may peak above the
-# rail and hide it.
-EXACT = {"clip": "declip", "gap": "fillgaps"}
-# These leave the voice as it was, so a model may still follow them.
-REPAIRS = {**EXACT, "hum": "dehum"}
 
 BAND_EDGE_HZ = 10000.0
 CLIPPED_PERCENT = 0.3
@@ -111,6 +95,14 @@ def _isolator():
     return _ISOLATOR or None
 
 
+def warm_up() -> None:
+    """Load the detectors' models, so that threads find them ready."""
+    from .. import quality
+
+    _isolator()
+    quality.available()
+
+
 def quiet_flatness(x: np.ndarray, rate: int) -> float:
     """Median spectral flatness, 1–12 kHz, of the quietest tenth of frames
     (exact zeros excluded); NaN when there are too few frames."""
@@ -131,8 +123,8 @@ def quiet_flatness(x: np.ndarray, rate: int) -> float:
     return float(np.median(np.exp(np.mean(np.log(q), axis=0)) / np.mean(q, axis=0)))
 
 
-def findings(audio: np.ndarray, rate: int) -> list[tuple[str, str]]:
-    """``(kind, why)`` for each detector that fired; kinds are ``KINDS``."""
+def measured(audio: np.ndarray, rate: int) -> list[tuple[str, str]]:
+    """What the quick detectors say: about a second for ten seconds of sound."""
     from .universr import content_edge
 
     x = np.asarray(audio, dtype=np.float32).reshape(-1)
@@ -182,16 +174,6 @@ def findings(audio: np.ndarray, rate: int) -> list[tuple[str, str]]:
         if hum:
             found.append(("hum", f"mains hum: {hum.nominal:.0f} Hz "
                                  f"({len(hum.harmonics)} harmonics)"))
-    isolator = _isolator()
-    if isolator is not None and rate == 48000 and len(x) >= rate:
-        from scipy.signal import butter, sosfiltfilt
-
-        above = butter(4, ISOLATE_FROM_HZ, "high", fs=rate, output="sos")
-        kept = sosfiltfilt(above, isolator.process(x, rate))
-        voice = sosfiltfilt(above, x)
-        removed = 10 * np.log10(np.mean((voice - kept) ** 2) / max(np.mean(voice**2), 1e-20) + 1e-20)
-        if removed > ISOLATE_ABOVE_DB:
-            found.append(("bak", f"voice isolation would remove {removed:.1f} dB"))
     flatness = quiet_flatness(x, rate)
     if flatness == flatness and flatness >= HISS_FLATNESS:
         found.append(("bak", f"hiss: quiet frames {flatness:.2f} flat"))
@@ -204,6 +186,27 @@ def findings(audio: np.ndarray, rate: int) -> list[tuple[str, str]]:
         if scores["bak"] < BAK_BELOW:
             found.append(("bak", f"background {scores['bak']:.2f} (DNSMOS BAK)"))
     return found
+
+
+def isolated(audio: np.ndarray, rate: int) -> list[tuple[str, str]]:
+    """What a voice isolator would take out. It costs three times all the other
+    detectors together, so ``route`` asks only when the answer can change its choice."""
+    x = np.asarray(audio, dtype=np.float32).reshape(-1)
+    isolator = _isolator() if rate == 48000 and len(x) >= rate and np.any(x) else None
+    if isolator is None:
+        return []
+    from scipy.signal import butter, sosfiltfilt
+
+    above = butter(4, ISOLATE_FROM_HZ, "high", fs=rate, output="sos")
+    kept = sosfiltfilt(above, isolator.process(x, rate))
+    voice = sosfiltfilt(above, x)
+    removed = 10 * np.log10(np.mean((voice - kept) ** 2) / max(np.mean(voice**2), 1e-20) + 1e-20)
+    return [("bak", f"voice isolation would remove {removed:.1f} dB")] if removed > ISOLATE_ABOVE_DB else []
+
+
+def findings(audio: np.ndarray, rate: int) -> list[tuple[str, str]]:
+    """``(kind, why)`` for each detector that fired; the kinds are ``route.KINDS``."""
+    return measured(audio, rate) + isolated(audio, rate)
 
 
 def reasons(audio: np.ndarray, rate: int) -> list[str]:
@@ -238,120 +241,3 @@ def _load(argument: str) -> Loaded:
                   load_seconds=time.perf_counter() - started,
                   notes={"inner": argument, "band_edge_hz": BAND_EDGE_HZ,
                          "clipped_percent": CLIPPED_PERCENT, "zero_percent": ZERO_PERCENT})
-
-
-# Which engine each damage goes to, where it was measured. Missing band:
-# Sidon led on every call-like damage (pp53 bench, 2026-10-03). Room (SIG):
-# WPE, the one engine that moved speaker similarity *towards* the speaker
-# (+0.011/+0.024 on realistic rooms, 2026-10-04) while UniPASE and Sidon
-# cleaned further at -0.09 to -0.11 — the owner's rule puts the voice first;
-# "chain:wpe+unipase" is the stronger alternative. Gated silence keeps its
-# zeros. Clipping: declip alone (its first, cubic version), +2.01 dB and speaker +0.017 on five EARS
-# excerpts, where every generative engine made overload worse (UniPASE
-# -0.48, Sidon -0.84 dB). Hiss: unbounded DeepFilterNet, +6.80 dB, and the
-# owner's blind pick on hiss; deepfilternet:12 costs less identity (-0.014
-# against -0.052) for +5.88 dB (2026-10-04).
-# Then MossFormer2 (2026-10-04, five EARS excerpts): on hiss +9.07 dB,
-# speaker -0.047, OVRL +0.30 against DeepFilterNet's +8.95 / -0.052 / +0.27 —
-# small margins, against the owner's blind pick, so for the owner's ears to settle.
-# Lost packets: fillgaps, 2026-12-23, results/2026-12-23-fillgaps-ears.json.
-# After WPE on room-laptop: +1.28 dB, speaker +0.008, OVRL +0.81 against WPE
-# alone +0.88 / +0.011 / +0.57. In front of Sidon on calls it added nothing.
-DEFAULT_ROUTE = {
-    "band": "sidon",
-    "zero": "keepzero:unipase",
-    "clip": "declip",
-    "gap": "fillgaps",
-    "hum": "dehum",
-    "sig": "chain:wpe+mossformer2",
-    "bak": "mossformer2",
-}
-# The owner's blind picks of 2026-12-24 (docs/handover.md), for computers that can run
-# audio.cpp: RE-USE then Sidon on real calls, WPE then RE-USE in a room, and the
-# RE-USE that keeps laughter, where MossFormer2 removed some.
-PICKED_ROUTE = {
-    **DEFAULT_ROUTE,
-    "band": "chain:reuse:laughter+sidon:cpp",
-    "sig": "chain:wpe+reuse:laughter",
-    "bak": "reuse:laughter",
-}
-
-
-def default_route() -> dict[str, str]:
-    from . import audiocpp
-
-    return dict(PICKED_ROUTE if audiocpp.offered() else DEFAULT_ROUTE)
-
-
-class RouteEngine:
-    """The gate, with a choice: first the repairs that leave the voice alone, then one
-    model for what is still wrong, by the first finding in ``KINDS`` order. With no
-    finding the input passes through untouched."""
-
-    def __init__(self, rules: dict[str, str]):
-        self.rules = dict(rules)
-        self.name = "route(" + ",".join(f"{k}={v}" for k, v in self.rules.items()) + ")"
-        self._loaded: dict[str, object] = {}
-        self.last_choice: str | None = None
-        self.last_reasons: list[str] = []
-
-    def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
-        x = np.asarray(audio, dtype=np.float32).reshape(-1)
-        found = findings(x, rate)
-        self.last_reasons = [why for _, why in found]
-        kinds = {kind for kind, _ in found}
-        steps = self._repairs(x, rate, kinds)
-        out = x.copy()
-        for spec in steps:
-            out = self._run(spec, out, rate)
-        rest = {k: spec for k, spec in self.rules.items() if REPAIRS.get(k) != spec}
-        if steps and kinds & rest.keys():  # the repair may have been all it needed
-            kinds = {kind for kind, _ in findings(out, rate)}
-        model = next((rest[k] for k in KINDS if k in kinds and k in rest), None)
-        if model:
-            out = self._run(model, out, rate)
-            steps.append(model)
-        self.last_choice = _joined(steps)
-        return out
-
-    def _run(self, spec: str, x: np.ndarray, rate: int) -> np.ndarray:
-        from . import load as load_engine
-
-        if spec not in self._loaded:
-            self._loaded[spec] = load_engine(spec).engine
-        return np.asarray(self._loaded[spec].process(x, rate), dtype=np.float32)
-
-    def _repairs(self, x: np.ndarray, rate: int, kinds: set[str]) -> list[str]:
-        """The repairs that are due, the exact ones however little there is to repair."""
-        present = {"clip": int(np.count_nonzero(np.logical_or(*clipped(x, rate)))),
-                   "gap": len(gaps(x, rate))}
-        # Only where the rule still names the exact engine: a model in its
-        # place would touch the whole file for one sample.
-        due = [kind for kind, engine in REPAIRS.items()
-               if self.rules.get(kind) == engine and (present.get(kind) or kind in kinds)]
-        unit = {"clip": "clipped samples", "gap": "gaps inside speech"}
-        self.last_reasons += [f"{present[kind]} {unit[kind]}" for kind in due if kind not in kinds]
-        return [REPAIRS[kind] for kind in due]
-
-
-def _joined(steps: list[str]) -> str | None:
-    if len(steps) < 2:
-        return steps[0] if steps else None
-    return "chain:" + "+".join(spec.removeprefix("chain:") for spec in steps)
-
-
-@register("route")
-def _load_route(argument: str) -> Loaded:
-    """``route`` (the measured defaults) or ``route:band=sidon,sig=unipase``."""
-    rules = default_route()
-    if argument:
-        rules = {}
-        for part in argument.split(","):
-            kind, _, spec = part.partition("=")
-            if kind not in KINDS or not spec:
-                raise EngineError(
-                    f"route takes kind=engine pairs with kinds {', '.join(KINDS)}; got {part!r}")
-            rules[kind] = spec
-    started = time.perf_counter()
-    return Loaded(RouteEngine(rules), load_seconds=time.perf_counter() - started,
-                  notes={"rules": rules})

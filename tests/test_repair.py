@@ -59,7 +59,9 @@ def test_dehum_tracking_zoomfft_exactness():
     engine = DehumEngine(50.0)
     scores_zoom = engine._score_grid(piece, rate, grid, use)
 
-    scores_dtft = [engine._score(piece, int(rate), f, use) for f in grid]
+    t = np.arange(len(piece)) / rate
+    scores_dtft = [sum(abs(np.mean(piece * np.exp(-2j * np.pi * k * f * t))) ** 2 for k in use)
+                   for f in grid]
     np.testing.assert_allclose(scores_zoom, scores_dtft, atol=1e-12, rtol=1e-10)
 
 

@@ -235,12 +235,6 @@ class DehumEngine:
             scores += vals.real**2 + vals.imag**2
         return scores
 
-    def _score(self, x: np.ndarray, rate: int, f: float,
-               harmonics: list[int]) -> float:
-        t = np.arange(len(x)) / rate
-        return sum(abs(np.mean(x * np.exp(-2j * np.pi * k * f * t))) ** 2
-                   for k in harmonics)
-
     def _track(self, x: np.ndarray, rate: int, nominal: float,
                harmonics: list[int]) -> np.ndarray:
         """The mains frequency per sample, estimated block by block.
@@ -284,11 +278,16 @@ class DehumEngine:
     # ------------------------------------------------------------- process
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
+        out, self.found = self.treat(audio, rate)
+        return out
+
+    def treat(self, audio: np.ndarray, rate: int) -> tuple[np.ndarray, dict]:
+        """The result and what was found. ``found`` on the engine is for a reader of one
+        recording; files restored side by side share the engine."""
         x = np.asarray(audio, dtype=np.float64).reshape(-1)
         n = len(x)
-        self.found = {}
         if n < rate // 2 or not np.any(x):
-            return x.astype(np.float32)
+            return x.astype(np.float32), {}
 
         # The analysis copy loses everything below 20 Hz. Infrasonic rumble
         # is common in real recordings — the studio corpus used to test this
@@ -309,11 +308,10 @@ class DehumEngine:
             surveys = {f: self._survey(centred, rate, f) for f in (50.0, 60.0)}
             nominal = max(surveys, key=lambda f: len(surveys[f]))
             harmonics = surveys[nominal]
-        self.found = {"nominal": nominal, "harmonics": []}
         if not harmonics:
             # Nothing stands out: a recording without hum is returned as it
             # came, not with a thousand tiny subtractions of the voice.
-            return x.astype(np.float32)
+            return x.astype(np.float32), {"nominal": nominal, "harmonics": []}
 
         frequency = self._track(centred, rate, nominal, harmonics)
         phase = 2 * np.pi * np.cumsum(frequency) / rate
@@ -379,8 +377,8 @@ class DehumEngine:
                 estimate += harm_est
                 treated.append(k)
 
-        self.found.update(harmonics=treated, mean_frequency=float(frequency.mean()))
-        return (x - estimate).astype(np.float32)
+        return (x - estimate).astype(np.float32), {
+            "nominal": nominal, "harmonics": treated, "mean_frequency": float(frequency.mean())}
 
 
 class LockedDehumEngine:
@@ -400,10 +398,10 @@ class LockedDehumEngine:
             # Left for the first version: a tone or two at the bottom. When it
             # claims only higher harmonics it has mistaken a voice for them;
             # on the synthetic voice of ``probes`` it subtracted 9, 37, 67, 71.
-            out = self._single.process(audio, rate)
-            if not {1, 2} & set(self._single.found.get("harmonics", ())):
+            out, found = self._single.treat(audio, rate)
+            if not {1, 2} & set(found.get("harmonics", ())):
                 return np.array(audio, dtype=np.float32).reshape(-1)
-            self.found = self._single.found
+            self.found = found
             return out
         self.found = {"nominal": hum.nominal, "harmonics": hum.harmonics}
         return (x - hum.wave).astype(np.float32)

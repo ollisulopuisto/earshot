@@ -15,6 +15,7 @@ from scipy import signal
 
 from earshot import degrade, engines
 from earshot.engines import gate
+from earshot.engines import route as route_engine
 
 RATE = 48000
 
@@ -157,7 +158,7 @@ def test_route_sends_each_damage_to_its_engine(monkeypatch):
         return engines.Loaded(made[spec])
 
     monkeypatch.setattr(engines, "load", fake_load)
-    route = gate.RouteEngine({"band": "sidon", "clip": "declip"})
+    route = route_engine.RouteEngine({"band": "sidon", "clip": "declip"})
     x = _voice()
     np.testing.assert_array_equal(route.process(x, RATE), x)  # clean: nothing runs
     route.process(degrade.band_limit(x, RATE, 300.0, 3400.0), RATE)
@@ -180,7 +181,8 @@ def _told(monkeypatch, *answers):
             return np.asarray(audio, dtype=np.float32) * 0.5
 
     monkeypatch.setattr(engines, "load", lambda spec: engines.Loaded(Engine(spec)))
-    monkeypatch.setattr(gate, "findings", lambda x, rate: [(k, k) for k in next(answers)])
+    monkeypatch.setattr(gate, "measured", lambda x, rate: [(k, k) for k in next(answers)])
+    monkeypatch.setattr(gate, "isolated", lambda x, rate: [])
     return order
 
 
@@ -199,7 +201,7 @@ def test_a_small_fault_does_not_hide_a_large_one(monkeypatch, first, then, engin
     """Until 2026-12-24 the first finding decided alone, so a weak hum or 1.3 % of
     zeros kept the echo of a laptop across a room."""
     order = _told(monkeypatch, first, then)
-    route = gate.RouteEngine(RULES)
+    route = route_engine.RouteEngine(RULES)
     route.process(_voice(), RATE)
     assert order == engines_run
     assert route.last_choice == ("chain:" if len(order) > 1 else "") + "+".join(order)
@@ -210,10 +212,10 @@ def test_the_picks_are_the_default_only_where_they_can_run(monkeypatch):
 
     monkeypatch.delenv("EARSHOT_AUDIOCPP", raising=False)
     monkeypatch.setattr(audiocpp.platform, "system", lambda: "Linux")
-    assert gate.default_route()["band"] == "sidon"
-    assert not any("reuse" in spec or "cpp" in spec for spec in gate.default_route().values())
+    assert route_engine.default_route()["band"] == "sidon"
+    assert not any("reuse" in spec or "cpp" in spec for spec in route_engine.default_route().values())
     monkeypatch.setenv("EARSHOT_AUDIOCPP", "/bin/echo")
-    assert gate.default_route()["band"] == "chain:reuse:laughter+sidon:cpp"
+    assert route_engine.default_route()["band"] == "chain:reuse:laughter+sidon:cpp"
 
 
 def test_route_parses_its_spec_and_refuses_unknown_damage():
@@ -247,7 +249,7 @@ def test_hum_and_buzz_are_routed_to_dehum(monkeypatch):
         return engines.Loaded(made[spec])
 
     monkeypatch.setattr(engines, "load", fake_load)
-    route = gate.RouteEngine(gate.default_route())
+    route = route_engine.RouteEngine(route_engine.default_route())
     x = _voice(6.0)
 
     # Clean audio is untouched

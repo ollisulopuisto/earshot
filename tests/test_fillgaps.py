@@ -5,6 +5,7 @@ import pytest
 
 from earshot import degrade, engines, probes
 from earshot.engines import gate
+from earshot.engines import route as route_engine
 from earshot.engines.fillgaps import FillGapsEngine, gaps, hidden_gaps, replays
 from earshot.testing import assert_engine_contract
 
@@ -108,8 +109,9 @@ def test_the_route_fills_losses_and_keeps_gated_pauses(monkeypatch):
     kinds = [kind for kind, _ in gate.findings(paused, RATE)]
     assert "zero" in kinds and "gap" not in kinds
 
-    monkeypatch.setattr(gate, "findings", lambda x, rate: [])
-    route = gate.RouteEngine({"clip": "declip", "gap": "fillgaps"})
+    monkeypatch.setattr(gate, "measured", lambda x, rate: [])
+    monkeypatch.setattr(gate, "isolated", lambda x, rate: [])
+    route = route_engine.RouteEngine({"clip": "declip", "gap": "fillgaps"})
     out = route.process(y, RATE)
     assert route.last_choice == "fillgaps" and np.array_equal(out[~lost], y[~lost])
     top = 0.8 * np.abs(x).max()

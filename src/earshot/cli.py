@@ -216,8 +216,11 @@ def _restore(args) -> int:
                 _before.add(incoming)
                 _after.add(outgoing)
 
+            # `route` chooses once per file, not once per chunk.
+            settle = getattr(loaded.engine, "settle", None)
+            engine = settle(path) if settle else loaded.engine
             frames, rate = engines.process_file_in_chunks(
-                loaded.engine, path, target,
+                engine, path, target,
                 chunk_seconds=args.chunk, overlap_seconds=args.overlap,
                 on_block=measure,
             )
@@ -230,6 +233,8 @@ def _restore(args) -> int:
                 f"  speech {b_res.speech:+.1f} -> {a_res.speech:+.1f} dBFS, "
                 f"floor {b_res.floor:+.1f} -> {a_res.floor:+.1f} dBFS"
             )
+            if settle:
+                msg += f"\n  route: {engine}"
             with print_lock:
                 print(msg)
             return None

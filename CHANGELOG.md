@@ -6,6 +6,14 @@ written afterwards from `git log`; the commit messages carry the numbers.
 
 ## [Unreleased]
 
+- **`earshot restore --engine route` chooses one model for a whole file.** It used to
+  choose again every minute, so a speaker's sound could change mid-episode. It now
+  listens to up to 16 ten-second samples of the microphone's owner first (15 to 80
+  seconds a track on an M1 Max), prints what it chose and why, and returns
+  an unused microphone untouched. It expects one microphone per file: a file with
+  several voices in it gets the one model most of it needs.
+- Restoring several files at once could leave mains hum in one of them, or treat hum in
+  one that had none: they shared one note of what had been found.
 - **`route` has new defaults on Apple Macs, from the owner's blind picks.** Calls go
   through `reuse:laughter` and then `sidon:cpp`, rooms through `wpe` and
   `reuse:laughter`, noise through `reuse:laughter`. In a 0.6 s room PESQ goes from 1.86

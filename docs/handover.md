@@ -19,7 +19,7 @@ the state.
 **What exists.** `route` is the current answer: it measures each input and
 sends each damage to the engine that measured best on it, and passes clean
 audio through untouched. Defaults on Apple Macs since 24 December: see *What the owner
-picked, 24 December*. Elsewhere (`earshot.engines.gate.DEFAULT_ROUTE`):
+picked, 24 December*. Elsewhere (`earshot.engines.route.DEFAULT_ROUTE`):
 missing band → `sidon`; room → `chain:wpe+mossformer2`; clipping → `declip`;
 hiss and backgrounds → `mossformer2`; gated silence → `keepzero:unipase`.
 Its detectors: band edge, clipping, exact zeros, DNSMOS SIG, quiet-frame
@@ -203,7 +203,7 @@ PESQ ranked calls the wrong way round, so no score should choose an engine there
 .938 -> 3.57 / .973; cafeteria 1.97 / .718 -> 2.28 / .817; office 3.39 / .928 -> 3.55 /
 .953; `voip` 2.60 / .735 -> 2.48 / .811; `opus loss` 2.08 / .882 -> 1.94 / .868; clean, gaps
 and clipping unchanged. The owner said yes to these as the default the same
-evening: `gate.PICKED_ROUTE`, where audio.cpp can run; `DEFAULT_ROUTE` stays for the rest.
+evening: `route.PICKED_ROUTE`, where audio.cpp can run; `DEFAULT_ROUTE` stays for the rest.
 
 **`route` used to answer the smallest problem and leave the largest** (fixed 24 December).
 The first finding decided alone, so the owner's laptop-in-a-room clip, with 1.3 % exact
@@ -222,6 +222,25 @@ One clip has no pick. In both laptop rooms `tonematch:sidon` won, over dxRevive 
 Sidon; RE-USE was not in that set. Next: the same chains on `reuse:laughter`, and rooms
 against `wpe+reuse:laughter` (`out/kuuntelu-aamu`, port 8791). Only then a default for clean
 microphones, which `route` still leaves alone.
+
+**Earshot in automixer, for Kuulas and Autoraffkat** (the owner's idea, 25 December). The
+podcast repo would run `earshot restore --engine route` as a separate program where
+`speechmix` runs dxRevive now, after its own bleed removal. Done here: one model per
+track (`route.py`, `RouteEngine.settle`). On five real tracks it chose what most of their
+minutes got before, where single minutes used to differ on every one. Hum, clipping and
+gaps are still repaired where they are found. A voice isolator is three quarters of the
+detectors' time, so it is asked only when no worse damage was found. Left here, in this order:
+1. Progress lines and one JSON line saying what was chosen, on standard output.
+2. A check that says what is missing and how much would be downloaded, and a way to
+   refuse downloads.
+3. SIGTERM stops the child programs and leaves no output file.
+4. Whether the output can be blended with the input (dxRevive is used at 25 to 50 %),
+   and whether two runs give identical output.
+5. A whole episode, timed and listened to. Everything so far was short clips.
+6. A merged pull request and a version to pin.
+
+`speechmix` already subtracts bleed with a fitted filter, so no separate tool is planned
+here; the clips on port 8791 tell whether turning down the rest is worth adding there.
 
 **Bleed between tracks** (the owner, 24 December: "yes they do"). Measured in 4 s windows
 where one speaker is alone, five minutes a session, against the same windows with the

@@ -1,0 +1,262 @@
+"""Choose the engine by the damage: first the repairs that leave the voice alone, then
+one model for what is still wrong, or nothing at all.
+
+    earshot restore mic.wav --engine route          # the measured defaults
+    earshot restore mic.wav --engine route:band=sidon,sig=unipase
+
+The damage is found by the detectors of ``gate``. ``process`` decides for the input it is
+given. For a file, ``settle`` first listens to samples of the whole track and settles on
+one model, so a speaker does not change sound between one minute and the next. That
+assumes one microphone per file; a file with several voices in it gets the model most of
+it needs.
+"""
+
+from __future__ import annotations
+
+import time
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from typing import NamedTuple
+
+import numpy as np
+
+from . import EngineError, Loaded, cpu_thread_budget, gate, register
+from .declip import clipped
+from .fillgaps import gaps
+
+# In the order they choose a model. Zeros last: any engine that treats
+# something worse is preferred to one that only guards silence.
+KINDS = ("band", "clip", "gap", "hum", "sig", "bak", "zero")
+
+# These rebuild only the samples that are damaged and return the rest exactly,
+# so the route may run them on audio with no other finding, however little
+# there is to repair, and may run both. Clipping first: a filled gap may peak above the
+# rail and hide it.
+EXACT = {"clip": "declip", "gap": "fillgaps"}
+# These leave the voice as it was, so a model may still follow them.
+REPAIRS = {**EXACT, "hum": "dehum"}
+
+# Which engine each damage goes to, where it was measured. Missing band:
+# Sidon led on every call-like damage (pp53 bench, 2026-10-03). Room (SIG):
+# WPE, the one engine that moved speaker similarity *towards* the speaker
+# (+0.011/+0.024 on realistic rooms, 2026-10-04) while UniPASE and Sidon
+# cleaned further at -0.09 to -0.11 — the owner's rule puts the voice first;
+# "chain:wpe+unipase" is the stronger alternative. Gated silence keeps its
+# zeros. Clipping: declip alone (its first, cubic version), +2.01 dB and speaker +0.017 on five EARS
+# excerpts, where every generative engine made overload worse (UniPASE
+# -0.48, Sidon -0.84 dB). Hiss: unbounded DeepFilterNet, +6.80 dB, and the
+# owner's blind pick on hiss; deepfilternet:12 costs less identity (-0.014
+# against -0.052) for +5.88 dB (2026-10-04).
+# Then MossFormer2 (2026-10-04, five EARS excerpts): on hiss +9.07 dB,
+# speaker -0.047, OVRL +0.30 against DeepFilterNet's +8.95 / -0.052 / +0.27 —
+# small margins, against the owner's blind pick, so for the owner's ears to settle.
+# Lost packets: fillgaps, 2026-12-23, results/2026-12-23-fillgaps-ears.json.
+# After WPE on room-laptop: +1.28 dB, speaker +0.008, OVRL +0.81 against WPE
+# alone +0.88 / +0.011 / +0.57. In front of Sidon on calls it added nothing.
+DEFAULT_ROUTE = {
+    "band": "sidon",
+    "zero": "keepzero:unipase",
+    "clip": "declip",
+    "gap": "fillgaps",
+    "hum": "dehum",
+    "sig": "chain:wpe+mossformer2",
+    "bak": "mossformer2",
+}
+# The owner's blind picks of 2026-12-24 (docs/handover.md), for computers that can run
+# audio.cpp: RE-USE then Sidon on real calls, WPE then RE-USE in a room, and the
+# RE-USE that keeps laughter, where MossFormer2 removed some.
+PICKED_ROUTE = {
+    **DEFAULT_ROUTE,
+    "band": "chain:reuse:laughter+sidon:cpp",
+    "sig": "chain:wpe+reuse:laughter",
+    "bak": "reuse:laughter",
+}
+
+
+def default_route() -> dict[str, str]:
+    from . import audiocpp
+
+    return dict(PICKED_ROUTE if audiocpp.offered() else DEFAULT_ROUTE)
+
+
+class Choice(NamedTuple):
+    repaired: np.ndarray  # the input after the repairs
+    repairs: list[str]
+    model: str | None
+    why: str  # it needs that model
+    reasons: list[str]
+
+
+class RouteEngine:
+    def __init__(self, rules: dict[str, str]):
+        self.rules = dict(rules)
+        self.models = {k: spec for k, spec in self.rules.items() if REPAIRS.get(k) != spec}
+        self.name = "route(" + ",".join(f"{k}={v}" for k, v in self.rules.items()) + ")"
+        self._loaded: dict[str, object] = {}
+        self.last_choice: str | None = None
+        self.last_reasons: list[str] = []
+
+    def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
+        choice = self.choose(np.asarray(audio, dtype=np.float32).reshape(-1), rate)
+        steps = [*choice.repairs, *([choice.model] if choice.model else [])]
+        self.last_choice, self.last_reasons = _joined(steps), choice.reasons
+        return self.run(choice.model, choice.repaired, rate) if choice.model else choice.repaired
+
+    def choose(self, x: np.ndarray, rate: int) -> Choice:
+        found = gate.measured(x, rate)
+        repairs, notes = self.repairs(x, rate, {kind for kind, _ in found})
+        reasons = [why for _, why in found] + notes
+        out = x.copy()
+        for spec in repairs:
+            out = self.run(spec, out, rate)
+        if repairs:  # they may have been all it needed
+            found = gate.measured(out, rate)
+        kinds = {kind for kind, _ in found}
+        first = next((k for k in KINDS if k in kinds and k in self.models), None)
+        if "bak" in self.models and first in (None, "zero"):
+            noise = gate.isolated(out, rate)
+            if noise:
+                first, found, reasons = "bak", noise, reasons + [why for _, why in noise]
+        why = next((why for kind, why in found if kind == first), "")
+        return Choice(out, repairs, self.models.get(first), why, reasons)
+
+    def run(self, spec: str, x: np.ndarray, rate: int) -> np.ndarray:
+        from . import load as load_engine
+
+        if spec not in self._loaded:
+            self._loaded[spec] = load_engine(spec).engine
+        return np.asarray(self._loaded[spec].process(x, rate), dtype=np.float32)
+
+    def repairs(self, x: np.ndarray, rate: int, kinds: set[str]) -> tuple[list[str], list[str]]:
+        """The repairs that are due, the exact ones however little there is to repair,
+        and what was found by looking for that little."""
+        present = {"clip": int(np.count_nonzero(np.logical_or(*clipped(x, rate)))),
+                   "gap": len(gaps(x, rate))}
+        # Only where the rule still names the exact engine: a model in its
+        # place would touch the whole file for one sample.
+        due = [kind for kind, engine in REPAIRS.items()
+               if self.rules.get(kind) == engine and (present.get(kind) or kind in kinds)]
+        unit = {"clip": "clipped samples", "gap": "gaps inside speech"}
+        return ([REPAIRS[kind] for kind in due],
+                [f"{present[kind]} {unit[kind]}" for kind in due if kind not in kinds])
+
+    def settle(self, path) -> SettledRoute:
+        """Choose once for a whole file: one microphone, one speaker.
+
+        Listens to the stretches where the owner of the microphone is loudest, spread
+        over the track, and takes the model that most of that speech needs. Reading
+        everything would run a voice isolator over the hour just to choose.
+        """
+        import soundfile as sf
+
+        with sf.SoundFile(str(path)) as file:
+            rate = file.samplerate
+            stretches = _samples(_levels(file))
+
+            def listen(start: int) -> Choice:
+                with sf.SoundFile(str(path)) as own:
+                    own.seek(start * rate)
+                    x = own.read(SAMPLE_S * rate, dtype="float32", always_2d=True).mean(axis=1)
+                return self.choose(x, rate)
+
+            gate.warm_up()  # its models load once, before the threads ask for them
+            with ThreadPoolExecutor(min(cpu_thread_budget(), max(1, len(stretches)))) as pool:
+                choices = list(pool.map(listen, [start for start, _ in stretches]))
+        votes: Counter[str | None] = Counter()
+        why: dict[str | None, str] = {}  # the first sample that said so
+        for (_, seconds), choice in zip(stretches, choices, strict=True):
+            votes[choice.model] += seconds
+            why.setdefault(choice.model, choice.why)
+        # Untouched unless at least half of the speech needs something: a model
+        # that was not needed costs more of the voice than one that was missed.
+        needed = {model: seconds for model, seconds in votes.items() if model}
+        model = None
+        if needed and sum(needed.values()) >= 0.5 * votes.total():
+            # Zeros last here too: they are pauses, not a fault in the voice.
+            silence = self.models.get("zero")
+            model = max(needed, key=lambda spec: (spec != silence, needed[spec]))
+        return SettledRoute(self, model, why.get(model, ""),
+                            votes[model] / votes.total() if votes else 0.0)
+
+
+# Ten seconds is what the detectors' limits were measured on. A longer sample more
+# often straddles a good and a bad stretch; sixteen make under three minutes to
+# listen to, whatever the track's length.
+SAMPLE_S, SAMPLES = 10, 16
+# A second belongs to the owner of the microphone when it is this close to the
+# track's loud seconds. Bleed in real sessions sat 14 to 16 dB under the owner's
+# voice (docs/handover.md, 2026-12-24).
+OWN_WITHIN_DB = 12.0
+# Below this no one spoke into the microphone; `reuse` draws the same line.
+UNUSED_DB = -65.0
+
+
+def _db(x: np.ndarray) -> float:
+    return float(10 * np.log10(np.mean(np.square(x, dtype=np.float64)) + 1e-20))
+
+
+def _levels(file) -> np.ndarray:
+    """The level of every second of an open file, dB."""
+    return np.array([_db(block.mean(axis=1))
+                     for block in file.blocks(file.samplerate, dtype="float32", always_2d=True)])
+
+
+def _samples(level: np.ndarray) -> list[tuple[int, float]]:
+    """``(start, seconds of the owner's speech)``: the best stretch of each part of the track."""
+    if not len(level) or np.percentile(level, 95) < UNUSED_DB:
+        return []
+    own = level > np.percentile(level, 95) - OWN_WITHIN_DB
+    total = np.concatenate([[0], np.cumsum(own)])
+    starts = np.arange(0, max(1, len(level) - SAMPLE_S + 1), SAMPLE_S)
+    speech = total[np.minimum(starts + SAMPLE_S, len(level))] - total[starts]
+    best = [max(part, key=lambda i: speech[i])
+            for part in np.array_split(np.arange(len(starts)), min(SAMPLES, len(starts)))]
+    return [(int(starts[i]), float(speech[i])) for i in best if speech[i]]
+
+
+class SettledRoute:
+    """What ``route`` chose for one file: the same model from start to end.
+
+    Clipping, gaps and hum are still found where they are: their repairs touch only what
+    they find. Hum above all, which ten seconds are often too short to hear."""
+
+    def __init__(self, route: RouteEngine, model: str | None, reason: str, share: float):
+        self.route, self.model, self.reason, self.share = route, model, reason, share
+        self.name = route.name
+
+    def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
+        x = np.asarray(audio, dtype=np.float32).reshape(-1)
+        if not len(x) or max(_db(x[at : at + rate]) for at in range(0, len(x), rate)) < UNUSED_DB:
+            return x.copy()  # nothing to restore, and a model may invent a voice here
+        out = x.copy()
+        for spec in self.route.repairs(x, rate, {"hum"})[0]:
+            out = self.route.run(spec, out, rate)
+        return self.route.run(self.model, out, rate) if self.model else out
+
+    def __str__(self) -> str:
+        if not self.model:
+            return "no model"
+        return f"{self.model} ({self.reason}; {self.share:.0%} of the speech heard)"
+
+
+def _joined(steps: list[str]) -> str | None:
+    if len(steps) < 2:
+        return steps[0] if steps else None
+    return "chain:" + "+".join(spec.removeprefix("chain:") for spec in steps)
+
+
+@register("route")
+def _load_route(argument: str) -> Loaded:
+    """``route`` (the measured defaults) or ``route:band=sidon,sig=unipase``."""
+    rules = default_route()
+    if argument:
+        rules = {}
+        for part in argument.split(","):
+            kind, _, spec = part.partition("=")
+            if kind not in KINDS or not spec:
+                raise EngineError(
+                    f"route takes kind=engine pairs with kinds {', '.join(KINDS)}; got {part!r}")
+            rules[kind] = spec
+    started = time.perf_counter()
+    return Loaded(RouteEngine(rules), load_seconds=time.perf_counter() - started,
+                  notes={"rules": rules})

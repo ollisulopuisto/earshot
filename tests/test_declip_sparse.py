@@ -5,6 +5,7 @@ import pytest
 
 from earshot import degrade, engines, probes
 from earshot.engines import gate
+from earshot.engines import route as route_engine
 from earshot.engines.declip import DeclipEngine, SparseDeclipEngine, clipped
 from earshot.testing import assert_engine_contract
 
@@ -85,18 +86,19 @@ def test_unknown_options_are_refused():
 
 
 def test_route_repairs_clipping_too_light_for_its_threshold(monkeypatch):
-    monkeypatch.setattr(gate, "findings", lambda x, rate: [])
+    monkeypatch.setattr(gate, "measured", lambda x, rate: [])
+    monkeypatch.setattr(gate, "isolated", lambda x, rate: [])
     x = _voice(48000)
     top = 0.95 * np.abs(x).max()
     y = np.clip(x, -top, top)
-    route = gate.RouteEngine({"clip": "declip"})
+    route = route_engine.RouteEngine({"clip": "declip"})
     out = route.process(y, 48000)
     assert route.last_choice == "declip" and "clipped samples" in route.last_reasons[0]
     changed = out != y
     assert changed.any() and np.all(np.abs(y[changed]) >= 0.999 * top)
     # Clean audio, and a model in declip's place, are left out of it.
     assert np.array_equal(route.process(x, 48000), x) and route.last_choice is None
-    model = gate.RouteEngine({"clip": "unipase"})
+    model = route_engine.RouteEngine({"clip": "unipase"})
     assert np.array_equal(model.process(y, 48000), y)
 
 
