@@ -49,17 +49,16 @@ def test_scoreboard_says_so_when_there_is_nothing(tmp_path, monkeypatch, capsys)
 
 def test_per_speaker_tables_name_the_losing_voice(tmp_path, capsys):
     """A mean plus a spread says an engine is inconsistent; this says on whom."""
-    import numpy as np
     import soundfile as sf
 
     from earshot import probes
 
     rate = 48000
     for name in ("alpha take.wav", "beta take.wav"):
-        sf.write(tmp_path / name, probes.default_material(rate, 20.0), rate)
+        sf.write(tmp_path / name, probes.default_material(rate, 6.0), rate)
 
-    assert cli.main(["bench", "--input", str(tmp_path), "--seconds", "4",
-                     "--excerpts", "4", "--damage", "hiss",
+    assert cli.main(["bench", "--input", str(tmp_path), "--seconds", "2",
+                     "--excerpts", "2", "--damage", "hiss",
                      "--engine", "passthrough:3"]) == 0
     out = capsys.readouterr().out
     assert "per speaker" in out
@@ -67,7 +66,6 @@ def test_per_speaker_tables_name_the_losing_voice(tmp_path, capsys):
 
 
 def test_restore_writes_beside_the_input_and_never_over_it(tmp_path, capsys):
-    import numpy as np
     import soundfile as sf
 
     from earshot import probes

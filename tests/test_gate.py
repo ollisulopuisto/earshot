@@ -130,7 +130,7 @@ def test_dnsmos_weights_are_pinned():
 
 
 @pytest.mark.real_speech
-def test_hiss_and_room_reach_the_engine_when_quality_is_available(ears):
+def test_hiss_and_room_reach_the_engine_when_quality_is_available(ears, monkeypatch):
     """The first detectors were blind to both (0/5 on pp53). DNSMOS measured
     room at SIG 1.22-2.25 against clean 2.62-3.51, and hiss at BAK
     2.64-3.64 against clean 3.55-3.95 (five pp53 excerpts, 2026-10-04)."""
@@ -142,6 +142,8 @@ def test_hiss_and_room_reach_the_engine_when_quality_is_available(ears):
         pytest.skip("DNSMOS needs onnxruntime and its weights")
     x, rate = sf.read(ears("p008"), dtype="float32")
     assert gate.reasons(x, rate) == []
+    # Neither is for the isolator to say, which has a test of its own and is the slowest.
+    monkeypatch.setattr(gate, "isolated", lambda x, rate: [])
     assert any("background" in r for r in gate.reasons(degrade.noise(x, rate, snr_db=15.0), rate))
     assert any("speech quality" in r for r in gate.reasons(degrade.reverb(x, rate, rt60=0.6), rate))
 
@@ -278,7 +280,7 @@ def test_hum_and_buzz_are_routed_to_dehum(monkeypatch):
 
 
 @pytest.mark.real_speech
-def test_a_kitchen_behind_the_voice_reaches_the_engine(ears):
+def test_a_kitchen_behind_the_voice_reaches_the_engine(ears, monkeypatch):
     """DNSMOS and flatness both missed real backgrounds (kitchen 0/5 on EARS).
     What a voice isolator would remove finds them: at -12 dB, EARS clean was
     left alone 5/5 and office, kitchen and cafeteria caught 5/5 each
@@ -290,6 +292,7 @@ def test_a_kitchen_behind_the_voice_reaches_the_engine(ears):
     if gate._isolator() is None or not probes._have("demand"):
         pytest.skip("needs mossformer2 and the DEMAND recordings")
     x, rate = sf.read(ears("p008"), dtype="float32")
+    monkeypatch.setattr(gate, "measured", lambda x, rate: [])  # they missed it, see above
     assert not any("isolation" in r for r in gate.reasons(x, rate))
     kitchen = degrade.by_name("kitchen").apply(x, rate)
     assert any("isolation" in r for r in gate.reasons(kitchen, rate))
