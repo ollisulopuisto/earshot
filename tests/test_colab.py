@@ -30,6 +30,9 @@ job = _load("colab_job")
 SHA = "0123456789abcdef0123456789abcdef01234567"
 
 
+SCRATCH = Path("/scratch")
+
+
 def _plan(**overrides):
     options = dict(
         session="earshot", gpu="T4", commit=SHA, run="uv run earshot bench",
@@ -37,7 +40,7 @@ def _plan(**overrides):
         ears=("p001",), upload=(), keep=False,
     )
     options.update(overrides)
-    return colab.plan(colab.Options(**options))
+    return colab.plan(colab.Options(**options), SCRATCH)
 
 
 def _verb(command):
@@ -131,6 +134,66 @@ def test_a_failed_step_still_stops_the_vm(monkeypatch):
     assert colab.execute(_plan(), session="earshot", keep=False) == 1
     assert _verb(ran[-1]) == "stop"
     assert not any(_verb(c) == "download" for c in ran)
+
+
+def test_ctrl_c_stops_the_vm_too(monkeypatch):
+    """Six hours is a long time to wait, and Ctrl-C left the VM running with
+    whatever had been uploaded to it."""
+    ran = []
+
+    def fake_run(command, **_):
+        ran.append(command)
+        if _verb(command) == "exec":
+            raise KeyboardInterrupt
+        return type("Done", (), {"returncode": 0})()
+
+    monkeypatch.setattr(colab.subprocess, "run", fake_run)
+    with pytest.raises(KeyboardInterrupt):
+        colab.execute(_plan(), session="earshot", keep=False)
+    assert _verb(ran[-1]) == "stop"
+    ran.clear()
+    with pytest.raises(KeyboardInterrupt):
+        colab.execute(_plan(), session="earshot", keep=True)
+    assert not any(_verb(c) == "stop" for c in ran)
+
+
+@pytest.mark.parametrize("fails", [False, True])
+def test_no_copy_of_the_recordings_stays_on_this_machine(tmp_path, monkeypatch, fails):
+    """The upload is packed into a file here first. It was left in the shared
+    temporary folder, under a name anyone could guess, after every run."""
+    packed = []
+
+    def fake_run(command, **_):
+        if command[0] == "tar" and command[1] == "-cf":
+            packed.append(Path(command[2]))
+            packed[0].write_bytes(b"a voice")
+            assert packed[0].parent.stat().st_mode & 0o077 == 0
+        failed = fails and _verb(command) == "exec"
+        return type("Done", (), {"returncode": int(failed), "stdout": SHA})()
+
+    monkeypatch.setattr(colab.subprocess, "run", fake_run)
+    monkeypatch.setattr(colab, "check_pushed", lambda sha: None)
+    monkeypatch.setattr(colab.tempfile, "tempdir", str(tmp_path))
+    monkeypatch.setattr(sys, "argv", ["colab.py", "--upload", "material/local/x.wav",
+                                      "--out", str(tmp_path / "out")])
+    assert colab.main() == int(fails)
+    assert packed and list(tmp_path.iterdir()) == []
+
+
+def test_a_result_that_does_not_unpack_is_kept(tmp_path, monkeypatch):
+    """By then the VM is about to be stopped: the file is all there is."""
+    def fake_run(command, **_):
+        if _verb(command) == "download":
+            Path(command[-1]).write_bytes(b"six hours of work")
+        return type("Done", (), {"returncode": int(command[:2] == ["tar", "-xf"]), "stdout": SHA})()
+
+    out = tmp_path / "out"
+    out.mkdir()
+    monkeypatch.setattr(colab.subprocess, "run", fake_run)
+    monkeypatch.setattr(colab, "check_pushed", lambda sha: None)
+    monkeypatch.setattr(sys, "argv", ["colab.py", "--out", str(out)])
+    assert colab.main() == 1
+    assert [p.read_bytes() for p in out.iterdir()] == [b"six hours of work"]
 
 
 def test_a_stale_result_cannot_pass_for_a_new_one(tmp_path, monkeypatch):
