@@ -47,6 +47,7 @@ RATES = (8000, 48000)
 # Nothing is said this far under the loud parts, nor this quietly at all. In eight real
 # podcast tracks 26 to 59 % of the time was under -65 dBFS for over 1.5 s (2026-12-24).
 SILENT_DB, UNDER_LOUD_DB = -65.0, 45.0
+LOUDEST = 4  # frames of 50 ms
 # Seconds of silence that end a stretch, and of margin around it. The first pair is for
 # what is sent to the model: starting it again costs as much as half a second of sound.
 # The second is for what is used of its answer, as it can make up sounds in silence.
@@ -81,9 +82,13 @@ def spoken(x: np.ndarray, rate: int, pause: float, margin: float) -> list[tuple[
     n = -(-len(x) // hop)
     power = np.add.reduceat(np.asarray(x, dtype=np.float64) ** 2, np.arange(0, len(x), hop)) / hop
     level = 10 * np.log10(power + 1e-12)
-    loud = np.flatnonzero(level > min(SILENT_DB, np.percentile(level, 95) - UNDER_LOUD_DB))
-    if not len(loud):
+    # The loudest fifth of a second, so not a click. A share of the time will not do:
+    # someone who listens is silent for 95 % of a minute, and silence is then measured
+    # against silence.
+    top = np.sort(level)[-min(LOUDEST, n)]
+    if top < SILENT_DB:
         return []
+    loud = np.flatnonzero(level > min(SILENT_DB, top - UNDER_LOUD_DB))
     margin = round(margin * 20)
     breaks = np.flatnonzero(np.diff(loud) > pause * 20)
     starts, ends = loud[np.r_[0, breaks + 1]], loud[np.r_[breaks, len(loud) - 1]] + 1

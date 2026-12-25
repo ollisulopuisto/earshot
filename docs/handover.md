@@ -387,6 +387,17 @@ other voices stay local. Gemma runs on this Mac 00:00–07:00 Helsinki: no
 heavy jobs then. Check the CI run after pushing — local runs have every
 model installed and hid a red CI for a day.
 
+**Sounds made up in silence, 2026-12-25.** The first whole track restored (a 56-minute
+call, `route` → RE-USE → Sidon) had lost twelve short "mm" replies that no 10-second clip
+had shown. Cause: `reuse.spoken` put silence 45 dB under the minute's 95th percentile, and
+for someone who mostly listens that percentile is silence too. RE-USE got all of it and
+made sounds of up to -20 dBFS where the recording had -101. It now measures from the
+loudest fifth of a second. In six of that call's minutes, original sounds over -45 dBFS
+that the result lacked went from 15 to 1, and made-up sound from 5.1 to 0.7 s, what is
+left at -39 dBFS or less. Tried and dropped: putting back whatever Sidon left out
+(`keepvoice`); after the fix, two of the four sounds it brought back were made up.
+Lesson: clips for listening are full of speech, so check whole tracks as well.
+
 **Second security pass, 2026-12-25.** Fixed, each with a test that failed first: another
 website could read a served listening page by pointing its own name at this computer (DNS
 rebinding); Colab runs left a packed copy of the voices here and, after Ctrl-C, a running

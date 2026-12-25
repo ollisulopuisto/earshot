@@ -142,6 +142,40 @@ def test_quiet_speech_is_not_taken_for_silence(monkeypatch):
     assert sizes[1:] == [len(x)], "a quiet recording has quiet speech"
 
 
+def _listening(*replies, minute=60, rest_db=-97.0):
+    """Someone who listens: a minute of next to nothing with quarter-second replies in it."""
+    rng = np.random.default_rng(1)
+    x = rng.normal(0, 10 ** (rest_db / 20), minute * RATE)
+    t = np.arange(RATE // 4) / RATE
+    for at in replies:
+        x[at * RATE:at * RATE + len(t)] += 0.05 * np.sin(2 * np.pi * 110 * t)
+    return x.astype(np.float32)
+
+
+def test_next_to_nothing_is_silence_also_when_someone_mostly_listens(monkeypatch):
+    """83 of 160 real minutes, 2026-12-25: silence was judged against silence, so all of it
+    was used, and the model made sounds of -20 dBFS where the recording had -101."""
+    def invents(command, **_):
+        y, rate = sf.read(command[command.index("--audio") + 1], dtype="float32")
+        sf.write(command[command.index("--out") + 1], y + 0.05, rate, subtype="FLOAT")
+        return subprocess.CompletedProcess(command, 0, "", "")
+
+    x = _listening(20, 41)
+    y = _pretend(monkeypatch, invents).process(x, RATE)
+    changed = np.abs(y - x).reshape(-1, RATE // 10).max(axis=1) > 0
+    at = np.flatnonzero(changed) / 10
+    assert set(at.astype(int)) <= {19, 20, 40, 41} and {20, 41} <= set(at.astype(int))
+
+
+@pytest.mark.parametrize("rest_db", [-97.0, -72.0])
+def test_a_minute_without_a_word_never_reaches_the_program(monkeypatch, rest_db):
+    def never(*_, **__):
+        raise AssertionError("the program was started")
+
+    x = _listening(rest_db=rest_db)
+    assert np.array_equal(_pretend(monkeypatch, never).process(x, RATE), x)
+
+
 def test_silence_and_scraps_never_reach_the_program(monkeypatch):
     def never(*_, **__):
         raise AssertionError("the program was started")

@@ -21,6 +21,12 @@ written afterwards from `git log`; the commit messages carry the numbers.
   several voices in it gets the one model most of it needs.
 - Restoring several files at once could leave mains hum in one of them, or treat hum in
   one that had none: they shared one note of what had been found.
+- **RE-USE no longer makes up sounds while someone is just listening, and `route` no longer
+  loses their short replies.** In a minute with only a few words in it, near-silence was
+  sent through the model, which could answer with sounds as loud as speech; Sidon, next in
+  line, then dropped real "mm" replies. This concerned 83 of 160 minutes in five real
+  tracks. Files restored with `reuse`, or with `route` where it chose RE-USE, are worth
+  restoring again.
 - **A listening page can no longer be read by other websites.** A site open in the same
   browser could reach the recordings while they were being served. Open the page by
   address, by a short or `.local` name, or by the name given with `--host`; other names
