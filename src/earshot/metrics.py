@@ -453,6 +453,7 @@ def perceptual(reference: np.ndarray, degraded: np.ndarray, rate: int) -> dict:
     try:
         out["stoi"] = float(_stoi(ref, deg, PESQ_RATE, extended=False))
     except Exception:
+        # STOI works in frames of 25.6 ms and fails on a signal shorter than one.
         pass
     return out
 
@@ -488,7 +489,7 @@ class LineResiduePlan:
             widths = 1.0 + 0.3 * ks
             idx_lo = np.searchsorted(freqs, centres - widths, side="left")
             idx_hi = np.searchsorted(freqs, centres + widths, side="right")
-            for c, w, lo_i, hi_i in zip(centres, widths, idx_lo, idx_hi):
+            for c, w, lo_i, hi_i in zip(centres, widths, idx_lo, idx_hi, strict=True):
                 lines[lo_i:hi_i] |= np.abs(freqs[lo_i:hi_i] - c) <= w
         self._lines = lines
         self._speech = np.sum(np.abs(np.fft.rfft(r * self._window)) ** 2) + 1e-30

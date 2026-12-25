@@ -172,10 +172,10 @@ def measured(audio: np.ndarray, rate: int) -> list[tuple[str, str]]:
 
         hum = strongest(x.astype(np.float64), rate)
         if hum:
-            found.append(("hum", f"mains hum: {hum.nominal:.0f} Hz "
-                                 f"({len(hum.harmonics)} harmonics)"))
+            found.append(
+                ("hum", f"mains hum: {hum.nominal:.0f} Hz ({len(hum.harmonics)} harmonics)"))
     flatness = quiet_flatness(x, rate)
-    if flatness == flatness and flatness >= HISS_FLATNESS:
+    if flatness >= HISS_FLATNESS:  # never true of NaN, which means no verdict
         found.append(("bak", f"hiss: quiet frames {flatness:.2f} flat"))
     from .. import quality
 

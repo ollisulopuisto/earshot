@@ -196,7 +196,7 @@ def _corner(argument: str, default: float) -> float:
     try:
         corner = float(argument) if argument else default
     except ValueError:
-        raise EngineError(f"expected a corner frequency in Hz, got {argument!r}")
+        raise EngineError(f"expected a corner frequency in Hz, got {argument!r}") from None
     if not 20.0 <= corner <= 400.0:
         raise EngineError(f"{corner:g} Hz is not a plausible high-pass corner")
     return corner

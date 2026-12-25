@@ -76,7 +76,7 @@ class KeepZeroEngine:
         keep = np.ones(len(x), dtype=np.float32)
         fade = max(1, int(FADE_S * rate))
         ramp = (0.5 + 0.5 * np.cos(np.pi * np.arange(fade) / fade)).astype(np.float32)
-        for start, stop in zip(starts, stops):
+        for start, stop in zip(starts, stops, strict=True):
             if stop - start < MIN_ZEROS:
                 continue
             keep[start:stop] = 0.0

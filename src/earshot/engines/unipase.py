@@ -133,7 +133,7 @@ class UniPASEEngine:
             ) from exc
         configure_torch_threads()
         _shim_espnet()
-        paths = dict(zip((a.name for a in ASSETS), ensure_all(ASSETS)))
+        paths = dict(zip((a.name for a in ASSETS), ensure_all(ASSETS), strict=True))
         try:
             from ..vendor.unipase.unipase import UniPASE
 

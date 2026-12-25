@@ -90,7 +90,7 @@ class LavaSREngine:
                 "pip install earshot[lavasr]"
             ) from exc
 
-        paths = dict(zip((a.name for a in ASSETS), ensure_all(ASSETS)))
+        paths = dict(zip((a.name for a in ASSETS), ensure_all(ASSETS), strict=True))
         # The ONNX graphs reference their external weight files by the exact
         # name they were built with, so the cached copies keep upstream's
         # names and live together in one subdirectory. Renaming them gives

@@ -73,6 +73,6 @@ def dnsmos(audio: np.ndarray, rate: int) -> dict[str, float]:
     scores = []
     for start in range(0, int(len(y) / RATE - WINDOW_S) * RATE + 1, RATE):
         raw = session.run(None, {"input_1": y[start:start + window][None, :]})[0][0]
-        scores.append([p(v) for p, v in zip(_POLY, raw)])
+        scores.append([p(v) for p, v in zip(_POLY, raw, strict=True)])
     sig, bak, ovrl = np.mean(scores, axis=0)
     return {"sig": float(sig), "bak": float(bak), "ovrl": float(ovrl)}

@@ -151,7 +151,7 @@ def moving_gains(x: np.ndarray, rate: int) -> tuple[np.ndarray, np.ndarray]:
     pieces = [x[max(0, t - half) : t + half] for t in times]
     level = np.array([10 * np.log10(np.mean(np.square(p, dtype=np.float64)) + 1e-20) for p in pieces])
     own = level > np.percentile(level, 90) - OWN_VOICE_DB
-    measured = np.array([gain_db(p, rate) if ok else np.zeros(len(CENTRES)) for p, ok in zip(pieces, own)])
+    measured = np.array([gain_db(p, rate) if ok else np.zeros(len(CENTRES)) for p, ok in zip(pieces, own, strict=True)])
     index = np.arange(len(times))
     gains = np.stack([np.interp(index, index[own], band[own]) for band in measured.T], axis=1)
     return times, gains
@@ -185,7 +185,7 @@ class VoiceToneEngine:
         times, gains = moving_gains(x, rate)
         out, hop = np.zeros(len(x)), int(HOP_SECONDS * rate)
         reach = int(TAPS_SECONDS * rate)
-        for i, (centre, gain) in enumerate(zip(times, gains)):
+        for i, (centre, gain) in enumerate(zip(times, gains, strict=True)):
             start = 0 if i == 0 else centre - hop
             stop = len(x) if i == len(times) - 1 else min(len(x), centre + hop)
             a, b = max(0, start - reach), min(len(x), stop + reach)

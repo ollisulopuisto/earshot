@@ -136,7 +136,7 @@ def test_chunking_is_asked_for_and_named(monkeypatch):
     use, 2.8 GB more asked for). Chunks bound that, at a cost measured
     separately; the takes say they were chunked so nobody compares them with
     whole-file ones unawares."""
-    torch = pytest.importorskip("torch")
+    pytest.importorskip("torch")
     seen = []
 
     class Model:
