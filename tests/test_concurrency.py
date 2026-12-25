@@ -107,3 +107,33 @@ def test_bench_parallel_jobs(monkeypatch, capsys):
     assert "# earshot bench" in out
     assert "clean" in out
     assert "hiss" in out
+
+
+def test_files_side_by_side_do_not_swap_the_hum_found_in_them(monkeypatch):
+    """`restore` gives several files to one engine; its verdict on one must not be
+    read while it works on another. Here the second file is done in the middle of
+    the first, at the moment the first has its answer."""
+    from earshot.engines import comb, dehum
+
+    monkeypatch.setattr(comb, "strongest", lambda *_: None)  # the first version decides
+    t = np.arange(3 * RATE) / RATE
+    clean = (0.02 * np.random.default_rng(3).normal(0, 1, len(t))).astype(np.float32)
+    hum = (clean + 0.05 * np.sin(2 * np.pi * 50 * t)).astype(np.float32)
+    shared = engines.load("dehum:50").engine
+    alone = shared.process(hum, RATE)
+    assert np.std(alone - clean) < 0.2 * np.std(hum - clean)
+
+    def interrupted(name):
+        whole = getattr(dehum.DehumEngine, name)
+
+        def run(self, *args):
+            monkeypatch.setattr(dehum.DehumEngine, name, whole)  # once
+            answer = whole(self, *args)
+            np.testing.assert_array_equal(shared.process(clean, RATE), clean)
+            return answer
+
+        monkeypatch.setattr(dehum.DehumEngine, name, run)
+
+    for name in ("process", "treat"):
+        interrupted(name)
+        np.testing.assert_array_equal(shared.process(hum, RATE), alone)

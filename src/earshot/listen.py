@@ -28,8 +28,11 @@ relative path, so the same directory works opened locally and published.
 from __future__ import annotations
 
 import html
+import ipaddress
 import json
+import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import numpy as np
 
@@ -83,7 +86,9 @@ def build(directory: Path, title: str = "Earshot-kuuntelu", intro: str = "") -> 
     data = manifest(directory)
     page = TEMPLATE.replace("__TITLE__", html.escape(title))
     page = page.replace("__INTRO__", intro)
-    page = page.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
+    # No "<" at all: "</script" in a label ends the script, and "<!--<script"
+    # makes the browser read past the end of it.
+    page = page.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))
     target = directory / "index.html"
     target.write_text(page, encoding="utf-8")
     return target
@@ -486,15 +491,45 @@ document.addEventListener("keydown", (e) => {
 
 VOTE_LIMIT = 4096
 VOTE_FIELDS = ("comparison", "file", "label", "shown_as", "blind")
+# Seconds a connection may stay silent before its thread is freed.
+SILENCE_S = 60
+# `earshot votes` prints picks, and a terminal obeys these. Half a surrogate
+# pair is not printed but cannot be written to the file either.
+_UNPRINTABLE = re.compile("[\x00-\x1f\x7f-\x9f\ud800-\udfff]")
 
 
-def serve(directory: Path, port: int = 8000, host: str = "0.0.0.0"):
+def _is_ours(header: str, host: str) -> bool:
+    """Whether a Host header names this server rather than some website.
+
+    A website can point its own name at 127.0.0.1 or at an address on the home
+    network, and the browser then takes this server for that site and lets the
+    site read the recordings (DNS rebinding). The header still says the site's
+    name. An address, a name without dots and a ``.local`` name cannot belong to
+    a website; any other name has to be the one the page is served under.
+    """
+    try:
+        name = urlsplit(f"//{header}").hostname or ""
+    except ValueError:
+        return False
+    if "." not in name or name.endswith(".local") or name == host.lower():
+        return True
+    try:
+        ipaddress.ip_address(name)
+    except ValueError:
+        return False
+    return True
+
+
+def serve(directory: Path, port: int = 8000, host: str = "127.0.0.1"):
     """Serve a listening set, and keep the takes picked as best.
 
     A plain file server cannot hear a pick, so this adds one endpoint:
     ``POST /vote`` appends the pick to ``votes.jsonl`` beside the page, with
     the real take behind the blind label and the time in UTC. Returns the
     server; the caller runs ``serve_forever``.
+
+    Only this machine can open it unless ``host`` names another address: the
+    takes are people's voices and there is no password.
     """
     import datetime
     import functools
@@ -504,11 +539,31 @@ def serve(directory: Path, port: int = 8000, host: str = "0.0.0.0"):
     log = directory / "votes.jsonl"
 
     class Handler(http.server.SimpleHTTPRequestHandler):
+        timeout = SILENCE_S
+
+        def parse_request(self):
+            if not super().parse_request():
+                return False
+            if _is_ours(self.headers.get("Host") or "", host):
+                return True
+            self.send_error(403, "Open the page by its address, or serve it with --host NAME")
+            return False
+
         def do_POST(self):
             if self.path.rstrip("/") != "/vote":
                 self.send_error(404)
                 return
-            length = int(self.headers.get("Content-Length") or 0)
+            # A browser says which site a request comes from. Without this any
+            # page the listener has open could put picks in the file.
+            origin = self.headers.get("Origin")
+            if origin and origin.partition("://")[2] != self.headers.get("Host"):
+                self.send_error(403)
+                return
+            length = self.headers.get("Content-Length") or ""
+            if not (length.isascii() and length.isdigit()):
+                self.send_error(400)  # reading -1 bytes would wait for ever
+                return
+            length = int(length)
             if length > VOTE_LIMIT:
                 self.send_error(413)
                 return
@@ -516,10 +571,14 @@ def serve(directory: Path, port: int = 8000, host: str = "0.0.0.0"):
                 vote = json.loads(self.rfile.read(length))
                 if not isinstance(vote, dict) or any(k not in vote for k in VOTE_FIELDS):
                     raise ValueError("missing fields")
+                sent = {k: vote[k] for k in (*VOTE_FIELDS, "page") if k in vote}
+                # A comparison that is a list would stop `votes` reading any pick.
+                if any(not isinstance(v, bool if k == "blind" else str) for k, v in sent.items()):
+                    raise ValueError("a field of the wrong kind")
             except ValueError:
                 self.send_error(400)
                 return
-            kept = {k: vote[k] for k in (*VOTE_FIELDS, "page") if k in vote}
+            kept = {k: _UNPRINTABLE.sub("", v) if k != "blind" else v for k, v in sent.items()}
             kept["kind"] = vote.get("kind") if vote.get("kind") in ("best", "worst") else "best"
             kept["at"] = datetime.datetime.now(datetime.timezone.utc).strftime(
                 "%Y-%m-%dT%H:%M:%SZ")

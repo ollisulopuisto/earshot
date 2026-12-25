@@ -8,6 +8,7 @@ showed on podcast rooms (blind pick: the damaged take beat every setting).
 
 import numpy as np
 import pytest
+from missing import skip_if_missing
 
 from earshot import degrade, engines
 
@@ -15,10 +16,8 @@ RATE = 48000
 
 
 def _engine():
-    try:
+    with skip_if_missing("wpe"):
         return engines.load("wpe").engine
-    except engines.EngineError as exc:
-        pytest.skip(f"wpe unavailable: {exc}")
 
 
 def _speech(seconds=4.0):
@@ -33,22 +32,35 @@ def test_it_keeps_the_contract():
     assert_engine_contract(_engine())
 
 
-def test_it_takes_out_reverberation_not_the_voice():
+def test_it_is_nara_wpe_and_only_takes_less_memory():
+    """The settings were measured with ``nara_wpe.wpe.wpe``. Pauses of digital silence are
+    in, because the floor under the weights is one for all frequencies together."""
+    with skip_if_missing("wpe"):
+        from nara_wpe.wpe import wpe
+
+    from nara_wpe.utils import stft
+
+    from earshot.engines.wpe import dereverberate
+
+    x = degrade.reverb(_speech(1.5), RATE, rt60=0.4).astype(float)
+    x[20000:30000] = 0.0
+    Y = stft(x, size=1024, shift=256).T
+    theirs = wpe(Y[:, None], taps=60, delay=2, iterations=5, statistics_mode="full")[:, 0]
+    ours = dereverberate(Y, 60, 2, 5)
+    assert np.abs(ours - theirs).max() < 1e-6 * np.abs(Y).max()  # -120 dB
+
+
+def test_it_takes_out_reverberation_not_the_voice(ears):
     """On real speech in a room with a realistic direct-to-reverberant ratio
     (room-near, +6 dB): closer to the dry original, and not further from its
     speaker. Measured on five EARS excerpts: +2.17 dB, speaker +0.024.
     WPE needs speech that starts and stops — on the steady synthetic test
     material it had nothing to predict from and moved nothing."""
-    from pathlib import Path
-
     import soundfile as sf
 
     from earshot import metrics
 
-    path = Path(__file__).parent.parent / "out/colab-calls/out/kuuntelu-bwe-ears/01-puhdas/00-alkuperainen.wav"
-    if not path.exists():
-        pytest.skip("needs a real clean EARS excerpt in out/")
-    dry, rate = sf.read(path, dtype="float32")
+    dry, rate = sf.read(ears("p008"), dtype="float32")
     wet = degrade.by_name("room-near").apply(dry, rate)
     out = _engine().process(wet, rate)
     gained = (metrics.log_spectral_distance(wet, dry, rate, 100, 8000)

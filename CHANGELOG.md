@@ -6,6 +6,131 @@ written afterwards from `git log`; the commit messages carry the numbers.
 
 ## [Unreleased]
 
+- **Other programs can run `earshot restore`.** `--progress` prints `PROGRESS 40 …` lines
+  and one line of JSON per file: the model chosen and why, the repairs made, whether
+  anything changed, and whether the result can be mixed with the original (RE-USE can,
+  Sidon cannot). Ending it with SIGTERM stops its child programs and leaves no output.
+- **`earshot check --engine route`** says whether an engine can run on this computer, why
+  not, and how much it would download first; `--json` for programs.
+  `restore --no-download` fails instead of fetching.
+- **`earshot restore --engine route` chooses one model for a whole file.** It used to
+  choose again every minute, so a speaker's sound could change mid-episode. It now
+  listens to up to 16 ten-second samples of the microphone's owner first (15 to 80
+  seconds a track on an M1 Max), prints what it chose and why, and returns
+  an unused microphone untouched. It expects one microphone per file: a file with
+  several voices in it gets the one model most of it needs.
+- Restoring several files at once could leave mains hum in one of them, or treat hum in
+  one that had none: they shared one note of what had been found.
+- **RE-USE no longer makes up sounds while someone is just listening, and `route` no longer
+  loses their short replies.** In a minute with only a few words in it, near-silence was
+  sent through the model, which could answer with sounds as loud as speech; Sidon, next in
+  line, then dropped real "mm" replies. This concerned 83 of 160 minutes in five real
+  tracks. Files restored with `reuse`, or with `route` where it chose RE-USE, are worth
+  restoring again.
+- **Restoring takes less time and memory.** Taking out room echo (`wpe`) needs 1 GB for a
+  minute of sound where it took about 11 by calculation, in a fifth of the time; making sure that a
+  recording has no hum takes a third of the time, and looking for replayed buffers a
+  ninth. The results are the same.
+- Restoring several files at once could also make `gate` send a clean file to the model
+  and `deplosive` cut a harmless bump, because of the file beside it.
+- `late`, `declick` and `passthrough` refuse an option they do not have instead of running
+  as if it were not there, and the bench names the recordings it could not read.
+- **A listening page can no longer be read by other websites.** A site open in the same
+  browser could reach the recordings while they were being served. Open the page by
+  address, by a short or `.local` name, or by the name given with `--host`; other names
+  are refused.
+- Model downloads no longer hang on a dead connection, are tried again when one breaks,
+  and can run in two processes at once.
+- AudioSR no longer receives the access tokens exported in your shell. Not yet run with
+  AudioSR itself.
+- One malformed pick can no longer break `earshot votes`, and odd characters in a label no
+  longer stop the listening page.
+- An interrupted first use of the background-noise recordings no longer spoils later
+  measurements.
+- Colab runs leave no packed copy of uploaded recordings on this computer, and Ctrl-C
+  stops the VM.
+- **`route` has new defaults on Apple Macs, from the owner's blind picks.** Calls go
+  through `reuse:laughter` and then `sidon:cpp`, rooms through `wpe` and
+  `reuse:laughter`, noise through `reuse:laughter`. In a 0.6 s room PESQ goes from 1.86
+  to 3.75 near the microphone and from 1.62 to 3.57 far from it. Calls score slightly
+  lower than before and were preferred by ear. The first use fetches about 1.1 GB.
+  Elsewhere nothing changes, unless `EARSHOT_AUDIOCPP` names a build of audio.cpp.
+- **`route` no longer stops at the first damage it finds.** It repairs clipping, lost
+  packets and hum first, measures again, and then runs one model for what is left. A
+  few exact zeros or a weak hum used to keep a recording's echo from being treated.
+- New engine `reuse` (NVIDIA RE-USE): the best score so far in rooms, in noise, on
+  120 ms dropouts and on heavy clipping, with the voice kept closer to the speaker
+  than `sidon` keeps it. PESQ in a 0.6 s room goes from 1.69 to 3.75 near the
+  microphone and from 1.42 to 3.46 far from it; cafeteria noise from 1.14 to 2.22.
+  Two cautions: it makes calls with lost packets slightly worse, and it deleted a
+  four-second laugh. An hour of one speaker's track takes about 20 minutes on an M1 Max:
+  long silences are skipped, and silence always stays silent. Fetches 86 MB; Apple Macs only, unless
+  `EARSHOT_AUDIOCPP` names your own build of audio.cpp.
+- `reuse:laughter`: the same model trained to keep laughter, and the one to try first.
+  It scores as `reuse` does, better on calls (PESQ 3.05 against 2.89). Of 18 loud
+  moments in real podcast tracks that a denoiser deletes, it took under 3 dB from 14
+  where `reuse` did so for 4. On wrapped-around digital overload it is clearly worse than `reuse`.
+- Known problem: `mossformer2`, which `route` still uses for noise where audio.cpp is
+  not offered, and `dpdfnet` can delete laughter and other loud sounds.
+- Measured: the spectra of RE-USE and Sidon blended. Best on calls by the numbers, but
+  plain Sidon was preferred by ear, so there is nothing to run.
+- `sidon:cpp`: the same Sidon on the Mac's GPU, without PyTorch. Two minutes of audio
+  took 33 s instead of 106 and the result is nearly the same. Fetches 984 MB. `sidon`
+  itself is unchanged.
+- **`earshot listen --serve` now opens the page to this machine only.** It used to
+  serve the recordings to every network the machine was on, without a password. To
+  listen from another device add `--host` with an address, such as this machine's
+  Tailscale address.
+- Podcast guests are labelled `guest-a`, `guest-b` and so on in results, docs and
+  listening sets. The numbers are unchanged.
+- The listening page takes picks only from itself, and answers malformed requests
+  instead of holding them open.
+- New denoisers `dpdfnet` and `dpdfnet-small`, which need no PyTorch. On real
+  office, kitchen and cafeteria noise they score level with `mossformer2`, and
+  better in rooms after `wpe`. `gate` and `route` now detect background noise
+  with `dpdfnet`; `route` still repairs with `mossformer2`. The new detector
+  fires on most real podcast recordings, 62 of 80 windows, so expect `route`
+  to process more audio than before.
+- dxRevive 1.2.2 measured beside them: behind on noise, ahead in rooms, and it
+  changes the speaker's voice more.
+- New engine `voicetone`: corrects a dull, thin or boxy microphone part of the way
+  towards an average studio voice. `voicetone:moving` follows a speaker who leans
+  away. On speakers it had not seen, with a known colour added, the error fell from
+  3.0 to 2.1 dB; on an already neutral microphone it adds 1.5 dB. Not
+  used by `route` yet.
+- New engine `deresonate`: turns narrow resonances down while they stick out. It
+  can also take 2 to 3 dB off a voice's own formants. After
+  `dpdfnet` and `voicetone` it was preferred to dxRevive, blind, on three of five clean
+  microphone clips.
+- New listening set `tone` for both.
+- `fillgaps:hidden` also fills gaps that an MP3 or faint noise has blurred, which
+  `fillgaps` alone cannot see. 102 of 104 test gaps found; it fired once in 229
+  minutes of real podcast tracks. Not in `route`.
+- `declip:hidden` does the same for clipping that an MP3 has blurred. Heavy
+  clipping goes from 1.73 to 3.04 PESQ, light from 3.81 to 4.18. It fired on none
+  of 16 real tracks. Not in `route`, and not heard by anyone yet.
+- The contract check now catches an engine that returns its audio late; one second
+  late used to pass. All engines pass the new check.
+- `preservation`: the four per-octave rows now say, as the overall row does, that
+  removing non-speech is better. The numbers are unchanged.
+- The repairs that need no model can run as one chain, which leaves clean files
+  alone but for one inaudible false gap in four: `chain:desaturate+declip:hidden+fillgaps:long+fillgaps:hidden`. Keep
+  `desaturate` first; last, it loses most of its effect on heavy overdrive.
+- `fillgaps:long` also fills losses of 80 to 250 ms, by carrying the voice in from
+  both sides; the lost syllable itself does not come back. 120 ms losses go from 2.93
+  to 3.36 PESQ, 250 ms from 2.93 to 3.13. Not in `route`, and not heard by anyone yet.
+- New engine `desaturate` undoes soft analog overdrive without a model. Heavy
+  overdrive goes from 2.01 to 4.03 PESQ and the voice stays the speaker's own
+  (similarity 0.86 to 0.98); mild from 3.37 to 4.29. After an MP3 the gain is about
+  half or less. It found nothing to do in 229 minutes of real podcast tracks. Not
+  in `route`, and not heard by anyone yet.
+- Measured on synthetic dropouts, distortion and rooms (EARS, four speakers):
+  `fillgaps` and `declip` beat every model on clean damage and do nothing once an
+  MP3 has been made of it. No engine helps with dropouts over 80 ms. `wpe+late+dpdfnet`
+  is the best stack for a near microphone, `wpe+sidon` for a far one.
+- New listening set `dxrevive`: the plug-in against our engines, blind. It
+  needs the plug-in and the private recordings.
+
 ## [v26.12.23.2] - 2026-12-23
 
 Repairs for common recording and streaming faults, none of which needs a

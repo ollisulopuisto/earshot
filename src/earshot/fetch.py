@@ -25,12 +25,13 @@ rather see what is being asked for first.
 from __future__ import annotations
 
 import hashlib
+import http.client
 import os
 import sys
 import urllib.request
+import uuid
 from dataclasses import dataclass
 from pathlib import Path
-
 
 
 def _engine_error():
@@ -43,6 +44,8 @@ def _engine_error():
 
 CHUNK = 1 << 20
 ATTEMPTS = 3
+# Seconds a server may say nothing. Not a limit on the whole download.
+SILENCE_S = 60
 
 
 @dataclass(frozen=True)
@@ -97,66 +100,79 @@ def ensure(asset: Asset) -> Path:
         if digest(target) == asset.sha256:
             return target
         # Wrong contents. Say so and refetch rather than leaving a file that
-        # will silently produce numbers about a different model.
+        # will silently produce numbers about a different model. It is
+        # replaced below, not deleted here: checking a big file takes seconds,
+        # and another process may have put the right one there meanwhile.
         print(
             f"earshot: {asset.name} does not match its checksum, refetching",
             file=sys.stderr,
         )
-        target.unlink()
 
     if os.environ.get("EARSHOT_NO_DOWNLOAD"):
         raise _engine_error()(
-            f"{asset.name} is not present and downloading is disabled "
+            f"{asset.name} is missing or wrong and downloading is disabled "
             f"(EARSHOT_NO_DOWNLOAD). Fetch it by hand:\n"
             f"  curl -L -o {target} {asset.url}"
         )
 
     note = f" — {asset.about}" if asset.about else ""
     print(f"earshot: fetching {asset.name}{note}\n  from {asset.url}", file=sys.stderr)
-    part = target.with_suffix(target.suffix + ".part")
+    # A name of its own: with a shared one, two processes fetching the same
+    # file wrote into each other's. Whoever finishes last replaces a file that
+    # passed the same checksum.
+    part = target.with_name(f"{target.name}.{uuid.uuid4().hex}.part")
+    try:
+        _download(asset, part)
+        got = digest(part)
+        if got != asset.sha256:
+            raise _engine_error()(
+                f"{asset.name} downloaded but the checksum is wrong.\n"
+                f"  expected {asset.sha256}\n  got      {got}\n"
+                "Either the file upstream changed — in which case every number "
+                "measured with it is about a different model — or the download "
+                "was corrupted. Do not update the digest without checking which."
+            )
+        part.replace(target)
+    finally:
+        part.unlink(missing_ok=True)
+    return target
+
+
+def _download(asset: Asset, part: Path) -> None:
+    """Fetch ``asset`` to ``part``, again if the connection breaks on the way."""
     for attempt in range(1, ATTEMPTS + 1):
+        received, why = 0, ""
         try:
-            with urllib.request.urlopen(asset.url) as response, open(part, "wb") as out:
+            with urllib.request.urlopen(asset.url, timeout=SILENCE_S) as response, \
+                    open(part, "wb") as out:
                 expected = int(response.headers.get("Content-Length") or 0)
-                received = 0
                 while True:
-                    block = response.read(CHUNK)
+                    try:
+                        block = response.read(CHUNK)
+                    except (OSError, http.client.HTTPException) as exc:
+                        why = f" ({exc})"
+                        break
                     if not block:
                         break
                     out.write(block)
                     received += len(block)
         except Exception as exc:
-            part.unlink(missing_ok=True)
             raise _engine_error()(f"could not fetch {asset.name}: {exc}") from exc
         # A connection that ends early can look like a finished file. On
         # Colab the 6.2 GB AudioSR checkpoint failed its digest that way while
         # the same pinned revision verified on the Mac. Short is a broken
         # transfer, not a different model, so it is fetched again.
-        if not expected or received == expected:
-            break
+        if not why and (not expected or received == expected):
+            return
         print(
-            f"earshot: {asset.name} cut short at {received} of {expected} bytes "
+            f"earshot: {asset.name} cut short at {received} of {expected or 'unknown'} bytes{why} "
             f"(attempt {attempt} of {ATTEMPTS}), fetching again",
             file=sys.stderr,
         )
-        part.unlink(missing_ok=True)
-    else:
-        raise _engine_error()(
-            f"{asset.name} arrived short {ATTEMPTS} times; the connection keeps dropping"
-        )
-
-    got = digest(part)
-    if got != asset.sha256:
-        part.unlink(missing_ok=True)
-        raise _engine_error()(
-            f"{asset.name} downloaded but the checksum is wrong.\n"
-            f"  expected {asset.sha256}\n  got      {got}\n"
-            "Either the file upstream changed — in which case every number "
-            "measured with it is about a different model — or the download "
-            "was corrupted. Do not update the digest without checking which."
-        )
-    part.replace(target)
-    return target
+    raise _engine_error()(
+        f"could not fetch {asset.name}: it arrived short {ATTEMPTS} times; "
+        "the connection keeps dropping"
+    )
 
 
 def missing(assets) -> list[Asset]:

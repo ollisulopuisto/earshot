@@ -23,9 +23,9 @@ a sample look larger than it is.
 
 from __future__ import annotations
 
-import re
-
 import hashlib
+import re
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -147,25 +147,21 @@ def excerpts(
         per_file[path] = _from_one(path, seconds, count, seed)
 
     picked: list[Excerpt] = []
-    index = 0
     while len(picked) < count and any(per_file.values()):
         for path in files:
-            queue = per_file.get(path) or []
-            if queue:
-                picked.append(queue.pop(0))
+            if per_file[path]:
+                picked.append(per_file[path].pop(0))
             if len(picked) >= count:
                 break
-        index += 1
-        if index > count * 2:
-            break
-    return picked[:count]
+    return picked
 
 
 def _from_one(path: Path, seconds: float, count: int, seed: int) -> list[Excerpt]:
     """Candidate excerpts from one recording, best first, spread apart."""
     try:
         whole, rate = audio_io.read(path)
-    except Exception:
+    except Exception as exc:  # whatever is wrong with one file, the others are measured
+        print(f"skipped {path}: {exc}", file=sys.stderr)
         return []
     window = int(seconds * rate)
     if len(whole) < window:
@@ -174,18 +170,14 @@ def _from_one(path: Path, seconds: float, count: int, seed: int) -> list[Excerpt
     speech = _speech_level(whole, rate)
     # Step through in window-sized hops: candidates never overlap, so two
     # excerpts cannot be the same words.
-    starts = list(range(0, len(whole) - window + 1, window))
-    if not starts:
-        return []
-
-    scored = []
-    for start in starts:
+    loud = []
+    for start in range(0, len(whole) - window + 1, window):
         piece = whole[start : start + window]
         level = 20 * np.log10(np.sqrt(np.mean(piece**2)) + 1e-12)
         if level < speech - QUIET_MARGIN_DB:
             continue
-        scored.append((level, start, piece))
-    if not scored:
+        loud.append((start, piece))
+    if not loud:
         return []
 
     # Spread the choice over the whole recording rather than taking the
@@ -193,11 +185,11 @@ def _from_one(path: Path, seconds: float, count: int, seed: int) -> list[Excerpt
     # The seed is folded into the path so different files start at different
     # offsets, and the same file always starts at the same one.
     digest = hashlib.sha1(f"{path}|{seed}".encode()).digest()
-    offset = int.from_bytes(digest[:4], "big") % max(1, len(scored))
-    ordered = scored[offset:] + scored[:offset]
+    offset = int.from_bytes(digest[:4], "big") % len(loud)
+    ordered = loud[offset:] + loud[:offset]
     stride = max(1, len(ordered) // max(1, count))
     chosen = ordered[::stride][:count]
     return [
         Excerpt(path, start / rate, seconds, piece.astype(np.float32), rate)
-        for _, start, piece in chosen
+        for start, piece in chosen
     ]

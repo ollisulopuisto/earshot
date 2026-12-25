@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from . import Loaded, register
+from . import EngineError, Loaded, register
 from .fillgaps import _solve
 
 FRAME_S, ORDER = 0.030, 32
@@ -107,4 +107,6 @@ class DeclickEngine:
 
 @register("declick")
 def _load(argument: str) -> Loaded:
+    if argument:
+        raise EngineError(f"declick takes no options, got {argument!r}")
     return Loaded(DeclickEngine())

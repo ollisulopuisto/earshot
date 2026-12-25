@@ -27,6 +27,7 @@ import time
 
 import numpy as np
 
+from ..audio import resample
 from . import EngineError, Loaded, register
 
 CUTOFF_HZ = 300.0
@@ -44,7 +45,7 @@ ALREADY_THERE_DB = 6.0
 # speech. Measured 2026-10-03 with this module's own pitch_track and
 # frame_energies:
 #
-#   pp53 studio tracks (nyman, wancke), 6 min, 1911 voiced frames: -2.0 dB
+#   pp53 studio tracks (guest-a, guest-b), 6 min, 1911 voiced frames: -2.0 dB
 #   EARS (p001, p002, p008), 40 s, 1321 voiced frames:              +1.4 dB
 #
 # Flat on purpose. Split by pitch, the medians moved between -5 and +6 dB
@@ -68,15 +69,10 @@ def pitch_track(x: np.ndarray, rate: int) -> np.ndarray:
     harmonics above 300 Hz even with the fundamental gone, which is the
     whole reason the missing ones can be rebuilt.
     """
-    from math import gcd
-
+    from numpy.lib.stride_tricks import sliding_window_view
     from scipy import signal
 
-    from numpy.lib.stride_tricks import sliding_window_view
-
-    factor = gcd(int(rate), ANALYSIS_RATE)
-    y = signal.resample_poly(np.asarray(x, dtype=np.float64),
-                             ANALYSIS_RATE // factor, rate // factor)
+    y = resample(np.asarray(x, dtype=np.float64), rate, ANALYSIS_RATE)
     lags = np.arange(int(ANALYSIS_RATE / F0_RANGE[1]), int(ANALYSIS_RATE / F0_RANGE[0]) + 1)
     max_tau = lags[-1]
     count = max(0, (len(y) - FRAME - max_tau) // HOP + 1)

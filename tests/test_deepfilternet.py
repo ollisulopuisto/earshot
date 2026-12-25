@@ -9,6 +9,7 @@ present and skips with a reason where it is not.
 import sys
 
 import pytest
+from missing import skip_if_missing
 
 from earshot import engines
 from earshot.engines import deepfilternet as dfn
@@ -17,10 +18,8 @@ from earshot.engines import deepfilternet as dfn
 def test_the_attenuation_limit_is_parsed_and_named():
     """A denoiser allowed unlimited attenuation silences the room, which is
     the failure this project cares about most — so the limit is reachable."""
-    try:
+    with skip_if_missing("deepfilternet"):
         engine = engines.load("deepfilternet:12").engine
-    except engines.EngineError as exc:
-        pytest.skip(f"extra not installed: {exc}")
     assert engine.attenuation_db == 12.0
     assert "12" in engine.name
 
@@ -62,10 +61,8 @@ def test_the_real_model_keeps_the_contract():
     that has run these tests. It skips with a reason until one does, which is
     the repo's rule — never silently.
     """
-    try:
+    with skip_if_missing("deepfilternet"):
         loaded = engines.load("deepfilternet")
-    except engines.EngineError as exc:
-        pytest.skip(f"deepfilternet unavailable here: {exc}")
 
     from earshot.testing import assert_engine_contract
 

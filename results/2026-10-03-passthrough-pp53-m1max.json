@@ -1,6 +1,6 @@
 {
   "earshot": "0.1.0",
-  "material": "6 excerpts of 8 s from clean, 2 speakers (nyman, wancke)",
+  "material": "6 excerpts of 8 s from clean, 2 speakers (guest-a, guest-b)",
   "machine": {
     "platform": "macOS-15.7.9-arm64-arm-64bit-Mach-O",
     "processor": "arm",
@@ -10,8 +10,8 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "nyman a.wav @ 48s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 48s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -320,8 +320,8 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "nyman b.wav @ 8s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 8s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -630,8 +630,8 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "wancke a.wav @ 64s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 64s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -940,8 +940,8 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "wancke b.wav @ 72s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 72s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -1250,8 +1250,8 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "nyman a.wav @ 56s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 56s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -1560,8 +1560,8 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "nyman b.wav @ 24s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 24s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -1870,8 +1870,8 @@
     {
       "engine": "passthrough",
       "damage": "room",
-      "material": "nyman a.wav @ 48s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 48s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -2180,8 +2180,8 @@
     {
       "engine": "passthrough",
       "damage": "room",
-      "material": "nyman b.wav @ 8s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 8s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -2490,8 +2490,8 @@
     {
       "engine": "passthrough",
       "damage": "room",
-      "material": "wancke a.wav @ 64s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 64s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -2800,8 +2800,8 @@
     {
       "engine": "passthrough",
       "damage": "room",
-      "material": "wancke b.wav @ 72s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 72s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -3110,8 +3110,8 @@
     {
       "engine": "passthrough",
       "damage": "room",
-      "material": "nyman a.wav @ 56s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 56s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -3420,8 +3420,8 @@
     {
       "engine": "passthrough",
       "damage": "room",
-      "material": "nyman b.wav @ 24s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 24s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -3730,8 +3730,8 @@
     {
       "engine": "passthrough",
       "damage": "wideband-voip",
-      "material": "nyman a.wav @ 48s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 48s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -4040,8 +4040,8 @@
     {
       "engine": "passthrough",
       "damage": "wideband-voip",
-      "material": "nyman b.wav @ 8s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 8s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -4350,8 +4350,8 @@
     {
       "engine": "passthrough",
       "damage": "wideband-voip",
-      "material": "wancke a.wav @ 64s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 64s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -4660,8 +4660,8 @@
     {
       "engine": "passthrough",
       "damage": "wideband-voip",
-      "material": "wancke b.wav @ 72s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 72s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -4970,8 +4970,8 @@
     {
       "engine": "passthrough",
       "damage": "wideband-voip",
-      "material": "nyman a.wav @ 56s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 56s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -5280,8 +5280,8 @@
     {
       "engine": "passthrough",
       "damage": "wideband-voip",
-      "material": "nyman b.wav @ 24s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 24s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -5590,8 +5590,8 @@
     {
       "engine": "passthrough",
       "damage": "platform-upload",
-      "material": "nyman a.wav @ 48s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 48s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -5900,8 +5900,8 @@
     {
       "engine": "passthrough",
       "damage": "platform-upload",
-      "material": "nyman b.wav @ 8s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 8s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -6210,8 +6210,8 @@
     {
       "engine": "passthrough",
       "damage": "platform-upload",
-      "material": "wancke a.wav @ 64s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 64s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -6520,8 +6520,8 @@
     {
       "engine": "passthrough",
       "damage": "platform-upload",
-      "material": "wancke b.wav @ 72s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 72s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -6830,8 +6830,8 @@
     {
       "engine": "passthrough",
       "damage": "platform-upload",
-      "material": "nyman a.wav @ 56s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 56s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -7140,8 +7140,8 @@
     {
       "engine": "passthrough",
       "damage": "platform-upload",
-      "material": "nyman b.wav @ 24s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 24s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -7450,8 +7450,8 @@
     {
       "engine": "passthrough",
       "damage": "narrowband-voip",
-      "material": "nyman a.wav @ 48s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 48s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -7760,8 +7760,8 @@
     {
       "engine": "passthrough",
       "damage": "narrowband-voip",
-      "material": "nyman b.wav @ 8s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 8s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -8070,8 +8070,8 @@
     {
       "engine": "passthrough",
       "damage": "narrowband-voip",
-      "material": "wancke a.wav @ 64s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 64s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -8380,8 +8380,8 @@
     {
       "engine": "passthrough",
       "damage": "narrowband-voip",
-      "material": "wancke b.wav @ 72s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 72s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -8690,8 +8690,8 @@
     {
       "engine": "passthrough",
       "damage": "narrowband-voip",
-      "material": "nyman a.wav @ 56s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 56s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -9000,8 +9000,8 @@
     {
       "engine": "passthrough",
       "damage": "narrowband-voip",
-      "material": "nyman b.wav @ 24s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 24s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -9310,8 +9310,8 @@
     {
       "engine": "passthrough",
       "damage": "voip-call",
-      "material": "nyman a.wav @ 48s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 48s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -9620,8 +9620,8 @@
     {
       "engine": "passthrough",
       "damage": "voip-call",
-      "material": "nyman b.wav @ 8s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 8s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -9930,8 +9930,8 @@
     {
       "engine": "passthrough",
       "damage": "voip-call",
-      "material": "wancke a.wav @ 64s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 64s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -10240,8 +10240,8 @@
     {
       "engine": "passthrough",
       "damage": "voip-call",
-      "material": "wancke b.wav @ 72s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 72s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -10550,8 +10550,8 @@
     {
       "engine": "passthrough",
       "damage": "voip-call",
-      "material": "nyman a.wav @ 56s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 56s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -10860,8 +10860,8 @@
     {
       "engine": "passthrough",
       "damage": "voip-call",
-      "material": "nyman b.wav @ 24s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 24s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -11170,8 +11170,8 @@
     {
       "engine": "passthrough",
       "damage": "landline",
-      "material": "nyman a.wav @ 48s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 48s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -11480,8 +11480,8 @@
     {
       "engine": "passthrough",
       "damage": "landline",
-      "material": "nyman b.wav @ 8s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 8s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -11790,8 +11790,8 @@
     {
       "engine": "passthrough",
       "damage": "landline",
-      "material": "wancke a.wav @ 64s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 64s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -12100,8 +12100,8 @@
     {
       "engine": "passthrough",
       "damage": "landline",
-      "material": "wancke b.wav @ 72s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 72s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -12410,8 +12410,8 @@
     {
       "engine": "passthrough",
       "damage": "landline",
-      "material": "nyman a.wav @ 56s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 56s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -12720,8 +12720,8 @@
     {
       "engine": "passthrough",
       "damage": "landline",
-      "material": "nyman b.wav @ 24s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 24s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -13030,8 +13030,8 @@
     {
       "engine": "passthrough",
       "damage": "overload",
-      "material": "nyman a.wav @ 48s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 48s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -13340,8 +13340,8 @@
     {
       "engine": "passthrough",
       "damage": "overload",
-      "material": "nyman b.wav @ 8s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 8s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -13650,8 +13650,8 @@
     {
       "engine": "passthrough",
       "damage": "overload",
-      "material": "wancke a.wav @ 64s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 64s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -13960,8 +13960,8 @@
     {
       "engine": "passthrough",
       "damage": "overload",
-      "material": "wancke b.wav @ 72s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 72s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -14270,8 +14270,8 @@
     {
       "engine": "passthrough",
       "damage": "overload",
-      "material": "nyman a.wav @ 56s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 56s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -14580,8 +14580,8 @@
     {
       "engine": "passthrough",
       "damage": "overload",
-      "material": "nyman b.wav @ 24s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 24s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -14890,8 +14890,8 @@
     {
       "engine": "passthrough",
       "damage": "overload-call",
-      "material": "nyman a.wav @ 48s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 48s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -15200,8 +15200,8 @@
     {
       "engine": "passthrough",
       "damage": "overload-call",
-      "material": "nyman b.wav @ 8s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 8s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -15510,8 +15510,8 @@
     {
       "engine": "passthrough",
       "damage": "overload-call",
-      "material": "wancke a.wav @ 64s",
-      "speaker": "wancke",
+      "material": "guest-b a.wav @ 64s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -15820,8 +15820,8 @@
     {
       "engine": "passthrough",
       "damage": "overload-call",
-      "material": "wancke b.wav @ 72s",
-      "speaker": "wancke",
+      "material": "guest-b b.wav @ 72s",
+      "speaker": "guest-b",
       "results": [
         {
           "probe": "recovery",
@@ -16130,8 +16130,8 @@
     {
       "engine": "passthrough",
       "damage": "overload-call",
-      "material": "nyman a.wav @ 56s",
-      "speaker": "nyman",
+      "material": "guest-a a.wav @ 56s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",
@@ -16440,8 +16440,8 @@
     {
       "engine": "passthrough",
       "damage": "overload-call",
-      "material": "nyman b.wav @ 24s",
-      "speaker": "nyman",
+      "material": "guest-a b.wav @ 24s",
+      "speaker": "guest-a",
       "results": [
         {
           "probe": "recovery",

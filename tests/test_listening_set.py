@@ -38,7 +38,7 @@ def _specs(spec):
         yield scheme
 
 
-@pytest.mark.parametrize("name", ["ears", "podcast", "bwe", "bwe-ears", "calls-ears", "body", "versus", "clean-mic", "room-laptop"])
+@pytest.mark.parametrize("name", ["ears", "podcast", "bwe", "bwe-ears", "calls-ears", "body", "versus", "clean-mic", "room-laptop", "dxrevive", "tone"])
 def test_every_plan_resolves(name):
     plan = _script().SETS[name]
     assert plan.comparisons
@@ -130,3 +130,13 @@ def test_a_take_that_fails_is_reported_and_the_rest_still_render(tmp_path, monke
     assert any("fine" in name for name in about["takes"])
     assert "CUDA out of memory" in about["listen_for"]
     assert failed == [("01", "broken", "CUDA out of memory")]
+
+
+def test_a_label_leads_to_the_real_file(tmp_path):
+    """The repo is public: it says guest-a, and a private file says who that is."""
+    locate = _script().locate
+    assert locate(tmp_path, "guest-a b.wav") == tmp_path / "guest-a b.wav"
+    (tmp_path / "names.json").write_text('{"guest-a": "someone"}', encoding="utf-8")
+    assert locate(tmp_path, "guest-a b.wav") == tmp_path / "someone b.wav"
+    assert locate(tmp_path, "../x/guest-a-rec.wav") == tmp_path / "../x/someone-rec.wav"
+    assert locate(tmp_path, "p001 freeform.wav") == tmp_path / "p001 freeform.wav"

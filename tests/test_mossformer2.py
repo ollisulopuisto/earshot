@@ -9,6 +9,7 @@ dither on every call.
 
 import numpy as np
 import pytest
+from missing import skip_if_missing
 from scipy import signal
 
 from earshot import degrade, engines, fetch
@@ -31,10 +32,8 @@ def test_no_download_names_the_file(tmp_path, monkeypatch):
 
 
 def _engine():
-    try:
+    with skip_if_missing("mossformer2"):
         return engines.load("mossformer2").engine
-    except engines.EngineError as exc:
-        pytest.skip(f"mossformer2 unavailable: {exc}")
 
 
 def test_the_real_model_keeps_the_contract():

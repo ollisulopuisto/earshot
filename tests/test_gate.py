@@ -15,9 +15,9 @@ from scipy import signal
 
 from earshot import degrade, engines
 from earshot.engines import gate
+from earshot.engines import route as route_engine
 
 RATE = 48000
-EARS_CLEAN = "out/colab-calls/out/kuuntelu-bwe-ears/01-puhdas/00-alkuperainen.wav"
 
 
 @pytest.fixture(autouse=True)
@@ -65,6 +65,17 @@ def test_clean_full_band_audio_is_passed_through_untouched():
     x = _voice()
     out = gate.GateEngine(inner).process(x, RATE)
     np.testing.assert_array_equal(out, x)
+    assert inner.calls == 0
+
+
+def test_a_clean_file_is_not_judged_by_the_file_beside_it():
+    """`restore` hands several files to one engine at once. What it remembers of
+    the last verdict is for reading afterwards: another file's may already be there."""
+    class Shared(gate.GateEngine):
+        last_reasons = property(lambda self: ["another file's"], lambda self, _: None)
+
+    inner, x = Marker(), _voice()
+    np.testing.assert_array_equal(Shared(inner).process(x, RATE), x)
     assert inner.calls == 0
 
 
@@ -119,23 +130,20 @@ def test_dnsmos_weights_are_pinned():
 
 
 @pytest.mark.real_speech
-def test_hiss_and_room_reach_the_engine_when_quality_is_available():
+def test_hiss_and_room_reach_the_engine_when_quality_is_available(ears, monkeypatch):
     """The first detectors were blind to both (0/5 on pp53). DNSMOS measured
     room at SIG 1.22-2.25 against clean 2.62-3.51, and hiss at BAK
     2.64-3.64 against clean 3.55-3.95 (five pp53 excerpts, 2026-10-04)."""
-    from pathlib import Path
-
     import soundfile as sf
 
     from earshot import quality
 
     if not quality.available():
         pytest.skip("DNSMOS needs onnxruntime and its weights")
-    path = Path(__file__).parent.parent / EARS_CLEAN
-    if not path.exists():
-        pytest.skip("needs a real clean EARS excerpt in out/")
-    x, rate = sf.read(path, dtype="float32")
+    x, rate = sf.read(ears("p008"), dtype="float32")
     assert gate.reasons(x, rate) == []
+    # Neither is for the isolator to say, which has a test of its own and is the slowest.
+    monkeypatch.setattr(gate, "isolated", lambda x, rate: [])
     assert any("background" in r for r in gate.reasons(degrade.noise(x, rate, snr_db=15.0), rate))
     assert any("speech quality" in r for r in gate.reasons(degrade.reverb(x, rate, rt60=0.6), rate))
 
@@ -163,7 +171,7 @@ def test_route_sends_each_damage_to_its_engine(monkeypatch):
         return engines.Loaded(made[spec])
 
     monkeypatch.setattr(engines, "load", fake_load)
-    route = gate.RouteEngine({"band": "sidon", "clip": "declip"})
+    route = route_engine.RouteEngine({"band": "sidon", "clip": "declip"})
     x = _voice()
     np.testing.assert_array_equal(route.process(x, RATE), x)  # clean: nothing runs
     route.process(degrade.band_limit(x, RATE, 300.0, 3400.0), RATE)
@@ -171,6 +179,56 @@ def test_route_sends_each_damage_to_its_engine(monkeypatch):
     route.process(degrade.overload(x, RATE, 12.0), RATE)
     assert made["declip"].calls == 1
     assert route.last_choice == "declip"
+
+
+def _told(monkeypatch, *answers):
+    """The detectors give these answers in turn; engines say what they were given."""
+    order, answers = [], iter(answers)
+
+    class Engine:
+        def __init__(self, name):
+            self.name = name
+
+        def process(self, audio, rate):
+            order.append(self.name)
+            return np.asarray(audio, dtype=np.float32) * 0.5
+
+    monkeypatch.setattr(engines, "load", lambda spec: engines.Loaded(Engine(spec)))
+    monkeypatch.setattr(gate, "measured", lambda x, rate: [(k, k) for k in next(answers)])
+    monkeypatch.setattr(gate, "isolated", lambda x, rate: [])
+    return order
+
+
+RULES = {"band": "sidon", "zero": "unipase", "clip": "declip", "gap": "fillgaps",
+         "hum": "dehum", "sig": "wpe", "bak": "reuse"}
+
+
+@pytest.mark.parametrize(("first", "then", "engines_run"), [
+    (("zero", "hum", "bak", "sig"), ("zero", "bak", "sig"), ["dehum", "wpe"]),  # the owner's laptop
+    (("zero", "bak"), (), ["reuse"]),
+    (("clip", "bak"), (), ["declip"]),  # the clipping was the whole problem
+    (("clip", "band"), ("band",), ["declip", "sidon"]),
+    (("zero",), (), ["unipase"]),
+])
+def test_a_small_fault_does_not_hide_a_large_one(monkeypatch, first, then, engines_run):
+    """Until 2026-12-24 the first finding decided alone, so a weak hum or 1.3 % of
+    zeros kept the echo of a laptop across a room."""
+    order = _told(monkeypatch, first, then)
+    route = route_engine.RouteEngine(RULES)
+    route.process(_voice(), RATE)
+    assert order == engines_run
+    assert route.last_choice == ("chain:" if len(order) > 1 else "") + "+".join(order)
+
+
+def test_the_picks_are_the_default_only_where_they_can_run(monkeypatch):
+    from earshot.engines import audiocpp
+
+    monkeypatch.delenv("EARSHOT_AUDIOCPP", raising=False)
+    monkeypatch.setattr(audiocpp.platform, "system", lambda: "Linux")
+    assert route_engine.default_route()["band"] == "sidon"
+    assert not any("reuse" in spec or "cpp" in spec for spec in route_engine.default_route().values())
+    monkeypatch.setenv("EARSHOT_AUDIOCPP", "/bin/echo")
+    assert route_engine.default_route()["band"] == "chain:reuse:laughter+sidon:cpp"
 
 
 def test_route_parses_its_spec_and_refuses_unknown_damage():
@@ -204,7 +262,7 @@ def test_hum_and_buzz_are_routed_to_dehum(monkeypatch):
         return engines.Loaded(made[spec])
 
     monkeypatch.setattr(engines, "load", fake_load)
-    route = gate.RouteEngine(gate.DEFAULT_ROUTE)
+    route = route_engine.RouteEngine(route_engine.default_route())
     x = _voice(6.0)
 
     # Clean audio is untouched
@@ -222,23 +280,19 @@ def test_hum_and_buzz_are_routed_to_dehum(monkeypatch):
 
 
 @pytest.mark.real_speech
-def test_a_kitchen_behind_the_voice_reaches_the_engine():
+def test_a_kitchen_behind_the_voice_reaches_the_engine(ears, monkeypatch):
     """DNSMOS and flatness both missed real backgrounds (kitchen 0/5 on EARS).
     What a voice isolator would remove finds them: at -12 dB, EARS clean was
     left alone 5/5 and office, kitchen and cafeteria caught 5/5 each
     (2026-10-04)."""
-    from pathlib import Path
-
     import soundfile as sf
 
     from earshot import probes
 
     if gate._isolator() is None or not probes._have("demand"):
         pytest.skip("needs mossformer2 and the DEMAND recordings")
-    path = Path(__file__).parent.parent / EARS_CLEAN
-    if not path.exists():
-        pytest.skip("needs a real clean EARS excerpt in out/")
-    x, rate = sf.read(path, dtype="float32")
+    x, rate = sf.read(ears("p008"), dtype="float32")
+    monkeypatch.setattr(gate, "measured", lambda x, rate: [])  # they missed it, see above
     assert not any("isolation" in r for r in gate.reasons(x, rate))
     kitchen = degrade.by_name("kitchen").apply(x, rate)
     assert any("isolation" in r for r in gate.reasons(kitchen, rate))

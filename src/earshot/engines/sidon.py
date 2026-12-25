@@ -1,6 +1,7 @@
 """Sidon — speech restoration by resynthesis from w2v-BERT 2.0 features.
 
     earshot bench --engine sidon
+    earshot bench --engine sidon:cpp     # the same weights through audio.cpp
 
 The research survey's first pick (docs/research/2026-10-03-speech-restoration-
 survey.md): MIT code and weights, 48 kHz output, and a self-reported speaker
@@ -16,6 +17,10 @@ feature frame carried across, 960 samples trimmed per chunk, and the 48 kHz
 result cut to length. The demo's own peak normalisation is undone at the
 end so the take keeps the input's level; the bench matches loudness anyway,
 but a 0.9-peak output would look like a level change to every other probe.
+
+``sidon:cpp`` needs no torch and uses the Mac's GPU, which these exports cannot. On
+an M1 Max (2026-12-24) it took 33 s for two minutes instead of 106, and its
+waveform correlated 0.957 to 0.997 with this one on eight EARS clips.
 """
 
 from __future__ import annotations
@@ -24,10 +29,12 @@ import time
 
 import numpy as np
 
-from ..fetch import Asset, ensure_all
+from ..audio import fit_length, resample
+from ..fetch import Asset, ensure, ensure_all
 from . import (
     EngineError,
     Loaded,
+    audiocpp,
     configure_torch_threads,
     register,
     torch_device,
@@ -62,6 +69,13 @@ def assets_for(device: str) -> tuple[Asset, ...]:
 
 # For the pinning test and for fetching everything by hand.
 ASSETS: tuple[Asset, ...] = assets_for("cpu") + assets_for("cuda")[:2]
+CPP_MODEL = Asset(
+    "audiocpp/sidon-v0.1-f32.gguf",
+    "https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/"
+    "11e3c47bb075d56ca5ecce2a71efd10a912188a9/Sidon-GGUF/sidon-v0.1-f32.gguf",
+    "5af689683a8142764dd69c956a87455c34f8b685cce90ac4bcb722037bc8e360",
+    "Sidon v0.1 for audio.cpp, MIT, 984 MB",
+)
 
 MODEL_RATE = 16000
 OUTPUT_RATE = 48000
@@ -132,26 +146,46 @@ class SidonEngine:
         # without it. Upstream's demo keeps the padding and the delay; the
         # padding is kept here too, and its known length removed.
         out = torch.cat(pieces).numpy().astype(np.float32)[PAD_DELAY:] / scale
-        if rate != OUTPUT_RATE:
-            from math import gcd
+        return _fit(out, rate, len(x))
 
-            from scipy import signal
 
-            factor = gcd(OUTPUT_RATE, int(rate))
-            out = signal.resample_poly(out, rate // factor, OUTPUT_RATE // factor).astype(
-                np.float32)
-        n = len(x)
-        if len(out) >= n:
-            return np.ascontiguousarray(out[:n])
-        return np.concatenate([out, np.zeros(n - len(out), dtype=np.float32)])
+def _fit(out: np.ndarray, rate: int, n: int) -> np.ndarray:
+    """From 48 kHz to ``n`` samples at ``rate``."""
+    if rate != OUTPUT_RATE:
+        out = resample(out, OUTPUT_RATE, rate)
+    return fit_length(out, n)
+
+
+class SidonCppEngine:
+    name = "sidon:cpp"
+
+    def __init__(self, command: str, model):
+        self.command, self.model = command, model
+
+    def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
+        x = np.asarray(audio, dtype=np.float32).reshape(-1)
+        peak = float(np.abs(x).max()) if len(x) else 0.0
+        if peak < 1e-9:
+            return np.zeros_like(x)
+        # Room for the delay and no more: half a second of silence here changed how
+        # Sidon spoke the rest, down to a correlation of 0.72 with ``sidon``.
+        padded = np.concatenate([x, np.zeros(-(-rate // 100), dtype=np.float32)])
+        out, out_rate = audiocpp.convert(self.command, "sidon", self.model, padded, rate)
+        if out_rate != OUTPUT_RATE:
+            raise EngineError(f"{self.name} returned {out_rate} Hz, not {OUTPUT_RATE}")
+        return _fit(out[PAD_DELAY:] * np.float32(peak / 0.9), rate, len(x))
 
 
 @register("sidon")
 def _load(argument: str) -> Loaded:
-    """``sidon``."""
-    if argument:
-        raise EngineError(f"sidon takes no options, got {argument!r}")
+    """``sidon`` or ``sidon:cpp``."""
+    if argument not in ("", "cpp"):
+        raise EngineError(f"sidon takes only 'cpp', not {argument!r}")
     started = time.perf_counter()
+    if argument:
+        engine = SidonCppEngine(audiocpp.program(), ensure(CPP_MODEL))
+        return Loaded(engine, load_seconds=time.perf_counter() - started,
+                      notes={"audio.cpp": audiocpp.VERSION})
     engine = SidonEngine()
     return Loaded(engine, load_seconds=time.perf_counter() - started,
                   notes={"revision": _REVISION, "device": engine.device})

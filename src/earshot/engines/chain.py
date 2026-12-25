@@ -37,14 +37,13 @@ from . import EngineError, Loaded, check_contract, register
 class ChainEngine:
     """Several engines, in order, each handed the previous one's output."""
 
-    def __init__(self, stages: list, specs: list[str]):
+    def __init__(self, stages: list):
         if len(stages) < 2:
             raise EngineError(
                 "a chain needs at least two engines; "
                 "use the engine directly if there is only one"
             )
         self.stages = stages
-        self.specs = specs
         self.name = "chain(" + " → ".join(s.engine.name for s in stages) + ")"
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
@@ -77,7 +76,7 @@ def _load(argument: str) -> Loaded:
     started = time.perf_counter()
     stages = [load_engine(part) for part in parts]
     return Loaded(
-        ChainEngine(stages, parts),
+        ChainEngine(stages),
         load_seconds=time.perf_counter() - started,
         notes={"stages": parts},
     )

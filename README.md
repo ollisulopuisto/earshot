@@ -209,8 +209,15 @@ benchmarks has not been tested on what actually arrives.
 |---|---|---|---|
 | [LavaSR](https://github.com/ysharma3501/LavaSR) | Vocos, bandwidth extension + denoise, 56 MB | Apache-2.0 | **measured** — see below |
 | [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) | denoise only, native 48 kHz | MIT/Apache-2.0 | **measured** |
-| [Sidon](https://arxiv.org/html/2509.17052v1) | w2v-BERT + HiFi-GAN resynthesis, 250M params | CC BY 4.0 | queued |
+| [DPDFNet](https://github.com/ceva-ip/DPDFNet) | denoise only, native 48 kHz, ONNX | Apache-2.0 | **measured** on EARS (`dpdfnet`, `dpdfnet-small`); `route` detects noise with it |
+| `voicetone` | broad tone correction towards an average voice | Apache-2.0 (this repo); target from VCTK 0.92, CC BY 4.0 | **measured** on held-out VCTK speakers; preferred by ear after `dpdfnet`, with `deresonate` |
+| `deresonate` | narrow resonances turned down while they stick out | Apache-2.0 (this repo) | **measured** on EARS with added peaks; preferred by ear after `dpdfnet` |
+| [RE-USE](https://huggingface.co/nvidia/RE-USE) | one model for noise, rooms, clipping and dropouts that corrects the recording instead of speaking it again, 9.6M parameters | weights OpenMDW-1.1 (NemotronLabs release; the first one is non-commercial); run by [audio.cpp](https://github.com/0xShug0/audio.cpp), Apache-2.0 | **measured** on EARS (`reuse`, `reuse:laughter`), `results/2026-12-24-reuse-ears.json`; `route` uses `reuse:laughter` on Apple Macs, by the owner's blind picks. About 2.5 times faster than real time on an M1 Max. `reuse` can delete laughter, `reuse:laughter` keeps most of it |
+| [Sidon](https://arxiv.org/html/2509.17052v1) | w2v-BERT + HiFi-GAN resynthesis, 250M params | CC BY 4.0 paper; MIT code and weights | **wired** (`sidon`; `sidon:cpp` runs the same weights through audio.cpp, no torch); `route` uses it for a missing band |
 | [Resemble Enhance](https://github.com/resemble-ai/resemble-enhance) | denoiser + enhancer | MIT | queued |
+| `fillgaps:hidden`, `declip:hidden` | the same two repairs for damage an MP3 has blurred, no model | Apache-2.0 (this repo) | **measured** on EARS, `results/2026-12-23-hidden-damage-ears.json`; not heard |
+| `fillgaps:long` | losses of 80 to 250 ms, by the same prediction | Apache-2.0 (this repo) | **measured** on EARS and 16 private tracks, `results/2026-12-23-long-gaps-ears.json`; not heard |
+| `desaturate` | soft analog overdrive (preamp, tube), by finding the curve that bent the wave and turning it around, no model | Apache-2.0 (this repo) | **measured** on EARS and 16 private tracks, `results/2026-12-23-overdrive-ears.json`; not heard |
 | `dehum`, `deplosive`, `declip`, `fillgaps`, `declick`, `late`, `keepzero` | deterministic repairs, no model | Apache-2.0 (this repo) | **measured** on EARS; see *Repairs that need no model* |
 | [ClearerVoice-Studio](https://github.com/modelscope/ClearerVoice-Studio) | speech super-resolution to 48 kHz, numpy in/out | Apache-2.0 | queued, with a caveat |
 | [UniPASE](https://github.com/xiaobin-rong/unipase) | WavLM-based resynthesis: denoise, bandwidth extension and packet loss concealment in one model, through 48 kHz | MIT code, Apache-2.0 weights | **wired** (`unipase`, `unipase:noplc`), inference vendored; in the `bwe` listening set, not yet benched. Speaks digital silence at −32.8 dBFS, so `keepzero:unipase` for gated audio |
@@ -549,6 +556,11 @@ Same engines as the bench, pointed at material you actually want fixed. It
 never writes over its input and keeps the length and sample rate — the same
 contract the bench enforces, because an engine that shifts a file is useless
 to an editor however it scores.
+
+A program that runs earshot for its user adds `--progress`: percentages while it works, and
+one line of JSON per file with the model chosen, the reason, and what was repaired.
+`earshot check --engine route` says beforehand whether the engine can run on this computer
+and how much it would download.
 
 Restoring a **directory** continues past a file that cannot be read or
 processed: the rest of the batch still runs, the failures are named at the

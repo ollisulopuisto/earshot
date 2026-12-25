@@ -64,10 +64,13 @@ class Options:
 COLAB = ["colab", "--auth", "adc"]
 
 
-def plan(o: Options) -> list[list[str]]:
-    """Every command of the run, first to last."""
-    local_upload = str(Path(tempfile.gettempdir()) / f"earshot-{o.session}-upload.tar")
-    local_result = str(Path(tempfile.gettempdir()) / f"earshot-{o.session}-result.tar")
+def plan(o: Options, scratch: Path) -> list[list[str]]:
+    """Every command of the run, first to last. What is sent is packed in
+    ``scratch`` first, a folder on this machine."""
+    local_upload = str(scratch / "upload.tar")
+    # Beside where it is unpacked: if that fails, the VM is stopped and this
+    # is the only copy of the work.
+    local_result = str(o.out / f"earshot-{o.session}-result.tar")
     commands = [[*COLAB, "new", "-s", o.session, "--gpu", o.gpu]]
     if o.upload:
         commands += [
@@ -87,9 +90,10 @@ def plan(o: Options) -> list[list[str]]:
         job += ["--env", f"{key}={value}"]
     commands += [
         job,
-        [*COLAB, "download", "-s", o.session, RESULT_TAR, local_result],
         ["mkdir", "-p", str(o.out)],
+        [*COLAB, "download", "-s", o.session, RESULT_TAR, local_result],
         ["tar", "-xf", local_result, "-C", str(o.out)],
+        ["rm", local_result],
     ]
     if not o.keep:
         commands.append([*COLAB, "stop", "-s", o.session])
@@ -143,32 +147,40 @@ def main() -> int:
         ears=tuple(s for s in args.ears.split(",") if s), upload=tuple(args.upload),
         keep=args.keep, audiosr=args.audiosr,
     )
-    commands = plan(options)
-    if args.dry_run:
-        for command in commands:
-            print(shlex.join(command))
-        return 0
+    # Private to this user and gone afterwards: the packed upload is a copy of
+    # someone's voice.
+    with tempfile.TemporaryDirectory(prefix="earshot-colab-") as scratch:
+        commands = plan(options, Path(scratch))
+        if args.dry_run:
+            for command in commands:
+                print(shlex.join(command))
+            return 0
 
-    check_pushed(sha)
-    status = execute(commands, session=args.session, keep=args.keep)
+        check_pushed(sha)
+        status = execute(commands, session=args.session, keep=args.keep)
     if not status:
         print(f"result in {args.out / args.result}", file=sys.stderr)
     return status
 
 
 def execute(commands: list[list[str]], session: str, keep: bool) -> int:
-    """Run the plan in order; on a failure, stop the VM unless told to keep it.
+    """Run the plan in order; on a failure or Ctrl-C, stop the VM unless told
+    to keep it.
 
     A VM left running holds the free tier's one session, and after
     ``--upload`` it also holds the owner's audio.
     """
-    for command in commands:
-        print(f"$ {shlex.join(command)}", file=sys.stderr, flush=True)
-        if subprocess.run(command, cwd=ROOT).returncode:
-            print(f"failed: {shlex.join(command)}", file=sys.stderr)
-            if not keep:
-                subprocess.run([*COLAB, "stop", "-s", session], cwd=ROOT)
-            return 1
+    finished = False
+    try:
+        for command in commands:
+            print(f"$ {shlex.join(command)}", file=sys.stderr, flush=True)
+            if subprocess.run(command, cwd=ROOT).returncode:
+                print(f"failed: {shlex.join(command)}", file=sys.stderr)
+                return 1
+        finished = True
+    finally:
+        if not finished and not keep:
+            subprocess.run([*COLAB, "stop", "-s", session], cwd=ROOT)
     return 0
 
 

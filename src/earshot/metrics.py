@@ -25,6 +25,8 @@ from functools import lru_cache
 import numpy as np
 from scipy import signal
 
+from .audio import resample
+
 
 def rms_db(x: np.ndarray) -> float:
     return float(20 * np.log10(np.sqrt(np.mean(np.asarray(x) ** 2)) + 1e-12))
@@ -239,7 +241,11 @@ def dynamics(x: np.ndarray, rate: int, fraction: float = 0.2) -> Dynamics:
         levels = 20 * np.log10(np.sqrt(means).astype(np.float64) + 1e-12)
     else:
         levels = np.array([rms_db(arr)])
-    take = max(1, int(count * fraction))
+    return _loud_and_quiet(levels, fraction)
+
+
+def _loud_and_quiet(levels: np.ndarray, fraction: float) -> Dynamics:
+    take = max(1, int(len(levels) * fraction))
     order = np.argsort(levels)
     return Dynamics(
         speech=float(levels[order[-take:]].mean()),
@@ -299,12 +305,7 @@ class DynamicsMeter:
             # Shorter than one frame: dynamics() scores the whole signal as
             # a single short frame, so the carry - everything seen - is it.
             levels = np.array([rms_db(self._carry)])
-        take = max(1, int(len(levels) * self._fraction))
-        order = np.argsort(levels)
-        return Dynamics(
-            speech=float(levels[order[-take:]].mean()),
-            floor=float(levels[order[:take]].mean()),
-        )
+        return _loud_and_quiet(levels, self._fraction)
 
 
 def suppression(before: np.ndarray, after: np.ndarray) -> float:
@@ -315,21 +316,6 @@ def suppression(before: np.ndarray, after: np.ndarray) -> float:
     destructive for a recording with a room, music, or a second sound in it.
     """
     return rms_db(before) - rms_db(np.asarray(after)[: len(before)])
-
-
-def spectral_tilt(x: np.ndarray, rate: int, low: float = 200.0, high: float = 8000.0):
-    """Slope of the average spectrum in dB per octave.
-
-    A crude but stable measure of "dull" versus "bright". Restoration that
-    only adds a high shelf shows up here and nowhere else.
-    """
-    freqs, power = signal.welch(np.asarray(x), rate, nperseg=4096)
-    mask = (freqs >= low) & (freqs <= min(high, rate / 2 * 0.99)) & (power > 0)
-    if mask.sum() < 8:
-        return float("nan")
-    octaves = np.log2(freqs[mask] / low)
-    decibels = 10 * np.log10(power[mask])
-    return float(np.polyfit(octaves, decibels, 1)[0])
 
 
 BODY_BAND_HZ = (80.0, 250.0)
@@ -429,17 +415,6 @@ def repeatability(first: np.ndarray, second: np.ndarray) -> float:
 PESQ_RATE = 16000
 
 
-def _resampled(x: np.ndarray, rate: int, target: int) -> np.ndarray:
-    if rate == target:
-        return np.asarray(x, dtype=np.float64)
-    from math import gcd
-
-    factor = gcd(int(rate), int(target))
-    return signal.resample_poly(
-        np.asarray(x, dtype=np.float64), target // factor, rate // factor
-    )
-
-
 def perceptual_available() -> bool:
     try:
         import pesq  # noqa: F401
@@ -466,8 +441,8 @@ def perceptual(reference: np.ndarray, degraded: np.ndarray, rate: int) -> dict:
     from pystoi import stoi as _stoi
 
     n = min(len(reference), len(degraded))
-    ref = _resampled(np.asarray(reference)[:n], rate, PESQ_RATE)
-    deg = _resampled(np.asarray(degraded)[:n], rate, PESQ_RATE)
+    ref, deg = (resample(np.asarray(x, dtype=np.float64)[:n], rate, PESQ_RATE)
+                for x in (reference, degraded))
     out: dict = {}
     try:
         out["pesq"] = float(_pesq(PESQ_RATE, ref, deg, "wb"))
@@ -478,6 +453,7 @@ def perceptual(reference: np.ndarray, degraded: np.ndarray, rate: int) -> dict:
     try:
         out["stoi"] = float(_stoi(ref, deg, PESQ_RATE, extended=False))
     except Exception:
+        # STOI works in frames of 25.6 ms and fails on a signal shorter than one.
         pass
     return out
 
@@ -513,7 +489,7 @@ class LineResiduePlan:
             widths = 1.0 + 0.3 * ks
             idx_lo = np.searchsorted(freqs, centres - widths, side="left")
             idx_hi = np.searchsorted(freqs, centres + widths, side="right")
-            for c, w, lo_i, hi_i in zip(centres, widths, idx_lo, idx_hi):
+            for c, w, lo_i, hi_i in zip(centres, widths, idx_lo, idx_hi, strict=True):
                 lines[lo_i:hi_i] |= np.abs(freqs[lo_i:hi_i] - c) <= w
         self._lines = lines
         self._speech = np.sum(np.abs(np.fft.rfft(r * self._window)) ** 2) + 1e-30

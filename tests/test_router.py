@@ -19,7 +19,6 @@ RATE = 48000
 def speechlike(seconds=4.0, rate=RATE, seed=3):
     rng = np.random.default_rng(seed)
     n = int(seconds * rate)
-    t = np.arange(n) / rate
     voiced = 0.3 * sig.square(2 * np.pi * np.cumsum(np.full(n, 130.0)) / rate, duty=0.08)
     out = np.zeros(n)
     for lo, hi, g in ((200, 900, 1.0), (900, 2400, 0.5), (2400, 7000, 0.25)):

@@ -46,6 +46,49 @@ def test_buzz_is_removed_at_either_mains_frequency(mains, rate):
     assert _left(DehumEngine(mains).process(y, rate), y, x) > -8  # what it replaces
 
 
+# Eight samples, from the 5000th on and 12000 apart, of the hum that the fit found in
+# ``_buzz(_voice())`` before 2026-12-25, when it was made faster. The results in
+# ``results/`` were measured with that one.
+FOUND = {
+    50.0: [1.4197656025758227e-3, -1.0047761697007263e-3, -7.268154937091983e-4,
+           1.7876149051349898e-3, -1.3526065029427653e-5, -7.053241501770035e-3,
+           -1.7928428925801819e-4, -1.4349534473778844e-3],
+    60.0: [2.515503430538073e-3, -1.0003114544546259e-3, -2.938892036207117e-3,
+           -2.6415065882634432e-3, -2.532814323532027e-3, -1.2574583534848602e-4,
+           4.404134661285737e-3, 1.5426959191234008e-3],
+}
+
+
+@pytest.mark.parametrize("mains", FOUND)
+def test_the_hum_found_is_the_one_the_stored_results_were_measured_with(mains):
+    y = _buzz(_voice(), RATE, mains_hz=mains).astype(float)
+    hum = comb.strongest(y, RATE)
+    assert hum.nominal == mains and hum.harmonics == list(range(1, 60, 2))
+    off = np.abs(hum.wave[5000::12000] - FOUND[mains]).max()
+    assert off < 1e-6 * np.sqrt(np.mean(y**2))  # -120 dB; -230 dB measured
+
+
+def test_a_signal_is_read_between_its_samples_as_scipy_reads_it():
+    from scipy import ndimage
+
+    x = np.random.default_rng(0).normal(size=5000)
+    where = np.r_[np.linspace(0, len(x) - 1, 7919), 0.0, 1.5, len(x) - 1.5, len(x) - 1]
+    slowly = ndimage.map_coordinates(x, [where], order=3, mode="nearest")
+    assert np.abs(comb._sound(x, RATE).at(where) - slowly).max() < 1e-10
+
+
+def test_a_track_that_nothing_turns_is_read_only_once(monkeypatch):
+    """Most are not, in a recording without hum. The frames read first then serve every
+    number of harmonics; until 2026-12-25 each of them read the signal again."""
+    read, frames = [], comb._frames
+    monkeypatch.setattr(comb, "_frames", lambda *a: read.append(a) or frames(*a))
+    sound = comb._sound(np.random.default_rng(5).normal(size=6 * RATE), RATE)
+    straight = 50.0 * np.arange(6 * RATE) / RATE
+    found = comb._lock(sound, straight, 50.0, (8, 16, 32, 64))
+    assert np.array_equal(found.phase, straight)
+    assert len(read) == 1
+
+
 def test_a_fast_drift_is_followed():
     x = _voice()
     for seed in (1, 2, 3):
@@ -73,6 +116,19 @@ def test_a_lone_tone_falls_back_on_the_first_version():
     engine = LockedDehumEngine()
     assert _left(engine.process(y, RATE), y, x) < -10
     assert engine.found["harmonics"] == [1]
+
+
+def test_asking_the_lowest_harmonics_first_changes_only_the_time():
+    single = DehumEngine()
+    y = degrade.hum(_voice(), RATE, level_db=-20.0, harmonics=3)
+    whole, found = single.treat(y, RATE)
+    assert {1, 2} & set(found["harmonics"])
+    early, same = single.treat(y, RATE, 2)
+    assert np.array_equal(early, whole) and same == found
+    x = probes.default_material(48000, 4.0)  # a voice it takes for higher harmonics
+    assert single.treat(x, 48000)[1]["harmonics"]
+    out, found = single.treat(x, 48000, 2)
+    assert np.array_equal(out, x) and found["harmonics"] == []
 
 
 def test_short_silent_and_broken_input_is_survived():

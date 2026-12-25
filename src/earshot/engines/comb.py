@@ -26,13 +26,17 @@ over ``EVIDENCE`` in 148 fits, clean, gated, noisy and band-limited.
 from __future__ import annotations
 
 import functools
+from concurrent.futures import ThreadPoolExecutor
 from typing import NamedTuple
 
 import numpy as np
 
+from . import cpu_thread_budget
+
 FRAME, HOP = 8, 4  # mains cycles: 160 ms, enough to part harmonics 50 Hz apart
 TOP_HZ = 10000.0
 SEARCH_HZ = 1.0
+START_HZ = 500.0  # the first search looks at the harmonics under this
 OUTLIER = 2.0  # degrees of freedom of the t weights
 # Per 80 ms frame, radians: a grid changing by a few hundredths of a hertz a
 # second bends the phase by about this much.
@@ -48,16 +52,70 @@ FEWEST = 3  # in a row, see present()
 SUBTRACT_ABOVE = 12.0
 STRENGTH_S = 2.0  # a harmonic's strength is averaged over about this long
 
+PAD = 12  # samples beside a signal that its spline is solved on
+BLOCK = 1 << 14  # samples read at a time, so that they stay in the cache
 
-def _frames(x, phase, rate, count):
-    """(centres in cycles, harmonics 1..count per frame, weight of each)."""
-    from scipy import fft, ndimage
 
-    per_cycle = max(64, 2 ** int(np.ceil(np.log2(rate / 50.0))))
+class _Sound(NamedTuple):
+    """A signal that will be read at one phase after another."""
+
+    rate: float
+    cubics: np.ndarray  # its spline: a + bt + ctt + dttt from each sample to the next
+
+    def at(self, where):
+        """The signal between its samples."""
+        out = np.empty(len(where))
+        for i in range(0, len(where), BLOCK):
+            t = where[i : i + BLOCK]
+            whole = t.astype(np.int64)
+            a, b, c, d = self.cubics.take(whole, axis=0).T
+            t = t - whole
+            out[i : i + BLOCK] = ((d * t + c) * t + b) * t + a
+        return out
+
+
+def _sound(x, rate) -> _Sound:
+    """The spline is ``scipy.ndimage.map_coordinates``'s cubic with ``mode="nearest"``,
+    which solves it again for every reading and takes twice as long to read."""
+    from scipy import ndimage
+
+    spline = ndimage.spline_filter(np.pad(x, PAD, mode="edge"), mode="nearest")
+    before, here, after, beyond = (spline[PAD - 1 + i :][: len(x)] for i in range(4))
+    cubics = np.empty((len(x), 4))
+    cubics[:, 0] = (before + 4 * here + after) / 6
+    cubics[:, 1] = (after - before) / 2
+    cubics[:, 2] = (before - 2 * here + after) / 2
+    cubics[:, 3] = (beyond - before) / 6 + (here - after) / 2
+    return _Sound(rate, cubics)
+
+
+def _power(z):
+    """``abs(z) ** 2`` without the square root in between."""
+    return z.real**2 + z.imag**2
+
+
+class _Frames(NamedTuple):
+    phase: np.ndarray  # the signal was read at
+    centres: np.ndarray  # of the frames, in cycles
+    lines: np.ndarray  # harmonics 1, 2, ... per frame
+    between: np.ndarray  # the power beside each of them
+
+    def first(self, count):
+        """(centres in cycles, harmonics 1..count per frame, weight of each)."""
+        from scipy import ndimage
+
+        between = ndimage.uniform_filter(self.between[:, :count], (1, 3), mode="nearest")
+        weight = 1 / (between + 1e-3 * np.median(between, axis=0) + 1e-16)
+        return self.centres, self.lines[:, :count].copy(), weight
+
+
+def _frames(sound: _Sound, phase, count) -> _Frames:
+    from scipy import fft
+
+    per_cycle = max(64, 2 ** int(np.ceil(np.log2(sound.rate / 50.0))))
     first, last = int(np.ceil(phase[0])), int(np.floor(phase[-1]))
-    where = np.interp(np.arange(first * per_cycle, last * per_cycle) / per_cycle,
-                      phase, np.arange(len(x)))
-    warped = ndimage.map_coordinates(x, [where], order=3, mode="nearest")
+    warped = sound.at(np.interp(np.arange(first * per_cycle, last * per_cycle) / per_cycle,
+                                phase, np.arange(len(phase))))
     length = FRAME * per_cycle
     taper = np.hanning(length + 1)[:-1]
     taper /= taper.sum() / 2
@@ -69,10 +127,9 @@ def _frames(x, phase, rate, count):
         spectrum = fft.rfft(pieces[i : i + 256] * taper, axis=1)
         lines[i : i + 256] = spectrum[:, k]
         for offset in (-4, -3, 3, 4):
-            between[i : i + 256] += np.abs(spectrum[:, k + offset]) ** 2 / 4
-    between = ndimage.uniform_filter(between, (1, 3), mode="nearest")
-    weight = 1 / (between + 1e-3 * np.median(between, axis=0) + 1e-16)
-    return first + np.arange(len(pieces)) * HOP + FRAME / 2, lines, weight
+            between[i : i + 256] += _power(spectrum[:, k + offset]) / 4
+    centres = first + np.arange(len(pieces)) * HOP + FRAME / 2
+    return _Frames(phase, centres, lines, between)
 
 
 def _strength(lines, weight):
@@ -80,7 +137,7 @@ def _strength(lines, weight):
     robust = weight
     for _ in range(5):
         mean = (robust * lines).sum(0) / robust.sum(0)
-        robust = weight / (1 + weight * np.abs(lines - mean) ** 2 / OUTLIER)
+        robust = weight / (1 + weight * _power(lines - mean) / OUTLIER)
     return mean, robust
 
 
@@ -103,7 +160,7 @@ def _path(sums, grid, nominal, seconds, drift):
     begin = np.arange(0, shortest - span + 1, step)
     # The log keeps one loud vowel on one harmonic from outvoting the rest.
     score = np.concatenate([
-        np.log1p(np.abs(total[:, begin + span] - total[:, begin]) ** 2
+        np.log1p(_power(total[:, begin + span] - total[:, begin])
                  / (weight[begin + span] - weight[begin])).sum(-1)
         for total, weight in sums])
     move = ((grid[:, None] - grid[None]) / (drift * step * HOP / nominal)) ** 2
@@ -124,44 +181,47 @@ def _path(sums, grid, nominal, seconds, drift):
     return middle, found
 
 
-def _starts(x, rate, nominal):
-    """A phase track per entry of ``STARTS``, from harmonics under 500 Hz."""
+def _starts(sound, nominal):
+    """A phase track per entry of ``STARTS``, from harmonics under ``START_HZ``."""
     fine = np.arange(-0.1, 0.1, 0.01)
-    t = np.arange(len(x)) / rate
+    count = int(START_HZ / nominal)
+    t = np.arange(len(sound.cubics)) / sound.rate
     bases = nominal + np.arange(-SEARCH_HZ, SEARCH_HZ + 0.01, 0.2)
-    sums = [_sums(_frames(x, base * t, rate, int(500 / nominal)), fine, base) for base in bases]
+    sums = [_sums(_frames(sound, base * t, count).first(count), fine, base) for base in bases]
     grid = np.concatenate([base + fine for base in bases])
     for seconds, drift in STARTS:
         middle, found = _path(sums, grid, nominal, seconds, drift)
-        yield np.cumsum(np.interp(t, middle / nominal, found)) / rate
+        yield np.cumsum(np.interp(t, middle / nominal, found)) / sound.rate
 
 
-def _again(x, phase, rate, nominal, seconds, drift):
-    """``phase`` searched once more around itself, where most of the drift is
-    gone and a part that settled wrong shows as a frequency of its own."""
+def _again(sound, frames, nominal, seconds, drift):
+    """The phase of ``frames`` searched once more around itself, where most of the drift
+    is gone and a part that settled wrong shows as a frequency of its own."""
     grid = np.arange(-0.3, 0.301, 0.01)
-    frames = _frames(x, phase, rate, int(500 / nominal))
-    middle, found = _path([_sums(frames, grid, nominal)], grid, nominal, seconds, drift)
-    return phase + np.cumsum(np.interp(phase, middle + frames[0][0] - FRAME / 2, found)) / rate
+    around = frames.first(int(START_HZ / nominal))
+    middle, found = _path([_sums(around, grid, nominal)], grid, nominal, seconds, drift)
+    turns = np.interp(frames.phase, middle + frames.centres[0] - FRAME / 2, found)
+    return frames.phase + np.cumsum(turns) / sound.rate
 
 
-def _likelihood(x, phase, rate, count):
+def _likelihood(lines, weight):
     """How much better the harmonics are explained by hum than by noise."""
-    _, lines, weight = _frames(x, phase, rate, count)
     mean, robust = _strength(lines, weight)
-    solid = np.abs(mean) ** 2 * robust.sum(0) > 8
-    return float((np.log1p(weight * np.abs(lines) ** 2 / OUTLIER)
-                  - np.log1p(weight * np.abs(lines - mean) ** 2 / OUTLIER))[:, solid].sum())
+    solid = _power(mean) * robust.sum(0) > 8
+    return float((np.log1p(weight * _power(lines) / OUTLIER)
+                  - np.log1p(weight * _power(lines - mean) / OUTLIER))[:, solid].sum())
 
 
-def _lock(x, phase, rate, nominal, counts):
-    """``phase`` refined on ever more harmonics."""
+def _lock(sound, phase, nominal, counts) -> _Frames:
+    """``phase`` refined on ever more harmonics, and the signal read at the result."""
     from scipy.linalg import solveh_banded
 
+    width = max(counts[-1], int(START_HZ / nominal))
+    frames = _frames(sound, phase, width)
     for count in counts:
         k = np.arange(1, count + 1)
         for _ in range(3):
-            centres, lines, weight = _frames(x, phase, rate, count)
+            centres, lines, weight = frames.first(count)
             n = len(lines)
             bend = np.zeros((3, n))  # squared second difference, upper banded
             for offset, value in ((0, 1), (1, -2), (2, 1)):
@@ -171,58 +231,78 @@ def _lock(x, phase, rate, nominal, counts):
             bend[0, 2:] = 1
             turn, robust, mean = np.zeros(n), weight, None
             for _ in range(8):
-                aligned = lines * np.exp(-1j * k * turn[:, None])
+                # exp(-1j * k * turn) for k = 1, 2, 3, ...
+                back = np.repeat(np.exp(-1j * turn)[:, None], count, axis=1)
+                aligned = lines * np.multiply.accumulate(back, axis=1)
                 if mean is not None:
-                    robust = weight / (1 + weight * np.abs(aligned - mean) ** 2 / OUTLIER)
+                    robust = weight / (1 + weight * _power(aligned - mean) / OUTLIER)
                 total = robust.sum(0)
                 mean = (robust * aligned).sum(0) / total
-                steer = mean * (np.abs(mean) ** 2 * total > 8)
-                pull = 2 * (robust * k**2 * np.abs(steer) ** 2).sum(1)
+                steer = mean * (_power(mean) * total > 8)
+                pull = 2 * (robust * k**2 * _power(steer)).sum(1)
                 error = 2 * (robust * k * np.imag(np.conj(steer) * aligned)).sum(1)
                 system = bend / PHASE_BEND**2
                 system[2] += pull + 1e-3
                 turn = solveh_banded(system, pull * turn + error)
-            phase = phase + np.interp(phase, centres, turn) / (2 * np.pi)
+            # Without hum no harmonic is solid and nothing turns: most recordings,
+            # and the frames just read serve every count.
+            if turn.any():
+                phase = phase + np.interp(phase, centres, turn) / (2 * np.pi)
+                frames = _frames(sound, phase, width)
             if np.abs(turn).max() * count < 0.05:
                 break
-    return phase
+    return frames
 
 
-def fit(x: np.ndarray, rate: int, nominal: float):
-    """(phase in cycles per sample, evidence, frames) of the best track."""
+class _Pair(NamedTuple):
+    """A recording, and the slower copy that its low harmonics are found on."""
+
+    full: _Sound
+    slow: _Sound
+    down: int
+
+
+def _pair(x, rate) -> _Pair:
     from scipy import signal
 
-    # Low harmonics are found on a slower copy; it is most of the work.
     down = max(1, rate // 8000)
-    slow = signal.resample_poly(x, 1, down) if down > 1 else x
+    full = _sound(x, rate)
+    return _Pair(full, _sound(signal.resample_poly(x, 1, down), rate / down) if down > 1 else full,
+                 down)
+
+
+def fit(pair: _Pair, nominal: float):
+    """(phase in cycles per sample, evidence, frames) of the best track."""
+    full, slow, down = pair
+    rate = full.rate
     top = int(min(TOP_HZ, 0.45 * rate) / nominal)
     early = [n for n in (8, 16, 32, 64) if n <= min(top, 0.4 * rate / down / nominal)]
-    at_slow = np.arange(len(slow)) * down
-    at_full = np.arange(len(x))
-    slow_rate = rate / down
+    at_slow = np.arange(len(slow.cubics)) * down
+    at_full = np.arange(len(full.cubics))
 
     def settle(start):
-        phase = _lock(slow, start, slow_rate, nominal, early)
-        return _likelihood(slow, phase, slow_rate, early[-1]), phase
+        frames = _lock(slow, start, nominal, early)
+        _, lines, weight = frames.first(early[-1])
+        return _likelihood(lines, weight), frames
 
-    best = max((settle(start) for start in _starts(slow, slow_rate, nominal)),
-               key=lambda pair: pair[0])
+    best = max((settle(start) for start in _starts(slow, nominal)), key=lambda one: one[0])
     for _ in range(ROUNDS):
-        tried = max((settle(_again(slow, best[1], slow_rate, nominal, *how)) for how in STARTS[:2]),
-                    key=lambda pair: pair[0])
+        tried = max((settle(_again(slow, best[1], nominal, *how)) for how in STARTS[:2]),
+                    key=lambda one: one[0])
         if tried[0] <= best[0] * 1.01:
             break
         best = tried
-    phase = np.interp(at_full, at_slow, best[1])
+    found = best[1].phase
+    phase = np.interp(at_full, at_slow, found)
     if at_full[-1] > at_slow[-1]:  # interp would stop the clock at the end
-        slope = best[1][-1] - best[1][-2]
+        slope = found[-1] - found[-2]
         tail = at_full > at_slow[-1]
-        phase[tail] = best[1][-1] + (at_full[tail] - at_slow[-1]) * slope / down
-    phase = _lock(x, phase, rate, nominal, [n for n in (128, top) if early[-1] < n <= top]
-                  or [min(top, early[-1])])
-    centres, lines, weight = _frames(x, phase, rate, top)
+        phase[tail] = found[-1] + (at_full[tail] - at_slow[-1]) * slope / down
+    frames = _lock(full, phase, nominal, [n for n in (128, top) if early[-1] < n <= top]
+                   or [min(top, early[-1])])
+    centres, lines, weight = frames.first(top)
     mean, robust = _strength(lines, weight)
-    return phase, np.abs(mean) ** 2 * robust.sum(0), (centres, lines, robust)
+    return frames.phase, _power(mean) * robust.sum(0), (centres, lines, robust)
 
 
 def present(evidence: np.ndarray) -> bool:
@@ -260,19 +340,19 @@ class Hum(NamedTuple):
 
 def strongest(x: np.ndarray, rate: int, nominals=(50.0, 60.0)) -> Hum | None:
     """The hum at whichever mains frequency has more harmonics, if any."""
-    found = [hum for nominal in nominals if (hum := estimate(x, rate, nominal))]
-    return max(found, key=lambda hum: len(hum.harmonics), default=None)
-
-
-def estimate(x: np.ndarray, rate: int, nominal: float) -> Hum | None:
-    """The hum at ``nominal`` hertz, or None if there is none to speak of."""
     from scipy import signal
 
     if len(x) < SHORTEST_S * rate or not np.any(x):
         return None
-    centred = signal.sosfiltfilt(_highpass(rate), x - x.mean())
-    fitted = fit(centred, rate, nominal)
-    phase, evidence, (centres, lines, weight) = fitted
+    pair = _pair(signal.sosfiltfilt(_highpass(rate), x - x.mean()), rate)
+    with ThreadPoolExecutor(min(cpu_thread_budget(), len(nominals))) as pool:
+        found = pool.map(lambda nominal: _estimate(pair, nominal), nominals)
+        return max(filter(None, found), key=lambda hum: len(hum.harmonics), default=None)
+
+
+def _estimate(pair: _Pair, nominal: float) -> Hum | None:
+    """The hum at ``nominal`` hertz, or None if there is none to speak of."""
+    phase, evidence, (centres, lines, weight) = fit(pair, nominal)
     if not present(evidence):
         return None
     k = np.flatnonzero(evidence > SUBTRACT_ABOVE)

@@ -167,6 +167,29 @@ through pedalboard with `reset=True` the output is aligned; with
 `reset=False` it comes back **4641 samples short**. That is a violation of
 the engine contract and the reason `engines/vst3.py` hard-codes `reset=True`.
 
+## Version 1.2.2, on noise and rooms
+
+Measured 2026-12-23 on an M1 Max with `scripts/measure_denoise.py`: eight EARS
+excerpts, 88 cases, `results/2026-12-23-denoise-dxrevive-ears.json`. The table
+is in `docs/handover.md`.
+
+- **Noise:** at `mix=100` wideband PESQ goes from 1.90 to 2.44, where DPDFNet
+  reaches 3.18 and is higher on 64 of 64. DNSMOS OVRL is level (3.12 both).
+- **Rooms, after our WPE:** it leads, PESQ 2.46 against 2.05, on 15 of 16.
+- **The voice moves:** speaker similarity 0.69 on noise and 0.89 on clean
+  speech at `mix=100`; 0.84 and 0.97 at `mix=50`.
+- **Pauses:** at `mix=100` they become exact digital zero, 29 % of 90 s of
+  speech with office noise. `mix=50` has none.
+- **Cost:** 0.06 s per second of audio on one core.
+
+The parameters are `bypass`, `input_gain`, `output_gain` and `mix`; latency is
+still 4641 samples. The algorithm is not a parameter. It is the `MODEL name` in
+the saved state, `Studio2_050224` by default. The rows named `dxstudio1:100`
+had it set to `Studio_v7_e_256_070923_00`, from a script that is not in the repo.
+
+The plug-in was activated before these runs. It still prints
+`findAuths ok=0` when loaded; one case scored the same before and after.
+
 ## What Sound on Sound and others report
 
 The [Sound on Sound review of dxRevive Pro](https://www.soundonsound.com/reviews/accentize-dxrevive-pro)

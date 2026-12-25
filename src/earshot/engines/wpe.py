@@ -38,6 +38,46 @@ FFT = 1024
 HOP = 256
 
 
+# Weaker than this, against the loudest cell of the spectrogram, counts as this loud.
+FLOOR = 1e-10
+
+
+def dereverberate(Y: np.ndarray, taps: int, delay: int, iterations: int) -> np.ndarray:
+    """What ``nara_wpe.wpe.wpe`` returns for one microphone, ``Y`` being frequencies by
+    frames.
+
+    That function works on all frequencies at once and for it holds ``taps`` copies of
+    the spectrogram, twice: 11 GB for a minute of sound. Taking them one by one needs none
+    of it. The products are the same but for the half of them that mirrors the other.
+    """
+    from scipy.linalg import blas, lapack
+
+    bins, frames = Y.shape
+    # From frame t on: the ``taps`` frames that end ``delay`` frames before it.
+    past = np.zeros((bins, taps - 1 + frames), complex)
+    past[:, taps - 1 + delay :] = Y[:, : frames - delay]
+    seen = np.empty((frames, 1 + taps), complex)  # a frame, and its past
+    numbers = seen.view(float)  # the same memory, quicker to weigh than as complex
+    X = Y.copy()
+    for _ in range(iterations):
+        power = X.real**2 + X.imag**2
+        floor = FLOOR * power.max()
+        if floor == 0:  # digital silence
+            return X
+        for k in range(bins):
+            weight = 1 / np.sqrt(np.maximum(power[k], floor))
+            seen[:, 0] = Y[k]
+            seen[:, 1:] = np.lib.stride_tricks.sliding_window_view(past[k], taps)
+            numbers *= weight[:, None]
+            half = blas.zherk(1.0, seen.T, lower=True)
+            whole = half + np.tril(half, -1).conj().T
+            _, _, g, singular = lapack.zgesv(whole[1:, 1:], whole[1:, 0])
+            if singular:  # a silent frequency
+                g = np.linalg.lstsq(whole[1:, 1:], whole[1:, 0], rcond=-1)[0]
+            X[k] = Y[k] - np.correlate(past[k], g, "valid")
+    return X
+
+
 class WPEEngine:
     def __init__(self, taps: int = 60, delay: int = 2, iterations: int = 5):
         try:
@@ -51,15 +91,13 @@ class WPEEngine:
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
         from nara_wpe.utils import istft, stft
-        from nara_wpe.wpe import wpe
 
         x = np.asarray(audio, dtype=np.float64).reshape(-1)
         if len(x) < FFT * (self.taps + self.delay + 2):
             return x.astype(np.float32)
-        Y = stft(x[None, :], size=FFT, shift=HOP)          # (1, T, F)
-        Z = wpe(Y.transpose(2, 0, 1), taps=self.taps, delay=self.delay,
-                iterations=self.iterations, statistics_mode="full").transpose(1, 2, 0)
-        z = istft(Z, size=FFT, shift=HOP)[0]
+        Y = np.ascontiguousarray(stft(x, size=FFT, shift=HOP).T)
+        z = istft(dereverberate(Y, self.taps, self.delay, self.iterations).T,
+                  size=FFT, shift=HOP)
         n = len(x)
         z = z[:n] if len(z) >= n else np.concatenate([z, np.zeros(n - len(z))])
         return z.astype(np.float32)

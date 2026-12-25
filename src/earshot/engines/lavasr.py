@@ -29,6 +29,7 @@ from pathlib import Path
 
 import numpy as np
 
+from ..audio import fit_length, resample
 from ..fetch import Asset, ensure_all
 from . import EngineError, Loaded, cpu_thread_budget, register
 
@@ -80,7 +81,7 @@ OUTPUT_RATE = 48000
 class LavaSREngine:
     """LavaSR behind the engine contract."""
 
-    def __init__(self, denoise: bool = False, threads: int | None = None):
+    def __init__(self, denoise: bool = False):
         try:
             import onnxruntime  # noqa: F401
         except ImportError as exc:  # pragma: no cover - depends on the extra
@@ -89,7 +90,7 @@ class LavaSREngine:
                 "pip install earshot[lavasr]"
             ) from exc
 
-        paths = dict(zip((a.name for a in ASSETS), ensure_all(ASSETS)))
+        paths = dict(zip((a.name for a in ASSETS), ensure_all(ASSETS), strict=True))
         # The ONNX graphs reference their external weight files by the exact
         # name they were built with, so the cached copies keep upstream's
         # names and live together in one subdirectory. Renaming them gives
@@ -99,14 +100,13 @@ class LavaSREngine:
         config = Path(lavasr_core.__file__).parent / "lavasr_config.yaml"
         self.denoise = denoise
         self.name = "lavasr+denoise" if denoise else "lavasr"
-        thread_count = threads if threads is not None and threads > 0 else cpu_thread_budget()
         try:
             self.model = lavasr_core.LavaSR(
                 config=str(config),
                 denoiser_onnx=str(paths["lavasr/denoiser_core_legacy_fixed63.onnx"]),
                 enhancer_backbone_onnx=str(paths["lavasr/enhancer_backbone.onnx"]),
                 enhancer_spec_head_onnx=str(paths["lavasr/enhancer_spec_head.onnx"]),
-                ort_intra_op_num_threads=thread_count,
+                ort_intra_op_num_threads=cpu_thread_budget(),
                 ort_inter_op_num_threads=1,
             )
         except Exception as exc:
@@ -114,8 +114,7 @@ class LavaSREngine:
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
         x = np.asarray(audio, dtype=np.float32).reshape(-1)
-        wanted = len(x)
-        if wanted == 0:
+        if len(x) == 0:
             return x
 
         # A signal shorter than the model's own window comes back empty or
@@ -126,34 +125,13 @@ class LavaSREngine:
         if len(padded) * MODEL_RATE // max(rate, 1) < floor:
             padded = np.concatenate([x, np.zeros(rate, dtype=np.float32)])
 
-        down = _resample(padded, rate, MODEL_RATE)
+        down = resample(padded, rate, MODEL_RATE)
         try:
             out = self.model.enhance(down, apply_denoise=self.denoise)
         except Exception as exc:
             raise EngineError(f"LavaSR failed: {exc}") from exc
         out = np.asarray(out, dtype=np.float32).reshape(-1)
-        back = _resample(out, OUTPUT_RATE, rate)
-
-        # Resampling twice lands within a few samples of the original length;
-        # the contract wants it exact, so trim or pad the tail. Doing it at
-        # the tail rather than the head keeps the start aligned, which is
-        # what every probe compares.
-        if len(back) >= wanted:
-            return np.ascontiguousarray(back[:wanted])
-        return np.concatenate([back, np.zeros(wanted - len(back), dtype=np.float32)])
-
-
-def _resample(x: np.ndarray, source: int, target: int) -> np.ndarray:
-    from math import gcd
-
-    from scipy import signal
-
-    if source == target:
-        return np.asarray(x, dtype=np.float32)
-    factor = gcd(int(source), int(target))
-    return signal.resample_poly(x, target // factor, source // factor).astype(
-        np.float32
-    )
+        return fit_length(resample(out, OUTPUT_RATE, rate), len(x))
 
 
 @register("lavasr")

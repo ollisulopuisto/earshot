@@ -34,6 +34,13 @@ def test_unknown_scheme_lists_the_known_ones():
     assert "passthrough" in str(caught.value)
 
 
+@pytest.mark.parametrize("spec", ["late:0.5", "declick:3", "passthrough:loud"])
+def test_an_option_an_engine_does_not_have_is_refused(spec):
+    """Ignored, `late:0.5` would be measured as if the 0.5 had done something."""
+    with pytest.raises(engines.EngineError, match=spec.split(":")[1]):
+        engines.load(spec)
+
+
 def test_a_path_with_colons_still_loads():
     """The scheme is the first colon, not every colon."""
     with pytest.raises(engines.EngineError) as caught:

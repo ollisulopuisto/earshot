@@ -448,6 +448,7 @@ ENVIRONMENTS = {
 
 def _environment_audio(name: str) -> np.ndarray:
     """Channel 1 of a DEMAND environment, unpacked once beside its archive."""
+    import uuid
     import zipfile
 
     import soundfile as sf
@@ -458,8 +459,16 @@ def _environment_audio(name: str) -> np.ndarray:
     target = archive.parent / name / "ch01.wav"
     if not target.exists():
         target.parent.mkdir(parents=True, exist_ok=True)
-        with zipfile.ZipFile(archive) as z, open(target, "wb") as out:
-            out.write(z.read(f"{name}/ch01.wav"))
+        with zipfile.ZipFile(archive) as z:
+            unpacked = z.read(f"{name}/ch01.wav")
+        # Written aside and moved, so that a run stopped here, or one started
+        # beside it, never finds half a recording under the final name.
+        aside = target.with_name(f"{target.name}.{uuid.uuid4().hex}.part")
+        try:
+            aside.write_bytes(unpacked)
+            aside.replace(target)
+        finally:
+            aside.unlink(missing_ok=True)
     audio, _ = sf.read(target, dtype="float32")
     return audio
 

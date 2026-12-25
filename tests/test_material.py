@@ -16,7 +16,7 @@ RATE = 48000
 @pytest.fixture
 def corpus(tmp_path):
     """Two 'speakers', each with a long stretch of silence in the middle."""
-    for name in ("nyman take.wav", "wancke take.wav"):
+    for name in ("guest-a take.wav", "guest-b take.wav"):
         speech = probes.default_material(RATE, 30.0)
         speech[int(10 * RATE) : int(20 * RATE)] = 0.0
         sf.write(tmp_path / name, speech, RATE)
@@ -40,7 +40,7 @@ def test_excerpts_avoid_the_silence(corpus):
 
 def test_both_speakers_are_represented(corpus):
     picked = material.excerpts(corpus, seconds=4.0, count=4)
-    assert {p.speaker for p in picked} == {"nyman", "wancke"}
+    assert {p.speaker for p in picked} == {"guest-a", "guest-b"}
 
 
 def test_the_same_call_gives_the_same_excerpts(corpus):
@@ -130,3 +130,11 @@ def test_a_restored_flac_is_recognised_as_output(tmp_path):
     _write(tmp_path / "take.flac")
     _write(tmp_path / "take [lavasr].wav")
     assert [p.name for p in material.recordings(tmp_path)] == ["take.flac"]
+
+
+def test_a_recording_that_cannot_be_read_is_named_and_the_rest_are_used(corpus, capsys):
+    """Left out silently, the result claims more material than it was measured on."""
+    (corpus / "broken.wav").write_bytes(b"not audio at all")
+    picked = material.excerpts(corpus, seconds=4.0, count=4)
+    assert len(picked) == 4 and all(p.path.stem != "broken" for p in picked)
+    assert "broken.wav" in capsys.readouterr().err

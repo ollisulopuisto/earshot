@@ -1,0 +1,437 @@
+{
+ "measured": "removed: loud moments (over 0.5 s, within 15 dB of the speech) that dpdfnet-small took over 12 dB from, 8 minutes of 5 private tracks, the longest 5 a track; dB removed by each model, laughter without turn_back. scores: reuse:laughter with turn_back on the clips of 2026-12-24-fusion-ears.json",
+ "removed": [
+  {
+   "track": 2,
+   "start": 745.75,
+   "end": 752.0,
+   "level": 14.0,
+   "voiced": 0.46,
+   "removed_db": {
+    "mossformer2": 5.5,
+    "dpdfnet": 67.6,
+    "reuse": 7.6,
+    "laughter": 0.6
+   }
+  },
+  {
+   "track": 2,
+   "start": 647.0,
+   "end": 652.0,
+   "level": 11.7,
+   "voiced": 0.45,
+   "removed_db": {
+    "mossformer2": 2.1,
+    "dpdfnet": 57.4,
+    "reuse": 8.6,
+    "laughter": 2.5
+   }
+  },
+  {
+   "track": 2,
+   "start": 702.5,
+   "end": 704.5,
+   "level": -1.3,
+   "voiced": 0.87,
+   "removed_db": {
+    "mossformer2": 13.6,
+    "dpdfnet": 55.0,
+    "reuse": 5.0,
+    "laughter": 1.3
+   }
+  },
+  {
+   "track": 2,
+   "start": 714.5,
+   "end": 716.75,
+   "level": -2.8,
+   "voiced": 0.62,
+   "removed_db": {
+    "mossformer2": 15.3,
+    "dpdfnet": 45.6,
+    "reuse": 16.0,
+    "laughter": 0.3
+   }
+  },
+  {
+   "track": 2,
+   "start": 614.75,
+   "end": 616.0,
+   "level": 1.4,
+   "voiced": 0.63,
+   "removed_db": {
+    "mossformer2": 11.0,
+    "dpdfnet": 37.8,
+    "reuse": 2.0,
+    "laughter": 1.0
+   }
+  },
+  {
+   "track": 1,
+   "start": 722.5,
+   "end": 726.0,
+   "level": 4.7,
+   "voiced": 0.83,
+   "removed_db": {
+    "mossformer2": 29.6,
+    "dpdfnet": 42.9,
+    "reuse": 28.2,
+    "laughter": -0.1
+   }
+  },
+  {
+   "track": 1,
+   "start": 932.5,
+   "end": 934.25,
+   "level": -3.0,
+   "voiced": 0.92,
+   "removed_db": {
+    "mossformer2": 54.4,
+    "dpdfnet": 81.9,
+    "reuse": 11.8,
+    "laughter": 17.0
+   }
+  },
+  {
+   "track": 1,
+   "start": 765.5,
+   "end": 766.75,
+   "level": -6.6,
+   "voiced": 0.51,
+   "removed_db": {
+    "mossformer2": 5.0,
+    "dpdfnet": 3.4,
+    "reuse": 12.1,
+    "laughter": 0.6
+   }
+  },
+  {
+   "track": 1,
+   "start": 834.75,
+   "end": 836.0,
+   "level": -10.5,
+   "voiced": 0.58,
+   "removed_db": {
+    "mossformer2": 2.8,
+    "dpdfnet": 21.6,
+    "reuse": 12.9,
+    "laughter": 1.1
+   }
+  },
+  {
+   "track": 1,
+   "start": 811.5,
+   "end": 812.25,
+   "level": -10.3,
+   "voiced": 0.92,
+   "removed_db": {
+    "mossformer2": 21.3,
+    "dpdfnet": 84.2,
+    "reuse": 23.7,
+    "laughter": 11.8
+   }
+  },
+  {
+   "track": 4,
+   "start": 957.75,
+   "end": 961.25,
+   "level": -3.0,
+   "voiced": 0.8,
+   "removed_db": {
+    "mossformer2": 7.3,
+    "dpdfnet": 6.0,
+    "reuse": 9.0,
+    "laughter": 5.4
+   }
+  },
+  {
+   "track": 4,
+   "start": 791.75,
+   "end": 792.5,
+   "level": -5.1,
+   "voiced": 0.68,
+   "removed_db": {
+    "mossformer2": 0.1,
+    "dpdfnet": 2.9,
+    "reuse": -1.6,
+    "laughter": 0.2
+   }
+  },
+  {
+   "track": 4,
+   "start": 647.5,
+   "end": 648.0,
+   "level": 4.0,
+   "voiced": 0.6,
+   "removed_db": {
+    "mossformer2": 0.0,
+    "dpdfnet": 22.0,
+    "reuse": 59.2,
+    "laughter": 0.5
+   }
+  },
+  {
+   "track": 4,
+   "start": 681.75,
+   "end": 682.25,
+   "level": -11.9,
+   "voiced": 0.4,
+   "removed_db": {
+    "mossformer2": 17.4,
+    "dpdfnet": 55.4,
+    "reuse": 33.4,
+    "laughter": 1.6
+   }
+  },
+  {
+   "track": 4,
+   "start": 748.0,
+   "end": 748.75,
+   "level": -9.0,
+   "voiced": 0.44,
+   "removed_db": {
+    "mossformer2": 0.6,
+    "dpdfnet": 45.7,
+    "reuse": 71.0,
+    "laughter": 2.1
+   }
+  },
+  {
+   "track": 3,
+   "start": 1047.75,
+   "end": 1048.75,
+   "level": 1.1,
+   "voiced": 0.86,
+   "removed_db": {
+    "mossformer2": 0.6,
+    "dpdfnet": 77.2,
+    "reuse": -6.0,
+    "laughter": 1.0
+   }
+  },
+  {
+   "track": 0,
+   "start": 684.75,
+   "end": 685.25,
+   "level": 1.5,
+   "voiced": 0.4,
+   "removed_db": {
+    "mossformer2": 8.0,
+    "dpdfnet": 21.8,
+    "reuse": 22.0,
+    "laughter": 16.7
+   }
+  },
+  {
+   "track": 0,
+   "start": 1064.75,
+   "end": 1065.25,
+   "level": -2.0,
+   "voiced": 0.47,
+   "removed_db": {
+    "mossformer2": -0.0,
+    "dpdfnet": 5.1,
+    "reuse": 0.7,
+    "laughter": 0.7
+   }
+  }
+ ],
+ "scores": [
+  {
+   "case": "0.6s_0dB",
+   "who": "p001",
+   "pesq": 3.3578,
+   "voice": 0.9565,
+   "ovrl": 2.9215
+  },
+  {
+   "case": "0.6s_0dB",
+   "who": "p002",
+   "pesq": 3.2922,
+   "voice": 0.9569,
+   "ovrl": 2.8915
+  },
+  {
+   "case": "0.6s_0dB",
+   "who": "p003",
+   "pesq": 3.5251,
+   "voice": 0.9726,
+   "ovrl": 3.1637
+  },
+  {
+   "case": "0.6s_0dB",
+   "who": "p004",
+   "pesq": 3.7106,
+   "voice": 0.9721,
+   "ovrl": 3.3569
+  },
+  {
+   "case": "cafeteria",
+   "who": "p001",
+   "pesq": 2.0428,
+   "voice": 0.7408,
+   "ovrl": 3.0027
+  },
+  {
+   "case": "cafeteria",
+   "who": "p002",
+   "pesq": 1.7968,
+   "voice": 0.804,
+   "ovrl": 2.6008
+  },
+  {
+   "case": "cafeteria",
+   "who": "p003",
+   "pesq": 2.5174,
+   "voice": 0.8805,
+   "ovrl": 3.0367
+  },
+  {
+   "case": "cafeteria",
+   "who": "p004",
+   "pesq": 2.7822,
+   "voice": 0.8929,
+   "ovrl": 3.3223
+  },
+  {
+   "case": "clean",
+   "who": "p001",
+   "pesq": 4.3015,
+   "voice": 0.9955,
+   "ovrl": 3.2938
+  },
+  {
+   "case": "clean",
+   "who": "p002",
+   "pesq": 4.371,
+   "voice": 0.9912,
+   "ovrl": 2.8949
+  },
+  {
+   "case": "clean",
+   "who": "p003",
+   "pesq": 4.4148,
+   "voice": 0.9971,
+   "ovrl": 3.2286
+  },
+  {
+   "case": "clean",
+   "who": "p004",
+   "pesq": 4.547,
+   "voice": 0.9986,
+   "ovrl": 3.3444
+  },
+  {
+   "case": "clip14+mp3",
+   "who": "p001",
+   "pesq": 4.0667,
+   "voice": 0.8995,
+   "ovrl": 3.3532
+  },
+  {
+   "case": "clip14+mp3",
+   "who": "p002",
+   "pesq": 3.3111,
+   "voice": 0.8134,
+   "ovrl": 2.8215
+  },
+  {
+   "case": "clip14+mp3",
+   "who": "p003",
+   "pesq": 4.1485,
+   "voice": 0.9269,
+   "ovrl": 3.2551
+  },
+  {
+   "case": "clip14+mp3",
+   "who": "p004",
+   "pesq": 4.2349,
+   "voice": 0.9332,
+   "ovrl": 3.4075
+  },
+  {
+   "case": "gap120",
+   "who": "p001",
+   "pesq": 3.6382,
+   "voice": 0.9891,
+   "ovrl": 3.2923
+  },
+  {
+   "case": "gap120",
+   "who": "p002",
+   "pesq": 3.3832,
+   "voice": 0.9801,
+   "ovrl": 2.8871
+  },
+  {
+   "case": "gap120",
+   "who": "p003",
+   "pesq": 3.222,
+   "voice": 0.9888,
+   "ovrl": 3.1827
+  },
+  {
+   "case": "gap120",
+   "who": "p004",
+   "pesq": 3.694,
+   "voice": 0.9913,
+   "ovrl": 3.2978
+  },
+  {
+   "case": "opus loss",
+   "who": "p001",
+   "pesq": 1.8145,
+   "voice": 0.8899,
+   "ovrl": 3.0837
+  },
+  {
+   "case": "opus loss",
+   "who": "p002",
+   "pesq": 1.79,
+   "voice": 0.8951,
+   "ovrl": 2.9561
+  },
+  {
+   "case": "opus loss",
+   "who": "p003",
+   "pesq": 2.0194,
+   "voice": 0.8967,
+   "ovrl": 3.3689
+  },
+  {
+   "case": "opus loss",
+   "who": "p004",
+   "pesq": 2.0393,
+   "voice": 0.9006,
+   "ovrl": 3.3765
+  },
+  {
+   "case": "voip",
+   "who": "p001",
+   "pesq": 2.259,
+   "voice": 0.8244,
+   "ovrl": 3.1402
+  },
+  {
+   "case": "voip",
+   "who": "p002",
+   "pesq": 2.8849,
+   "voice": 0.8547,
+   "ovrl": 3.1529
+  },
+  {
+   "case": "voip",
+   "who": "p003",
+   "pesq": 3.7192,
+   "voice": 0.8561,
+   "ovrl": 3.4416
+  },
+  {
+   "case": "voip",
+   "who": "p004",
+   "pesq": 3.3198,
+   "voice": 0.915,
+   "ovrl": 3.3284
+  }
+ ]
+}

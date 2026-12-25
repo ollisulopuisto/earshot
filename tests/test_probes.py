@@ -150,25 +150,23 @@ def test_removing_non_speech_counts_as_better():
     assert overall.better == "higher"
 
 
-def test_bands_sos_cache_matches_direct_filter_design():
-    """Caching must return the exact filter coefficients that signal.butter produces."""
+@pytest.mark.parametrize("rate", [44100, 48000, 96000])
+def test_each_band_filter_passes_its_band_and_only_that(rate):
+    """Asked of the filters' response, not of ``butter`` a second time: that
+    compared floats exactly and failed once in a full run for no reason found,
+    and it would have agreed with any mistake in how ``butter`` is called."""
     from scipy import signal as _signal
 
-    for rate in (44100, 48000, 96000):
-        cached = probes._bands_sos(rate)
-        nyquist = rate / 2
-        direct = tuple(
-            _signal.butter(
-                4,
-                [lo / nyquist, min(hi, nyquist * 0.99) / nyquist],
-                btype="band",
-                output="sos",
-            )
-            for _, lo, hi in probes.BANDS
-        )
-        assert len(cached) == len(direct) == len(probes.BANDS)
-        for c_sos, d_sos in zip(cached, direct):
-            np.testing.assert_array_equal(c_sos, d_sos)
+    filters = probes._bands_sos(rate)
+    assert len(filters) == len(probes.BANDS)
+    for sos, (_, low, high) in zip(filters, probes.BANDS):
+        high = min(high, 0.99 * rate / 2)
+        hertz = [low / 2, low, np.sqrt(low * high), high]
+        _, response = _signal.sosfreqz(sos, hertz, fs=rate)
+        below, first, middle, last = 20 * np.log10(np.abs(response) + 1e-12)
+        assert middle == pytest.approx(0, abs=0.1)
+        assert (first, last) == pytest.approx((-3, -3), abs=0.1)
+        assert below < -20
 
 
 def test_bands_sos_returns_cached_object_and_survives_filtering():

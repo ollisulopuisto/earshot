@@ -28,6 +28,7 @@ import time
 
 import numpy as np
 
+from ..audio import fit_length
 from ..fetch import Asset, ensure
 from . import (
     EngineError,
@@ -133,8 +134,7 @@ class MossFormer2Engine:
             out = self._one_pass(x)
         except Exception as exc:
             raise EngineError(f"MossFormer2 failed: {exc}") from exc
-        n = len(x)
-        return out[:n] if len(out) >= n else np.concatenate([out, np.zeros(n - len(out), np.float32)])
+        return fit_length(out, len(x))
 
 
 @register("mossformer2")

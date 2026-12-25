@@ -63,6 +63,10 @@ scoreboard`. Post the numbers in the PR too, but the file is the record.
 voice is a person: having the file is not the same as being allowed to
 publish it.
 
+The repo is public, so guests are `guest-a`, `guest-b` and so on in code, docs,
+results and commit messages. `names.json` beside the recordings maps a label to
+the real file name and is never committed. A new guest gets the next letter.
+
 ## Vendored code
 
 `src/earshot/vendor/` holds third-party source copied in under its own
@@ -135,6 +139,10 @@ uv run pytest -q
 
 Must pass with no models, no plug-ins and no ffmpeg — that is what CI has.
 Anything requiring more is skipped with a stated reason, never silently.
+Skip through `skip_if_missing` in `tests/missing.py`: it skips when a package or a
+weight file is absent and fails when an engine is there and broken.
+
+A test has to fail when the thing it names is broken. Break the line and see.
 
 The synthetic material in `probes.default_material` exists so the bench runs
 anywhere. It is not a substitute for real voices and must never be used to

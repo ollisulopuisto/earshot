@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from .audio import resample
 from .engines import EngineError
 from .fetch import Asset, ensure_all
 
@@ -51,20 +52,15 @@ def _model():
 
 def embed(x: np.ndarray, rate: int) -> np.ndarray:
     """A unit-length speaker embedding of ``x``."""
-    from math import gcd
-
     # The model first: it is what says whether the extra is installed. Importing
     # torch before it raised a bare ModuleNotFoundError where there is no torch,
     # which callers that skip on EngineError did not catch (CI, 2026-10-03).
     session = _model()
 
     import torch
-    from scipy import signal
     from torchaudio.compliance import kaldi
 
-    factor = gcd(int(rate), MODEL_RATE)
-    y = signal.resample_poly(np.asarray(x, dtype=np.float64), MODEL_RATE // factor,
-                             rate // factor).astype(np.float32)
+    y = resample(np.asarray(x, dtype=np.float64), rate, MODEL_RATE).astype(np.float32)
     feats = kaldi.fbank(torch.from_numpy(y).unsqueeze(0) * (1 << 15), num_mel_bins=80,
                         frame_length=25, frame_shift=10, dither=0.0,
                         sample_frequency=MODEL_RATE, window_type="hamming",

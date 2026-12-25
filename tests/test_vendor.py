@@ -6,6 +6,7 @@ project that is named, unmodified, in the table.
 """
 
 import hashlib
+import urllib.error
 from pathlib import Path
 
 import pytest
@@ -46,3 +47,39 @@ def test_each_pin_names_its_licence_and_origin():
     for pin in vendor.PINNED:
         assert pin.licence and pin.url and pin.commit
         assert (HERE / f"LICENSE-{pin.project}").exists(), pin.project
+
+
+@pytest.fixture
+def check():
+    import importlib.util
+
+    where = Path(__file__).parent.parent / "scripts" / "vendor_check.py"
+    spec = importlib.util.spec_from_file_location("vendor_check", where)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _answer(monkeypatch, check, error):
+    limits = []
+
+    def urlopen(url, timeout=None):
+        limits.append(timeout)
+        raise error
+
+    monkeypatch.setattr(check.urllib.request, "urlopen", urlopen)
+    return limits
+
+
+def test_a_file_gone_from_upstream_counts_as_moved(monkeypatch, check, capsys):
+    """Renamed, deleted, or the whole project taken down: the weekly check
+    called all of them "unreachable" and passed."""
+    _answer(monkeypatch, check, urllib.error.HTTPError("u", 404, "Not Found", None, None))
+    assert check.main() == 1
+    assert "gone" in capsys.readouterr().out
+
+
+def test_an_unreachable_upstream_is_not_drift_and_not_waited_for(monkeypatch, check):
+    limits = _answer(monkeypatch, check, urllib.error.URLError("no route"))
+    assert check.main() == 0
+    assert all(limits)

@@ -13,7 +13,9 @@ import json
 import platform
 import subprocess
 from dataclasses import asdict
+from math import isnan
 from pathlib import Path
+from statistics import fmean, pstdev
 
 from . import __version__
 from .probes import Result, Run
@@ -52,6 +54,12 @@ def cpu_name() -> str:
     return platform.processor() or platform.machine() or "unknown"
 
 
+def _measured(runs: list[Run], probe: str, metric: str) -> list[float]:
+    """The metric's value in each run that has one; NaN is a probe declining to say."""
+    values = (run.value(probe, metric) for run in runs)
+    return [value for value in values if value is not None and not isnan(value)]
+
+
 def aggregate(runs: list[Run]) -> list[Run]:
     """Merge runs of the same engine and damage across excerpts.
 
@@ -59,8 +67,6 @@ def aggregate(runs: list[Run]) -> list[Run]:
     single excerpt is passed through unchanged, so the one-file case reads
     exactly as before.
     """
-    from statistics import fmean, pstdev
-
     grouped: dict[tuple[str, str], list[Run]] = {}
     for run in runs:
         grouped.setdefault((run.engine, run.damage), []).append(run)
@@ -79,8 +85,7 @@ def aggregate(runs: list[Run]) -> list[Run]:
         out = Run(engine=engine, damage=damage,
                   material=f"{len(live)} excerpts")
         for probe, metric in keys:
-            values = [r.value(probe, metric) for r in live]
-            values = [v for v in values if v is not None and v == v]
+            values = _measured(live, probe, metric)
             if not values:
                 continue
             sample = next(
@@ -97,7 +102,7 @@ def aggregate(runs: list[Run]) -> list[Run]:
 
 
 def _cell(value: float, unit: str) -> str:
-    if value != value:  # NaN
+    if isnan(value):
         return "—"
     if unit == "x":
         return f"{value:.1f}×"
@@ -121,8 +126,7 @@ def table(runs: list[Run], probe: str) -> str:
 
     best: dict[str, float] = {}
     for metric, _, better in metrics:
-        values = [r.value(probe, metric) for r in live]
-        values = [v for v in values if v is not None and v == v]
+        values = _measured(live, probe, metric)
         if values and better:
             best[metric] = max(values) if better == "higher" else min(values)
 
@@ -232,13 +236,10 @@ def scoreboard(files: list) -> str:
     that a comparison rather than a pile, and it is generated rather than
     edited so it cannot drift from the numbers it claims to summarise.
     """
-    import json as _json
-    from pathlib import Path as _Path
-
     rows: list[tuple[str, str, str, dict]] = []
     left_out: list[str] = []
     for name in files:
-        data = _json.loads(_Path(name).read_text(encoding="utf-8"))
+        data = json.loads(Path(name).read_text(encoding="utf-8"))
         # results/ also holds records that are not bench runs: timing
         # measurements, and three hand-made summaries from 2026-10-04 that
         # are bare lists of already-averaged rows. The lists crashed this
@@ -247,14 +248,14 @@ def scoreboard(files: list) -> str:
         # no excerpts behind it is not a bench row - so they are named
         # underneath it instead of dropped quietly.
         if not isinstance(data, dict) or not isinstance(data.get("runs"), list):
-            left_out.append(_Path(name).name)
+            left_out.append(Path(name).name)
             continue
         recorded = data.get("machine", {})
         # Results stored before the CPU was recorded only have ``processor``,
         # and dropping them from the summary would lose every number measured
         # so far. They stay, labelled with what they actually carry.
         machine = recorded.get("cpu") or recorded.get("processor", "?")
-        merged = aggregate([_run_from(r) for r in data.get("runs", [])])
+        merged = aggregate([_run_from(r) for r in data["runs"]])
         for run in merged:
             if run.damage in ("sweep", "speed") or run.skipped or run.failed:
                 continue
@@ -314,8 +315,6 @@ def per_speaker(runs: list[Run]) -> str:
     different proposition from one that wins everywhere, and the mean plus a
     spread cannot tell them apart. This can: the losing column has a name.
     """
-    from statistics import fmean
-
     live = [r for r in runs if r.speaker and not r.skipped and not r.failed]
     speakers = sorted({r.speaker for r in live})
     engines = sorted({r.engine for r in live})
@@ -328,12 +327,9 @@ def per_speaker(runs: list[Run]) -> str:
         for engine in engines:
             cells = []
             for speaker in speakers:
-                values = [
-                    r.value(probe, metric)
-                    for r in live
-                    if r.engine == engine and r.speaker == speaker
-                ]
-                values = [v for v in values if v is not None and v == v]
+                values = _measured(
+                    [r for r in live if r.engine == engine and r.speaker == speaker],
+                    probe, metric)
                 cells.append(f"{fmean(values):+.2f}" if values else "—")
             if any(c != "—" for c in cells):
                 rows.append(f"| {engine} | " + " | ".join(cells) + " |")

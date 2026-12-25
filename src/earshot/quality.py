@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from .audio import resample
 from .engines import EngineError
 from .fetch import Asset, ensure_all
 
@@ -62,14 +63,8 @@ def available() -> bool:
 
 def dnsmos(audio: np.ndarray, rate: int) -> dict[str, float]:
     """SIG, BAK and OVRL, each 1–5, averaged over 9.01 s windows."""
-    from math import gcd
-
-    from scipy import signal
-
     session = _model()
-    factor = gcd(int(rate), RATE)
-    y = signal.resample_poly(np.asarray(audio, dtype=np.float64).reshape(-1),
-                             RATE // factor, rate // factor).astype(np.float32)
+    y = resample(np.asarray(audio, dtype=np.float64).reshape(-1), rate, RATE).astype(np.float32)
     window = int(WINDOW_S * RATE)
     if not len(y):
         raise ValueError("no audio")
@@ -78,6 +73,6 @@ def dnsmos(audio: np.ndarray, rate: int) -> dict[str, float]:
     scores = []
     for start in range(0, int(len(y) / RATE - WINDOW_S) * RATE + 1, RATE):
         raw = session.run(None, {"input_1": y[start:start + window][None, :]})[0][0]
-        scores.append([p(v) for p, v in zip(_POLY, raw)])
+        scores.append([p(v) for p, v in zip(_POLY, raw, strict=True)])
     sig, bak, ovrl = np.mean(scores, axis=0)
     return {"sig": float(sig), "bak": float(bak), "ovrl": float(ovrl)}

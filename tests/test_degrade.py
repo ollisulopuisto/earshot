@@ -127,7 +127,7 @@ def test_the_gate_makes_the_silence_digital():
 
     Measured over every file in hand: studio recordings contain no run of
     eight or more zero samples in 224 minutes, while every remote-platform
-    file is 8.0 to 57.8 per cent exact zero — panu-recording-4 holds 482,449
+    file is 8.0 to 57.8 per cent exact zero — guest-e-recording-4 holds 482,449
     separate runs in twelve minutes, and the one genuine 7.5 kHz call is
     57.8 per cent zero with gaps up to 21 seconds. No recipe modelled it, and
     the VoIP recipes added noise where the real damage removes it.

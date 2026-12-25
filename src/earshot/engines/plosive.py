@@ -83,10 +83,10 @@ def _split(x: np.ndarray, rate: int, corner: float):
     return low, x - low
 
 
-def _highpass(x: np.ndarray, rate: int, corner: float, order: int = 4) -> np.ndarray:
+def _highpass(x: np.ndarray, rate: int, corner: float) -> np.ndarray:
     from scipy import signal
 
-    sos = _butter_sos(order, corner / (rate / 2), "high")
+    sos = _butter_sos(4, corner / (rate / 2), "high")
     # Zero-phase, so the output lines up with the input sample for sample.
     return signal.sosfiltfilt(sos, x)
 
@@ -163,9 +163,13 @@ class DeplosiveEngine:
 
         hot = held > 3.0
         edges = np.diff(np.concatenate(([0], hot.astype(np.int8), [0])))
-        for start, stop in zip(np.flatnonzero(edges == 1), np.flatnonzero(edges == -1)):
-            self.events.append((start * frame / rate, stop * frame / rate))
-        if not self.events:
+        # Kept here until it has been acted on: `restore` runs several files through
+        # one engine, and the attribute may hold another file's by now.
+        events = [(start * frame / rate, stop * frame / rate)
+                  for start, stop in zip(np.flatnonzero(edges == 1),
+                                         np.flatnonzero(edges == -1), strict=True)]
+        self.events = events
+        if not events:
             return x.astype(np.float32)
 
         centres = (np.arange(len(held)) + 0.5) * frame
@@ -192,7 +196,7 @@ def _corner(argument: str, default: float) -> float:
     try:
         corner = float(argument) if argument else default
     except ValueError:
-        raise EngineError(f"expected a corner frequency in Hz, got {argument!r}")
+        raise EngineError(f"expected a corner frequency in Hz, got {argument!r}") from None
     if not 20.0 <= corner <= 400.0:
         raise EngineError(f"{corner:g} Hz is not a plausible high-pass corner")
     return corner

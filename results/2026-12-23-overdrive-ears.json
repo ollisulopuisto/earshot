@@ -1,0 +1,1052 @@
+{
+ "measured": "desaturate on analog overdrive, EARS p001-p004, first 8 s of emo_neutral_sentences; limits were set on the same speakers, none held out; real = private podcast tracks, curves found and scores only; of the limits only NOT_BENT was set after seeing them",
+ "rows": [
+  {
+   "case": "clean",
+   "excerpt": "p001",
+   "changed": false,
+   "pesq_before": 4.643733978271484,
+   "pesq_after": 4.643733978271484,
+   "voice_before": 1.0,
+   "voice_after": 1.0
+  },
+  {
+   "case": "clean",
+   "excerpt": "p002",
+   "changed": false,
+   "pesq_before": 4.643796443939209,
+   "pesq_after": 4.643796443939209,
+   "voice_before": 1.0,
+   "voice_after": 1.0
+  },
+  {
+   "case": "clean",
+   "excerpt": "p003",
+   "changed": false,
+   "pesq_before": 4.643880367279053,
+   "pesq_after": 4.643880367279053,
+   "voice_before": 1.0,
+   "voice_after": 1.0
+  },
+  {
+   "case": "clean",
+   "excerpt": "p004",
+   "changed": false,
+   "pesq_before": 4.643888473510742,
+   "pesq_after": 4.643888473510742,
+   "voice_before": 1.0,
+   "voice_after": 1.0
+  },
+  {
+   "case": "tanh 3 dB",
+   "excerpt": "p001",
+   "changed": false,
+   "pesq_before": 3.8848671913146973,
+   "pesq_after": 3.8848671913146973,
+   "voice_before": 0.9855324029922485,
+   "voice_after": 0.9855324029922485
+  },
+  {
+   "case": "tanh 3 dB",
+   "excerpt": "p002",
+   "changed": true,
+   "pesq_before": 3.768153190612793,
+   "pesq_after": 4.601064205169678,
+   "voice_before": 0.9860056042671204,
+   "voice_after": 0.9987804293632507
+  },
+  {
+   "case": "tanh 3 dB",
+   "excerpt": "p003",
+   "changed": true,
+   "pesq_before": 3.817697048187256,
+   "pesq_after": 3.9164986610412598,
+   "voice_before": 0.9821332693099976,
+   "voice_after": 0.9892014265060425
+  },
+  {
+   "case": "tanh 3 dB",
+   "excerpt": "p004",
+   "changed": true,
+   "pesq_before": 3.817444086074829,
+   "pesq_after": 4.448647499084473,
+   "voice_before": 0.980624258518219,
+   "voice_after": 0.9958652257919312
+  },
+  {
+   "case": "tanh 6 dB",
+   "excerpt": "p001",
+   "changed": true,
+   "pesq_before": 3.510997772216797,
+   "pesq_after": 4.278535842895508,
+   "voice_before": 0.972115159034729,
+   "voice_after": 0.9945616126060486
+  },
+  {
+   "case": "tanh 6 dB",
+   "excerpt": "p002",
+   "changed": true,
+   "pesq_before": 3.2769370079040527,
+   "pesq_after": 4.38942813873291,
+   "voice_before": 0.968372106552124,
+   "voice_after": 0.9980522394180298
+  },
+  {
+   "case": "tanh 6 dB",
+   "excerpt": "p003",
+   "changed": true,
+   "pesq_before": 3.3280742168426514,
+   "pesq_after": 4.100169658660889,
+   "voice_before": 0.962516725063324,
+   "voice_after": 0.9922206997871399
+  },
+  {
+   "case": "tanh 6 dB",
+   "excerpt": "p004",
+   "changed": true,
+   "pesq_before": 3.371673107147217,
+   "pesq_after": 4.37589693069458,
+   "voice_before": 0.964997410774231,
+   "voice_after": 0.9953595995903015
+  },
+  {
+   "case": "tanh 14 dB",
+   "excerpt": "p001",
+   "changed": true,
+   "pesq_before": 2.3101248741149902,
+   "pesq_after": 4.271238803863525,
+   "voice_before": 0.9117051959037781,
+   "voice_after": 0.9813567399978638
+  },
+  {
+   "case": "tanh 14 dB",
+   "excerpt": "p002",
+   "changed": true,
+   "pesq_before": 1.727917194366455,
+   "pesq_after": 4.261570930480957,
+   "voice_before": 0.8265925645828247,
+   "voice_after": 0.976485013961792
+  },
+  {
+   "case": "tanh 14 dB",
+   "excerpt": "p003",
+   "changed": true,
+   "pesq_before": 1.9716455936431885,
+   "pesq_after": 3.171434164047241,
+   "voice_before": 0.8279255628585815,
+   "voice_after": 0.9682421684265137
+  },
+  {
+   "case": "tanh 14 dB",
+   "excerpt": "p004",
+   "changed": true,
+   "pesq_before": 2.037504196166992,
+   "pesq_after": 4.4263129234313965,
+   "voice_before": 0.8813275694847107,
+   "voice_after": 0.9890016913414001
+  },
+  {
+   "case": "arctan 8 dB",
+   "excerpt": "p001",
+   "changed": true,
+   "pesq_before": 3.5008881092071533,
+   "pesq_after": 4.324799537658691,
+   "voice_before": 0.9665560722351074,
+   "voice_after": 0.9946852922439575
+  },
+  {
+   "case": "arctan 8 dB",
+   "excerpt": "p002",
+   "changed": true,
+   "pesq_before": 3.201807737350464,
+   "pesq_after": 4.576876640319824,
+   "voice_before": 0.9591479897499084,
+   "voice_after": 0.9983938336372375
+  },
+  {
+   "case": "arctan 8 dB",
+   "excerpt": "p003",
+   "changed": true,
+   "pesq_before": 3.2258691787719727,
+   "pesq_after": 3.8898422718048096,
+   "voice_before": 0.951287567615509,
+   "voice_after": 0.9872050881385803
+  },
+  {
+   "case": "arctan 8 dB",
+   "excerpt": "p004",
+   "changed": true,
+   "pesq_before": 3.328118324279785,
+   "pesq_after": 4.49498176574707,
+   "voice_before": 0.9594703316688538,
+   "voice_after": 0.9956073760986328
+  },
+  {
+   "case": "tube 12 dB",
+   "excerpt": "p001",
+   "changed": true,
+   "pesq_before": 3.005040168762207,
+   "pesq_after": 3.5239882469177246,
+   "voice_before": 0.9503887891769409,
+   "voice_after": 0.973237156867981
+  },
+  {
+   "case": "tube 12 dB",
+   "excerpt": "p002",
+   "changed": true,
+   "pesq_before": 2.4296789169311523,
+   "pesq_after": 2.8274853229522705,
+   "voice_before": 0.9192746877670288,
+   "voice_after": 0.9384743571281433
+  },
+  {
+   "case": "tube 12 dB",
+   "excerpt": "p003",
+   "changed": true,
+   "pesq_before": 2.5225560665130615,
+   "pesq_after": 2.9725890159606934,
+   "voice_before": 0.9151872992515564,
+   "voice_after": 0.9575520157814026
+  },
+  {
+   "case": "tube 12 dB",
+   "excerpt": "p004",
+   "changed": true,
+   "pesq_before": 2.731154441833496,
+   "pesq_after": 3.17356276512146,
+   "voice_before": 0.9503485560417175,
+   "voice_after": 0.9791650772094727
+  },
+  {
+   "case": "tanh 14 dB, noise -40 dB",
+   "excerpt": "p001",
+   "changed": true,
+   "pesq_before": 1.9765734672546387,
+   "pesq_after": 2.4272406101226807,
+   "voice_before": 0.9090769290924072,
+   "voice_after": 0.9363570809364319
+  },
+  {
+   "case": "tanh 14 dB, noise -40 dB",
+   "excerpt": "p002",
+   "changed": true,
+   "pesq_before": 1.6068660020828247,
+   "pesq_after": 1.9362778663635254,
+   "voice_before": 0.8134456872940063,
+   "voice_after": 0.8825228214263916
+  },
+  {
+   "case": "tanh 14 dB, noise -40 dB",
+   "excerpt": "p003",
+   "changed": true,
+   "pesq_before": 1.7494544982910156,
+   "pesq_after": 2.360504150390625,
+   "voice_before": 0.8148272037506104,
+   "voice_after": 0.9100882411003113
+  },
+  {
+   "case": "tanh 14 dB, noise -40 dB",
+   "excerpt": "p004",
+   "changed": true,
+   "pesq_before": 1.945307970046997,
+   "pesq_after": 2.567866802215576,
+   "voice_before": 0.8662834763526917,
+   "voice_after": 0.9381591081619263
+  },
+  {
+   "case": "tanh 6 dB, mp3",
+   "excerpt": "p001",
+   "changed": true,
+   "pesq_before": 3.4948418140411377,
+   "pesq_after": 3.924777030944824,
+   "voice_before": 0.9747787117958069,
+   "voice_after": 0.9886136651039124
+  },
+  {
+   "case": "tanh 6 dB, mp3",
+   "excerpt": "p002",
+   "changed": true,
+   "pesq_before": 3.236253023147583,
+   "pesq_after": 3.8200695514678955,
+   "voice_before": 0.963683545589447,
+   "voice_after": 0.9825476408004761
+  },
+  {
+   "case": "tanh 6 dB, mp3",
+   "excerpt": "p003",
+   "changed": true,
+   "pesq_before": 3.273737668991089,
+   "pesq_after": 3.6585896015167236,
+   "voice_before": 0.9559255242347717,
+   "voice_after": 0.9782053232192993
+  },
+  {
+   "case": "tanh 6 dB, mp3",
+   "excerpt": "p004",
+   "changed": true,
+   "pesq_before": 3.3518059253692627,
+   "pesq_after": 4.029592514038086,
+   "voice_before": 0.9620378017425537,
+   "voice_after": 0.9860690832138062
+  },
+  {
+   "case": "tanh 14 dB, mp3",
+   "excerpt": "p001",
+   "changed": true,
+   "pesq_before": 2.297985553741455,
+   "pesq_after": 2.7104883193969727,
+   "voice_before": 0.9097043871879578,
+   "voice_after": 0.944489061832428
+  },
+  {
+   "case": "tanh 14 dB, mp3",
+   "excerpt": "p002",
+   "changed": true,
+   "pesq_before": 1.7088992595672607,
+   "pesq_after": 2.1087229251861572,
+   "voice_before": 0.8275501132011414,
+   "voice_after": 0.8936939239501953
+  },
+  {
+   "case": "tanh 14 dB, mp3",
+   "excerpt": "p003",
+   "changed": true,
+   "pesq_before": 1.959313154220581,
+   "pesq_after": 2.1073620319366455,
+   "voice_before": 0.823508620262146,
+   "voice_after": 0.8964011669158936
+  },
+  {
+   "case": "tanh 14 dB, mp3",
+   "excerpt": "p004",
+   "changed": true,
+   "pesq_before": 2.0308687686920166,
+   "pesq_after": 2.4956812858581543,
+   "voice_before": 0.8756901025772095,
+   "voice_after": 0.9278501868247986
+  },
+  {
+   "case": "tube 12 dB, mp3",
+   "excerpt": "p001",
+   "changed": true,
+   "pesq_before": 2.998004913330078,
+   "pesq_after": 3.4359750747680664,
+   "voice_before": 0.9512549638748169,
+   "voice_after": 0.971398651599884
+  },
+  {
+   "case": "tube 12 dB, mp3",
+   "excerpt": "p002",
+   "changed": true,
+   "pesq_before": 2.392936944961548,
+   "pesq_after": 2.668224811553955,
+   "voice_before": 0.9154027700424194,
+   "voice_after": 0.9355604648590088
+  },
+  {
+   "case": "tube 12 dB, mp3",
+   "excerpt": "p003",
+   "changed": true,
+   "pesq_before": 2.4948785305023193,
+   "pesq_after": 2.526304244995117,
+   "voice_before": 0.9059282541275024,
+   "voice_after": 0.9191466569900513
+  },
+  {
+   "case": "tube 12 dB, mp3",
+   "excerpt": "p004",
+   "changed": true,
+   "pesq_before": 2.739434003829956,
+   "pesq_after": 3.1594433784484863,
+   "voice_before": 0.9467744827270508,
+   "voice_after": 0.9698331952095032
+  },
+  {
+   "case": "clean, noise -10 dB",
+   "excerpt": "p001",
+   "changed": false,
+   "pesq_before": 1.2353383302688599,
+   "pesq_after": 1.2353383302688599,
+   "voice_before": 0.8647133111953735,
+   "voice_after": 0.8647133111953735
+  },
+  {
+   "case": "clean, noise -10 dB",
+   "excerpt": "p002",
+   "changed": false,
+   "pesq_before": 1.2104830741882324,
+   "pesq_after": 1.2104830741882324,
+   "voice_before": 0.7138296365737915,
+   "voice_after": 0.7138296365737915
+  },
+  {
+   "case": "clean, noise -10 dB",
+   "excerpt": "p003",
+   "changed": false,
+   "pesq_before": 1.2546888589859009,
+   "pesq_after": 1.2546888589859009,
+   "voice_before": 0.853455662727356,
+   "voice_after": 0.853455662727356
+  },
+  {
+   "case": "clean, noise -10 dB",
+   "excerpt": "p004",
+   "changed": false,
+   "pesq_before": 1.2533113956451416,
+   "pesq_after": 1.2533113956451416,
+   "voice_before": 0.8748054504394531,
+   "voice_after": 0.8748054504394531
+  },
+  {
+   "case": "hard clip 6 dB",
+   "excerpt": "p001",
+   "changed": false,
+   "pesq_before": 3.3956797122955322,
+   "pesq_after": 3.3956797122955322,
+   "voice_before": 0.976986825466156,
+   "voice_after": 0.976986825466156
+  },
+  {
+   "case": "hard clip 6 dB",
+   "excerpt": "p002",
+   "changed": false,
+   "pesq_before": 3.0605106353759766,
+   "pesq_after": 3.0605106353759766,
+   "voice_before": 0.9766000509262085,
+   "voice_after": 0.9766000509262085
+  },
+  {
+   "case": "hard clip 6 dB",
+   "excerpt": "p003",
+   "changed": false,
+   "pesq_before": 3.1955504417419434,
+   "pesq_after": 3.1955504417419434,
+   "voice_before": 0.9800338745117188,
+   "voice_after": 0.9800338745117188
+  },
+  {
+   "case": "hard clip 6 dB",
+   "excerpt": "p004",
+   "changed": false,
+   "pesq_before": 3.2161667346954346,
+   "pesq_after": 3.2161667346954346,
+   "voice_before": 0.9822779297828674,
+   "voice_after": 0.9822779297828674
+  }
+ ],
+ "real": [
+  {
+   "minutes": 15.0,
+   "whole": null,
+   "pieces": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "added": {
+    "clean": [
+     4.643888473510742,
+     4.643888473510742
+    ],
+    "tanh 6 dB": [
+     3.1702189445495605,
+     4.4360456466674805
+    ],
+    "tanh 14 dB": [
+     1.8891253471374512,
+     4.048123836517334
+    ],
+    "tanh 14 dB, mp3": [
+     1.8759119510650635,
+     2.1392879486083984
+    ]
+   }
+  },
+  {
+   "minutes": 15.0,
+   "whole": null,
+   "pieces": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "added": {
+    "clean": [
+     4.643888473510742,
+     4.643888473510742
+    ],
+    "tanh 6 dB": [
+     3.76407527923584,
+     4.435401916503906
+    ],
+    "tanh 14 dB": [
+     2.3472135066986084,
+     3.8240976333618164
+    ],
+    "tanh 14 dB, mp3": [
+     2.342101812362671,
+     3.1952664852142334
+    ]
+   }
+  },
+  {
+   "minutes": 15.0,
+   "whole": null,
+   "pieces": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "added": {
+    "clean": [
+     4.643888473510742,
+     4.643888473510742
+    ],
+    "tanh 6 dB": [
+     2.8586559295654297,
+     4.364501953125
+    ],
+    "tanh 14 dB": [
+     1.6348270177841187,
+     4.1077351570129395
+    ],
+    "tanh 14 dB, mp3": [
+     1.6061393022537231,
+     2.0384159088134766
+    ]
+   }
+  },
+  {
+   "minutes": 15.0,
+   "whole": null,
+   "pieces": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "added": {
+    "clean": [
+     4.643888473510742,
+     4.643888473510742
+    ],
+    "tanh 6 dB": [
+     3.207672357559204,
+     4.065362453460693
+    ],
+    "tanh 14 dB": [
+     1.9832239151000977,
+     3.0499560832977295
+    ],
+    "tanh 14 dB, mp3": [
+     1.969940423965454,
+     2.270486831665039
+    ]
+   }
+  },
+  {
+   "minutes": 15.0,
+   "whole": null,
+   "pieces": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "added": {
+    "clean": [
+     4.643888473510742,
+     4.643888473510742
+    ],
+    "tanh 6 dB": [
+     3.47102952003479,
+     4.16246223449707
+    ],
+    "tanh 14 dB": [
+     2.2380475997924805,
+     4.2283172607421875
+    ],
+    "tanh 14 dB, mp3": [
+     2.2292582988739014,
+     2.673736333847046
+    ]
+   }
+  },
+  {
+   "minutes": 15.0,
+   "whole": null,
+   "pieces": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "added": {
+    "clean": [
+     4.643888473510742,
+     4.643888473510742
+    ],
+    "tanh 6 dB": [
+     3.4822771549224854,
+     4.525356292724609
+    ],
+    "tanh 14 dB": [
+     2.0615172386169434,
+     3.8987045288085938
+    ],
+    "tanh 14 dB, mp3": [
+     2.0568947792053223,
+     2.5073049068450928
+    ]
+   }
+  },
+  {
+   "minutes": 15.0,
+   "whole": null,
+   "pieces": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "added": {
+    "clean": [
+     4.643888473510742,
+     4.643888473510742
+    ],
+    "tanh 6 dB": [
+     3.641674041748047,
+     4.492667198181152
+    ],
+    "tanh 14 dB": [
+     2.8534717559814453,
+     3.599013566970825
+    ],
+    "tanh 14 dB, mp3": [
+     2.8388586044311523,
+     3.022958755493164
+    ]
+   }
+  },
+  {
+   "minutes": 15.0,
+   "whole": null,
+   "pieces": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "added": {
+    "clean": [
+     4.643887519836426,
+     4.643887519836426
+    ],
+    "tanh 6 dB": [
+     3.3685388565063477,
+     4.29817533493042
+    ],
+    "tanh 14 dB": [
+     2.3647022247314453,
+     4.134218692779541
+    ],
+    "tanh 14 dB, mp3": [
+     2.3594319820404053,
+     2.6688342094421387
+    ]
+   }
+  },
+  {
+   "minutes": 4.4,
+   "whole": null,
+   "pieces": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "added": {
+    "clean": [
+     4.643888473510742,
+     4.643888473510742
+    ],
+    "tanh 6 dB": [
+     2.3018925189971924,
+     4.31218957901001
+    ],
+    "tanh 14 dB": [
+     1.3433353900909424,
+     3.708858013153076
+    ],
+    "tanh 14 dB, mp3": [
+     1.3420779705047607,
+     1.5076818466186523
+    ]
+   }
+  },
+  {
+   "minutes": 15.0,
+   "whole": null,
+   "pieces": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "added": {
+    "clean": [
+     4.643888473510742,
+     4.643888473510742
+    ],
+    "tanh 6 dB": [
+     3.2716078758239746,
+     4.462088108062744
+    ],
+    "tanh 14 dB": [
+     1.8781847953796387,
+     4.088551044464111
+    ],
+    "tanh 14 dB, mp3": [
+     1.8597798347473145,
+     2.3493151664733887
+    ]
+   }
+  },
+  {
+   "minutes": 15.0,
+   "whole": null,
+   "pieces": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "added": {
+    "clean": [
+     4.643888473510742,
+     4.643888473510742
+    ],
+    "tanh 6 dB": [
+     3.311696767807007,
+     4.583450794219971
+    ],
+    "tanh 14 dB": [
+     2.0103609561920166,
+     4.266638278961182
+    ],
+    "tanh 14 dB, mp3": [
+     2.005362033843994,
+     2.4200217723846436
+    ]
+   }
+  },
+  {
+   "minutes": 15.0,
+   "whole": null,
+   "pieces": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "added": {
+    "clean": [
+     4.643888473510742,
+     4.643888473510742
+    ],
+    "tanh 6 dB": [
+     3.8453006744384766,
+     4.62910270690918
+    ],
+    "tanh 14 dB": [
+     2.531054973602295,
+     4.401142120361328
+    ],
+    "tanh 14 dB, mp3": [
+     2.529207706451416,
+     2.989192485809326
+    ]
+   }
+  },
+  {
+   "minutes": 15.0,
+   "whole": null,
+   "pieces": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "added": {
+    "clean": [
+     4.643888473510742,
+     4.643888473510742
+    ],
+    "tanh 6 dB": [
+     3.4647340774536133,
+     4.428688049316406
+    ],
+    "tanh 14 dB": [
+     2.424656867980957,
+     4.2688751220703125
+    ],
+    "tanh 14 dB, mp3": [
+     2.4072012901306152,
+     2.70141339302063
+    ]
+   }
+  },
+  {
+   "minutes": 15.0,
+   "whole": null,
+   "pieces": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "added": {
+    "clean": [
+     4.643888473510742,
+     4.643888473510742
+    ],
+    "tanh 6 dB": [
+     3.3969578742980957,
+     4.214762210845947
+    ],
+    "tanh 14 dB": [
+     2.198316812515259,
+     3.518996477127075
+    ],
+    "tanh 14 dB, mp3": [
+     2.184968948364258,
+     2.4922266006469727
+    ]
+   }
+  },
+  {
+   "minutes": 15.0,
+   "whole": null,
+   "pieces": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "added": {
+    "clean": [
+     4.643888473510742,
+     4.643888473510742
+    ],
+    "tanh 6 dB": [
+     4.272194862365723,
+     4.588505268096924
+    ],
+    "tanh 14 dB": [
+     3.7435741424560547,
+     4.252390384674072
+    ],
+    "tanh 14 dB, mp3": [
+     3.7358527183532715,
+     3.7358527183532715
+    ]
+   }
+  },
+  {
+   "minutes": 15.0,
+   "whole": null,
+   "pieces": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "added": {
+    "clean": [
+     4.643888473510742,
+     4.643888473510742
+    ],
+    "tanh 6 dB": [
+     3.147353172302246,
+     3.147353172302246
+    ],
+    "tanh 14 dB": [
+     1.9278068542480469,
+     2.682547092437744
+    ],
+    "tanh 14 dB, mp3": [
+     1.9254093170166016,
+     2.1714065074920654
+    ]
+   }
+  }
+ ]
+}

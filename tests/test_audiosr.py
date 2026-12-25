@@ -8,6 +8,7 @@ one pads to its 2.5 s grid, and has to come out of the engine keeping the
 contract anyway.
 """
 
+import json
 import sys
 import textwrap
 
@@ -75,6 +76,34 @@ def test_the_pipe_keeps_the_contract(tmp_path, monkeypatch):
     finally:
         engine.close()
     assert engine.process_handle is None
+
+
+def test_the_worker_gets_its_settings_and_no_tokens(tmp_path, monkeypatch):
+    """AudioSR brings its own old dependencies; whatever was exported in the
+    shell that started earshot was theirs to read."""
+    kept = {"HF_HOME": "/models", "HF_HUB_OFFLINE": "1", "CUDA_VISIBLE_DEVICES": "1",
+            "OMP_NUM_THREADS": "2", "HTTPS_PROXY": "http://127.0.0.1:9"}
+    withheld = ["HF_TOKEN", "GITHUB_TOKEN", "AWS_SECRET_ACCESS_KEY", "PYTHONPATH"]
+    # Only what is asked about is written down: the shell running this test has
+    # real keys in it, and a failing assert prints what it compared.
+    worker, seen = tmp_path / "worker.py", tmp_path / "seen.json"
+    worker.write_text(
+        "import json, os\n"
+        f"seen = {{k: os.environ.get(k) for k in {[*kept, 'MPLBACKEND']}}}\n"
+        f"seen['withheld'] = [k for k in {withheld} if k in os.environ]\n"
+        f"json.dump(seen, open({str(seen)!r}, 'w'))\n"
+        "print('ready', flush=True)\n"
+        "input()\n"
+    )
+    monkeypatch.setattr(audiosr, "WORKER", worker)
+    monkeypatch.setattr(audiosr, "ensure_all", lambda assets: [tmp_path / "unused.bin"])
+    monkeypatch.setenv("EARSHOT_AUDIOSR_PYTHON", sys.executable)
+    for name, value in {**kept, **dict.fromkeys(withheld, "x")}.items():
+        monkeypatch.setenv(name, value)
+    monkeypatch.setenv("MPLBACKEND", "module://matplotlib_inline.backend_inline")
+
+    engines.load("audiosr").engine.close()
+    assert json.loads(seen.read_text()) == {**kept, "MPLBACKEND": "Agg", "withheld": []}
 
 
 def test_the_worker_imports_the_library_not_the_engine_beside_it(tmp_path):

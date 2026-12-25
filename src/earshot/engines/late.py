@@ -16,7 +16,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from . import Loaded, register
+from ..audio import fit_length
+from . import EngineError, Loaded, register
 
 FRAME_S = 0.032
 DELAY_S = 0.040  # what comes sooner belongs to the speech sound itself
@@ -46,10 +47,12 @@ class LateEngine:
         tail = np.zeros_like(power)
         tail[:, delay:] = np.exp(-13.8 * delay * hop / rate / RT60_S) * smooth[:, :-delay]
         gain = np.maximum(1 - np.sqrt(SHARE * tail / (power + 1e-12)), FLOOR)
-        out = signal.istft(spectrum * gain, **shape)[1][: len(x)]
-        return np.pad(out, (0, len(x) - len(out))).astype(np.float32)
+        out = signal.istft(spectrum * gain, **shape)[1]
+        return fit_length(out, len(x)).astype(np.float32)
 
 
 @register("late")
 def _load(argument: str) -> Loaded:
+    if argument:
+        raise EngineError(f"late takes no options, got {argument!r}")
     return Loaded(LateEngine())

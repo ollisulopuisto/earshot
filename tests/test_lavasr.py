@@ -7,10 +7,14 @@ arithmetic that the engine contract turns on. The model itself is exercised by
 and the weights are present and skips with a reason where they are not.
 """
 
+import sys
+
 import numpy as np
 import pytest
+from missing import skip_if_missing
 
 from earshot import engines, fetch
+from earshot.audio import resample
 from earshot.engines import lavasr
 
 
@@ -53,15 +57,11 @@ def test_no_download_gives_a_usable_message(tmp_path, monkeypatch):
     assert "enhancer_backbone.onnx.data" in message
 
 
-def test_the_engine_asks_for_the_extra_before_anything_else():
+def test_the_engine_asks_for_the_extra_before_anything_else(monkeypatch):
     """On a machine without onnxruntime, that is the actionable first step."""
-    onnx = pytest.importorskip
-    try:
-        import onnxruntime  # noqa: F401
-    except ImportError:
-        with pytest.raises(engines.EngineError) as caught:
-            engines.load("lavasr")
-        assert "earshot[lavasr]" in str(caught.value)
+    monkeypatch.setitem(sys.modules, "onnxruntime", None)
+    with pytest.raises(engines.EngineError, match=r"earshot\[lavasr\]"):
+        engines.load("lavasr")
 
 
 def test_the_resampler_round_trip_keeps_the_length_within_a_few_samples():
@@ -71,10 +71,8 @@ def test_the_resampler_round_trip_keeps_the_length_within_a_few_samples():
     for rate in (48000, 44100, 32000):
         n = rate * 3
         x = np.zeros(n, dtype=np.float32)
-        down = lavasr._resample(x, rate, lavasr.MODEL_RATE)
-        back = lavasr._resample(
-            np.zeros(len(down) * 3, dtype=np.float32), lavasr.OUTPUT_RATE, rate
-        )
+        down = resample(x, rate, lavasr.MODEL_RATE)
+        back = resample(np.zeros(len(down) * 3, dtype=np.float32), lavasr.OUTPUT_RATE, rate)
         assert abs(len(back) - n) < 0.01 * rate, rate
 
 
@@ -91,10 +89,8 @@ def test_the_real_model_keeps_the_contract():
     It skips with a stated reason where the extra or the weights are missing,
     which is every CI run, and does the real thing where they are present.
     """
-    try:
+    with skip_if_missing("lavasr"):
         loaded = engines.load("lavasr")
-    except engines.EngineError as exc:
-        pytest.skip(f"lavasr unavailable here: {exc}")
 
     from earshot.testing import assert_engine_contract
 

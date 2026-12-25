@@ -1,6 +1,6 @@
 {
   "earshot": "0.1.0",
-  "material": "4 excerpts of 10 s from peter peter 53 usa sota - 2026-08-18, 1 speakers (nyman)",
+  "material": "4 excerpts of 10 s from peter peter 53 usa sota - 2026-08-18, 1 speakers (guest-a)",
   "machine": {
     "platform": "macOS-15.7.7-arm64-arm-64bit",
     "processor": "arm"
@@ -9,7 +9,7 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 50s",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -258,7 +258,7 @@
     {
       "engine": "lavasr",
       "damage": "clean",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 50s",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -507,7 +507,7 @@
     {
       "engine": "lavasr+denoise",
       "damage": "clean",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 50s",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -756,7 +756,7 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "clean",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 50s",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -1005,7 +1005,7 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "nyman a Track2-Combo 2.wav @ 50s",
+      "material": "guest-a a Track2-Combo 2.wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -1254,7 +1254,7 @@
     {
       "engine": "lavasr",
       "damage": "clean",
-      "material": "nyman a Track2-Combo 2.wav @ 50s",
+      "material": "guest-a a Track2-Combo 2.wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -1503,7 +1503,7 @@
     {
       "engine": "lavasr+denoise",
       "damage": "clean",
-      "material": "nyman a Track2-Combo 2.wav @ 50s",
+      "material": "guest-a a Track2-Combo 2.wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -1752,7 +1752,7 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "clean",
-      "material": "nyman a Track2-Combo 2.wav @ 50s",
+      "material": "guest-a a Track2-Combo 2.wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -2001,7 +2001,7 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 940s",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 940s",
       "results": [
         {
           "probe": "recovery",
@@ -2250,7 +2250,7 @@
     {
       "engine": "lavasr",
       "damage": "clean",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 940s",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 940s",
       "results": [
         {
           "probe": "recovery",
@@ -2499,7 +2499,7 @@
     {
       "engine": "lavasr+denoise",
       "damage": "clean",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 940s",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 940s",
       "results": [
         {
           "probe": "recovery",
@@ -2748,7 +2748,7 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "clean",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 940s",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 940s",
       "results": [
         {
           "probe": "recovery",
@@ -2997,7 +2997,7 @@
     {
       "engine": "passthrough",
       "damage": "clean",
-      "material": "nyman b Track2-Combo 2.wav @ 2170s",
+      "material": "guest-a b Track2-Combo 2.wav @ 2170s",
       "results": [
         {
           "probe": "recovery",
@@ -3246,7 +3246,7 @@
     {
       "engine": "lavasr",
       "damage": "clean",
-      "material": "nyman b Track2-Combo 2.wav @ 2170s",
+      "material": "guest-a b Track2-Combo 2.wav @ 2170s",
       "results": [
         {
           "probe": "recovery",
@@ -3495,7 +3495,7 @@
     {
       "engine": "lavasr+denoise",
       "damage": "clean",
-      "material": "nyman b Track2-Combo 2.wav @ 2170s",
+      "material": "guest-a b Track2-Combo 2.wav @ 2170s",
       "results": [
         {
           "probe": "recovery",
@@ -3744,7 +3744,7 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "clean",
-      "material": "nyman b Track2-Combo 2.wav @ 2170s",
+      "material": "guest-a b Track2-Combo 2.wav @ 2170s",
       "results": [
         {
           "probe": "recovery",
@@ -3993,7 +3993,7 @@
     {
       "engine": "passthrough",
       "damage": "hiss",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 50s",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -4242,7 +4242,7 @@
     {
       "engine": "lavasr",
       "damage": "hiss",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 50s",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -4491,7 +4491,7 @@
     {
       "engine": "lavasr+denoise",
       "damage": "hiss",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 50s",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -4740,7 +4740,7 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "hiss",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 50s",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -4989,7 +4989,7 @@
     {
       "engine": "passthrough",
       "damage": "hiss",
-      "material": "nyman a Track2-Combo 2.wav @ 50s",
+      "material": "guest-a a Track2-Combo 2.wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -5238,7 +5238,7 @@
     {
       "engine": "lavasr",
       "damage": "hiss",
-      "material": "nyman a Track2-Combo 2.wav @ 50s",
+      "material": "guest-a a Track2-Combo 2.wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -5487,7 +5487,7 @@
     {
       "engine": "lavasr+denoise",
       "damage": "hiss",
-      "material": "nyman a Track2-Combo 2.wav @ 50s",
+      "material": "guest-a a Track2-Combo 2.wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -5736,7 +5736,7 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "hiss",
-      "material": "nyman a Track2-Combo 2.wav @ 50s",
+      "material": "guest-a a Track2-Combo 2.wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -5985,7 +5985,7 @@
     {
       "engine": "passthrough",
       "damage": "hiss",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 940s",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 940s",
       "results": [
         {
           "probe": "recovery",
@@ -6234,7 +6234,7 @@
     {
       "engine": "lavasr",
       "damage": "hiss",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 940s",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 940s",
       "results": [
         {
           "probe": "recovery",
@@ -6483,7 +6483,7 @@
     {
       "engine": "lavasr+denoise",
       "damage": "hiss",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 940s",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 940s",
       "results": [
         {
           "probe": "recovery",
@@ -6732,7 +6732,7 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "hiss",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 940s",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 940s",
       "results": [
         {
           "probe": "recovery",
@@ -6981,7 +6981,7 @@
     {
       "engine": "passthrough",
       "damage": "hiss",
-      "material": "nyman b Track2-Combo 2.wav @ 2170s",
+      "material": "guest-a b Track2-Combo 2.wav @ 2170s",
       "results": [
         {
           "probe": "recovery",
@@ -7230,7 +7230,7 @@
     {
       "engine": "lavasr",
       "damage": "hiss",
-      "material": "nyman b Track2-Combo 2.wav @ 2170s",
+      "material": "guest-a b Track2-Combo 2.wav @ 2170s",
       "results": [
         {
           "probe": "recovery",
@@ -7479,7 +7479,7 @@
     {
       "engine": "lavasr+denoise",
       "damage": "hiss",
-      "material": "nyman b Track2-Combo 2.wav @ 2170s",
+      "material": "guest-a b Track2-Combo 2.wav @ 2170s",
       "results": [
         {
           "probe": "recovery",
@@ -7728,7 +7728,7 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "hiss",
-      "material": "nyman b Track2-Combo 2.wav @ 2170s",
+      "material": "guest-a b Track2-Combo 2.wav @ 2170s",
       "results": [
         {
           "probe": "recovery",
@@ -7977,7 +7977,7 @@
     {
       "engine": "passthrough",
       "damage": "narrowband-voip",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 50s",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -8226,7 +8226,7 @@
     {
       "engine": "lavasr",
       "damage": "narrowband-voip",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 50s",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -8475,7 +8475,7 @@
     {
       "engine": "lavasr+denoise",
       "damage": "narrowband-voip",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 50s",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -8724,7 +8724,7 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "narrowband-voip",
-      "material": "nyman a Track2-Combo 2 [mix].wav @ 50s",
+      "material": "guest-a a Track2-Combo 2 [mix].wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -8973,7 +8973,7 @@
     {
       "engine": "passthrough",
       "damage": "narrowband-voip",
-      "material": "nyman a Track2-Combo 2.wav @ 50s",
+      "material": "guest-a a Track2-Combo 2.wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -9222,7 +9222,7 @@
     {
       "engine": "lavasr",
       "damage": "narrowband-voip",
-      "material": "nyman a Track2-Combo 2.wav @ 50s",
+      "material": "guest-a a Track2-Combo 2.wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -9471,7 +9471,7 @@
     {
       "engine": "lavasr+denoise",
       "damage": "narrowband-voip",
-      "material": "nyman a Track2-Combo 2.wav @ 50s",
+      "material": "guest-a a Track2-Combo 2.wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -9720,7 +9720,7 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "narrowband-voip",
-      "material": "nyman a Track2-Combo 2.wav @ 50s",
+      "material": "guest-a a Track2-Combo 2.wav @ 50s",
       "results": [
         {
           "probe": "recovery",
@@ -9969,7 +9969,7 @@
     {
       "engine": "passthrough",
       "damage": "narrowband-voip",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 940s",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 940s",
       "results": [
         {
           "probe": "recovery",
@@ -10218,7 +10218,7 @@
     {
       "engine": "lavasr",
       "damage": "narrowband-voip",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 940s",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 940s",
       "results": [
         {
           "probe": "recovery",
@@ -10467,7 +10467,7 @@
     {
       "engine": "lavasr+denoise",
       "damage": "narrowband-voip",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 940s",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 940s",
       "results": [
         {
           "probe": "recovery",
@@ -10716,7 +10716,7 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "narrowband-voip",
-      "material": "nyman b Track2-Combo 2 [mix].wav @ 940s",
+      "material": "guest-a b Track2-Combo 2 [mix].wav @ 940s",
       "results": [
         {
           "probe": "recovery",
@@ -10965,7 +10965,7 @@
     {
       "engine": "passthrough",
       "damage": "narrowband-voip",
-      "material": "nyman b Track2-Combo 2.wav @ 2170s",
+      "material": "guest-a b Track2-Combo 2.wav @ 2170s",
       "results": [
         {
           "probe": "recovery",
@@ -11214,7 +11214,7 @@
     {
       "engine": "lavasr",
       "damage": "narrowband-voip",
-      "material": "nyman b Track2-Combo 2.wav @ 2170s",
+      "material": "guest-a b Track2-Combo 2.wav @ 2170s",
       "results": [
         {
           "probe": "recovery",
@@ -11463,7 +11463,7 @@
     {
       "engine": "lavasr+denoise",
       "damage": "narrowband-voip",
-      "material": "nyman b Track2-Combo 2.wav @ 2170s",
+      "material": "guest-a b Track2-Combo 2.wav @ 2170s",
       "results": [
         {
           "probe": "recovery",
@@ -11712,7 +11712,7 @@
     {
       "engine": "Accentize-dxRevive",
       "damage": "narrowband-voip",
-      "material": "nyman b Track2-Combo 2.wav @ 2170s",
+      "material": "guest-a b Track2-Combo 2.wav @ 2170s",
       "results": [
         {
           "probe": "recovery",

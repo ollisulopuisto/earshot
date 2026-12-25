@@ -35,6 +35,7 @@ import types
 
 import numpy as np
 
+from ..audio import fit_length, resample
 from . import EngineError, Loaded, configure_torch_threads, register
 
 MODEL_RATE = 48000
@@ -105,7 +106,7 @@ class DeepFilterNetEngine:
 
         source = x
         if rate != MODEL_RATE:
-            source = _resample(x, rate, MODEL_RATE)
+            source = resample(x, rate, MODEL_RATE)
 
         try:
             out = enhance(
@@ -119,21 +120,8 @@ class DeepFilterNetEngine:
         out = np.asarray(out.squeeze(0).cpu().numpy(), dtype=np.float32)
 
         if rate != MODEL_RATE:
-            out = _resample(out, MODEL_RATE, rate)
-        if len(out) >= len(x):
-            return np.ascontiguousarray(out[: len(x)])
-        return np.concatenate([out, np.zeros(len(x) - len(out), dtype=np.float32)])
-
-
-def _resample(x: np.ndarray, source: int, target: int) -> np.ndarray:
-    from math import gcd
-
-    from scipy import signal
-
-    factor = gcd(int(source), int(target))
-    return signal.resample_poly(x, target // factor, source // factor).astype(
-        np.float32
-    )
+            out = resample(out, MODEL_RATE, rate)
+        return fit_length(out, len(x))
 
 
 @register("deepfilternet")

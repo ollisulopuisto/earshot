@@ -18,7 +18,8 @@ the state.
 
 **What exists.** `route` is the current answer: it measures each input and
 sends each damage to the engine that measured best on it, and passes clean
-audio through untouched. Defaults (`earshot.engines.gate.DEFAULT_ROUTE`):
+audio through untouched. Defaults on Apple Macs since 24 December: see *What the owner
+picked, 24 December*. Elsewhere (`earshot.engines.route.DEFAULT_ROUTE`):
 missing band → `sidon`; room → `chain:wpe+mossformer2`; clipping → `declip`;
 hiss and backgrounds → `mossformer2`; gated silence → `keepzero:unipase`.
 Its detectors: band edge, clipping, exact zeros, DNSMOS SIG, quiet-frame
@@ -46,6 +47,322 @@ with `earshot votes DIR`):
   pitch (its pitch wobble is 0.65–0.81 of the original's). Unknown whether
   upstream's GPU export warbles too: it will not run on a CPU.
 
+**Better denoising, half done** (2026-12-23, PR 64). `dpdfnet` beat
+MossFormer2 on the tuning set: six EARS excerpts (p001–p003), six ESC-50
+noises at 5 and 20 dB, first ten seconds. PESQ / OVRL / speaker similarity:
+
+| | 5 dB | 20 dB |
+|---|---|---|
+| input | 1.11 / 2.12 / .807 | 1.89 / 2.82 / .926 |
+| `mossformer2` | 2.31 / 2.89 / .719 | 3.45 / 3.01 / .887 |
+| DeepFilterNet3 | 2.00 / 2.95 / .648 | 3.00 / 2.97 / .869 |
+| `dpdfnet-small` | 2.45 / 2.98 / .728 | 3.53 / 3.11 / .886 |
+| `dpdfnet` | 2.57 / 2.96 / .754 | 3.62 / 3.10 / .906 |
+| `dpdfnet`, `dpdfnet-small` and `mossformer2` averaged | 2.66 / 2.99 / .758 | 3.70 / 3.02 / .906 |
+
+These came from scratch scripts, so there is no results file for them.
+
+**It did not hold up on real backgrounds** (2026-12-23, Mac Studio M1 Max,
+`results/2026-12-23-denoise-dxrevive-ears.json`: eight EARS excerpts, four
+speakers, 88 cases an engine). PESQ / OVRL / speaker similarity:
+
+| | noise (64) | room after WPE (16) | clean (8) |
+|---|---|---|---|
+| input | 1.90 / 2.58 / .890 | 1.80 / 2.68 / .947 | 4.64 / 3.06 / 1.000 |
+| `mossformer2` | 3.20 / 3.06 / .853 | 1.90 / 2.80 / .946 | 4.55 / 3.12 / .999 |
+| `dpdfnet` | 3.18 / 3.12 / .860 | 2.05 / 2.97 / .942 | 4.50 / 3.22 / .995 |
+| `dpdfnet-small` | 3.18 / 3.13 / .859 | 2.10 / 3.01 / .942 | 4.48 / 3.22 / .995 |
+| dxRevive 1.2.2, mix 100 | 2.44 / 3.12 / .693 | 2.46 / 3.17 / .762 | 3.45 / 3.21 / .891 |
+| dxRevive 1.2.2, mix 50 | 2.42 / 2.94 / .839 | 2.56 / 3.07 / .902 | 4.07 / 3.14 / .969 |
+
+- On noise `dpdfnet` and `mossformer2` are level: PESQ is higher on 29 of 64.
+  In rooms `dpdfnet` is ahead on 13 of 16. The held-out speaker p004 agrees.
+- `dpdfnet-small` scores the same as `dpdfnet` at about 0.4 of the cost.
+- `dpdfnet` cleans 300 s in 29.8 s on all cores (10.1x realtime) and in 137.5 s
+  on one (2.2x).
+- **The detector is too eager on podcast audio.** Over 80 ten-second windows of
+  16 local recordings, DPDFNet would remove more than the -33 dB limit in 62;
+  the median is -27.9 dB. `route` would therefore denoise most real recordings,
+  clean ones included. That may be what the owner wants ("only voices").
+
+**What the owner picked, blind** (`out/kuuntelu-dxrevive`, one set, one listener):
+real call Sidon twice, though dxRevive 50 was close on the first; own microphone
+dxRevive 50; guest A DPDFNet; guest B dxRevive 50, with DPDFNet "ok"; office dxRevive
+100; laptop in a room Sidon best, WPE → MossFormer2 worst. No pick for the cafe.
+The owner heard Sidon change the speaker in the room. Measured: 2.5 dB of tone,
+which `tonematch:sidon` takes to 0.3, and speaker similarity 0.81, which it does
+not mend.
+
+**Tone** (2026-12-23). On the owner's microphone dxRevive had moved the tone by up
+to 10 dB and our engines by under 1. Two engines came of it, neither fitted to its
+output: `voicetone` (broad, towards 108 VCTK speakers, `:moving` for a speaker who
+leans away) and `deresonate` (narrow peaks, the owner's suggestion). Both are
+unheard. The owner's tone moves 12 dB above 4.5 kHz within one take, and the clip
+in the first set was from the darkest tenth of it, so it says little about the
+microphone as a whole. Next: picks in `out/kuuntelu-savy`
+(`listening_set.py --set tone`, port 8786).
+
+**Synthetic damage** (2026-12-23, `scripts/measure_synthetic.py`,
+`results/2026-12-23-synthetic-damage-ears.json`, wideband PESQ, four EARS speakers,
+eight seconds each, untreated -> repaired):
+- 20 ms gaps 2.92 -> 4.07 with `fillgaps`, 60 ms gaps 2.63 -> 3.32. The same 60 ms
+  gaps after a 128 kbit/s MP3, or filled with faint noise: not found, no change;
+  `unipase` 2.60 -> 2.96. Gaps of 120 and 250 ms: every engine is worse than nothing.
+- Heavy clipping 1.75 -> 3.58 with `declip`; after an MP3 not found, `unipase` 1.73
+  -> 3.02 at speaker similarity 0.81. Heavy soft overdrive 2.01, `unipase` 3.02;
+  mild overdrive 3.37, dxRevive 50 3.64, nothing of ours helps.
+- Rooms: near microphone `wpe+late+dpdfnet` (0.6 s, 6 dB: 1.69 -> 2.93, similarity
+  0.96); far microphone `wpe+sidon` (0.6 s, 0 dB: 1.42 -> 2.79, similarity 0.85).
+  Averaging the two waveforms is worse than either.
+
+**Sidon as a guide** (`scripts/measure_guide.py`,
+`results/2026-12-23-sidon-guide-ears.json`): its spectrum used as a gain, at most
+20 dB down, on the `wpe+late` signal. 3.06 at 0.6 s / 6 dB and similarity 0.96, so
+better than full Sidon there; 2.12 against 2.79 at 0 dB. With the clean original as
+guide the same method reaches 2.21, so little is left in it. It costs a clean file
+4.64 -> 4.0, so it needs an echo detector in front. DNSMOS puts it just under
+`wpe+late+dpdfnet`. Not an engine yet: waits for picks in `out/kuuntelu-huone`
+(port 8787, private). The rooms are decaying noise, not measured ones.
+
+**RE-USE** (2026-12-24, `scripts/measure_reuse.py`,
+`results/2026-12-24-reuse-ears.json`, same clips and cases as above). PESQ, untreated ->
+best before -> `reuse`, similarity of `reuse` in brackets:
+- Rooms 0.6 s: 6 dB 1.69 -> 2.94 -> 3.75 (.97), 0 dB 1.42 -> 2.79 -> 3.46 (.96).
+  Best in all six rooms.
+- Noise at 5 dB: office 2.05 -> 3.39 -> 3.53, cafeteria 1.14 -> 1.97 -> 2.22 (.82),
+  white 1.08 -> 2.43 -> 2.52. Clean file 4.64 -> 4.43, where `mossformer2` keeps 4.52.
+- 120 ms gaps 2.93 -> 3.36 -> 3.55; heavy clipping 1.75 -> 3.58 -> 3.88, after an MP3
+  1.73 -> 3.04 -> 3.89. `fillgaps` (20 ms gaps), `desaturate` and light `declip` stay
+  ahead on their own damage. Lost Opus packets: 2.04 -> 1.92, worse than nothing.
+- **It takes laughter for noise.** What is probably a laugh, four seconds near full
+  scale on the owner's own microphone, came back 50 dB down; `dpdfnet` removed it too.
+  One clip, found by measurement and not confirmed by ear. Before `reuse` or any
+  denoiser goes further into `route`, laughter needs a detector or a test set.
+- NVIDIA's `laughter` weights keep it: `reuse:laughter`. They return the bass of real
+  calls 0.4 to 0.8 ms late, which `turn_back` measures against the input and undoes
+  with one fixed filter below 1.6 kHz; both calls then line up to the sample. On 28
+  clips it scores as `reuse` does (3.22 / .918 against 3.19 / .916), calls 3.05 against
+  2.89, but wrapped overload 2.30 against 3.41.
+- **`route` may be deleting laughter today** (`results/2026-12-24-laughter.json`). In 8
+  minutes of each of 5 private tracks there were 28 loud moments, 31 s, that
+  `dpdfnet-small` took over 12 dB from. Of the 18 longest `mossformer2` took over 5 dB
+  from 10, `dpdfnet` from 16, `reuse` from 13, `reuse:laughter` from 4. Nobody has yet
+  said which of them are laughs. Next: the owner's ears on them, then `reuse:laughter`
+  in place of `mossformer2` in `route`, if its speed is acceptable.
+- Speed (M1 Max, nothing else running): 0.40 s per second of sound, whatever the length
+  from 4 s up. An earlier 1.2 was measured on a busy machine. Pieces side by side gain
+  under 15 %; the CPU takes 9.4. Pauses over 2 s are not sent, which leaves 44 to 90 %
+  of eight real tracks, about 0.32 s per second by estimate.
+- **It makes up sounds in silence:** -33 dBFS where a real track had -87. What it returns
+  in stretches under -65 dBFS (or 45 dB under the loud parts) is therefore not used.
+- No jump in the sound at the joins
+  between eight-second pieces was seen in one 60 s recording.
+- `sidon:cpp`: 120 s in 33 s against 106 s for `sidon`, waveforms correlated 0.957 to
+  0.997 on eight EARS clips (silence added after the speech changes what Sidon says
+  before it, so the two never match exactly). A possible replacement in `route`; that
+  would also lift the cap on torch.
+- Heard by nobody yet: private blind page `out/kuuntelu-ilta`, port 8790.
+
+**RE-USE and Sidon combined** (2026-12-24, `results/2026-12-24-fusion-ears.json`: 28
+clips, seven damages, 12 combinations; from scratch scripts in `out/bench`, not in the
+repo). Means over the seven, PESQ / speaker similarity: `reuse` 3.19 / .916, Sidon 2.48 /
+.819, dxRevive 50 2.45 / .828. Calls are the exception, and the only place where
+combining helps:
+
+| | `voip` PESQ / sim. | `opus loss` PESQ / sim. |
+|---|---|---|
+| untreated | 2.38 / .71 | 2.04 / .91 |
+| `reuse` | 2.89 / .86 | 1.92 / .89 |
+| Sidon | 2.57 / .74 | 2.09 / .88 |
+| dxRevive 50 | 2.34 / .69 | 2.15 / .87 |
+| `reuse` moved towards Sidon's levels, at most 6 dB | 3.00 / .86 | 2.19 / .88 |
+
+- The last row: STFT 2048/512; Sidon runs on the output of `reuse`; its smoothed power
+  sets a gain on the `reuse` spectrum, phase kept. It lost to plain `reuse` on 20 of 28
+  clips, all but two of its wins being calls.
+- Sidon's magnitudes with the phase of `reuse` beat plain Sidon on 27 of 28 clips in
+  PESQ and 25 in similarity. Whether that also stops the warble is for the ear.
+- Filling only the holes `reuse` leaves, with Sidon, and the median of four Sidon
+  readings gained nothing over `reuse`.
+- Prior art trains its fusion: arXiv 2601.19113 (URGENT 2026, third), 2505.24576.
+- To hear: the last three comparisons in `out/kuuntelu-ilta`. An engine only if picked.
+- Ideas after that: keep loud voiced sound that a model removes (laughter); a voice
+  profile from the clean stretches of an episode; fine-tuning RE-USE on lost packets,
+  laughter and Finnish, never on dxRevive's output.
+
+**What the owner picked, 24 December** (`out/kuuntelu-ilta`, one listener, blind but where
+noted): real calls RE-USE -> Sidon best (the second with names showing) and `reuse` alone
+worst, twice; plain Sidon over every blend of the two spectra, so those are dropped. Own
+microphone dxRevive 50; guest B `reuse` best and dxRevive 50 worst. Laptop in a room
+WPE -> RE-USE, and `reuse` over Sidon (names showing). Laughter: `reuse:laughter` on the
+owner's clip and on a moment from a guest's track; DPDFNet in cafeteria noise.
+PESQ ranked calls the wrong way round, so no score should choose an engine there.
+
+`route` with those picks, on nine damages (`results/2026-12-24-route-picks-ears.json`), PESQ
+/ similarity, now -> with the picks: room 0.6 s 6 dB 1.86 / .957 -> 3.75 / .982, 0 dB 1.62 /
+.938 -> 3.57 / .973; cafeteria 1.97 / .718 -> 2.28 / .817; office 3.39 / .928 -> 3.55 /
+.953; `voip` 2.60 / .735 -> 2.48 / .811; `opus loss` 2.08 / .882 -> 1.94 / .868; clean, gaps
+and clipping unchanged. The owner said yes to these as the default the same
+evening: `route.PICKED_ROUTE`, where audio.cpp can run; `DEFAULT_ROUTE` stays for the rest.
+
+**`route` used to answer the smallest problem and leave the largest** (fixed 24 December).
+The first finding decided alone, so the owner's laptop-in-a-room clip, with 1.3 % exact
+zeros and a weak hum, kept its echo. Now `declip`, `fillgaps` and `dehum` run first, the
+detectors look again, and one model takes what is left; exact zeros decide only when
+nothing else is wrong. The eight real clips of `out/kuuntelu-dxrevive` now all go to what
+the owner picked, except the owner's own microphone, which is left alone and where dxRevive 50
+was preferred. Left: `route` judges a file as a whole, and the detectors run twice when a
+repair was made.
+
+**Our chain beat dxRevive 50 on clean microphones** (`out/kuuntelu-savy`, blind, one listener,
+25 December). `chain:dpdfnet+voicetone+deresonate` was best on both clips of the owner's own
+microphone, where dxRevive 50 had won every earlier round, and on guest A;
+`chain:dpdfnet+deresonate` on another guest; dxRevive 50 on a third, after some hesitation.
+One clip has no pick. In both laptop rooms `tonematch:sidon` won, over dxRevive 50 and plain
+Sidon; RE-USE was not in that set. Next: the same chains on `reuse:laughter`, and rooms
+against `wpe+reuse:laughter` (`out/kuuntelu-aamu`, port 8791). Only then a default for clean
+microphones, which `route` still leaves alone.
+
+**Earshot in automixer, for Kuulas and Autoraffkat** (the owner's idea, 25 December). The
+podcast repo would run `earshot restore --engine route` as a separate program where
+`speechmix` runs dxRevive now, after its own bleed removal. Done here: one model per
+track (`route.py`, `RouteEngine.settle`). On five real tracks it chose what most of their
+minutes got before, where single minutes used to differ on every one. Hum, clipping and
+gaps are still repaired where they are found. A voice isolator is three quarters of the
+detectors' time, so it is asked only when no worse damage was found. Also done: progress lines and one JSON line per file (`hosts.py`), `earshot check`
+(`ready.py`), `--no-download`, and SIGTERM that takes the child programs along.
+
+Two runs give the same samples (one clip, three chains). A half-and-half mix with the
+input, which dxRevive is used for at 25 to 50 %, loses 0.0 to 0.4 dB with RE-USE, alone or
+after WPE, and 1.9 to 3.8 dB with Sidon, which says the words anew (four real 10 s clips,
+80 Hz to 10 kHz, 25 December). So a strength dial can be a plain mix for rooms and noise and
+not for calls; the report says which, for each file.
+
+Left here:
+1. A whole episode, timed on a quiet computer and listened to. The 56-minute call took 77
+   minutes beside other heavy work (load average 10 to 160) and 2.6 GB; five minutes of it
+   took 242 s while the load rose from 12 to 101. Nobody has listened to it.
+2. A merged pull request and a version to pin.
+3. The podcast repo asks for the nightly GPU pause (00:00 to 07:00 Helsinki) to be
+   enforced here. It is a rule of one computer, so the owner decides where it lives.
+
+`speechmix` already subtracts bleed with a fitted filter, so no separate tool is planned
+here; the clips on port 8791 tell whether turning down the rest is worth adding there.
+
+**Bleed between tracks** (the owner, 24 December: "yes they do"). Measured in 4 s windows
+where one speaker is alone, five minutes a session, against the same windows with the
+other track moved 47 s; scratch scripts `out/bench/bleed2.py` and `duck.py`, not in the
+repo. Private recordings, so no result file.
+- Two microphones on one interface: 14 to 16 dB under the own voice, 6 to 7 ms late.
+- Remote sessions: two clear pairs of the twelve that could be measured, 29 dB under at 93 ms
+  and 39 dB under at 235 ms, probably loudspeakers or open headphones. A third is likely
+  (29 dB, 234 ms). The rest was no louder match than chance: a guest's own sounds.
+- Subtracting the other track with a linear filter would remove 3 dB on the interface and
+  under 2 dB remotely.
+- Turning down, bin by bin, what the other track predicts: 12.0 and 7.4 dB off the bleed
+  on the interface, 3.0 and 4.2 dB remotely, learned on the first half and measured on the
+  second. The own voice changed by 0.01 dB at most (medians), but there were only 2 to 24 s
+  of it alone. Unheard. Next: look for prior art (interference reduction, automatic
+  mixers), a damage recipe with known truth, then a command that takes all the tracks of a
+  session, since an engine gets one track only.
+
+**How to choose** (put to the owner 24 December, not decided): automatic by damage, one
+choice a speaker for the whole episode, with the reason shown and a short blind
+comparison to overrule it, remembered per speaker.
+
+**Do not run two pools of generative models at once on the 32 GB Mac Studio.** Twelve
+workers panicked it on 2026-12-23. `measure_synthetic.py` has a guard; the older
+`measure_*.py` do not.
+
+**Candidates found, not tried:** Inworld Voice Isolator v1.5 (Apache-2.0, 48 kHz;
+says it keeps the main speaker only, which would be a way at microphone leakage)
+and vibr (Apache-2.0, 144M, denoise and dereverberation; eight days old and no
+downloads when found). iZotope RX 12 (April 2026) added a learned breath control
+and a repair assistant.
+
+Left:
+1. The clean microphone, where leaving it alone loses to `chain:dpdfnet+voicetone+deresonate`
+   and to dxRevive 50. Waiting for `out/kuuntelu-aamu`.
+2. Where to put the detector's threshold, or whether to always denoise.
+3. The tests were checked by breaking the source on purpose (2026-12-23): one
+   operator or constant at a time in 20 modules, 273 breaks. 170 were noticed at
+   first, 192 after `tests/test_promises.py` and 204 after
+   `tests/test_tone_promises.py` (2026-12-24: `gate`, `voicetone`, `tonematch`; the 7
+   left there cannot be heard). Of the 62 left elsewhere many change nothing that can
+   be heard or read (guards against dividing by zero, timing), not all: `degrade`,
+   `declip` and `fillgaps` have not been gone through. Found on the way:
+   - `assert_engine_contract` passed an engine that was a second late. It now wants
+     waveforms aligned to the sample and resynthesised speech within 10 ms. Every
+     engine passes, so stored results stand. `tests/test_alignment.py` asks the
+     models on real speech.
+   - `preservation` still marked removing non-speech as worse in its four octave
+     rows, against the owner's decision of 2026-10-03. Only the label was wrong.
+   - Model tests skipped on any `EngineError`, so a broken engine would have gone
+     quiet; and four real-speech tests skipped in every worktree but the first.
+   - The test of the band filters that once failed for no reason compared floats
+     exactly; it now asks for their frequency response.
+   Not run here: `novasr`, `universr`, `deepfilternet` (extras not installed), the
+   native bridge, and the Linux-only memory test, which CI runs.
+4. `fillgaps:hidden` (2026-12-23) finds gaps by a sudden deep drop and return. After
+   a 128 kbit/s MP3, 60 ms gaps 2.60 -> 3.37 PESQ and 20 ms gaps 2.89 -> 3.97 on
+   four EARS speakers. Found 11 of 20 when the hole holds noise at -30 dB and none
+   at -20 dB; blurred replays are not found at all. Its limits were set after
+   looking at all four speakers, so none is held out; 229 minutes of podcast tracks
+   gave one detection, not listened to.
+   `declip:hidden` (same day) finds the rail where the waveform's peaks pile up:
+   6 dB of clipping through the MP3 3.18 -> 4.25, 14 dB 1.73 -> 3.04 with speaker
+   similarity 0.84 -> 0.90. It misses one of four speakers at 3 dB. No whole track
+   of 16 fired, 4 of 1376 ten-second pieces did. One rail is assumed for the file,
+   so clipping before an automatic gain will be missed. DNSMOS does not move.
+   Both: `scripts/measure_hidden.py`, `results/2026-12-23-hidden-damage-ears.json`.
+   Neither is in `route`: the gate would need to know when to ask for them.
+   `desaturate` (same day) undoes soft overdrive: it searches for the curve whose
+   inverse leaves the least energy above 4 kHz, and hands the flattest parts to
+   `declip`'s rebuild. tanh 6 dB 3.37 -> 4.29, 14 dB 2.01 -> 4.03 with similarity
+   0.86 -> 0.98 (`unipase`: 3.02 at 0.81), a two-sided tube curve 2.67 -> 3.12. On
+   16 private tracks with overdrive added, 3.37 -> 4.32 and 2.21 -> 3.88. Weak
+   spots: an MP3 afterwards (2.00 -> 2.36), noise at -40 dB (1.82 -> 2.32), at
+   -20 dB nothing is found. It fires on no real track, so it has never been tried
+   on real overdrive. One curve per chunk: gain riding after the overdrive will
+   defeat it. `scripts/measure_overdrive.py`, `results/2026-12-23-overdrive-ears.json`.
+   `fillgaps:long` (same day) fills exact-zero losses up to 250 ms: 120 ms
+   2.93 -> 3.36, 250 ms 2.93 -> 3.13, and on 16 private tracks with losses added
+   2.79 -> 3.20 and 2.78 -> 3.06. UniPASE cut into the holes alone scores 3.37 and
+   3.21, so a model buys nearly nothing there; Sidon leaves holes empty, and
+   filling them first did not help it. Its longer context would also lift 60 ms
+   gaps from 3.32 to 3.42; the default was left as it is. No track has such a
+   loss in its first 15 minutes, so real ones are untested. Not combined with
+   `hidden`. `scripts/measure_long_gaps.py`.
+   Waiting for picks on both: `out/kuuntelu-korjaus` (port 8789, private).
+   **All repairs without a model as one chain:**
+   `chain:desaturate+declip:hidden+fillgaps:long+fillgaps:hidden`. Three of four
+   clean files come back bit for bit; in the fourth `fillgaps:hidden` finds one 15 ms
+   gap that is not there and moves it by 60 dB under the peak. It does as well on each damage as the repair made for it.
+   `desaturate` must come first: heavy overdrive 4.03 against 3.32 when it comes
+   last, because `declip:hidden` takes the bent peaks for clipping. Overdrive and
+   60 ms gaps together 1.51 -> 3.16. `scripts/measure_repair_chain.py`,
+   `results/2026-12-23-repair-chain-ears.json`.
+   Next: whether `route` should run that chain ahead of everything else. Not done:
+   it changes the default, and nobody has heard these repairs.
+5. `measure_denoise.py` lets the speaker and DNSMOS models use every core in
+   every worker. Capped from outside for this run; not fixed in the script.
+
+**DPDFNet on a GPU, prepared but not built** (2026-12-23). The ONNX export
+takes one 10 ms frame at a time, so a GPU would only wait. The authors'
+PyTorch model (github.com/ceva-ip/DPDFNet, commit `9bd9844`,
+`model/dpdfnet_48khz_hr.py` and four files beside it, Apache-2.0; checkpoint
+`checkpoints/dpdfnet8_48khz_hr.pth`) takes whole pieces in a batch. On one EARS
+excerpt with rain its output matches the ONNX one at lag 0, 54 dB down. What is
+left: vendor the five files, keep the STFT and the per-frame normalisation on
+the CPU, send `_pieces`' equal-length pieces as one batch to `EARSHOT_DEVICE`,
+and time it on the Mac before making it anyone's default. On the CPU it is no
+faster than the ONNX path.
+
+**dxRevive, once it is on the Mac Studio.** Allowed: rendering the material of
+`scripts/measure_denoise.py` with it and scoring the renders beside our own
+engines, as blind reference takes and as numbers to beat. Not allowed:
+fitting anything to its output.
+
 **Open, for the owner:**
 1. Put a clip of *your own* voice through the authors' demo
    (huggingface.co/spaces/sarulab-speech/sidon_demo_beta): if it warbles
@@ -55,8 +372,8 @@ with `earshot votes DIR`):
 3. The scoring trap: pp53 "clean" references contain room tone, so
    isolating the voice scores as damage; a voice-only reference would itself
    be model-made.
-4. Install dxRevive on this Mac; then render Studio and Studio 2 at 25, 50,
-   75 as the yardstick (never as training material — AGENTS.md).
+4. dxRevive 1.2.2 is installed and activated (2026-12-23). Blind picks in
+   `out/kuuntelu-dxrevive`: eight comparisons, two of them the real call.
 5. Unfinished blind picks: `out/kuuntelu-puhdas-ja-huone` (clean half) and
    `out/kuuntelu-sidon-savy`.
 
@@ -72,7 +389,52 @@ other voices stay local. Gemma runs on this Mac 00:00–07:00 Helsinki: no
 heavy jobs then. Check the CI run after pushing — local runs have every
 model installed and hid a red CI for a day.
 
-**Listening pages** (`earshot listen DIR --serve PORT` keeps picks):
+**Faster, and less code, 2026-12-25.** One core, old and new by turns: `wpe` 8.4 → 1.7 s
+for 10 s of sound and 1.06 GB for a minute (the old one: 11 GB by the size of its arrays);
+`dehum` on a minute without hum 15.9 → 6.5 billion processor cycles; `fillgaps`' search
+for replays 1.32 → 0.15 s a minute. Outputs agree to -120 dB or better. One resampler and
+one way to fit a length instead of a dozen copies, and code that nothing ran is gone.
+NovaSR and UniverSR lost their own copies too and have not run since: not installed here.
+
+Not merged: `declip` drawing its 10 s blocks side by side. Same output, but no gain could be
+shown on a busy computer (8 s clip: 3.3 to 5.5 s of processor time before, 3.3 to 4.6
+after). To measure on more than one block when the computer is quiet.
+
+**Sounds made up in silence, 2026-12-25.** The first whole track restored (a 56-minute
+call, `route` → RE-USE → Sidon) had lost twelve short "mm" replies that no 10-second clip
+had shown. Cause: `reuse.spoken` put silence 45 dB under the minute's 95th percentile, and
+for someone who mostly listens that percentile is silence too. RE-USE got all of it and
+made sounds of up to -20 dBFS where the recording had -101. It now measures from the
+loudest fifth of a second. In six of that call's minutes, original sounds over -45 dBFS
+that the result lacked went from 15 to 1, and made-up sound from 5.1 to 0.7 s, what is
+left at -39 dBFS or less. Over the whole call, in the finished file:
+lost sounds 20 to 5 (each 0.22 s or less), made-up sound 9.5 to 1.0 s, the loudest at -40 dBFS.
+Not yet heard by anyone. Tried and dropped: putting back whatever Sidon left out
+(`keepvoice`); after the fix, two of the four sounds it brought back were made up.
+Lesson: clips for listening are full of speech, so check whole tracks as well.
+
+**Second security pass, 2026-12-25.** Fixed, each with a test that failed first: another
+website could read a served listening page by pointing its own name at this computer (DNS
+rebinding); Colab runs left a packed copy of the voices here and, after Ctrl-C, a running
+VM with the originals; AudioSR's worker was handed every exported token; two downloads
+wrote into one file and a dead connection hung for ever. CI's actions are pinned to
+commits. The plug-in's WAV reader took 40,000 damaged files under sanitizers without a
+fault. Open: AudioSR itself has not run since its environment was cut down; its libraries
+may download on their own whatever `EARSHOT_NO_DOWNLOAD` says; the listening page loads
+its fonts from Google; the plug-in leaves a recording in `/tmp` if the DAW crashes.
+
+**Security audit, 2026-12-24.** Fixed: listening pages were served to every network
+by default (now this machine only, `--host ADDRESS` for more), another website could
+put picks in `votes.jsonl`, a negative Content-Length held a thread for ever, and
+the workflows did not limit their token. Clean: no keys or audio in the git history,
+93 locked packages with one known hole (Pillow's `ImageMath`, not used here, no fix
+out). Podcast guests are now `guest-a` to `guest-e` in every file; `names.json` beside
+the recordings (never committed) says who. Git history and the pushed branch of
+PR 64 still name them. Open, for the owner: `main` has no branch protection.
+Accepted: Sidon's TorchScript and the pinned checkpoints can run code by design, so
+their checksums are what protects us.
+
+**Listening pages** (`earshot listen DIR --serve PORT --host ADDRESS` keeps picks):
 `out/kuuntelu-versus` (8782), `out/kuuntelu-puhdas-ja-huone` (8783),
 `out/kuuntelu-sidon-savy` (8784).
 
@@ -221,9 +583,9 @@ and the speaker-similarity question above is unanswered: the picks say
 which sounded best, not which still sounds like its speaker.
 
 **The pp53 set (`out/kuuntelu-bwe`), blind, same day.** Saved picks:
-UniPASE behind the router on the Nyman call, plain UniPASE on the wideband
+UniPASE behind the router on the guest A call, plain UniPASE on the wideband
 call, `keepzero:unipase` on the real call. The owner's spoken notes named
-four takes terrible or worst (clean microphone, Nyman call, platform, real
+four takes terrible or worst (clean microphone, guest A call, platform, real
 call), and all four were the broken UniverSR — heard blind, before anyone
 had said it was broken. Everything else on the clean microphone "sounds
 pretty much the same", which is what a clean input should do.
@@ -233,14 +595,14 @@ wrong twice: the page shuffles in JavaScript doubles, and an exact Python
 copy diverges once the product passes 2^53. The saved picks carry the
 real take; trust those, or reproduce the float arithmetic.
 
-**The podcast repairs set (`out/kuuntelu-podcast`), blind.** On the Nyman
+**The podcast repairs set (`out/kuuntelu-podcast`), blind.** On the guest A
 room the owner's best pick was *the damaged take*: every DeepFilterNet
 setting was worse than doing nothing ("all bad"). On hiss, unbounded
 DeepFilterNet. Nothing on the bench is built for dereverberation;
 UniPASE (trained with reverberation) and VoiceFixer are the next to try.
 
 **The body set (`out/kuuntelu-body`), blind.** Plain UniPASE was picked
-over UniPASE → Body on all three comparisons with a pick (Nyman call,
+over UniPASE → Body on all three comparisons with a pick (guest A call,
 landline, real call). The body probe says the repair restores most of the
 missing low end (−20 → −5..−8 dB); the ear did not prefer it. Unknown
 whether the synthesised harmonics sound artificial, or whether UniPASE's
@@ -418,8 +780,8 @@ nothing at all in the studio tracks. `platform-upload` models it now.
 
 What remains open here is narrower and still matters:
 
-- **The ground truth is two speakers, not sixteen files.** Only `nyman` and
-  `wancke` are genuinely full-band. Everything else can support unreferenced
+- **The ground truth is two speakers, not sixteen files.** Only `guest-a` and
+  `guest-b` are genuinely full-band. Everything else can support unreferenced
   probes only, because damaging an already-encoded file measures recovery
   toward a ceiling that is not there.
 - **No clean-and-damaged pair of the same speech exists**, and the owner
