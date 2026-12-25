@@ -55,3 +55,32 @@ def test_without_downloads_or_cache_the_bench_is_told(tmp_path, monkeypatch):
     monkeypatch.setenv("EARSHOT_CACHE", str(tmp_path))
     monkeypatch.setenv("EARSHOT_NO_DOWNLOAD", "1")
     assert not probes._have("demand")
+
+
+def test_an_interrupted_unpacking_is_not_taken_for_the_recording(tmp_path, monkeypatch):
+    """The file was opened under its final name before it was unpacked: stop
+    there, or start a second run, and an empty or half recording was used from
+    then on, with nothing to say so."""
+    import io
+    import zipfile
+
+    import soundfile as sf
+
+    from earshot import fetch
+
+    track = np.linspace(-0.5, 0.5, 4800, dtype=np.float32)
+    wav = io.BytesIO()
+    sf.write(wav, track, 48000, format="WAV", subtype="FLOAT")
+    archive = tmp_path / "OOFFICE_48k.zip"
+    with zipfile.ZipFile(archive, "w") as z:
+        z.writestr("OOFFICE/ch01.wav", wav.getvalue())
+    monkeypatch.setattr(fetch, "ensure", lambda asset: archive)
+
+    def interrupted(self, name):
+        raise KeyboardInterrupt
+
+    with monkeypatch.context() as during, pytest.raises(KeyboardInterrupt):
+        during.setattr(zipfile.ZipFile, "read", interrupted)
+        degrade._environment_audio("OOFFICE")
+    np.testing.assert_array_equal(degrade._environment_audio("OOFFICE"), track)
+    assert [p.name for p in (tmp_path / "OOFFICE").iterdir()] == ["ch01.wav"]
