@@ -242,7 +242,7 @@ Left here:
 1. A whole episode, timed on a quiet computer and listened to. The 56-minute call took 77
    minutes beside other heavy work (load average 10 to 160) and 2.6 GB; five minutes of it
    took 242 s while the load rose from 12 to 101. Nobody has listened to it.
-2. A merged pull request and a version to pin.
+2. Done: v26.12.25.1 is the version to pin.
 3. The podcast repo asks for the nightly GPU pause (00:00 to 07:00 Helsinki) to be
    enforced here. It is a rule of one computer, so the owner decides where it lives.
 

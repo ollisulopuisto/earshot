@@ -1,6 +1,6 @@
 [project]
 name = "earshot"
-version = "26.12.23.2"
+version = "26.12.25.1"
 description = "Measure, then restore: a bench for speech restoration on podcast voices"
 readme = "README.md"
 requires-python = ">=3.11"
