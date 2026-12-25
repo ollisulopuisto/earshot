@@ -223,14 +223,18 @@ class SettledRoute:
     def __init__(self, route: RouteEngine, model: str | None, reason: str, share: float):
         self.route, self.model, self.reason, self.share = route, model, reason, share
         self.name = route.name
+        self.parts = 0
+        self.repaired: Counter[str] = Counter()  # in how many of the parts each did something
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
         x = np.asarray(audio, dtype=np.float32).reshape(-1)
+        self.parts += 1
         if not len(x) or max(_db(x[at : at + rate]) for at in range(0, len(x), rate)) < UNUSED_DB:
             return x.copy()  # nothing to restore, and a model may invent a voice here
         out = x.copy()
         for spec in self.route.repairs(x, rate, {"hum"})[0]:
-            out = self.route.run(spec, out, rate)
+            before, out = out, self.route.run(spec, out, rate)
+            self.repaired[spec] += not np.array_equal(before, out)
         return self.route.run(self.model, out, rate) if self.model else out
 
     def __str__(self) -> str:
@@ -245,18 +249,23 @@ def _joined(steps: list[str]) -> str | None:
     return "chain:" + "+".join(spec.removeprefix("chain:") for spec in steps)
 
 
+def parse(argument: str) -> dict[str, str]:
+    """``route`` (the measured defaults) or ``route:band=sidon,sig=unipase``."""
+    if not argument:
+        return default_route()
+    rules = {}
+    for part in argument.split(","):
+        kind, _, spec = part.partition("=")
+        if kind not in KINDS or not spec:
+            raise EngineError(
+                f"route takes kind=engine pairs with kinds {', '.join(KINDS)}; got {part!r}")
+        rules[kind] = spec
+    return rules
+
+
 @register("route")
 def _load_route(argument: str) -> Loaded:
-    """``route`` (the measured defaults) or ``route:band=sidon,sig=unipase``."""
-    rules = default_route()
-    if argument:
-        rules = {}
-        for part in argument.split(","):
-            kind, _, spec = part.partition("=")
-            if kind not in KINDS or not spec:
-                raise EngineError(
-                    f"route takes kind=engine pairs with kinds {', '.join(KINDS)}; got {part!r}")
-            rules[kind] = spec
+    rules = parse(argument)
     started = time.perf_counter()
     return Loaded(RouteEngine(rules), load_seconds=time.perf_counter() - started,
                   notes={"rules": rules})

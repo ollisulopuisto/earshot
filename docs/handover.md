@@ -229,15 +229,20 @@ podcast repo would run `earshot restore --engine route` as a separate program wh
 track (`route.py`, `RouteEngine.settle`). On five real tracks it chose what most of their
 minutes got before, where single minutes used to differ on every one. Hum, clipping and
 gaps are still repaired where they are found. A voice isolator is three quarters of the
-detectors' time, so it is asked only when no worse damage was found. Left here, in this order:
-1. Progress lines and one JSON line saying what was chosen, on standard output.
-2. A check that says what is missing and how much would be downloaded, and a way to
-   refuse downloads.
-3. SIGTERM stops the child programs and leaves no output file.
-4. Whether the output can be blended with the input (dxRevive is used at 25 to 50 %),
-   and whether two runs give identical output.
-5. A whole episode, timed and listened to. Everything so far was short clips.
-6. A merged pull request and a version to pin.
+detectors' time, so it is asked only when no worse damage was found. Also done: progress lines and one JSON line per file (`hosts.py`), `earshot check`
+(`ready.py`), `--no-download`, and SIGTERM that takes the child programs along.
+
+Two runs give the same samples (one clip, three chains). A half-and-half mix with the
+input, which dxRevive is used for at 25 to 50 %, loses 0.0 to 0.4 dB with RE-USE, alone or
+after WPE, and 1.9 to 3.8 dB with Sidon, which says the words anew (four real 10 s clips,
+80 Hz to 10 kHz, 25 December). So a strength dial can be a plain mix for rooms and noise and
+not for calls; the report says which, for each file.
+
+Left here:
+1. A whole episode, timed and listened to. Everything so far was short clips.
+2. A merged pull request and a version to pin.
+3. The podcast repo asks for the nightly GPU pause (00:00 to 07:00 Helsinki) to be
+   enforced here. It is a rule of one computer, so the owner decides where it lives.
 
 `speechmix` already subtracts bleed with a fitted filter, so no separate tool is planned
 here; the clips on port 8791 tell whether turning down the rest is worth adding there.

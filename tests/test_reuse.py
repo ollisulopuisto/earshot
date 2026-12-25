@@ -68,7 +68,12 @@ def test_elsewhere_than_on_an_apple_mac_it_asks_for_a_program(monkeypatch):
 
 
 def _pretend(monkeypatch, does):
-    monkeypatch.setattr(audiocpp.subprocess, "run", does)
+
+    def run(command):
+        done = does(command)
+        return done.returncode, done.stderr or done.stdout
+
+    monkeypatch.setattr(audiocpp, "_run", run)
     return reuse.ReuseEngine("/bin/echo", "model.gguf", "reuse")
 
 
@@ -191,14 +196,12 @@ def test_a_changed_program_is_not_started(tmp_path, monkeypatch):
         audiocpp.program()
 
 
-def test_the_program_is_not_handed_the_whole_environment(monkeypatch):
+def test_the_program_is_not_handed_the_whole_environment(tmp_path, monkeypatch):
     monkeypatch.setenv("SOME_API_TOKEN", "secret")
-    seen = {}
-
-    def look(command, **how):
-        seen.update(how["env"])
-        return subprocess.CompletedProcess(command, 1, "", "")
-
-    with pytest.raises(engines.EngineError):
-        _pretend(monkeypatch, look).process(np.ones(RATE, np.float32), RATE)
-    assert "SOME_API_TOKEN" not in seen and seen["PATH"]
+    program = tmp_path / "audiocpp"
+    program.write_text(f'#!/bin/sh\nenv > "{tmp_path}/seen"\necho no >&2\nexit 3\n')
+    program.chmod(0o755)
+    with pytest.raises(engines.EngineError, match=r"\(3\): no"):
+        audiocpp.convert(str(program), "reuse", "model", np.ones(RATE, np.float32), RATE)
+    seen = (tmp_path / "seen").read_text()
+    assert "PATH=" in seen and "secret" not in seen

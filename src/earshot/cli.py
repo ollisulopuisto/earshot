@@ -15,11 +15,19 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import contextlib
+import os
+import signal
 import sys
+import threading
+import time
 from pathlib import Path
 
+import numpy as np
+
 from . import audio as audio_io
-from . import degrade, engines, material, metrics, probes, report
+from . import degrade, engines, hosts, material, metrics, probes, ready, report
+from .engines import audiocpp
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -99,7 +107,22 @@ def main(argv: list[str] | None = None) -> int:
         help="number of parallel file restoration workers (default: "
              "responsive CPU budget leaving 1 core free)",
     )
+    restore.add_argument(
+        "--progress", action="store_true",
+        help="for a program that runs this one: PROGRESS lines, and one line of "
+             "JSON for each file saying what was done to it",
+    )
+    restore.add_argument(
+        "--no-download", action="store_true",
+        help="fail rather than fetch weights that are missing; see check",
+    )
     restore.set_defaults(func=_restore)
+
+    check = sub.add_parser(
+        "check", help="whether an engine can run here, and what it would download first")
+    check.add_argument("--engine", metavar="SPEC", default="route")
+    check.add_argument("--json", action="store_true", help="the same for a program to read")
+    check.set_defaults(func=_check)
 
     listing = sub.add_parser("damages", help="list the damage recipes")
     listing.set_defaults(func=_damages)
@@ -142,6 +165,43 @@ def _damages(_args) -> int:
     return 0
 
 
+def _check(args) -> int:
+    import json
+
+    found = ready.check(args.engine)
+    if args.json:
+        print(json.dumps(found, ensure_ascii=False))
+    else:
+        size = found["download_bytes"]
+        megabytes = "an unknown size" if size is None else f"{size / 1e6:.0f} MB"
+        print(f"{args.engine}: " + ("can run here" if found["usable"] else "cannot run here"))
+        for problem in found["problems"]:
+            print(f"  {problem}")
+        if found["missing"]:
+            print(f"  downloads {megabytes} on first use:")
+            for asset in found["missing"]:
+                print(f"    {asset['name']}  {asset['about']}")
+    return 0 if found["usable"] else 1
+
+
+@contextlib.contextmanager
+def _stoppable():
+    """SIGTERM ends the work as an error would: child programs stop, temporary files go."""
+    if threading.current_thread() is not threading.main_thread():
+        yield
+        return
+
+    def stop(*_):
+        audiocpp.stop()
+        raise SystemExit(128 + signal.SIGTERM)
+
+    before = signal.signal(signal.SIGTERM, stop)
+    try:
+        yield
+    finally:
+        signal.signal(signal.SIGTERM, before)
+
+
 def _restore(args) -> int:
     """Process real material rather than a damaged excerpt.
 
@@ -151,117 +211,144 @@ def _restore(args) -> int:
     the same contract the bench enforces, because an engine that shifts a
     file is useless to an editor no matter how it scores.
     """
-    import time as _time
-
+    if args.no_download:
+        os.environ["EARSHOT_NO_DOWNLOAD"] = "1"
     source = Path(args.input)
+    said = hosts.Reporter(args.progress)
     if not source.exists():
-        print(f"error: no such path: {source}", file=sys.stderr)
-        return 2
+        return _refuse(said, f"no such path: {source}")
     try:
         loaded = engines.load(args.engine)
     except engines.EngineError as exc:
-        print(f"error: {args.engine}: {exc}", file=sys.stderr)
-        return 2
-
+        return _refuse(said, f"{args.engine}: {exc}")
     files = material.recordings(source)
     if not files:
-        print(f"error: no recordings under {source}", file=sys.stderr)
-        return 2
+        return _refuse(said, f"no recordings under {source}")
+    try:
+        plan = _targets(files, args.out, loaded.engine.name)
+    except ValueError as exc:
+        return _refuse(said, str(exc))
 
-    out_dir = Path(args.out) if (args.out and len(files) > 1) else None
-    if out_dir:
-        out_dir.mkdir(parents=True, exist_ok=True)
+    said = hosts.Reporter(args.progress, len(plan))
+    budget = args.workers if args.workers is not None else engines.cpu_thread_budget()
+    workers = max(1, min(budget, len(plan)))
 
-    # Targets are settled before anything is processed: two inputs that
-    # would write the same output (two session folders each holding a
-    # "host.wav", say) are found here, not after half the batch has run.
-    plan: list[tuple[Path, Path]] = []
-    for path in files:
-        if out_dir:
-            target = out_dir / path.name
-        elif args.out and len(files) == 1:
-            target = Path(args.out)
-        else:
-            target = path.with_name(f"{path.stem} [{loaded.engine.name}].wav")
-        if target.resolve() == path.resolve():
-            print(f"error: refusing to write over {path}", file=sys.stderr)
-            return 2
-        plan.append((path, target))
-    claimed: dict[Path, Path] = {}
-    for path, target in plan:
-        other = claimed.get(target.resolve())
-        if other is not None:
-            print(f"error: {path} and {other} would both write {target}",
-                  file=sys.stderr)
-            return 2
-        claimed[target.resolve()] = path
+    def one(pair: tuple[Path, Path]) -> Path | None:
+        return _restore_file(*pair, loaded.engine, args, said)
 
     # A batch is hours of work, so one unreadable or unprocessable file
     # fails that file, not the batch: the rest are still restored and the
     # failures are listed at the end.
-    import threading
-
-    print_lock = threading.Lock()
-    failures: list[Path] = []
-
-    def restore_one(item: tuple[int, tuple[Path, Path]]) -> Path | None:
-        _idx, (path, target) = item
-        started = _time.perf_counter()
-        try:
-            rate = audio_io.rate_of(path)
-            before, after = metrics.DynamicsMeter(rate), metrics.DynamicsMeter(rate)
-
-            def measure(_start, incoming, outgoing,
-                        _before=before, _after=after):
-                _before.add(incoming)
-                _after.add(outgoing)
-
-            # `route` chooses once per file, not once per chunk.
-            settle = getattr(loaded.engine, "settle", None)
-            engine = settle(path) if settle else loaded.engine
-            frames, rate = engines.process_file_in_chunks(
-                engine, path, target,
-                chunk_seconds=args.chunk, overlap_seconds=args.overlap,
-                on_block=measure,
-            )
-            elapsed = _time.perf_counter() - started
-            b_res, a_res = before.result(), after.result()
-            msg = (
-                f"{path.name} -> {target.name}\n"
-                f"  {frames / rate / 60:.1f} min in {elapsed:.1f} s "
-                f"({frames / rate / max(elapsed, 1e-9):.0f}x realtime)\n"
-                f"  speech {b_res.speech:+.1f} -> {a_res.speech:+.1f} dBFS, "
-                f"floor {b_res.floor:+.1f} -> {a_res.floor:+.1f} dBFS"
-            )
-            if settle:
-                msg += f"\n  route: {engine}"
-            with print_lock:
-                print(msg)
-            return None
-        except Exception as exc:
-            with print_lock:
-                print(f"error: {path.name}: {exc}", file=sys.stderr)
-            return path
-
-    max_workers = args.workers if args.workers is not None else engines.cpu_thread_budget()
-    max_workers = max(1, min(max_workers, len(plan)))
-
-    if max_workers == 1 or len(plan) == 1:
-        for item in enumerate(plan):
-            failed = restore_one(item)
-            if failed:
-                failures.append(failed)
-    else:
-        with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
-            for failed in executor.map(restore_one, enumerate(plan)):
-                if failed:
-                    failures.append(failed)
-
+    try:
+        with _stoppable():
+            if workers == 1:
+                failed = [one(pair) for pair in plan]
+            else:
+                with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+                    try:
+                        failed = list(pool.map(one, plan))
+                    except BaseException:
+                        audiocpp.stop()
+                        pool.shutdown(wait=True, cancel_futures=True)
+                        raise
+    except BaseException as exc:
+        said.event("stopped", error=f"{type(exc).__name__}: {exc}")
+        raise
+    failures = [path.name for path in failed if path]
     if failures:
-        names = ", ".join(p.name for p in failures)
-        print(f"failed: {len(failures)} of {len(plan)} ({names})", file=sys.stderr)
+        print(f"failed: {len(failures)} of {len(plan)} ({', '.join(failures)})", file=sys.stderr)
         return 1
     return 0
+
+
+def _refuse(said: hosts.Reporter, why: str) -> int:
+    print(f"error: {why}", file=sys.stderr)
+    said.event("failed", error=why)
+    return 2
+
+
+def _targets(files: list[Path], out: str | None, engine: str) -> list[tuple[Path, Path]]:
+    """Where each file goes, settled before anything is processed: two inputs that
+    would write the same output (two session folders each holding a "host.wav", say)
+    are found here, not after half the batch has run."""
+    folder = Path(out) if out and len(files) > 1 else None
+    plan = []
+    claimed: dict[Path, Path] = {}
+    for path in files:
+        if folder:
+            target = folder / path.name
+        else:
+            target = Path(out) if out else path.with_name(f"{path.stem} [{engine}].wav")
+        if target.resolve() == path.resolve():
+            raise ValueError(f"refusing to write over {path}")
+        other = claimed.setdefault(target.resolve(), path)
+        if other != path:
+            raise ValueError(f"{path} and {other} would both write {target}")
+        plan.append((path, target))
+    if folder:
+        folder.mkdir(parents=True, exist_ok=True)
+    return plan
+
+
+def _restore_file(path: Path, target: Path, engine, args, said: hosts.Reporter) -> Path | None:
+    """Restore one file and say how it went; the path comes back if it failed."""
+    started = time.perf_counter()
+    try:
+        total, rate = audio_io.length_of(path)
+        before, after = metrics.DynamicsMeter(rate), metrics.DynamicsMeter(rate)
+        blend, changed = hosts.Blend(rate), False
+        first = 0
+
+        def measure(start, incoming, outgoing):
+            nonlocal changed
+            before.add(incoming)
+            after.add(outgoing)
+            if args.progress:
+                # Joining the chunks rounds the last bit of a float; 24 bits do not show it.
+                changed = changed or bool(np.any(np.abs(outgoing - incoming) > 2**-24))
+                blend.add(incoming, outgoing)
+                done = (start + len(incoming)) / max(1, total)
+                said.progress(path, first + (99 - first) * done, f"restoring {path.name}")
+
+        # `route` chooses once per file, not once per chunk.
+        settled = None
+        if hasattr(engine, "settle"):
+            said.progress(path, 0, f"listening to {path.name}")
+            engine = settled = engine.settle(path)
+            first = hosts.LISTENING
+        said.progress(path, first, f"restoring {path.name}")
+        frames, rate = engines.process_file_in_chunks(
+            engine, path, target, chunk_seconds=args.chunk,
+            overlap_seconds=args.overlap, on_block=measure)
+    except Exception as exc:
+        print(f"error: {path.name}: {exc}", file=sys.stderr, flush=True)
+        said.event("failed", input=str(path), engine=args.engine, error=str(exc))
+        return path
+    elapsed = time.perf_counter() - started
+    b, a = before.result(), after.result()
+    lines = [
+        f"{path.name} -> {target.name}",
+        (f"  {frames / rate / 60:.1f} min in {elapsed:.1f} s "
+         f"({frames / rate / max(elapsed, 1e-9):.0f}x realtime)"),
+        (f"  speech {b.speech:+.1f} -> {a.speech:+.1f} dBFS, "
+         f"floor {b.floor:+.1f} -> {a.floor:+.1f} dBFS"),
+        *([f"  route: {settled}"] if settled else []),
+    ]
+    said.say("\n".join(lines))
+    said.progress(path, 100, f"restored {path.name}")
+    if args.progress:
+        said.event(
+            "restored", input=str(path), output=str(target), engine=args.engine,
+            weights=ready.weights(args.engine), changed=changed,
+            model=settled.model if settled else args.engine,
+            reason=settled.reason if settled else "asked for",
+            steps=[{"name": name, "detail": f"in {count} of {settled.parts} parts"}
+                   for name, count in settled.repaired.items() if count] if settled else [],
+            # How much a mix with the input would lose, and whether that is little enough.
+            blend_loss_db=round(blend.loss_db(), 1),
+            blendable=blend.loss_db() > hosts.BLENDS_ABOVE_DB,
+        )
+    return None
 
 
 def _listen(args) -> int:

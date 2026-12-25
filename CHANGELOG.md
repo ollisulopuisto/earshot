@@ -6,6 +6,13 @@ written afterwards from `git log`; the commit messages carry the numbers.
 
 ## [Unreleased]
 
+- **Other programs can run `earshot restore`.** `--progress` prints `PROGRESS 40 …` lines
+  and one line of JSON per file: the model chosen and why, the repairs made, whether
+  anything changed, and whether the result can be mixed with the original (RE-USE can,
+  Sidon cannot). Ending it with SIGTERM stops its child programs and leaves no output.
+- **`earshot check --engine route`** says whether an engine can run on this computer, why
+  not, and how much it would download first; `--json` for programs.
+  `restore --no-download` fails instead of fetching.
 - **`earshot restore --engine route` chooses one model for a whole file.** It used to
   choose again every minute, so a speaker's sound could change mid-episode. It now
   listens to up to 16 ten-second samples of the microphone's owner first (15 to 80

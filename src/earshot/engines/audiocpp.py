@@ -16,6 +16,7 @@ import platform
 import subprocess
 import tarfile
 import tempfile
+import threading
 from pathlib import Path
 
 import numpy as np
@@ -38,13 +39,17 @@ _HANDED_ON = ("PATH", "HOME", "TMPDIR", "LANG", "LD_LIBRARY_PATH", "CUDA_VISIBLE
 
 def offered() -> bool:
     """Whether this computer can run it: an Apple Mac, or a build of your own is named."""
-    return bool(os.environ.get("EARSHOT_AUDIOCPP")) or (
+    return bool(own_program()) or (
         platform.system(), platform.machine()) == ("Darwin", "arm64")
+
+
+def own_program() -> str:
+    return os.environ.get("EARSHOT_AUDIOCPP", "")
 
 
 def program() -> str:
     """The path of ``audiocpp_cli``, fetched if this is a Mac that can run it."""
-    own = os.environ.get("EARSHOT_AUDIOCPP")
+    own = own_program()
     if own:
         if not os.access(own, os.X_OK):
             raise EngineError(f"EARSHOT_AUDIOCPP is not a program that can be run: {own}")
@@ -67,6 +72,40 @@ def program() -> str:
     return str(target)
 
 
+_running: set[subprocess.Popen] = set()
+_stopped = threading.Event()
+
+
+def stop() -> None:
+    """End every child program and start no more, for a caller that is being ended itself.
+
+    An exception ends the one its own thread waits for; the other threads' would go on
+    using the GPU for as long as a minute of sound takes."""
+    _stopped.set()
+    for child in list(_running):
+        child.kill()
+
+
+def _run(call: list[str]) -> tuple[int, str]:
+    """The exit code, and what it said."""
+    env = {k: os.environ[k] for k in _HANDED_ON if k in os.environ}
+    with subprocess.Popen(call, text=True, env=env, stdin=subprocess.DEVNULL,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE) as child:
+        _running.add(child)
+        try:
+            if _stopped.is_set():  # it was started while the others were being ended
+                child.kill()
+            out, err = child.communicate()
+        except BaseException:
+            child.kill()
+            raise
+        finally:
+            _running.discard(child)
+    if _stopped.is_set():
+        raise EngineError("stopped")
+    return child.returncode, (err or out or "").strip()
+
+
 def convert(command: str, family: str, model: str, audio: np.ndarray, rate: int,
             **options) -> tuple[np.ndarray, int]:
     """Send ``audio`` through a speech-to-speech model; return the result and its rate."""
@@ -81,10 +120,8 @@ def convert(command: str, family: str, model: str, audio: np.ndarray, rate: int,
                 "--audio", str(source), "--out-format", "float32", "--out", str(made)]
         for name, value in options.items():
             call += ["--request-option", f"{name}={value}"]
-        done = subprocess.run(call, capture_output=True, text=True, check=False,
-                              env={k: os.environ[k] for k in _HANDED_ON if k in os.environ})
-        if done.returncode or not made.exists():
-            said = (done.stderr or done.stdout or "").strip()[-600:]
-            raise EngineError(f"audio.cpp failed on {family} ({done.returncode}): {said}")
+        code, said = _run(call)
+        if code or not made.exists():
+            raise EngineError(f"audio.cpp failed on {family} ({code}): {said[-600:]}")
         out, out_rate = sf.read(made, dtype="float32")
     return out, out_rate

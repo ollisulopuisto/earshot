@@ -557,6 +557,11 @@ never writes over its input and keeps the length and sample rate — the same
 contract the bench enforces, because an engine that shifts a file is useless
 to an editor however it scores.
 
+A program that runs earshot for its user adds `--progress`: percentages while it works, and
+one line of JSON per file with the model chosen, the reason, and what was repaired.
+`earshot check --engine route` says beforehand whether the engine can run on this computer
+and how much it would download.
+
 Restoring a **directory** continues past a file that cannot be read or
 processed: the rest of the batch still runs, the failures are named at the
 end, and the command exits 1. Two inputs that would write the same output

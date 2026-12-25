@@ -33,6 +33,7 @@ def write(path: str | Path, audio: np.ndarray, rate: int) -> None:
     sf.write(str(path), audio, rate, subtype="FLOAT" if over else "PCM_24")
 
 
-def rate_of(path: str | Path) -> int:
-    """A file's sample rate without reading its audio."""
-    return sf.info(str(path)).samplerate
+def length_of(path: str | Path) -> tuple[int, int]:
+    """A file's samples and sample rate without reading its audio."""
+    info = sf.info(str(path))
+    return info.frames, info.samplerate
