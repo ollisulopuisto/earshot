@@ -17,7 +17,7 @@ from __future__ import annotations
 import numpy as np
 
 from ..audio import fit_length
-from . import Loaded, register
+from . import EngineError, Loaded, register
 
 FRAME_S = 0.032
 DELAY_S = 0.040  # what comes sooner belongs to the speech sound itself
@@ -53,4 +53,6 @@ class LateEngine:
 
 @register("late")
 def _load(argument: str) -> Loaded:
+    if argument:
+        raise EngineError(f"late takes no options, got {argument!r}")
     return Loaded(LateEngine())

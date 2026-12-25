@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from . import Loaded, register
+from . import EngineError, Loaded, register
 
 
 class Passthrough:
@@ -32,4 +32,9 @@ class Passthrough:
 
 @register("passthrough")
 def _load(argument: str) -> Loaded:
-    return Loaded(Passthrough(float(argument) if argument else 0.0))
+    """``passthrough`` or ``passthrough:<gain in dB>``."""
+    try:
+        gain_db = float(argument) if argument else 0.0
+    except ValueError:
+        raise EngineError(f"passthrough takes a gain in dB, got {argument!r}") from None
+    return Loaded(Passthrough(gain_db))
