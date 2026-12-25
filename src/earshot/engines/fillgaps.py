@@ -34,12 +34,15 @@ run of zeros is a fact.
 
 from __future__ import annotations
 
+from itertools import pairwise
+
 import numpy as np
 
 from . import EngineError, Loaded, register
 from .declip import _runs
 
 WINDOW = 32  # samples that must match before two places are the same
+MARK_BITS = 20  # of a window's hash: a table that fits in the cache
 MIN_GAP_S = 0.0025  # shorter runs of zeros also occur in quiet audio
 MAX_GAP_S = 0.080
 LONG_GAP_S = 0.250
@@ -95,6 +98,16 @@ def replays(x: np.ndarray, rate: int) -> list[tuple[int, int]]:
     code = (total[WINDOW:] - total[:-WINDOW]) * inverse[: len(x) - WINDOW + 1]
     changes = np.r_[0, np.cumsum(np.diff(x) != 0)]
     varied = np.flatnonzero(changes[WINDOW - 1 :] - changes[: len(x) - WINDOW + 1] >= WINDOW // 2)
+    # Sorting them all takes longer than the rest together, and nearly every recording
+    # has no replay. A replay long enough to count covers a window of every ``apart``,
+    # so when none of these has an equal there is nothing to sort for.
+    apart = max(1, int(MIN_GAP_S * rate) - WINDOW + 1)
+    marked = np.zeros(1 << MARK_BITS, dtype=bool)
+    marked[code[::apart] >> (64 - MARK_BITS)] = True
+    alike = code[varied]
+    alike = np.sort(alike[marked[alike >> (64 - MARK_BITS)]])
+    if not np.any(alike[1:] == alike[:-1]):
+        return []
     order = varied[np.argsort(code[varied], kind="stable")]
     same = (code[order[1:]] == code[order[:-1]])
     later, lag = order[1:][same], (order[1:] - order[:-1])[same]
@@ -103,7 +116,7 @@ def replays(x: np.ndarray, rate: int) -> list[tuple[int, int]]:
     lags[later[near]] = lag[near]
     found = []
     edges = np.flatnonzero(np.diff(np.r_[0, lags, 0]))
-    for start, stop in zip(edges[:-1], edges[1:]):
+    for start, stop in pairwise(edges):
         back = int(lags[start])
         length = stop - start + WINDOW - 1
         if back and length >= max(MIN_GAP_S * rate, 0.9 * back):

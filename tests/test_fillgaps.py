@@ -134,6 +134,15 @@ def test_a_replayed_buffer_is_found_and_replaced(times):
     assert np.array_equal(out, y)
 
 
+def test_the_shortest_replay_is_found_wherever_it_is():
+    """Whether there is any replay is asked of a few windows only; none may slip between."""
+    x, shortest = _voice(48000, 0.2), 120
+    for at in range(4800, 4800 + shortest):
+        y = x.copy()
+        y[at : at + shortest] = y[at - shortest : at]
+        assert replays(y, 48000) == [(at, at + shortest)]
+
+
 def test_sound_that_only_resembles_itself_is_not_a_replay():
     t = np.arange(48000) / 48000
     for x in (_voice(48000), 0.1 * np.sin(2 * np.pi * 173.3 * t).astype(np.float32),
@@ -142,12 +151,17 @@ def test_sound_that_only_resembles_itself_is_not_a_replay():
         assert replays(x, 48000) == []
 
 
-def test_the_route_hears_a_stuttering_buffer():
+def test_the_route_hears_a_stuttering_buffer(monkeypatch):
     x = _voice(48000, 6.0)
     y = degrade.by_name("stutter").apply(x, 48000)
     assert len(replays(y, 48000)) >= 3
     assert len(y) == len(x)
-    engine = engines.load("route").engine
+    # The default repairs. What the models behind them make of a synthetic voice is not
+    # asked here, and waiting for them took half a minute.
+    monkeypatch.setattr(gate, "isolated", lambda x, rate: [])
+    rules = {kind: spec if route_engine.REPAIRS.get(kind) == spec else "passthrough"
+             for kind, spec in route_engine.default_route().items()}
+    engine = route_engine.RouteEngine(rules)
     engine.process(y, 48000)
     assert "fillgaps" in (engine.last_choice or "")
 
