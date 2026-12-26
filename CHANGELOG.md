@@ -4,7 +4,7 @@ What each version contains, for whoever runs the bench or restores a file
 with it. Versions are CalVer (`vYY.MM.DD.N`). Entries up to v26.10.02.1 were
 written afterwards from `git log`; the commit messages carry the numbers.
 
-## [Unreleased]
+## [v26.12.26.1] - 2026-12-26
 
 - **Speech restored with `sidon` or `sidon:cpp` is no longer 2.4 ms early.** Nobody would
   hear it alone or against picture, but mixed with another microphone it could thin the

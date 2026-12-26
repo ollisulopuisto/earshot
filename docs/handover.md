@@ -242,7 +242,7 @@ Left here:
 1. A whole episode, timed on a quiet computer and listened to. The 56-minute call took 77
    minutes beside other heavy work (load average 10 to 160) and 2.6 GB; five minutes of it
    took 242 s while the load rose from 12 to 101. Nobody has listened to it.
-2. v26.12.25.1 is the version pinned (podcast PR 380, off by default there). The next one
+2. v26.12.25.1 is the version pinned (podcast PR 380, off by default there). v26.12.26.1
    should replace it: the podcast session measured Sidon 2 to 3 ms early (25 December). On
    ten real voices, whole and cut to 300-3400 Hz, both builds were 117 samples early at
    48 kHz (median of three bands' envelopes); with 360 samples removed instead of 480,
