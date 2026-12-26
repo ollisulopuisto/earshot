@@ -363,10 +363,17 @@ def _estimate(pair: _Pair, nominal: float) -> Hum | None:
     knots = np.linspace(centres[0], centres[-1], count)
     size = 4096
     cycles = np.empty((count, size + 1))
-    for i, knot in enumerate(knots):
-        near = np.exp(-0.5 * ((centres - knot) / (width / 2)) ** 2)[:, None] * weight[:, k]
+    sigma = width / 2
+    # Beyond 40 standard deviations exp(-0.5 * 40**2) already rounds to
+    # zero in float64. The sorted frame centres let us skip those rows.
+    first = centres.searchsorted(knots - 40 * sigma)
+    stop = centres.searchsorted(knots + 40 * sigma, side="right")
+    lines = lines[:, k]
+    weight = weight[:, k]
+    for i, (knot, lo, hi) in enumerate(zip(knots, first, stop)):
+        near = np.exp(-0.5 * ((centres[lo:hi] - knot) / sigma) ** 2)[:, None] * weight[lo:hi]
         total = near.sum(0)
-        mean = (near * lines[:, k]).sum(0) / total
+        mean = (near * lines[lo:hi]).sum(0) / total
         # Taken down by what noise alone would have left in the mean.
         mean = mean * np.maximum(0, 1 - 2 / np.maximum(np.abs(mean) ** 2 * total, 1e-9))
         spectrum = np.zeros(size // 2 + 1, complex)

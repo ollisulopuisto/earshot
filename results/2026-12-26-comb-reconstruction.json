@@ -1,0 +1,225 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "os": "Linux-7.3.4-x86_64-with-glibc2.35",
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "visible_cpus": 1,
+    "ram": "1.9 GiB",
+    "openblas_threads": 1
+  },
+  "cases": [
+    {
+      "stage": "reconstruction only",
+      "seconds": 60,
+      "nominal": 50.0,
+      "rate": 16000,
+      "harmonics": 16,
+      "max_abs_wave_delta": 1.1102230246251565e-16,
+      "base": {
+        "ms": [
+          47.97,
+          40.84,
+          41.09,
+          43.8,
+          43.45
+        ],
+        "median_ms": 43.45
+      },
+      "changed": {
+        "ms": [
+          41.19,
+          41.06,
+          41.59,
+          40.4,
+          39.98
+        ],
+        "median_ms": 41.06
+      }
+    },
+    {
+      "stage": "reconstruction only",
+      "seconds": 180,
+      "nominal": 50.0,
+      "rate": 16000,
+      "harmonics": 16,
+      "max_abs_wave_delta": 1.1102230246251565e-16,
+      "base": {
+        "ms": [
+          164.0,
+          154.16,
+          154.07,
+          154.28,
+          154.48
+        ],
+        "median_ms": 154.28
+      },
+      "changed": {
+        "ms": [
+          130.04,
+          131.59,
+          128.33,
+          129.64,
+          129.8
+        ],
+        "median_ms": 129.8
+      }
+    },
+    {
+      "stage": "reconstruction only",
+      "seconds": 600,
+      "nominal": 50.0,
+      "rate": 16000,
+      "harmonics": 16,
+      "max_abs_wave_delta": 1.3877787807814457e-16,
+      "base": {
+        "ms": [
+          968.64,
+          955.76,
+          981.6,
+          982.34,
+          978.06
+        ],
+        "median_ms": 978.06
+      },
+      "changed": {
+        "ms": [
+          477.62,
+          468.74,
+          478.89,
+          475.62,
+          489.01
+        ],
+        "median_ms": 477.62
+      }
+    },
+    {
+      "stage": "reconstruction only",
+      "seconds": 180,
+      "nominal": 60.0,
+      "rate": 16000,
+      "harmonics": 16,
+      "max_abs_wave_delta": 1.1102230246251565e-16,
+      "base": {
+        "ms": [
+          162.49,
+          156.29,
+          159.36,
+          156.1,
+          156.46
+        ],
+        "median_ms": 156.46
+      },
+      "changed": {
+        "ms": [
+          131.14,
+          136.62,
+          127.09,
+          131.42,
+          128.72
+        ],
+        "median_ms": 131.14
+      }
+    },
+    {
+      "stage": "dehum engine",
+      "seconds": 8,
+      "nominal": 50.0,
+      "rate": 16000,
+      "harmonics": 30,
+      "bit_identical": true,
+      "base": {
+        "ms": [
+          308.88,
+          297.87,
+          298.95
+        ],
+        "median_ms": 298.95
+      },
+      "changed": {
+        "ms": [
+          312.41,
+          301.65,
+          300.63
+        ],
+        "median_ms": 301.65
+      }
+    },
+    {
+      "stage": "dehum engine",
+      "seconds": 8,
+      "nominal": 60.0,
+      "rate": 16000,
+      "harmonics": 30,
+      "bit_identical": true,
+      "base": {
+        "ms": [
+          251.13,
+          250.33,
+          254.8
+        ],
+        "median_ms": 251.13
+      },
+      "changed": {
+        "ms": [
+          255.17,
+          252.18,
+          254.11
+        ],
+        "median_ms": 254.11
+      }
+    },
+    {
+      "stage": "dehum engine",
+      "seconds": 60,
+      "nominal": 50.0,
+      "rate": 16000,
+      "harmonics": 30,
+      "bit_identical": true,
+      "base": {
+        "ms": [
+          2129.92,
+          2080.05,
+          2199.23
+        ],
+        "median_ms": 2129.92
+      },
+      "changed": {
+        "ms": [
+          2128.7,
+          2132.39,
+          2252.54
+        ],
+        "median_ms": 2132.39
+      }
+    },
+    {
+      "stage": "dehum engine",
+      "seconds": 180,
+      "nominal": 50.0,
+      "rate": 16000,
+      "harmonics": 30,
+      "bit_identical": true,
+      "base": {
+        "ms": [
+          7845.15,
+          7733.13,
+          7632.31
+        ],
+        "median_ms": 7733.13
+      },
+      "changed": {
+        "ms": [
+          7747.15,
+          7684.17,
+          7704.14
+        ],
+        "median_ms": 7704.14
+      }
+    }
+  ],
+  "baseline_commit": "6c34cbe37bcb34282c4dbf0843bbfe8dee925ad3",
+  "command": "git show 6c34cbe:src/earshot/engines/comb.py > /tmp/comb-before.py; OPENBLAS_NUM_THREADS=1 EARSHOT_NO_DOWNLOAD=1 PYTHONPATH=src:tests uv run python scripts/measure_comb_reconstruction.py /tmp/comb-before.py",
+  "method": "Same process, alternating order; reconstruction starts with deterministic fitted frames, and engine cases use generated speech-like audio with added mains buzz. No speech quality or full-engine speed claim."
+}
