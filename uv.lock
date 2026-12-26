@@ -484,7 +484,7 @@ wheels = [
 
 [[package]]
 name = "earshot"
-version = "26.12.25.1"
+version = "26.12.26.1"
 source = { editable = "." }
 dependencies = [
     { name = "numpy" },

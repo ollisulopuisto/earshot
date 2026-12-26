@@ -242,7 +242,13 @@ Left here:
 1. A whole episode, timed on a quiet computer and listened to. The 56-minute call took 77
    minutes beside other heavy work (load average 10 to 160) and 2.6 GB; five minutes of it
    took 242 s while the load rose from 12 to 101. Nobody has listened to it.
-2. Done: v26.12.25.1 is the version to pin.
+2. v26.12.25.1 is the version pinned (podcast PR 380, off by default there). v26.12.26.1
+   should replace it: the podcast session measured Sidon 2 to 3 ms early (25 December). On
+   ten real voices, whole and cut to 300-3400 Hz, both builds were 117 samples early at
+   48 kHz (median of three bands' envelopes); with 360 samples removed instead of 480,
+   `sidon:cpp` is 3 late. UniPASE was level on four EARS voices. A half-and-half mix
+   with the input still loses 2.5 dB (3.1 before), so the report's "cannot be mixed" stands.
+   Sidon's stored results were made with the old timing and have not been run again.
 3. The podcast repo asks for the nightly GPU pause (00:00 to 07:00 Helsinki) to be
    enforced here. It is a rule of one computer, so the owner decides where it lives.
 
@@ -292,7 +298,8 @@ Left:
    be heard or read (guards against dividing by zero, timing), not all: `degrade`,
    `declip` and `fillgaps` have not been gone through. Found on the way:
    - `assert_engine_contract` passed an engine that was a second late. It now wants
-     waveforms aligned to the sample and resynthesised speech within 10 ms. Every
+     waveforms aligned to the sample and resynthesised speech within 10 ms
+     (Sidon has its own test at 1 ms). Every
      engine passes, so stored results stand. `tests/test_alignment.py` asks the
      models on real speech.
    - `preservation` still marked removing non-speech as worse in its four octave

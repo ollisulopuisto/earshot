@@ -80,7 +80,10 @@ CPP_MODEL = Asset(
 MODEL_RATE = 16000
 OUTPUT_RATE = 48000
 CHUNK_S = 96
-PAD_DELAY = 160 * OUTPUT_RATE // MODEL_RATE  # 480 samples, 10 ms
+# How late Sidon's speech comes out: 10 ms of padding on the left, less 2.5 ms, probably
+# because a feature is measured over 25 ms and spoken into 20 ms from the same start.
+# Removing all 10 ms left ten real voices 117 samples early (median, 2026-12-25).
+DELAY = (160 - (400 - 320) // 2) * OUTPUT_RATE // MODEL_RATE  # 360 samples, 7.5 ms
 
 
 class SidonEngine:
@@ -140,12 +143,9 @@ class SidonEngine:
                     carried = feature[:, -1:]
         except Exception as exc:
             raise EngineError(f"Sidon failed: {exc}") from exc
-        # The 160 samples of left padding (10 ms at 16 kHz) come out as 10 ms of
-        # delay: measured on three EARS excerpts the speech envelope ran
-        # 332-402 samples late with the padding and 64-137 samples early
-        # without it. Upstream's demo keeps the padding and the delay; the
-        # padding is kept here too, and its known length removed.
-        out = torch.cat(pieces).numpy().astype(np.float32)[PAD_DELAY:] / scale
+        # Upstream's demo keeps the padding and the delay it causes. The padding is
+        # kept here too, and the delay removed.
+        out = torch.cat(pieces).numpy().astype(np.float32)[DELAY:] / scale
         return _fit(out, rate, len(x))
 
 
@@ -173,7 +173,7 @@ class SidonCppEngine:
         out, out_rate = audiocpp.convert(self.command, "sidon", self.model, padded, rate)
         if out_rate != OUTPUT_RATE:
             raise EngineError(f"{self.name} returned {out_rate} Hz, not {OUTPUT_RATE}")
-        return _fit(out[PAD_DELAY:] * np.float32(peak / 0.9), rate, len(x))
+        return _fit(out[DELAY:] * np.float32(peak / 0.9), rate, len(x))
 
 
 @register("sidon")

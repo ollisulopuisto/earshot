@@ -68,9 +68,9 @@ def test_no_download_names_the_files(tmp_path, monkeypatch):
 
 
 def test_the_audiocpp_result_is_brought_back_in_time_and_level(monkeypatch):
-    """That build leaves its 10 ms of padding in and its input scaled to a 0.9 peak."""
+    """That build comes back 7.5 ms late, with its input scaled to a 0.9 peak."""
     def model(command, family, path, audio, rate, **_):
-        late = np.concatenate([np.zeros(sidon.PAD_DELAY, np.float32), audio])
+        late = np.concatenate([np.zeros(360, np.float32), audio])
         return late[: len(audio)] * 0.9 / np.abs(audio).max(), rate
 
     monkeypatch.setattr(sidon.audiocpp, "convert", model)
@@ -120,3 +120,27 @@ def test_the_speech_stays_where_it_was():
     lags = signal.correlation_lags(len(b), len(a))
     lag = lags[np.argmax(signal.correlate(b - b.mean(), a - a.mean(), method="fft"))]
     assert abs(lag) < 0.010 * RATE, f"speech moved by {lag / RATE * 1000:.1f} ms"
+
+
+@pytest.mark.parametrize("spec", ["sidon", "sidon:cpp"])
+def test_real_speech_is_not_moved_by_a_millisecond(spec, ears):
+    """It came back 2.4 ms early until 2026-12-25, which the contract's 10 ms let pass:
+    unheard by itself, a comb filter when mixed with the input or another microphone.
+    The median over speakers and bands, because one clip's reading strays by 1 ms."""
+    import soundfile as sf
+
+    from earshot.testing import _peak_lag
+
+    engine = _engine(spec)
+    smooth = signal.butter(2, 60.0, fs=RATE, output="sos")
+    lags = []
+    for speaker in ("p008", "p001"):
+        x, rate = sf.read(ears(speaker), dtype="float32", frames=6 * RATE)
+        assert rate == RATE
+        y = engine.process(x, RATE)
+        for band in ((300, 1000), (1000, 2000), (2000, 3400)):
+            sos = signal.butter(4, band, "band", fs=RATE, output="sos")
+            a, b = (signal.sosfiltfilt(smooth, np.abs(signal.sosfiltfilt(sos, v)))
+                    for v in (x, y))
+            lags.append(_peak_lag(a, b)[0])
+    assert abs(np.median(lags)) < 0.001 * RATE, f"moved by {lags} samples"
