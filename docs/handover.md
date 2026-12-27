@@ -243,8 +243,8 @@ Left here:
    original, `route`, dxRevive 50) and preferred `route` in four, among them both of
    ordinary speech, and dxRevive 50 in two. Of the other two, dxRevive was worst in one
    and `route` in one: there Sidon left out a quiet reply after a long silence
-   (-44 dBFS in, -97 out) that RE-USE had kept at -38. Done, not
-   released and not yet heard: `keepvoice` keeps RE-USE's sound where the recording and
+   (-44 dBFS in, -97 out) that RE-USE had kept at -38. Done in
+   v26.12.27.1, not yet heard: `keepvoice` keeps RE-USE's sound where the recording and
    RE-USE both have one and Sidon returns next to nothing
    (`results/2026-12-27-keepvoice.json`). Whole call: lost sounds 6 -> 1 (0.08 s), ten put
    back (5.5 s, that reply among them), made-up sound 0.90 s before and after. It refused
@@ -264,7 +264,7 @@ Left here:
    row; at 19:02 it held 1.65 s for 40 s twice. The cause is not known. A Time Machine backup
    overlapped part of the slow time but seems to have ended before the last slow run. A busy
    CPU alone did not do it.
-2. v26.12.25.1 is the version pinned (podcast PR 380, off by default there). v26.12.26.1
+2. v26.12.25.1 is the version pinned (podcast PR 380, off by default there). v26.12.27.1
    should replace it: the podcast session measured Sidon 2 to 3 ms early (25 December). On
    ten real voices, whole and cut to 300-3400 Hz, both builds were 117 samples early at
    48 kHz (median of three bands' envelopes); with 360 samples removed instead of 480,

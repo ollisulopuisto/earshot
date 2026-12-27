@@ -4,7 +4,7 @@ What each version contains, for whoever runs the bench or restores a file
 with it. Versions are CalVer (`vYY.MM.DD.N`). Entries up to v26.10.02.1 were
 written afterwards from `git log`; the commit messages carry the numbers.
 
-## [Unreleased]
+## [v26.12.27.1] - 2026-12-27
 
 - **`route` keeps short replies that Sidon left out of calls on Apple Macs.** Where the
   recording and RE-USE both have a sound and Sidon returns next to nothing, RE-USE's
