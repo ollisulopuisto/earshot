@@ -12,8 +12,14 @@ Wrap a model that comes after one that removes the noise. What is still in its i
 then wanted, and where the model has next to nothing in its place, the input comes back.
 On its own on a noisy recording this would bring noise back as well.
 
-In a chain it also hears what the chain was given, and brings nothing back that was not
-there: the model before it can make sounds up in silence, and leaving those out is right.
+In a chain it also hears what the chain was given, and brings back only what was there: the
+model before it can make sounds up in silence. It also has to have a hint of a pitch, which
+a chuckle has and a knock has not: when in doubt it stays in. ``keepvoice:all:sidon:cpp``
+puts the knocks back too, ``keepvoice:none:…`` nothing (``route:keep=all`` for a route).
+A sound with near silence around it is the recording's own or silence, never something in
+between: RE-USE changes a quiet voice, and in four of four such replies the owner picked the
+recording's; the trace Sidon left of a noise was called the worst of all. In the middle of a
+laugh RE-USE's version was picked (blind, 2026-12-27).
 """
 
 from __future__ import annotations
@@ -23,6 +29,9 @@ import time
 import numpy as np
 
 from . import EngineError, Loaded, check_contract, register
+from .body import pitch_track
+
+KEEP = ("voices", "all", "none")  # the first is the default
 
 FRAME_S = 0.02
 # A sound counts when it is this near the loud parts, and above this at all.
@@ -39,6 +48,11 @@ FADE_S = 0.01
 # The recording itself has to have the sound, within a frame, no further than this under
 # what the model before made of it. RE-USE raised a real reply by 7 dB (2026-12-27).
 RAISED_DB = 12.0
+# With the recording this much quieter on both sides of a sound, its own sound comes back.
+ALONE_DB, BESIDE_S = 20.0, 0.2
+HINT_OF_PITCH = 0.3
+BRIDGED_FRAMES = 3  # a sound may be cut in two by a dip this short
+AROUND_S = 0.05  # the pitch tracker needs a little on both sides
 
 
 def _levels(x: np.ndarray, hop: int, n: int) -> np.ndarray:
@@ -49,6 +63,34 @@ def _levels(x: np.ndarray, hop: int, n: int) -> np.ndarray:
 def _runs(flags: np.ndarray) -> np.ndarray:
     """(start, stop) of every run of True."""
     return np.flatnonzero(np.diff(np.r_[False, flags, False])).reshape(-1, 2)
+
+
+def _has_voice(x: np.ndarray, rate: int) -> bool:
+    """Whether anything in ``x`` has so much as a hint of a pitch.
+
+    Of ten sounds put back in a real call the owner called three noise, which had none
+    (2026-12-27). A chuckle had 50 ms and the clear voices 140 or more; at the tracker's
+    own threshold the chuckle had none either.
+    """
+    return bool((pitch_track(x, rate, HINT_OF_PITCH) > 0).any())
+
+
+def _whole(found: list[tuple[int, int]], turned_down: np.ndarray) -> list[tuple[int, int]]:
+    """Each sound with what of it was only turned down, and no sound twice."""
+    grown: list[tuple[int, int]] = []
+    runs = [r for r in _runs(turned_down) if r[1] > r[0]]
+    for a, b in found:
+        for c, d in reversed(runs):
+            if d <= b and a - d <= BRIDGED_FRAMES and c < a:
+                a = int(c)
+        for c, d in runs:
+            if c >= a and c - b <= BRIDGED_FRAMES and d > b:
+                b = int(d)
+        if grown and a <= grown[-1][1]:
+            grown[-1] = (grown[-1][0], max(b, grown[-1][1]))
+        else:
+            grown.append((a, b))
+    return grown
 
 
 def left_out(x: np.ndarray, y: np.ndarray, rate: int,
@@ -65,6 +107,7 @@ def left_out(x: np.ndarray, y: np.ndarray, rate: int,
     if not sound.any():
         return []
     fell = before - after
+    turned_down = (before > top - FADED_DB) & (fell > LEVEL_DB)
     fell -= np.clip(np.median(fell[before > top - LOUD_DB]), -LEVEL_DB, LEVEL_DB)
     part_of_it = (before > top - FADED_DB) & (fell > SHARED_DB)
     gone = sound & (fell > LEFT_OUT_DB)
@@ -72,42 +115,94 @@ def left_out(x: np.ndarray, y: np.ndarray, rate: int,
         level = np.pad(_levels(original, hop, n), 1, constant_values=-120.0)
         near = np.maximum(np.maximum(level[:-2], level[2:]), level[1:-1])
         part_of_it &= near > before - RAISED_DB
-    return [(a * hop, len(x) if b == n else b * hop) for a, b in _runs(part_of_it)
-            if gone[a:b].sum() * FRAME_S >= SHORTEST_S - 1e-9]
+        turned_down &= near > before - RAISED_DB
+    found = [(int(a), int(b)) for a, b in _runs(part_of_it)
+             if gone[a:b].sum() * FRAME_S >= SHORTEST_S - 1e-9]
+    return [(a * hop, len(x) if b == n else b * hop) for a, b in _whole(found, turned_down)]
+
+
+def _alone(original: np.ndarray, a: int, b: int, rate: int) -> bool:
+    """Whether the recording is near silence just before and just after ``a:b``."""
+    side, power = round(BESIDE_S * rate), original.astype(np.float64) ** 2
+    hop = max(1, round(FRAME_S * rate))
+    loudest = _levels(original[a:b], hop, (b - a) // hop).max()
+    return all(10 * np.log10(p.mean() + 1e-12) < loudest - ALONE_DB
+               for p in (power[max(0, a - side):a], power[b:b + side]) if len(p))
+
+
+def _speech_gain(original: np.ndarray, y: np.ndarray, rate: int) -> float:
+    """How much louder the models made the speech they kept."""
+    hop = max(1, round(FRAME_S * rate))
+    n = len(y) // hop
+    before, after = _levels(original, hop, n), _levels(y, hop, n)
+    kept = (before > np.percentile(before, 99) - LOUD_DB) & (before - after < LEFT_OUT_DB)
+    if not kept.any():
+        return 1.0
+    change = np.clip(np.median((after - before)[kept]), 0, LEVEL_DB)
+    return float(10 ** (change / 20))
 
 
 class KeepVoiceEngine:
     hears_original = True  # ask of a chain: see ChainEngine
 
-    def __init__(self, inner: Loaded):
-        self.inner = inner
+    def __init__(self, inner: Loaded, keep: str = KEEP[0]):
+        self.inner, self.keep = inner, keep
         self.name = f"keepvoice({inner.engine.name})"
 
     def process(self, audio: np.ndarray, rate: int,
                 original: np.ndarray | None = None) -> np.ndarray:
         x = np.asarray(audio, dtype=np.float32).reshape(-1)
         y = check_contract(x, self.inner.engine.process(x, rate), self.inner.engine.name)
-        back = left_out(x, y, rate, original)
-        if not back:
+        if original is None:
+            sounds = left_out(x, y, rate) if self.keep != "none" else []
+        else:
+            original = np.asarray(original, dtype=np.float32).reshape(-1)
+            x, sounds = self._instead(x, y, original, rate)
+        if not sounds:
             return y
         weight = np.zeros(len(x), dtype=np.float32)
         fade = max(1, int(FADE_S * rate))
         ramp = np.linspace(0, 1, fade, endpoint=False, dtype=np.float32)
-        for a, b in back:
+        for a, b in sounds:
             weight[a:b] = 1
             before, after = weight[max(0, a - fade):a], weight[b:b + fade]
             np.maximum(before, ramp[fade - len(before):], out=before)
             np.maximum(after, ramp[::-1][:len(after)], out=after)
         return np.where(weight == 0, y, np.where(weight == 1, x, y + weight * (x - y)))
 
+    def _instead(self, x: np.ndarray, y: np.ndarray, original: np.ndarray,
+                 rate: int) -> tuple[np.ndarray, list[tuple[int, int]]]:
+        """What to put in place of ``y``, and where.
+
+        A sound on its own is the recording's or silence, never the trace a model left of
+        it; the owner called one the worst choice of all (2026-12-27).
+        """
+        x, gain, sounds = x.copy(), _speech_gain(original, y, rate), []
+        more, fade = round(AROUND_S * rate), round(FADE_S * rate)
+        for a, b in left_out(x, y, rate, original):
+            alone = _alone(original, a, b, rate)
+            wanted = self.keep == "all" or (
+                self.keep == "voices" and _has_voice(original[max(0, a - more):b + more], rate))
+            if alone:
+                reach = slice(max(0, a - fade), b + fade)
+                x[reach] = gain * original[reach] if wanted else 0
+            if alone or wanted:
+                sounds.append((a, b))
+        return x, sounds
+
 
 @register("keepvoice")
 def _load(argument: str) -> Loaded:
     from . import load as load_engine
 
+    keep, _, inner_spec = argument.partition(":")
+    if keep in KEEP:
+        argument = inner_spec
+    else:
+        keep = KEEP[0]
     if not argument:
         raise EngineError("keepvoice wraps an engine, e.g. keepvoice:sidon:cpp")
     started = time.perf_counter()
     inner = load_engine(argument)
-    return Loaded(KeepVoiceEngine(inner), load_seconds=time.perf_counter() - started,
-                  notes={"inner": argument})
+    return Loaded(KeepVoiceEngine(inner, keep), load_seconds=time.perf_counter() - started,
+                  notes={"inner": argument, "keep": keep})

@@ -20,7 +20,7 @@ from typing import NamedTuple
 
 import numpy as np
 
-from . import EngineError, Loaded, cpu_thread_budget, gate, register
+from . import EngineError, Loaded, cpu_thread_budget, gate, keepvoice, register
 from .declip import clipped
 from .fillgaps import gaps
 
@@ -251,17 +251,31 @@ def _joined(steps: list[str]) -> str | None:
 
 
 def parse(argument: str) -> dict[str, str]:
-    """``route`` (the measured defaults) or ``route:band=sidon,sig=unipase``."""
-    if not argument:
-        return default_route()
-    rules = {}
-    for part in argument.split(","):
+    """``route`` (the measured defaults) or ``route:band=sidon,sig=unipase``.
+
+    Of the sounds a model left out, those that may be a voice are put back; ``keep=all``
+    puts back every one the recording had, ``keep=none`` nothing.
+    """
+    rules, keep = {}, None
+    for part in filter(None, argument.split(",")):
         kind, _, spec = part.partition("=")
+        if kind == "keep":
+            if spec not in keepvoice.KEEP:
+                raise EngineError(f"keep is voices, all or none; got {spec!r}")
+            keep = spec
+            continue
         if kind not in KINDS or not spec:
             raise EngineError(
                 f"route takes kind=engine pairs with kinds {', '.join(KINDS)}; got {part!r}")
         rules[kind] = spec
-    return rules
+    rules = rules or default_route()
+    if keep is None:
+        return rules
+    if not any("keepvoice:" in spec for spec in rules.values()):
+        raise EngineError("nothing in this route puts sounds back, so keep would do nothing")
+    if keep == keepvoice.KEEP[0]:
+        return rules
+    return {kind: spec.replace("keepvoice:", f"keepvoice:{keep}:") for kind, spec in rules.items()}
 
 
 @register("route")

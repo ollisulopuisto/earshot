@@ -62,8 +62,10 @@ def target_db(f0: np.ndarray | float) -> np.ndarray:
     return np.interp(f0, pitch, level)
 
 
-def pitch_track(x: np.ndarray, rate: int) -> np.ndarray:
+def pitch_track(x: np.ndarray, rate: int, threshold: float = YIN_THRESHOLD) -> np.ndarray:
     """Fundamental frequency per 10 ms hop, 0 where unvoiced (YIN).
+
+    A higher ``threshold`` accepts a less steady pitch.
 
     Run at 8 kHz on purpose: a telephone band keeps the period in the
     harmonics above 300 Hz even with the fundamental gone, which is the
@@ -106,7 +108,7 @@ def pitch_track(x: np.ndarray, rate: int) -> np.ndarray:
         normalised = np.ones_like(d)
         normalised[1:] = d[1:] / np.maximum(cumulative, 1e-12)
         window = normalised[lags]
-        below = np.flatnonzero(window < YIN_THRESHOLD)
+        below = np.flatnonzero(window < threshold)
         if not len(below):
             continue
         j = below[0]

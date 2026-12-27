@@ -1,0 +1,91 @@
+{
+ "measured": "2026-12-27, M1 Max: keepvoice's rule on a private 56-minute call. RE-USE run again on every minute; the finished file of v26.12.26.1 stands in for Sidon's output, so a sound where two pieces overlap can be missed: the reply at 2610.12 s was run through both models and comes back as the original. The rule was made from most of these sounds. lost and made_up_s as in 2026-12-27-keepvoice.json; a silenced noise counts as lost.",
+ "sounds": [
+  {
+   "at_s": 26.74,
+   "seconds": 0.44,
+   "the_owner_heard": "throat clearing",
+   "now": "original"
+  },
+  {
+   "at_s": 112.26,
+   "seconds": 0.86,
+   "the_owner_heard": "chuckle",
+   "now": "original"
+  },
+  {
+   "at_s": 417.52,
+   "seconds": 0.88,
+   "the_owner_heard": "noise",
+   "now": "silenced"
+  },
+  {
+   "at_s": 449.0,
+   "seconds": 0.68,
+   "the_owner_heard": "noise",
+   "now": "silenced"
+  },
+  {
+   "at_s": 897.62,
+   "seconds": 0.7,
+   "the_owner_heard": "reply",
+   "now": "original"
+  },
+  {
+   "at_s": 959.18,
+   "seconds": 0.34,
+   "the_owner_heard": "reply",
+   "now": "original"
+  },
+  {
+   "at_s": 1771.68,
+   "seconds": 0.58,
+   "the_owner_heard": "noise",
+   "now": "silenced"
+  },
+  {
+   "at_s": 1856.82,
+   "seconds": 0.32,
+   "the_owner_heard": "not named; better in",
+   "now": "RE-USE"
+  },
+  {
+   "at_s": 1999.34,
+   "seconds": 0.54,
+   "the_owner_heard": "reply",
+   "now": "original"
+  },
+  {
+   "at_s": 2174.04,
+   "seconds": 0.62,
+   "the_owner_heard": "laugh",
+   "now": "RE-USE"
+  }
+ ],
+ "settings": [
+  {
+   "keep": "none",
+   "lost": 8,
+   "put_back": 0,
+   "made_up_s": 0.88
+  },
+  {
+   "keep": "voices (default)",
+   "lost": 2,
+   "put_back": 7,
+   "made_up_s": 0.88
+  },
+  {
+   "keep": "all",
+   "lost": 1,
+   "put_back": 10,
+   "made_up_s": 0.88
+  },
+  {
+   "version": "v26.12.26.1",
+   "lost": 5,
+   "put_back": 0,
+   "made_up_s": 0.88
+  }
+ ]
+}

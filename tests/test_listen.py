@@ -44,6 +44,27 @@ def test_the_page_carries_the_manifest(tmp_path):
     assert "__DATA__" not in page
 
 
+def test_a_sample_has_an_id_of_its_own(tmp_path):
+    """"Kohta 1:52" was on two pages with different takes; the listener asked for an ID
+    so that both sides know which sample is meant (2026-12-27)."""
+    first = _set(tmp_path)
+    sample = listen.manifest(first)[0]["sample"]
+    assert len(sample) == 4 and not set(sample) - set(listen.SAMPLE_LETTERS)
+    (tmp_path / "hum").rename(tmp_path / "renamed")
+    assert listen.manifest(first)[0]["sample"] == sample  # the sound's, not the folder's
+    audio, rate = sf.read(tmp_path / "renamed" / "01-quieter.wav")
+    sf.write(tmp_path / "renamed" / "01-quieter.wav", audio * 0.9, rate)
+    assert listen.manifest(first)[0]["sample"] != sample
+
+
+def test_the_page_shows_the_id_and_sends_it_with_a_pick(tmp_path):
+    assert main(["listen", str(_set(tmp_path))]) == 0
+    page = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert listen.manifest(tmp_path)[0]["sample"] in page
+    assert "cmp.sample + \" · \" + cmp.title" in page
+    assert "sample: this.sampleOf(takeIndex)" in page
+
+
 def test_the_page_starts_blind(tmp_path):
     """Takes are heard before they are named: a label is a bias, and the
     first impressions of the new candidates were taken with names showing
@@ -76,7 +97,7 @@ def _post(port, body: bytes):
         return exc.code
 
 
-def test_the_server_keeps_each_pick_with_what_was_hidden(tmp_path):
+def test_the_server_keeps_each_pick_with_what_was_hidden(tmp_path, capsys):
     """A pick is only worth something if it says what was really picked and
     whether its name was showing; the page sends both, the file keeps them."""
     import threading
@@ -89,8 +110,9 @@ def test_the_server_keeps_each_pick_with_what_was_hidden(tmp_path):
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
         vote = {"comparison": "hum", "file": "hum/01-quieter.wav", "label": "Hiljaisempi",
-                "shown_as": "Otto A", "blind": True}
+                "shown_as": "Otto A", "blind": True, "sample": "7QFK-A"}
         assert _post(port, json.dumps(vote).encode()) == 204
+        assert _post(port, json.dumps({**vote, "sample": ["7QFK"]}).encode()) == 400
         assert _post(port, b"not json") == 400
         assert _post(port, json.dumps({"comparison": "hum"}).encode()) == 400
         assert _post(port, b"{" + b" " * 20000 + b"}") == 413
@@ -103,6 +125,9 @@ def test_the_server_keeps_each_pick_with_what_was_hidden(tmp_path):
     kept = json.loads(lines[0])
     assert kept["file"] == "hum/01-quieter.wav" and kept["blind"] is True
     assert kept["at"].endswith("Z")
+    assert kept["sample"] == "7QFK-A"
+    assert main(["votes", str(folder)]) == 0
+    assert "7QFK-A" in capsys.readouterr().out
 
 
 def test_votes_summarise_the_latest_pick_per_comparison(tmp_path, capsys):
@@ -122,7 +147,16 @@ def test_the_reference_cannot_be_picked(tmp_path):
     Paras button on it asked a question with no answer (owner, 2026-10-03)."""
     assert main(["listen", str(_set(tmp_path))]) == 0
     page = (tmp_path / "index.html").read_text(encoding="utf-8")
-    assert 'if (takeIndex !== 0) row.append(button("best", "Paras"), button("worst", "Huonoin"))' in page
+    assert 'if (takeIndex !== 0) row.append(button("best", words.best), button("worst", words.worst))' in page
+
+
+def test_a_single_take_is_judged_against_the_reference(tmp_path):
+    """With one take "Paras" had nothing to be best of (the owner, 2026-12-27)."""
+    assert main(["listen", str(_set(tmp_path))]) == 0
+    page = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert 'const only = this.cmp.takes.length === 2;' in page
+    assert 'only ? "Parempi" : "Paras"' in page and 'only ? "Huonompi" : "Huonoin"' in page
+    assert "Onko otto A parempi vai huonompi kuin referenssi?" in page
 
 
 def test_the_worst_take_can_be_picked_too(tmp_path, capsys):
@@ -131,7 +165,7 @@ def test_the_worst_take_can_be_picked_too(tmp_path, capsys):
     best, per comparison, and summarised separately."""
     assert main(["listen", str(_set(tmp_path))]) == 0
     page = (tmp_path / "index.html").read_text(encoding="utf-8")
-    assert 'button("worst", "Huonoin")' in page and "kind: kind" in page
+    assert 'button("worst", words.worst)' in page and "kind: kind" in page
     (tmp_path / "votes.jsonl").write_text("\n".join(json.dumps(v) for v in [
         {"comparison": "hum", "file": "hum/01-a.wav", "label": "A", "shown_as": "Otto A",
          "blind": True, "kind": "best", "at": "2026-10-03T10:00:00Z"},

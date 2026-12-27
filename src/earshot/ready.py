@@ -16,6 +16,7 @@ from .engines import (
     audiocpp,
     audiosr,
     dpdfnet,
+    keepvoice,
     lavasr,
     mossformer2,
     novasr,
@@ -78,7 +79,8 @@ NEEDS: dict[str, Callable[[str], Needs]] = {
     "dpdfnet-small": lambda _: Needs(
         (dpdfnet.WEIGHTS["dpdfnet-small"],), (("onnxruntime", "dpdfnet"),)),
     "gate": lambda a: Needs(engines=(a,)),
-    "keepvoice": lambda a: Needs(engines=(a,)),
+    "keepvoice": lambda a: Needs(
+        engines=(a.split(":", 1)[1] if a.split(":")[0] in keepvoice.KEEP else a,)),
     "keepzero": lambda a: Needs(engines=(a,)),
     "lavasr": lambda _: Needs(lavasr.ASSETS, (("onnxruntime", "lavasr"), ("yaml", "lavasr"))),
     "mossformer2": lambda _: Needs(

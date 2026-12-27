@@ -212,7 +212,7 @@ benchmarks has not been tested on what actually arrives.
 | [DPDFNet](https://github.com/ceva-ip/DPDFNet) | denoise only, native 48 kHz, ONNX | Apache-2.0 | **measured** on EARS (`dpdfnet`, `dpdfnet-small`); `route` detects noise with it |
 | `voicetone` | broad tone correction towards an average voice | Apache-2.0 (this repo); target from VCTK 0.92, CC BY 4.0 | **measured** on held-out VCTK speakers; preferred by ear after `dpdfnet`, with `deresonate` |
 | `deresonate` | narrow resonances turned down while they stick out | Apache-2.0 (this repo) | **measured** on EARS with added peaks; preferred by ear after `dpdfnet` |
-| `keepvoice` | wraps an engine and puts back short sounds it left out, if the recording had them | Apache-2.0 (this repo) | **measured** on a 56-minute call: with `sidon:cpp` in `route`, lost sounds 6 -> 1, nothing made up added |
+| `keepvoice` | wraps an engine and puts back short sounds it left out, if the recording had them; `route:keep=all` puts back noises too, `keep=none` nothing | Apache-2.0 (this repo) | **measured** on a 56-minute call: with `sidon:cpp` in `route`, lost sounds 6 -> 1, nothing made up added |
 | [RE-USE](https://huggingface.co/nvidia/RE-USE) | one model for noise, rooms, clipping and dropouts that corrects the recording instead of speaking it again, 9.6M parameters | weights OpenMDW-1.1 (NemotronLabs release; the first one is non-commercial); run by [audio.cpp](https://github.com/0xShug0/audio.cpp), Apache-2.0 | **measured** on EARS (`reuse`, `reuse:laughter`), `results/2026-12-24-reuse-ears.json`; `route` uses `reuse:laughter` on Apple Macs, by the owner's blind picks. About 2.5 times faster than real time on an M1 Max. `reuse` can delete laughter, `reuse:laughter` keeps most of it |
 | [Sidon](https://arxiv.org/html/2509.17052v1) | w2v-BERT + HiFi-GAN resynthesis, 250M params | CC BY 4.0 paper; MIT code and weights | **wired** (`sidon`; `sidon:cpp` runs the same weights through audio.cpp, no torch); `route` uses it for a missing band |
 | [Resemble Enhance](https://github.com/resemble-ai/resemble-enhance) | denoiser + enhancer | MIT | queued |
@@ -562,6 +562,10 @@ A program that runs earshot for its user adds `--progress`: percentages while it
 one line of JSON per file with the model chosen, the reason, and what was repaired.
 `earshot check --engine route` says beforehand whether the engine can run on this computer
 and how much it would download.
+
+On Apple Macs `--engine route` puts back short sounds that a model left out of a call, if
+they have at least a hint of a voice. `route:keep=all` puts back every sound the recording
+had, knocks included, and `route:keep=none` nothing.
 
 Restoring a **directory** continues past a file that cannot be read or
 processed: the rest of the batch still runs, the failures are named at the
