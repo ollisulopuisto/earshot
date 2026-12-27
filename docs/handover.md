@@ -239,16 +239,26 @@ after WPE, and 1.9 to 3.8 dB with Sidon, which says the words anew (four real 10
 not for calls; the report says which, for each file.
 
 Left here:
-1. A whole episode, timed on a quiet computer and listened to. The 56-minute call took 77
-   minutes beside other heavy work (load average 10 to 160) and 2.6 GB; five minutes of it
-   took 242 s while the load rose from 12 to 101. Nobody has listened to it.
+1. The owner's ears on the whole call: eight blind clips in `out/kuuntelu-puhelu` (port
+   8792), against dxRevive 50. With v26.12.26.1 the 56 minutes took 56 (load average 3 to
+   387) and 2.1 GB. Of 36 short replies said alone, 3 are still lost (17 before the
+   silence fix).
+   **Speed on a quiet M1 Max: 5.0 min of the call in 123 s, 2.4 times real time** (27
+   December, 19:04 Helsinki, load 4; `route` with RE-USE and Sidon, a quarter of it speech).
+   The same piece took 342 and 367 s at 18:20 to 18:31. For those minutes RE-USE ran at full
+   speed after a rest (4 s of sound in 1.7 s) and at 3.7 to 5.2 s from the fourth run in a
+   row; at 19:02 it held 1.65 s for 40 s twice. The cause is not known. A Time Machine backup
+   overlapped part of the slow time but seems to have ended before the last slow run. A busy
+   CPU alone did not do it.
 2. v26.12.25.1 is the version pinned (podcast PR 380, off by default there). v26.12.26.1
    should replace it: the podcast session measured Sidon 2 to 3 ms early (25 December). On
    ten real voices, whole and cut to 300-3400 Hz, both builds were 117 samples early at
    48 kHz (median of three bands' envelopes); with 360 samples removed instead of 480,
    `sidon:cpp` is 3 late. UniPASE was level on four EARS voices. A half-and-half mix
    with the input still loses 2.5 dB (3.1 before), so the report's "cannot be mixed" stands.
-   Sidon's stored results were made with the old timing and have not been run again.
+   Run again with the new timing (`results/2026-12-27-sidon-retimed-ears.json`), the 92
+   synthetic cases score as before: PESQ 2.71 -> 2.72, similarity 0.868 -> 0.870. The
+   podcast excerpts of October have not been run again.
 3. The podcast repo asks for the nightly GPU pause (00:00 to 07:00 Helsinki) to be
    enforced here. It is a rule of one computer, so the owner decides where it lives.
 
