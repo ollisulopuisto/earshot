@@ -121,6 +121,114 @@ def test_a_sound_the_recording_never_had_stays_out():
     assert np.abs(_part(engine.process(cleaned, RATE, _call(reply=0)), 4.31, 4.99)).max() == 0
     # Quieter in the recording than after the first model, as a real one was, but there.
     y = engine.process(cleaned, RATE, _call(reply=0.02))
+    assert np.abs(_part(y, *REPLY)).max() > 0.02
+
+
+def _with_knock():
+    x = _call(reply=0)
+    knock = np.random.default_rng(5).normal(0, 0.05, int(0.5 * RATE)).astype(np.float32)
+    x[int(4.5 * RATE):int(5.0 * RATE)] += knock * np.hanning(len(knock)).astype(np.float32)
+    return x
+
+
+@pytest.mark.parametrize(("keep", "back"), [("all", True), ("voices", False), ("none", False)])
+def test_a_noise_the_recording_had_is_for_the_user_to_decide(keep, back):
+    """"By default let's err on the side of keeping stuff in and let the user adjust a
+    knob for that" (the owner, 2026-12-27), after a check for voices dropped a chuckle."""
+    x = _with_knock()
+    engine = keepvoice.KeepVoiceEngine(engines.Loaded(_Model((4.3, 5.2))), keep)
+    assert (np.abs(_part(engine.process(x, RATE, x), 4.6, 4.9)).max() > 0) == back
+
+
+@pytest.mark.parametrize(("keep", "back"), [("all", True), ("voices", True), ("none", False)])
+def test_a_reply_goes_only_when_the_user_asks_for_that(keep, back):
+    x = _call()
+    engine = keepvoice.KeepVoiceEngine(engines.Loaded(_Model((4.3, 5.0))), keep)
+    assert (np.abs(_part(engine.process(x, RATE, x), *REPLY)).max() > 0) == back
+
+
+@pytest.mark.parametrize("keep", ["voices", "none"])
+def test_a_lone_sound_is_the_recordings_own_or_silence(keep):
+    """Sidon left a trace of a noise, 30 dB down and unrecognisable. The owner: silence or
+    the original sound, an alteration like that is the worst choice (2026-12-27)."""
+    x = _with_knock()
+
+    class Trace(_Model):
+        def process(self, audio, rate):
+            y = super().process(audio, rate)
+            y[int(4.3 * rate):int(5.2 * rate)] = 0.03 * np.asarray(audio)[int(4.3 * rate):int(5.2 * rate)]
+            return y
+
+    plain = Trace().process(x, RATE)
+    y = keepvoice.KeepVoiceEngine(engines.Loaded(Trace()), keep).process(x, RATE, x)
+    assert np.abs(_part(plain, 4.6, 4.9)).max() > 0 and np.abs(_part(y, 4.6, 4.9)).max() == 0
+    assert np.array_equal(_part(y, 0, 4.3), _part(plain, 0, 4.3))
+    assert np.array_equal(_part(y, 5.2, 10), _part(plain, 5.2, 10))
+
+
+def test_what_may_be_a_voice_is_kept_unless_asked():
+    """The owner wanted none of the three noises in, heard blind (2026-12-27)."""
+    assert engines.load("keepvoice:passthrough").engine.keep == "voices"
+    assert _wrapped(_Model()).keep == "voices"
+    assert engines.load("keepvoice:all:passthrough").engine.keep == "all"
+    with pytest.raises(engines.EngineError, match="wraps an engine"):
+        engines.load("keepvoice:voices")
+
+
+def test_a_chuckle_comes_back_whole():
+    """Of a real one, Sidon left the first half 10 dB down and dropped the second."""
+    x = np.zeros(10 * RATE, dtype=np.float32)
+    for start, hz, level in ((0.5, 120, 0.1), (7.0, 130, 0.1), (4.2, 200, 0.03), (4.5, 220, 0.05)):
+        s = int(start * RATE)
+        n = 1.0 if level == 0.1 else 0.25
+        x[s:s + int(n * RATE)] += _tone(n, hz, level)
+
+    class Halved(_Model):
+        def process(self, audio, rate):
+            y = super().process(audio, rate)
+            y[int(4.2 * rate):int(4.47 * rate)] *= 0.3
+            return y
+
+    y = _wrapped(Halved((4.49, 5.0))).process(x, RATE, x)
+    assert np.allclose(_part(y, 4.25, 4.7), _part(x, 4.25, 4.7), atol=2e-3)
+
+
+def test_a_lone_reply_comes_back_as_the_recording_had_it():
+    """The owner's blind pick in four of four quiet replies (2026-12-27)."""
+    recording, cleaned = _call(), _call()
+    cleaned[int(4.4 * RATE):int(4.9 * RATE)] *= 1.5
+    y = _wrapped(_Model((4.3, 5.0), gain=1.3)).process(cleaned, RATE, recording)
+    # As much louder as the models made the speech around it.
+    assert np.allclose(_part(y, *REPLY), 1.3 * _part(recording, *REPLY), atol=2e-4)
+
+
+def test_it_does_not_come_back_quieter_than_it_was():
+    """Sidon turns some minutes of replies down by 6 dB; that is a fault, not a level."""
+    x = _call()
+    y = _wrapped(_Model((4.3, 5.0), gain=0.6)).process(x, RATE, x)
+    assert np.allclose(_part(y, *REPLY), _part(x, *REPLY), atol=2e-4)
+
+
+def test_its_level_is_left_alone_when_nothing_else_was_kept():
+    x = np.zeros(60 * RATE, dtype=np.float32)
+    x[30 * RATE:30 * RATE + RATE] = _tone(1.0, 100, 0.05)
+    y = _wrapped(_Model((29, 32))).process(1.5 * x, RATE, x)
+    assert np.array_equal(_part(y, 30, 31), _part(x, 30, 31))
+
+
+def test_a_sound_in_the_middle_of_others_comes_back_from_the_model_before():
+    """In a laugh the owner picked RE-USE's: the recording's own stood out there."""
+    recording = np.zeros(10 * RATE, dtype=np.float32)
+    recording[2 * RATE:8 * RATE] = _tone(6.0, 120, 0.1)
+    cleaned = 0.9 * recording
+    y = _wrapped(_Model((4.4, 5.0))).process(cleaned, RATE, recording)
+    assert np.array_equal(_part(y, 4.5, 4.9), _part(cleaned, 4.5, 4.9))
+
+
+def test_a_reply_in_a_noisy_recording_comes_back_clean():
+    noise = np.random.default_rng(4).normal(0, 0.02, 10 * RATE).astype(np.float32)
+    cleaned = _call()
+    y = _wrapped(_Model((4.3, 5.0))).process(cleaned, RATE, cleaned + noise)
     assert np.array_equal(_part(y, *REPLY), _part(cleaned, *REPLY))
 
 

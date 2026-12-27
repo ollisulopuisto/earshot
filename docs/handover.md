@@ -244,7 +244,7 @@ Left here:
    ordinary speech, and dxRevive 50 in two. Of the other two, dxRevive was worst in one
    and `route` in one: there Sidon left out a quiet reply after a long silence
    (-44 dBFS in, -97 out) that RE-USE had kept at -38. Done in
-   v26.12.27.1, not yet heard: `keepvoice` keeps RE-USE's sound where the recording and
+   v26.12.27.1: `keepvoice` keeps RE-USE's sound where the recording and
    RE-USE both have one and Sidon returns next to nothing
    (`results/2026-12-27-keepvoice.json`). Whole call: lost sounds 6 -> 1 (0.08 s), ten put
    back (5.5 s, that reply among them), made-up sound 0.90 s before and after. It refused
@@ -253,6 +253,21 @@ Left here:
    minutes each of four other recordings, where `route` does not use Sidon, forcing it
    lost 56 sounds and 36 with the guard; one of them alone still lost 31, so Sidon is no
    model for it. Many sounds put back there were near -50 dBFS, perhaps breaths or room.
+   The owner then heard the ten sounds put back (27 December, blind). Three were noises,
+   and RE-USE's version of the quiet replies was so-so at best. In a second blind round the
+   recording's own sound won in four of four quiet replies, RE-USE's in a laugh, and a
+   throat clearing was equal. Since then (not released): the recording's own sound where it
+   is near silent on both sides, else RE-USE's; and `keep`. The owner: "by default let's
+   err on the side of keeping stuff _in_ and let the user adjust a knob for that". So
+   `route` puts back whatever has a hint of a pitch: that passes a chuckle and every voice
+   of the ten, not the three noises, and none of 240 synthetic ones. Asked again, blind,
+   the owner wanted none of the three in, and the trace Sidon left of one even less:
+   silence or the original, so such traces are silenced; `route:keep=all` keeps noises. The
+   rule was made from those ten sounds. Over the whole call
+   (`results/2026-12-27-keepvoice-voices.json`) seven come back and three noises are
+   silenced, with one sound the owner had not heard before: better in. Made-up sound 0.88 s
+   with every setting. For the laugh the owner preferred RE-USE then Sidon to RE-USE
+   alone, so laughs need not skip Sidon, though parts of it sound metallic.
    In the other lost clip nothing is missing; replies
    are 2 to 10 dB quieter than in the original. With v26.12.26.1 the 56 minutes took 56 (load average 3 to
    387) and 2.1 GB. Of 36 short replies said alone, 3 are still lost (17 before the
@@ -275,6 +290,19 @@ Left here:
    podcast excerpts of October have not been run again.
 3. The podcast repo asks for the nightly GPU pause (00:00 to 07:00 Helsinki) to be
    enforced here. It is a rule of one computer, so the owner decides where it lives.
+
+**The owner's blind picks on port 8791, 27 December** (one listener, one pick a clip):
+- Bleed turned down was better than the untouched microphone in three of three.
+- Good microphones: dxRevive 50 in four of five; DPDFNet, tone, resonances in the fifth.
+  RE-USE with resonances, with or without tone, in none. So there is no default of our own
+  for these yet, and this is where dxRevive is still ahead.
+- Laptop microphone in a room: WPE, RE-USE, tone, resonances in two of two, over WPE and
+  RE-USE alone and Sidon. `route` uses WPE and RE-USE there; adding the last two is next.
+- A badly overdriven microphone (port 8789): `desaturate` still sounds distorted. UniPASE
+  was best on the mild one and on one of the two bad ones.
+- Dropouts of 120 and 250 ms (port 8789): "tough, some of them had no good options". UniPASE
+  in the gaps was best in one of three; a guess from the edges (`fillgaps`) worst in two.
+  RE-USE was not in that set; the same clips with it are on port 8797, not judged yet.
 
 `speechmix` already subtracts bleed with a fitted filter, so no separate tool is planned
 here; the clips on port 8791 tell whether turning down the rest is worth adding there.

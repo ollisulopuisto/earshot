@@ -118,3 +118,21 @@ def test_the_slow_detector_is_asked_only_when_it_can_change_the_choice(monkeypat
     assert (choice.model, choice.why) == (("passthrough:3", "noise") if asked else ("passthrough", quick))
     assert not route_engine.RouteEngine({"band": "passthrough"}).choose(_voice(1.0), RATE).model or quick == "band"
     assert len(calls) == asked  # and never when nothing would be done about it
+
+
+@pytest.mark.parametrize("keep", ["all", "none"])
+def test_how_much_is_put_back_is_an_option(keep, monkeypatch):
+    monkeypatch.setattr(route_engine, "default_route", lambda: dict(route_engine.PICKED_ROUTE))
+    rules = route_engine.parse(f"keep={keep}")
+    assert rules == {**route_engine.PICKED_ROUTE,
+                     "band": f"chain:reuse:laughter+keepvoice:{keep}:sidon:cpp"}
+    assert route_engine.parse("keep=voices") == route_engine.PICKED_ROUTE
+
+
+def test_an_option_that_would_do_nothing_is_refused(monkeypatch):
+    monkeypatch.setattr(route_engine, "default_route", lambda: dict(route_engine.DEFAULT_ROUTE))
+    with pytest.raises(engines.EngineError, match="puts sounds back"):
+        route_engine.parse("keep=voices")
+    monkeypatch.setattr(route_engine, "default_route", lambda: dict(route_engine.PICKED_ROUTE))
+    with pytest.raises(engines.EngineError, match="voices, all or none"):
+        route_engine.parse("keep=some")

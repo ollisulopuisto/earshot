@@ -4,6 +4,24 @@ What each version contains, for whoever runs the bench or restores a file
 with it. Versions are CalVer (`vYY.MM.DD.N`). Entries up to v26.10.02.1 were
 written afterwards from `git log`; the commit messages carry the numbers.
 
+## [Unreleased]
+
+- **The sounds `route` puts back into calls on Apple Macs now sound like the speaker.** A
+  short reply with near silence around it comes back as the recording had it, not as
+  RE-USE changed it: the owner's blind pick in four of four. In the middle of other
+  sound, such as a laugh, RE-USE's version still comes back.
+- **Knocks and other noises are no longer put back**, only sounds with at least a hint of a
+  voice. v26.12.27.1 put back three noises in a 56-minute call. New options:
+  `route:keep=all` puts back every sound the recording had, `route:keep=none` nothing.
+  Sounds that RE-USE made up stay out in all three. The options are refused where the
+  route puts nothing back: on other computers.
+- A chuckle or reply that Sidon half removed comes back whole, and what it left of a lone
+  noise is silenced: a short sound on its own is the recording's or silence, never a trace.
+- **Listening pages give each comparison an ID** such as `7QFK`, and each take a letter
+  (`7QFK-A`). It follows the sound: the same on any page, another when the sound changes.
+  Picks are saved with it. A comparison with a single take asks whether it is better or
+  worse than the reference.
+
 ## [v26.12.27.1] - 2026-12-27
 
 - **`route` keeps short replies that Sidon left out of calls on Apple Macs.** Where the
