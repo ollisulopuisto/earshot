@@ -297,9 +297,12 @@ time on an M1 Max; dxRevive was 7.25 on an M2.
    of that call was silence. Pauses are now sent as one second. Estimate 3.8 times real
    time; **not measured on the GPU yet**, nor heard: silence changed Sidon's answer before.
 2. Orchestration. Each piece starts a program that loads its model again: Sidon's 1 GB every
-   minute, RE-USE once for each of 205 stretches. The archive we already fetch has
-   `audiocpp_server`, which keeps models loaded, listens on a Unix socket and can unload
-   when memory is short. Then the CPU can repair the next minute while the GPU works.
+   minute, RE-USE once for each of 205 stretches in one call. How much time that takes is
+   to be measured first; a start was 0.3 s on 24 December. `audiocpp_server` keeps models
+   loaded, but **answers in 16 bits only** and does not stop for SIGTERM while it works
+   (both seen 28 December), so not that. `audiocpp_cli --batch-audio-dir --out-dir` runs
+   many pieces in one session and writes 32-bit float: untested. Then let the CPU repair
+   the next minute while the GPU works, with one model on the GPU at a time.
 3. One small model for what RE-USE and Sidon do together: the end goal. **Parked until 1 and
    2 are done** (the owner, 28 December). First fine-tune RE-USE on longer gaps and call
    damage, if its training code is public; then one model of about its size (9.6 M
