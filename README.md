@@ -567,6 +567,10 @@ On Apple Macs `--engine route` puts back short sounds that a model left out of a
 they have at least a hint of a voice. `route:keep=all` puts back every sound the recording
 had, knocks included, and `route:keep=none` nothing.
 
+`earshot verify take.wav 'take [route].wav'` compares a restored file with its recording:
+which short sounds of a voice went missing and when, and how much sound is new where the
+recording was silent. It exits 1 when that is over `--voices-lost` (0) or `--made-up` (1 s).
+
 Restoring a **directory** continues past a file that cannot be read or
 processed: the rest of the batch still runs, the failures are named at the
 end, and the command exits 1. Two inputs that would write the same output

@@ -402,6 +402,18 @@ def cpu_thread_budget(reserve: int = 1) -> int:
     return max(1, count - max(0, reserve))
 
 
+def onnx_options():
+    """ONNX Runtime's options within the CPU budget. On its own it takes every core, and
+    its threads spin while they wait: a run meant for one core took more than two."""
+    import onnxruntime
+
+    options = onnxruntime.SessionOptions()
+    options.intra_op_num_threads = cpu_thread_budget()
+    options.inter_op_num_threads = 1
+    options.add_session_config_entry("session.intra_op.allow_spinning", "0")
+    return options
+
+
 def configure_torch_threads(threads: int | None = None) -> int:
     """Configure PyTorch's intra-op thread count to stay within the CPU budget."""
     t = threads or cpu_thread_budget()

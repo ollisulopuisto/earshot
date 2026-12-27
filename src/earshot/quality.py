@@ -18,7 +18,7 @@ from __future__ import annotations
 import numpy as np
 
 from .audio import resample
-from .engines import EngineError
+from .engines import EngineError, onnx_options
 from .fetch import Asset, ensure_all
 
 _COMMIT = "591184a9fcb2cbdec02520fed81a32bbbf9d73ff"
@@ -49,7 +49,8 @@ def _model():
         except ImportError as exc:
             raise EngineError("DNSMOS needs onnxruntime: pip install earshot[speaker]") from exc
         (path,) = ensure_all(ASSETS)
-        _session = onnxruntime.InferenceSession(str(path), providers=["CPUExecutionProvider"])
+        _session = onnxruntime.InferenceSession(
+            str(path), sess_options=onnx_options(), providers=["CPUExecutionProvider"])
     return _session
 
 

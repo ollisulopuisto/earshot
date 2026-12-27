@@ -4,6 +4,16 @@ What each version contains, for whoever runs the bench or restores a file
 with it. Versions are CalVer (`vYY.MM.DD.N`). Entries up to v26.10.02.1 were
 written afterwards from `git log`; the commit messages carry the numbers.
 
+## [Unreleased]
+
+- **New command `earshot verify RECORDING RESTORED`** says what a restored file lost and
+  what it made up, with the times to listen to, and fails when that is too much. It takes
+  about 10 seconds for a 56-minute call. On one real call v26.12.26.1 lost 8 sounds of a
+  voice, and the version before the fixes of December 22. Made-up sound only shows where
+  the recording is silent, so it also says how much of the file that was.
+- The two small models that rate quality and recognise a speaker keep to
+  `EARSHOT_NUM_THREADS`. They used to take every core they could.
+
 ## [v26.12.27.2] - 2026-12-27
 
 - **The sounds `route` puts back into calls on Apple Macs now sound like the speaker.** A

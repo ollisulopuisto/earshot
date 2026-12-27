@@ -18,6 +18,7 @@ import concurrent.futures
 import contextlib
 import os
 import signal
+import json
 import sys
 import threading
 import time
@@ -124,6 +125,18 @@ def main(argv: list[str] | None = None) -> int:
     check.add_argument("--json", action="store_true", help="the same for a program to read")
     check.set_defaults(func=_check)
 
+    verify = sub.add_parser(
+        "verify", help="what a restored file lost and made up, against its recording")
+    verify.add_argument("recording", metavar="WAV")
+    verify.add_argument("restored", metavar="RESTORED")
+    verify.add_argument("--voices-lost", type=int, default=0, metavar="N",
+                        help="pass with up to this many lost sounds of a voice (default: 0)")
+    verify.add_argument("--made-up", type=float, default=1.0, metavar="SECONDS",
+                        help="pass with up to this much sound where the recording is silent "
+                             "(default: 1; the best so far on a 56-minute call is 0.9)")
+    verify.add_argument("--json", action="store_true", help="the same for a program to read")
+    verify.set_defaults(func=_verify)
+
     listing = sub.add_parser("damages", help="list the damage recipes")
     listing.set_defaults(func=_damages)
 
@@ -156,6 +169,27 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     return args.func(args)
+
+
+def _verify(args) -> int:
+    from . import verify
+
+    try:
+        found = verify.compare(args.recording, args.restored)
+    except (OSError, ValueError, RuntimeError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    passed = len(found.voices_lost) <= args.voices_lost and found.made_up_s <= args.made_up
+    if args.json:
+        print(json.dumps({**found._asdict(), "passed": passed}))
+        return 0 if passed else 1
+    for kind, sounds in (("a voice", found.voices_lost), ("no voice", found.other_lost)):
+        for at, seconds in sounds:
+            print(f"lost at {int(at // 60)}:{at % 60:04.1f}, {seconds:.2f} s, {kind}")
+    print(f"{'passed' if passed else 'FAILED'}: lost {len(found.voices_lost)} sounds of a voice "
+          f"and {len(found.other_lost)} others; made up {found.made_up_s:.2f} s of the "
+          f"{found.silent_s:.0f} s of silence; loud parts {found.level_db:+.1f} dB")
+    return 0 if passed else 1
 
 
 def _damages(_args) -> int:

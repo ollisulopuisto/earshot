@@ -2,8 +2,10 @@
 
 import sys
 import types
+from pathlib import Path
 
 import numpy as np
+import pytest
 import soundfile as sf
 
 from earshot import cli, engines
@@ -137,3 +139,18 @@ def test_files_side_by_side_do_not_swap_the_hum_found_in_them(monkeypatch):
     for name in ("process", "treat"):
         interrupted(name)
         np.testing.assert_array_equal(shared.process(hum, RATE), alone)
+
+
+@pytest.mark.parametrize("module", ["quality", "speaker"])
+def test_the_small_models_keep_to_the_budget(module, monkeypatch):
+    """ONNX Runtime takes every core and spins unless told; three measuring runs with
+    OMP_NUM_THREADS=1 took more than two cores each (2026-12-28)."""
+    import importlib
+
+    ort = pytest.importorskip("onnxruntime")
+    monkeypatch.setenv("EARSHOT_NUM_THREADS", "2")
+    asked = engines.onnx_options()
+    assert asked.intra_op_num_threads == 2
+    assert asked.get_session_config_entry("session.intra_op.allow_spinning") == "0"
+    source = Path(importlib.import_module(f"earshot.{module}").__file__)
+    assert ort and "sess_options=onnx_options()" in source.read_text(encoding="utf-8")
