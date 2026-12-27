@@ -239,8 +239,15 @@ after WPE, and 1.9 to 3.8 dB with Sidon, which says the words anew (four real 10
 not for calls; the report says which, for each file.
 
 Left here:
-1. The owner's ears on the whole call: eight blind clips in `out/kuuntelu-puhelu` (port
-   8792), against dxRevive 50. With v26.12.26.1 the 56 minutes took 56 (load average 3 to
+1. Short replies. The owner heard eight blind clips of the whole call (27 December: the
+   original, `route`, dxRevive 50) and preferred `route` in four, among them both of
+   ordinary speech, and dxRevive 50 in two. Of the other two, dxRevive was worst in one
+   and `route` in one: there Sidon left out a quiet reply after a long silence
+   (-44 dBFS in, -97 out) that RE-USE had kept at -38. Next: keep RE-USE's sound where the
+   original and RE-USE both have a voice and Sidon returns silence. A guard like it was
+   dropped on 25 December because RE-USE then made sounds up; it no longer gets the
+   silence that caused most of that. In the other lost clip nothing is missing; replies
+   are 2 to 10 dB quieter than in the original. With v26.12.26.1 the 56 minutes took 56 (load average 3 to
    387) and 2.1 GB. Of 36 short replies said alone, 3 are still lost (17 before the
    silence fix).
    **Speed on a quiet M1 Max: 5.0 min of the call in 123 s, 2.4 times real time** (27
