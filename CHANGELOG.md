@@ -13,6 +13,9 @@ written afterwards from `git log`; the commit messages carry the numbers.
   the recording is silent, so it also says how much of the file that was. With
   `--transcriber COMMAND` it names the words that a speech recogniser of your own hears
   differently, and `--same-voice 0.8` fails when the speaker has changed that much.
+- **`earshot rank recording.wav a.wav b.wav …`** puts restored versions in order and says
+  which are too close to call, so only those need a listener. Its score agreed with the
+  owner's blind picks in 91 % of the pairs that were not close, and 73 % of all.
 - The two small models that rate quality and recognise a speaker keep to
   `EARSHOT_NUM_THREADS`. They used to take every core they could.
 

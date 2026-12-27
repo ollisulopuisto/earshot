@@ -16,9 +16,9 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import contextlib
+import json
 import os
 import signal
-import json
 import sys
 import threading
 import time
@@ -145,6 +145,13 @@ def main(argv: list[str] | None = None) -> int:
     verify.add_argument("--json", action="store_true", help="the same for a program to read")
     verify.set_defaults(func=_verify)
 
+    order = sub.add_parser(
+        "rank", help="put restored versions in order, and say which to listen to")
+    order.add_argument("recording", metavar="WAV")
+    order.add_argument("candidates", metavar="RESTORED", nargs="+")
+    order.add_argument("--json", action="store_true", help="the same for a program to read")
+    order.set_defaults(func=_rank)
+
     listing = sub.add_parser("damages", help="list the damage recipes")
     listing.set_defaults(func=_damages)
 
@@ -177,6 +184,23 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     return args.func(args)
+
+
+def _rank(args) -> int:
+    from . import rank
+
+    try:
+        ranked = rank.rank(args.recording, args.candidates)
+    except (OSError, ValueError, RuntimeError, engines.EngineError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    if args.json:
+        print(json.dumps([r._asdict() for r in ranked], ensure_ascii=False))
+        return 0
+    several = sum(r.close for r in ranked) > 1
+    for r in ranked:
+        print(f"{r.score:.2f}  {r.path}{'  listen: too close to call' if several and r.close else ''}")
+    return 0
 
 
 def _verify(args) -> int:

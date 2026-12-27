@@ -573,6 +573,9 @@ recording was silent. It exits 1 when that is over `--voices-lost` (0) or `--mad
 `--transcriber COMMAND` adds the words a speech recogniser hears differently, and
 `--same-voice 0.8` a limit on how much the speaker may change.
 
+`earshot rank recording.wav a.wav b.wav c.wav` puts versions of one recording in order and
+marks those too close to call, which are for your ears (needs `earshot[speaker]`).
+
 Restoring a **directory** continues past a file that cannot be read or
 processed: the rest of the batch still runs, the failures are named at the
 end, and the command exits 1. Two inputs that would write the same output

@@ -291,6 +291,15 @@ Left here:
 3. The podcast repo asks for the nightly GPU pause (00:00 to 07:00 Helsinki) to be
    enforced here. It is a rule of one computer, so the owner decides where it lives.
 
+**Automatic checks, 28 December.** `earshot verify` counts lost and made-up sounds, and with
+options names changed words and compares the voice; `earshot rank` orders candidates. Of
+eight measures over 72 blind-tested clips only DNSMOS agreed with the owner: background
+74 %, overall 70 %, speech 65 %. PESQ, STOI and spectral distance were near 50 %, and voice
+similarity 38 %, so that is an alarm and never a ranking. The mean of the first two agreed
+in 91 % of pairs at least 0.1 apart (`results/2026-12-28-measures-and-picks.json`), a limit
+chosen on the same pairs: check it on the next listening round. Not done: a limit for
+`--same-voice` from real files, and a recogniser's own unsteadiness for `--transcriber`.
+
 **Speed, planned 28 December, in the owner's order.** `route` on a call is 2.4 times real
 time on an M1 Max; dxRevive was 7.25 on an M2.
 1. Less for Sidon to do. It was about 16.5 of the 24.6 s a minute of a call took, and 54 %

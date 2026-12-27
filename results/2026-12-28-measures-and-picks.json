@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-28",
+  "what": "How often a measure preferred the take that the owner preferred in blind tests, October to December 2026. Pairs are the best take against the others and the others against the worst. Pairs with the untouched damage or with dxRevive are left out; dxRevive may not guide a choice made here.",
+  "clips": 72,
+  "scores": "DNSMOS P.835 over three windows of 9.01 s per clip",
+  "chance_percent": 50,
+  "measures": {
+    "pesq": {
+      "pairs": 164,
+      "agreed_percent": 44.8
+    },
+    "stoi": {
+      "pairs": 164,
+      "agreed_percent": 52.1
+    },
+    "lsd": {
+      "pairs": 164,
+      "agreed_percent": 52.7
+    },
+    "voice": {
+      "pairs": 164,
+      "agreed_percent": 38.1
+    },
+    "sig": {
+      "pairs": 164,
+      "agreed_percent": 65.5
+    },
+    "bak": {
+      "pairs": 164,
+      "agreed_percent": 74.1
+    },
+    "ovrl": {
+      "pairs": 164,
+      "agreed_percent": 70.4
+    },
+    "jumpy": {
+      "pairs": 164,
+      "agreed_percent": 32.0
+    }
+  },
+  "mean_of_bak_and_ovrl_by_least_difference": {
+    "0": {
+      "pairs": 164,
+      "agreed_percent": 73.5
+    },
+    "0.05": {
+      "pairs": 112,
+      "agreed_percent": 81.2
+    },
+    "0.1": {
+      "pairs": 75,
+      "agreed_percent": 90.7
+    },
+    "0.2": {
+      "pairs": 50,
+      "agreed_percent": 88.0
+    },
+    "0.3": {
+      "pairs": 39,
+      "agreed_percent": 92.3
+    },
+    "0.5": {
+      "pairs": 33,
+      "agreed_percent": 90.9
+    }
+  },
+  "note": "The mean and the limit of 0.1 were chosen on these same pairs."
+}
