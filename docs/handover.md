@@ -302,7 +302,10 @@ Left here:
   was best on the mild one and on one of the two bad ones.
 - Dropouts of 120 and 250 ms (port 8789): "tough, some of them had no good options". UniPASE
   in the gaps was best in one of three; a guess from the edges (`fillgaps`) worst in two.
-  RE-USE was not in that set; the same clips with it are on port 8797, not judged yet.
+  RE-USE was not in that set. On the same clips with it (port 8797) it was best in all
+  three: RE-USE alone in one of 120 ms and in the one of 250 ms, RE-USE then Sidon in the
+  other of 120 ms. UniPASE in the gaps was "pretty good as well" in one. So before training
+  anything on dropouts, hear RE-USE on longer and denser ones.
 
 `speechmix` already subtracts bleed with a fitted filter, so no separate tool is planned
 here; the clips on port 8791 tell whether turning down the rest is worth adding there.
