@@ -4,6 +4,15 @@ What each version contains, for whoever runs the bench or restores a file
 with it. Versions are CalVer (`vYY.MM.DD.N`). Entries up to v26.10.02.1 were
 written afterwards from `git log`; the commit messages carry the numbers.
 
+## [Unreleased]
+
+- **`route` keeps short replies that Sidon left out of calls on Apple Macs.** Where the
+  recording and RE-USE both have a sound and Sidon returns next to nothing, RE-USE's
+  version stays. Over a real 56-minute call, lost sounds went from 6 to 1 (the last one is
+  0.08 s) with no more made-up sound than before. Nobody has listened to the result yet.
+  The model is now reported as `chain:reuse:laughter+keepvoice:sidon:cpp`.
+- New engine `keepvoice:<engine>` does the same for any engine that follows a denoiser.
+
 ## [v26.12.26.1] - 2026-12-26
 
 - **Speech restored with `sidon` or `sidon:cpp` is no longer 2.4 ms early.** Nobody would

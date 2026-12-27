@@ -64,10 +64,11 @@ DEFAULT_ROUTE = {
 }
 # The owner's blind picks of 2026-12-24 (docs/handover.md), for computers that can run
 # audio.cpp: RE-USE then Sidon on real calls, WPE then RE-USE in a room, and the
-# RE-USE that keeps laughter, where MossFormer2 removed some.
+# RE-USE that keeps laughter, where MossFormer2 removed some. keepvoice since 2026-12-27:
+# Sidon left out a reply that RE-USE had kept, the worst of three in the owner's ears.
 PICKED_ROUTE = {
     **DEFAULT_ROUTE,
-    "band": "chain:reuse:laughter+sidon:cpp",
+    "band": "chain:reuse:laughter+keepvoice:sidon:cpp",
     "sig": "chain:wpe+reuse:laughter",
     "bak": "reuse:laughter",
 }

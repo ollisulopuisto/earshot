@@ -47,11 +47,14 @@ class ChainEngine:
         self.name = "chain(" + " → ".join(s.engine.name for s in stages) + ")"
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
-        out = np.asarray(audio)
+        given = out = np.asarray(audio)
         for stage in self.stages:
             name = stage.engine.name
             try:
-                produced = stage.engine.process(out, rate)
+                # Some judge the stage before them, and need to know what it was given.
+                hears = getattr(stage.engine, "hears_original", False)
+                produced = (stage.engine.process(out, rate, given) if hears
+                            else stage.engine.process(out, rate))
             except EngineError:
                 raise
             except Exception as exc:

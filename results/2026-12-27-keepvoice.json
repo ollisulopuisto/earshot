@@ -1,0 +1,55 @@
+{
+ "measured": "2026-12-27, M1 Max: route's hum repair, reuse:laughter, sidon:cpp on 60 s pieces every 58 s as restore cuts them, with and without keepvoice. lost: at least 80 ms where the recording is over -45 dBFS and the result more than 15 dB under it. made up: seconds over -50 dBFS where the recording is under -65 within 60 ms, so it says little about a recording with a noisy floor. Private recordings. route picks Sidon only for the whole call; on the others it was forced.",
+ "rows": [
+  {
+   "recording": "the whole call",
+   "minutes": 56,
+   "lost_without": 6,
+   "lost_with": 1,
+   "put_back": 10,
+   "put_back_s": 5.5,
+   "made_up_s_without": 0.9,
+   "made_up_s_with": 0.9
+  },
+  {
+   "recording": "other 1",
+   "minutes": 6,
+   "lost_without": 46,
+   "lost_with": 31,
+   "put_back": 24,
+   "put_back_s": 8.8,
+   "made_up_s_without": 0.04,
+   "made_up_s_with": 0.04
+  },
+  {
+   "recording": "other 2",
+   "minutes": 6,
+   "lost_without": 2,
+   "lost_with": 2,
+   "put_back": 0,
+   "put_back_s": 0.0,
+   "made_up_s_without": 0,
+   "made_up_s_with": 0
+  },
+  {
+   "recording": "other 3",
+   "minutes": 6,
+   "lost_without": 2,
+   "lost_with": 0,
+   "put_back": 21,
+   "put_back_s": 10.3,
+   "made_up_s_without": 0.04,
+   "made_up_s_with": 0.04
+  },
+  {
+   "recording": "other 4",
+   "minutes": 6,
+   "lost_without": 6,
+   "lost_with": 3,
+   "put_back": 37,
+   "put_back_s": 18.8,
+   "made_up_s_without": 0,
+   "made_up_s_with": 0
+  }
+ ]
+}

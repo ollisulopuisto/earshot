@@ -243,10 +243,17 @@ Left here:
    original, `route`, dxRevive 50) and preferred `route` in four, among them both of
    ordinary speech, and dxRevive 50 in two. Of the other two, dxRevive was worst in one
    and `route` in one: there Sidon left out a quiet reply after a long silence
-   (-44 dBFS in, -97 out) that RE-USE had kept at -38. Next: keep RE-USE's sound where the
-   original and RE-USE both have a voice and Sidon returns silence. A guard like it was
-   dropped on 25 December because RE-USE then made sounds up; it no longer gets the
-   silence that caused most of that. In the other lost clip nothing is missing; replies
+   (-44 dBFS in, -97 out) that RE-USE had kept at -38. Done, not
+   released and not yet heard: `keepvoice` keeps RE-USE's sound where the recording and
+   RE-USE both have one and Sidon returns next to nothing
+   (`results/2026-12-27-keepvoice.json`). Whole call: lost sounds 6 -> 1 (0.08 s), ten put
+   back (5.5 s, that reply among them), made-up sound 0.90 s before and after. It refused
+   44 that RE-USE had and Sidon did not: most were RE-USE's own, over -45 dBFS where the
+   recording was under -70. A few had -46 to -55 in the recording and may be real. On six
+   minutes each of four other recordings, where `route` does not use Sidon, forcing it
+   lost 56 sounds and 36 with the guard; one of them alone still lost 31, so Sidon is no
+   model for it. Many sounds put back there were near -50 dBFS, perhaps breaths or room.
+   In the other lost clip nothing is missing; replies
    are 2 to 10 dB quieter than in the original. With v26.12.26.1 the 56 minutes took 56 (load average 3 to
    387) and 2.1 GB. Of 36 short replies said alone, 3 are still lost (17 before the
    silence fix).
@@ -434,7 +441,8 @@ that the result lacked went from 15 to 1, and made-up sound from 5.1 to 0.7 s, w
 left at -39 dBFS or less. Over the whole call, in the finished file:
 lost sounds 20 to 5 (each 0.22 s or less), made-up sound 9.5 to 1.0 s, the loudest at -40 dBFS.
 Not yet heard by anyone. Tried and dropped: putting back whatever Sidon left out
-(`keepvoice`); after the fix, two of the four sounds it brought back were made up.
+(`keepvoice`); after the fix, two of the four sounds it brought back were made up. It came
+back on 27 December, now checking the recording too: see "Left here".
 Lesson: clips for listening are full of speech, so check whole tracks as well.
 
 **Second security pass, 2026-12-25.** Fixed, each with a test that failed first: another
