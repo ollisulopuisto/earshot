@@ -256,7 +256,7 @@ Left here:
    The owner then heard the ten sounds put back (27 December, blind). Three were noises,
    and RE-USE's version of the quiet replies was so-so at best. In a second blind round the
    recording's own sound won in four of four quiet replies, RE-USE's in a laugh, and a
-   throat clearing was equal. Since then (not released): the recording's own sound where it
+   throat clearing was equal. Since v26.12.27.2: the recording's own sound where it
    is near silent on both sides, else RE-USE's; and `keep`. The owner: "by default let's
    err on the side of keeping stuff _in_ and let the user adjust a knob for that". So
    `route` puts back whatever has a hint of a pitch: that passes a chuckle and every voice
@@ -279,7 +279,7 @@ Left here:
    row; at 19:02 it held 1.65 s for 40 s twice. The cause is not known. A Time Machine backup
    overlapped part of the slow time but seems to have ended before the last slow run. A busy
    CPU alone did not do it.
-2. v26.12.25.1 is the version pinned (podcast PR 380, off by default there). v26.12.27.1
+2. v26.12.25.1 is the version pinned (podcast PR 380, off by default there). v26.12.27.2
    should replace it: the podcast session measured Sidon 2 to 3 ms early (25 December). On
    ten real voices, whole and cut to 300-3400 Hz, both builds were 117 samples early at
    48 kHz (median of three bands' envelopes); with 360 samples removed instead of 480,

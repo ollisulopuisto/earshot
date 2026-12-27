@@ -4,7 +4,7 @@ What each version contains, for whoever runs the bench or restores a file
 with it. Versions are CalVer (`vYY.MM.DD.N`). Entries up to v26.10.02.1 were
 written afterwards from `git log`; the commit messages carry the numbers.
 
-## [Unreleased]
+## [v26.12.27.2] - 2026-12-27
 
 - **The sounds `route` puts back into calls on Apple Macs now sound like the speaker.** A
   short reply with near silence around it comes back as the recording had it, not as
