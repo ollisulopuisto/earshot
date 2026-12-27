@@ -10,7 +10,9 @@ written afterwards from `git log`; the commit messages carry the numbers.
   what it made up, with the times to listen to, and fails when that is too much. It takes
   about 10 seconds for a 56-minute call. On one real call v26.12.26.1 lost 8 sounds of a
   voice, and the version before the fixes of December 22. Made-up sound only shows where
-  the recording is silent, so it also says how much of the file that was.
+  the recording is silent, so it also says how much of the file that was. With
+  `--transcriber COMMAND` it names the words that a speech recogniser of your own hears
+  differently, and `--same-voice 0.8` fails when the speaker has changed that much.
 - The two small models that rate quality and recognise a speaker keep to
   `EARSHOT_NUM_THREADS`. They used to take every core they could.
 

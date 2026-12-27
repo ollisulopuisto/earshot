@@ -5,6 +5,7 @@ were never in the repo; a new version has to be measured the same way as the las
 """
 
 import json
+import sys
 
 import numpy as np
 import pytest
@@ -125,3 +126,67 @@ def test_the_command_fails_on_made_up_sound(tmp_path):
     files = _files(tmp_path, x, y)
     assert main(["verify", *files, "--made-up", "0.2"]) == 1
     assert main(["verify", *files, "--made-up", "5"]) == 0
+
+
+@pytest.mark.parametrize(("before", "after", "changed"), [
+    ("no niin, mennään sitten", "No niin mennään sitten.", []),
+    ("me lähdettiin aamulla kotiin", "me lähdettiin illalla kotiin", [("aamulla", "illalla")]),
+    ("joo se oli hyvä", "se oli hyvä", [("joo", "")]),
+    ("se oli hyvä", "se oli kyllä hyvä", [("", "kyllä")]),
+    ("", "", []),
+])
+def test_words_that_changed_are_named(before, after, changed):
+    """A model that fills a gap can say something else than was said."""
+    assert verify.changed_words(before, after) == changed
+
+
+def _transcriber(tmp_path, says):
+    script = tmp_path / "says.py"
+    heard = dict(zip(("in.wav", "out.wav"), says, strict=True))
+    script.write_text(f"import sys\nprint({heard!r}[sys.argv[1].split('/')[-1]])", encoding="utf-8")
+    return f"'{sys.executable}' '{script}'"
+
+
+def test_the_command_compares_what_a_recogniser_heard(tmp_path, capsys):
+    x = _recording()
+    files = _files(tmp_path, x, x)
+    said = _transcriber(tmp_path, ("yksi kaksi kolme neljä", "yksi kaksi viisi neljä"))
+    assert main(["verify", *files, "--transcriber", said]) == 0  # told, not judged, unless asked
+    assert "kolme -> viisi" in capsys.readouterr().out
+    assert main(["verify", *files, "--transcriber", said, "--words-changed", "10"]) == 1
+    assert main(["verify", *files, "--transcriber", said, "--words-changed", "30"]) == 0
+
+
+def test_a_recogniser_that_fails_is_an_error_not_a_pass(tmp_path, capsys):
+    x = _recording()
+    files = _files(tmp_path, x, x)
+    assert main(["verify", *files, "--transcriber", f"'{sys.executable}' -c 'raise SystemExit(3)'"]) == 2
+    assert "transcriber" in capsys.readouterr().err
+    assert main(["verify", *files, "--transcriber", "no-such-program-here"]) == 2
+
+
+def test_the_voice_is_compared_where_there_is_speech(tmp_path, monkeypatch, capsys):
+    """A fake embedding: the sign of the spectrum's tilt stands for who is speaking."""
+    from earshot import speaker
+
+    heard = []
+
+    def embed(x, rate):
+        heard.append(float(np.sqrt(np.mean(x**2))))
+        low = np.abs(np.diff(x)).mean() / (np.abs(x).mean() + 1e-9) < 0.1
+        return np.array([1.0, 0.0]) if low else np.array([0.6, 0.8])
+
+    monkeypatch.setattr(speaker, "embed", embed)
+    x = _recording()
+    y = x.copy()
+    y[9 * RATE:11 * RATE] = _tone(2.0, 0.1, hz=900)
+    y[int(0.5 * RATE):int(2.5 * RATE)] = _tone(2.0, 0.1, hz=900)
+    same, other = _files(tmp_path, x, x), None
+    assert verify.same_voice(*same, window_s=2.0) == pytest.approx(1.0)
+    assert min(heard) > 0.01  # not the silence
+    other = _files(tmp_path, x, y)
+    assert verify.same_voice(*other, window_s=2.0) == pytest.approx(0.6)
+    monkeypatch.setattr(verify, "VOICE_WINDOW_S", 2.0)
+    assert main(["verify", *other, "--same-voice", "0.8", "--voices-lost", "9"]) == 1
+    assert "voice" in capsys.readouterr().out
+    assert main(["verify", *other, "--same-voice", "0.5", "--voices-lost", "9"]) == 0

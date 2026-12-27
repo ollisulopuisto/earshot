@@ -134,6 +134,14 @@ def main(argv: list[str] | None = None) -> int:
     verify.add_argument("--made-up", type=float, default=1.0, metavar="SECONDS",
                         help="pass with up to this much sound where the recording is silent "
                              "(default: 1; the best so far on a 56-minute call is 0.9)")
+    verify.add_argument("--transcriber", metavar="COMMAND",
+                        help="a program that prints what it hears in the WAV file it is given; "
+                             "names the words that changed")
+    verify.add_argument("--words-changed", type=float, metavar="PER CENT",
+                        help="with --transcriber: pass with up to this many changed words")
+    verify.add_argument("--same-voice", type=float, metavar="LEAST",
+                        help="pass when the speaker is at least this alike, 1 being the same "
+                             "(needs earshot[speaker])")
     verify.add_argument("--json", action="store_true", help="the same for a program to read")
     verify.set_defaults(func=_verify)
 
@@ -174,18 +182,34 @@ def main(argv: list[str] | None = None) -> int:
 def _verify(args) -> int:
     from . import verify
 
+    words = share = alike = None
     try:
         found = verify.compare(args.recording, args.restored)
-    except (OSError, ValueError, RuntimeError) as exc:
+        if args.transcriber:
+            was, now = (verify.transcribe(args.transcriber, path)
+                        for path in (args.recording, args.restored))
+            words, share = verify.changed_words(was, now), verify.words_changed(was, now)
+        if args.same_voice is not None:
+            alike = verify.same_voice(args.recording, args.restored)
+    except (OSError, ValueError, RuntimeError, engines.EngineError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    passed = len(found.voices_lost) <= args.voices_lost and found.made_up_s <= args.made_up
+    passed = (len(found.voices_lost) <= args.voices_lost and found.made_up_s <= args.made_up
+              and (args.words_changed is None or share is None or share <= args.words_changed)
+              and (alike is None or alike >= args.same_voice))
     if args.json:
-        print(json.dumps({**found._asdict(), "passed": passed}))
+        print(json.dumps({**found._asdict(), "words": words, "words_changed_percent": share,
+                          "same_voice": alike, "passed": passed}, ensure_ascii=False))
         return 0 if passed else 1
     for kind, sounds in (("a voice", found.voices_lost), ("no voice", found.other_lost)):
         for at, seconds in sounds:
             print(f"lost at {int(at // 60)}:{at % 60:04.1f}, {seconds:.2f} s, {kind}")
+    for was, now in words or []:
+        print(f"heard differently: {was or '(nothing)'} -> {now or '(nothing)'}")
+    if share is not None:
+        print(f"{share:.1f} % of the words were heard differently")
+    if args.same_voice is not None:
+        print("the voice: " + ("too little speech to tell" if alike is None else f"{alike:.2f} alike"))
     print(f"{'passed' if passed else 'FAILED'}: lost {len(found.voices_lost)} sounds of a voice "
           f"and {len(found.other_lost)} others; made up {found.made_up_s:.2f} s of the "
           f"{found.silent_s:.0f} s of silence; loud parts {found.level_db:+.1f} dB")

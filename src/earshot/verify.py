@@ -12,10 +12,18 @@ is elsewhere; with a hint of a pitch it is a voice, without one a knock that may
 meant to go. Sound counts as made up where the result is over -50 dBFS and the recording,
 60 ms to each side, under -65. In a recording with a noisy floor there is no such silence,
 so ``silent_s`` says how much of the file the count could look at.
+
+``--transcriber`` adds the words: a program that is given a WAV file and prints what it
+heard, in both files. A recogniser changes its mind over nothing too, so a few words are
+no proof, and what it names is where to listen. ``--same-voice`` compares the speaker.
 """
 
 from __future__ import annotations
 
+import difflib
+import re
+import shlex
+import subprocess
 from pathlib import Path
 from typing import NamedTuple
 
@@ -29,6 +37,8 @@ HEARD_DB, FELL_DB, SHORTEST_S = -45.0, 15.0, 0.08
 SILENT_DB, MADE_UP_DB, BESIDE_FRAMES = -65.0, -50.0, 3
 LOUD_DB = 10.0  # the level is compared on what is this near the top
 BLOCK_S = 60.0
+# A speaker is known from about this much speech; so many places are enough for a median.
+VOICE_WINDOW_S, VOICE_PLACES = 10.0, 8
 
 
 class Found(NamedTuple):
@@ -78,3 +88,61 @@ def compare(recording: str | Path, restored: str | Path) -> Found:
     silent = around < SILENT_DB
     return Found(voices, other, round(float((silent & (y > MADE_UP_DB)).sum() * FRAME_S), 2),
                  round(float(silent.sum() * FRAME_S), 1), level)
+
+
+def _words(text: str) -> list[str]:
+    return re.findall(r"[^\W_]+(?:['’-][^\W_]+)*", text.lower())
+
+
+def changed_words(before: str, after: str) -> list[tuple[str, str]]:
+    """What was heard differently, as (was, is); an empty side is a word gone or new."""
+    x, y = _words(before), _words(after)
+    return [(" ".join(x[a:b]), " ".join(y[c:d]))
+            for kind, a, b, c, d in difflib.SequenceMatcher(None, x, y, autojunk=False).get_opcodes()
+            if kind != "equal"]
+
+
+def words_changed(before: str, after: str) -> float:
+    """The share of the recording's words that were heard differently, in per cent."""
+    count = sum(max(len(_words(was)), len(_words(now))) for was, now in changed_words(before, after))
+    return 100.0 * count / max(1, len(_words(before)))
+
+
+def transcribe(command: str, path: str | Path) -> str:
+    """What ``command`` printed when it was given ``path``."""
+    try:
+        done = subprocess.run([*shlex.split(command), str(path)], capture_output=True,
+                              text=True, encoding="utf-8", check=False)
+    except (OSError, ValueError) as exc:
+        raise RuntimeError(f"the transcriber did not start: {exc}") from exc
+    if done.returncode:
+        why = (done.stderr.strip().splitlines() or ["it said nothing"])[-1]
+        raise RuntimeError(f"the transcriber failed on {Path(path).name}: {why}")
+    return done.stdout
+
+
+def same_voice(recording: str | Path, restored: str | Path,
+               window_s: float | None = None) -> float | None:
+    """How alike the speaker is in both, 1 being the same; None without enough speech.
+
+    The median over the windows with the most sound in them, spread over the file.
+    """
+    from . import speaker
+
+    info = sf.info(str(recording))
+    rate, hop = info.samplerate, max(1, round(FRAME_S * info.samplerate))
+    size = round((window_s or VOICE_WINDOW_S) / FRAME_S)
+    active = _levels(Path(recording), hop, rate) > HEARD_DB
+    starts = np.arange(0, len(active) - size + 1, size)
+    busy = [int(a) for a in starts if active[a:a + size].mean() > 0.5]
+    if not busy:
+        return None
+    alike = []
+    for i in sorted({round(v) for v in np.linspace(0, len(busy) - 1, VOICE_PLACES)}):
+        heard = []
+        for path in (recording, restored):
+            sound, _ = sf.read(str(path), start=busy[i] * hop, frames=size * hop,
+                               dtype="float32", always_2d=True)
+            heard.append(speaker.embed(sound.mean(axis=1), rate))
+        alike.append(float(np.dot(*heard)))
+    return float(np.median(alike))

@@ -570,6 +570,8 @@ had, knocks included, and `route:keep=none` nothing.
 `earshot verify take.wav 'take [route].wav'` compares a restored file with its recording:
 which short sounds of a voice went missing and when, and how much sound is new where the
 recording was silent. It exits 1 when that is over `--voices-lost` (0) or `--made-up` (1 s).
+`--transcriber COMMAND` adds the words a speech recogniser hears differently, and
+`--same-voice 0.8` a limit on how much the speaker may change.
 
 Restoring a **directory** continues past a file that cannot be read or
 processed: the rest of the batch still runs, the failures are named at the
