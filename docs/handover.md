@@ -239,16 +239,40 @@ after WPE, and 1.9 to 3.8 dB with Sidon, which says the words anew (four real 10
 not for calls; the report says which, for each file.
 
 Left here:
-1. A whole episode, timed on a quiet computer and listened to. The 56-minute call took 77
-   minutes beside other heavy work (load average 10 to 160) and 2.6 GB; five minutes of it
-   took 242 s while the load rose from 12 to 101. Nobody has listened to it.
-2. v26.12.25.1 is the version pinned (podcast PR 380, off by default there). v26.12.26.1
+1. Short replies. The owner heard eight blind clips of the whole call (27 December: the
+   original, `route`, dxRevive 50) and preferred `route` in four, among them both of
+   ordinary speech, and dxRevive 50 in two. Of the other two, dxRevive was worst in one
+   and `route` in one: there Sidon left out a quiet reply after a long silence
+   (-44 dBFS in, -97 out) that RE-USE had kept at -38. Done in
+   v26.12.27.1, not yet heard: `keepvoice` keeps RE-USE's sound where the recording and
+   RE-USE both have one and Sidon returns next to nothing
+   (`results/2026-12-27-keepvoice.json`). Whole call: lost sounds 6 -> 1 (0.08 s), ten put
+   back (5.5 s, that reply among them), made-up sound 0.90 s before and after. It refused
+   44 that RE-USE had and Sidon did not: most were RE-USE's own, over -45 dBFS where the
+   recording was under -70. A few had -46 to -55 in the recording and may be real. On six
+   minutes each of four other recordings, where `route` does not use Sidon, forcing it
+   lost 56 sounds and 36 with the guard; one of them alone still lost 31, so Sidon is no
+   model for it. Many sounds put back there were near -50 dBFS, perhaps breaths or room.
+   In the other lost clip nothing is missing; replies
+   are 2 to 10 dB quieter than in the original. With v26.12.26.1 the 56 minutes took 56 (load average 3 to
+   387) and 2.1 GB. Of 36 short replies said alone, 3 are still lost (17 before the
+   silence fix).
+   **Speed on a quiet M1 Max: 5.0 min of the call in 123 s, 2.4 times real time** (27
+   December, 19:04 Helsinki, load 4; `route` with RE-USE and Sidon, a quarter of it speech).
+   The same piece took 342 and 367 s at 18:20 to 18:31. For those minutes RE-USE ran at full
+   speed after a rest (4 s of sound in 1.7 s) and at 3.7 to 5.2 s from the fourth run in a
+   row; at 19:02 it held 1.65 s for 40 s twice. The cause is not known. A Time Machine backup
+   overlapped part of the slow time but seems to have ended before the last slow run. A busy
+   CPU alone did not do it.
+2. v26.12.25.1 is the version pinned (podcast PR 380, off by default there). v26.12.27.1
    should replace it: the podcast session measured Sidon 2 to 3 ms early (25 December). On
    ten real voices, whole and cut to 300-3400 Hz, both builds were 117 samples early at
    48 kHz (median of three bands' envelopes); with 360 samples removed instead of 480,
    `sidon:cpp` is 3 late. UniPASE was level on four EARS voices. A half-and-half mix
    with the input still loses 2.5 dB (3.1 before), so the report's "cannot be mixed" stands.
-   Sidon's stored results were made with the old timing and have not been run again.
+   Run again with the new timing (`results/2026-12-27-sidon-retimed-ears.json`), the 92
+   synthetic cases score as before: PESQ 2.71 -> 2.72, similarity 0.868 -> 0.870. The
+   podcast excerpts of October have not been run again.
 3. The podcast repo asks for the nightly GPU pause (00:00 to 07:00 Helsinki) to be
    enforced here. It is a rule of one computer, so the owner decides where it lives.
 
@@ -417,7 +441,8 @@ that the result lacked went from 15 to 1, and made-up sound from 5.1 to 0.7 s, w
 left at -39 dBFS or less. Over the whole call, in the finished file:
 lost sounds 20 to 5 (each 0.22 s or less), made-up sound 9.5 to 1.0 s, the loudest at -40 dBFS.
 Not yet heard by anyone. Tried and dropped: putting back whatever Sidon left out
-(`keepvoice`); after the fix, two of the four sounds it brought back were made up.
+(`keepvoice`); after the fix, two of the four sounds it brought back were made up. It came
+back on 27 December, now checking the recording too: see "Left here".
 Lesson: clips for listening are full of speech, so check whole tracks as well.
 
 **Second security pass, 2026-12-25.** Fixed, each with a test that failed first: another

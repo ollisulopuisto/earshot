@@ -228,7 +228,7 @@ def test_the_picks_are_the_default_only_where_they_can_run(monkeypatch):
     assert route_engine.default_route()["band"] == "sidon"
     assert not any("reuse" in spec or "cpp" in spec for spec in route_engine.default_route().values())
     monkeypatch.setenv("EARSHOT_AUDIOCPP", "/bin/echo")
-    assert route_engine.default_route()["band"] == "chain:reuse:laughter+sidon:cpp"
+    assert route_engine.default_route()["band"] == "chain:reuse:laughter+keepvoice:sidon:cpp"
 
 
 def test_route_parses_its_spec_and_refuses_unknown_damage():

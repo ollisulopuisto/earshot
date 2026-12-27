@@ -78,6 +78,7 @@ NEEDS: dict[str, Callable[[str], Needs]] = {
     "dpdfnet-small": lambda _: Needs(
         (dpdfnet.WEIGHTS["dpdfnet-small"],), (("onnxruntime", "dpdfnet"),)),
     "gate": lambda a: Needs(engines=(a,)),
+    "keepvoice": lambda a: Needs(engines=(a,)),
     "keepzero": lambda a: Needs(engines=(a,)),
     "lavasr": lambda _: Needs(lavasr.ASSETS, (("onnxruntime", "lavasr"), ("yaml", "lavasr"))),
     "mossformer2": lambda _: Needs(

@@ -1,0 +1,1949 @@
+{
+ "measured": "Sidon with 360 samples of delay removed instead of 480 (v26.12.26.1), both builds, on EARS p001-p004, first 8 s of emo_neutral_sentences; cases as in 2026-12-23-synthetic-damage-ears.json; scripts/measure_reuse.py --engine",
+ "rows": [
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 3.030588388442993,
+   "voice": 0.8907748460769653,
+   "ovrl": 3.013003057814244
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 2.871260643005371,
+   "voice": 0.8666200637817383,
+   "ovrl": 3.140591826516635
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 1.54213547706604,
+   "voice": 0.6868281364440918,
+   "ovrl": 3.2245984796304654
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 2.0254898071289062,
+   "voice": 0.6614483594894409,
+   "ovrl": 3.1477967584996422
+  },
+  {
+   "set": "glitch",
+   "case": "gap20",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 2.989516496658325,
+   "voice": 0.8902440667152405,
+   "ovrl": 3.1228804880913796
+  },
+  {
+   "set": "glitch",
+   "case": "gap60",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 2.1368603706359863,
+   "voice": 0.8825181722640991,
+   "ovrl": 3.1293892038806232
+  },
+  {
+   "set": "glitch",
+   "case": "gap120",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 2.453794479370117,
+   "voice": 0.8913766145706177,
+   "ovrl": 3.0927670506595866
+  },
+  {
+   "set": "glitch",
+   "case": "gap250",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 1.9867377281188965,
+   "voice": 0.8718456625938416,
+   "ovrl": 3.016868712162594
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+mp3",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 1.9362235069274902,
+   "voice": 0.8918318748474121,
+   "ovrl": 3.007015480827506
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+noise",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 1.8993942737579346,
+   "voice": 0.8873031139373779,
+   "ovrl": 2.906857501311354
+  },
+  {
+   "set": "glitch",
+   "case": "repeats",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 2.903843402862549,
+   "voice": 0.8923602104187012,
+   "ovrl": 3.036383846653444
+  },
+  {
+   "set": "glitch",
+   "case": "repeats+mp3",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 2.962846040725708,
+   "voice": 0.9007682800292969,
+   "ovrl": 3.074306277313656
+  },
+  {
+   "set": "glitch",
+   "case": "opus loss",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 1.8574023246765137,
+   "voice": 0.8995110988616943,
+   "ovrl": 3.214057225216751
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/6dB",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 2.892778158187866,
+   "voice": 0.8430114984512329,
+   "ovrl": 3.1808856336572084
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/0dB",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 2.6106512546539307,
+   "voice": 0.8502674698829651,
+   "ovrl": 3.269862300105747
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/6dB",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 2.466930866241455,
+   "voice": 0.845866322517395,
+   "ovrl": 3.273335868440813
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/0dB",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 2.509803056716919,
+   "voice": 0.8357610702514648,
+   "ovrl": 3.2224299125139337
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/6dB",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 2.6567461490631104,
+   "voice": 0.8566964864730835,
+   "ovrl": 3.3029174029190522
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/0dB",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 2.303633451461792,
+   "voice": 0.7987175583839417,
+   "ovrl": 3.201985518753036
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 6",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 2.9676356315612793,
+   "voice": 0.8545422554016113,
+   "ovrl": 2.8602807040001004
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 14",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 2.77028489112854,
+   "voice": 0.8359477519989014,
+   "ovrl": 2.59329447153614
+  },
+  {
+   "set": "distortion",
+   "case": "A tube 12",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 2.994921922683716,
+   "voice": 0.8444244861602783,
+   "ovrl": 2.8709165418377336
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 6",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 3.0723657608032227,
+   "voice": 0.8756970167160034,
+   "ovrl": 2.651185696441594
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 14",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 2.674546003341675,
+   "voice": 0.813662588596344,
+   "ovrl": 2.6026740704923865
+  },
+  {
+   "set": "distortion",
+   "case": "D clip14+mp3",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 2.7284302711486816,
+   "voice": 0.8174454569816589,
+   "ovrl": 2.67886572464871
+  },
+  {
+   "set": "distortion",
+   "case": "D wrap 3",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 2.8390727043151855,
+   "voice": 0.8745791912078857,
+   "ovrl": 2.8002431446569247
+  },
+  {
+   "set": "distortion",
+   "case": "D 8 bit",
+   "excerpt": "p001",
+   "engine": "sidon",
+   "pesq": 3.0814106464385986,
+   "voice": 0.8881133198738098,
+   "ovrl": 3.081805416692038
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.8416495323181152,
+   "voice": 0.9053853750228882,
+   "ovrl": 2.800120750736162
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.665862560272217,
+   "voice": 0.8622716665267944,
+   "ovrl": 2.871481694695564
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 1.52308988571167,
+   "voice": 0.5827726125717163,
+   "ovrl": 2.832324082021587
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 1.846968412399292,
+   "voice": 0.5239627361297607,
+   "ovrl": 2.517602870491692
+  },
+  {
+   "set": "glitch",
+   "case": "gap20",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.85732102394104,
+   "voice": 0.9069783091545105,
+   "ovrl": 2.800253445058268
+  },
+  {
+   "set": "glitch",
+   "case": "gap60",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.245945692062378,
+   "voice": 0.914721667766571,
+   "ovrl": 2.805987302128386
+  },
+  {
+   "set": "glitch",
+   "case": "gap120",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.1291468143463135,
+   "voice": 0.8846652507781982,
+   "ovrl": 2.824302946943111
+  },
+  {
+   "set": "glitch",
+   "case": "gap250",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.0890085697174072,
+   "voice": 0.8938382267951965,
+   "ovrl": 2.8809894033112484
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+mp3",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.0637621879577637,
+   "voice": 0.9033246636390686,
+   "ovrl": 2.4489527881555597
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+noise",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.1494805812835693,
+   "voice": 0.9043044447898865,
+   "ovrl": 2.9488029090718064
+  },
+  {
+   "set": "glitch",
+   "case": "repeats",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.668391466140747,
+   "voice": 0.912567675113678,
+   "ovrl": 2.828718953535
+  },
+  {
+   "set": "glitch",
+   "case": "repeats+mp3",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.686461925506592,
+   "voice": 0.9117620587348938,
+   "ovrl": 2.7643866358773157
+  },
+  {
+   "set": "glitch",
+   "case": "opus loss",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 1.8017276525497437,
+   "voice": 0.8776503801345825,
+   "ovrl": 3.0702799239787737
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/6dB",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.5662741661071777,
+   "voice": 0.885081946849823,
+   "ovrl": 2.9818035931594347
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/0dB",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.715789318084717,
+   "voice": 0.8539015054702759,
+   "ovrl": 2.845121989323911
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/6dB",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.73767352104187,
+   "voice": 0.8819893598556519,
+   "ovrl": 2.864886104664141
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/0dB",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.4888079166412354,
+   "voice": 0.7919845581054688,
+   "ovrl": 2.9489417714228177
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/6dB",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.5514562129974365,
+   "voice": 0.8680344820022583,
+   "ovrl": 2.796846335014807
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/0dB",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.3759572505950928,
+   "voice": 0.7754403352737427,
+   "ovrl": 2.8699958300404877
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 6",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.7515485286712646,
+   "voice": 0.9022538065910339,
+   "ovrl": 2.590950334066555
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 14",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.4090752601623535,
+   "voice": 0.8074085116386414,
+   "ovrl": 2.373331530740196
+  },
+  {
+   "set": "distortion",
+   "case": "A tube 12",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.6239190101623535,
+   "voice": 0.8516080379486084,
+   "ovrl": 2.5493104637865813
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 6",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.8503873348236084,
+   "voice": 0.9098301529884338,
+   "ovrl": 2.569611803629077
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 14",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.4131734371185303,
+   "voice": 0.7725921869277954,
+   "ovrl": 2.460057871094524
+  },
+  {
+   "set": "distortion",
+   "case": "D clip14+mp3",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.295053243637085,
+   "voice": 0.7667714953422546,
+   "ovrl": 2.6601908168315234
+  },
+  {
+   "set": "distortion",
+   "case": "D wrap 3",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.5857367515563965,
+   "voice": 0.8321651220321655,
+   "ovrl": 2.474234831772936
+  },
+  {
+   "set": "distortion",
+   "case": "D 8 bit",
+   "excerpt": "p002",
+   "engine": "sidon",
+   "pesq": 2.911046266555786,
+   "voice": 0.8784738779067993,
+   "ovrl": 2.9165784963808483
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 3.4320693016052246,
+   "voice": 0.9141049981117249,
+   "ovrl": 3.0489870491894995
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 3.061821222305298,
+   "voice": 0.8607417345046997,
+   "ovrl": 3.056094956986373
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 2.0489695072174072,
+   "voice": 0.7296838760375977,
+   "ovrl": 3.0968630820862324
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 2.6176681518554688,
+   "voice": 0.7367549538612366,
+   "ovrl": 3.0993440651432005
+  },
+  {
+   "set": "glitch",
+   "case": "gap20",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 2.9272499084472656,
+   "voice": 0.9042408466339111,
+   "ovrl": 2.917927819968542
+  },
+  {
+   "set": "glitch",
+   "case": "gap60",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 2.2976276874542236,
+   "voice": 0.9057608842849731,
+   "ovrl": 2.9803890687422867
+  },
+  {
+   "set": "glitch",
+   "case": "gap120",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 2.171339988708496,
+   "voice": 0.9004319906234741,
+   "ovrl": 2.9208639758622645
+  },
+  {
+   "set": "glitch",
+   "case": "gap250",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 2.1259961128234863,
+   "voice": 0.8806305527687073,
+   "ovrl": 2.968600632625514
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+mp3",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 2.294606924057007,
+   "voice": 0.9039111137390137,
+   "ovrl": 2.8419870758319266
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+noise",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 2.189241886138916,
+   "voice": 0.9004917144775391,
+   "ovrl": 2.961091033839596
+  },
+  {
+   "set": "glitch",
+   "case": "repeats",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 2.921746015548706,
+   "voice": 0.9174861311912537,
+   "ovrl": 2.957584058166987
+  },
+  {
+   "set": "glitch",
+   "case": "repeats+mp3",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 2.7767155170440674,
+   "voice": 0.9141919612884521,
+   "ovrl": 2.9043669314345992
+  },
+  {
+   "set": "glitch",
+   "case": "opus loss",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 2.3034398555755615,
+   "voice": 0.8779910802841187,
+   "ovrl": 3.398045143277178
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/6dB",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 3.3357467651367188,
+   "voice": 0.8906314373016357,
+   "ovrl": 3.141035711914219
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/0dB",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 3.1196889877319336,
+   "voice": 0.8709551095962524,
+   "ovrl": 3.196611363343937
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/6dB",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 3.029986619949341,
+   "voice": 0.887553334236145,
+   "ovrl": 3.0391705344784996
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/0dB",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 2.7856760025024414,
+   "voice": 0.8455678224563599,
+   "ovrl": 3.013769160874183
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/6dB",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 3.0165746212005615,
+   "voice": 0.8826262950897217,
+   "ovrl": 3.0576634710814816
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/0dB",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 2.737337827682495,
+   "voice": 0.8215904235839844,
+   "ovrl": 3.0832959276727157
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 6",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 3.278378486633301,
+   "voice": 0.9089400768280029,
+   "ovrl": 2.7201139476901735
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 14",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 3.223113536834717,
+   "voice": 0.8204865455627441,
+   "ovrl": 2.6794102482219344
+  },
+  {
+   "set": "distortion",
+   "case": "A tube 12",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 3.1840107440948486,
+   "voice": 0.8923483490943909,
+   "ovrl": 2.7762655917504113
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 6",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 3.2977540493011475,
+   "voice": 0.9007183909416199,
+   "ovrl": 2.7411579141489892
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 14",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 3.1002278327941895,
+   "voice": 0.8169171810150146,
+   "ovrl": 2.5172088866618147
+  },
+  {
+   "set": "distortion",
+   "case": "D clip14+mp3",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 3.0560173988342285,
+   "voice": 0.8376635313034058,
+   "ovrl": 2.6875699718792156
+  },
+  {
+   "set": "distortion",
+   "case": "D wrap 3",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 2.9307501316070557,
+   "voice": 0.8858671188354492,
+   "ovrl": 2.9106955766753257
+  },
+  {
+   "set": "distortion",
+   "case": "D 8 bit",
+   "excerpt": "p003",
+   "engine": "sidon",
+   "pesq": 3.1661341190338135,
+   "voice": 0.9075915813446045,
+   "ovrl": 2.9997249643035353
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 3.5553781986236572,
+   "voice": 0.897361159324646,
+   "ovrl": 3.2643801273744204
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 3.149320602416992,
+   "voice": 0.8680225610733032,
+   "ovrl": 3.297207799134424
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 2.131335973739624,
+   "voice": 0.7638684511184692,
+   "ovrl": 3.2439277555089676
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 2.6988236904144287,
+   "voice": 0.7133556604385376,
+   "ovrl": 3.224510615058079
+  },
+  {
+   "set": "glitch",
+   "case": "gap20",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 3.5301589965820312,
+   "voice": 0.8951195478439331,
+   "ovrl": 3.2051826847472666
+  },
+  {
+   "set": "glitch",
+   "case": "gap60",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 2.0880682468414307,
+   "voice": 0.8910508155822754,
+   "ovrl": 3.204922048506725
+  },
+  {
+   "set": "glitch",
+   "case": "gap120",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 2.2457494735717773,
+   "voice": 0.9001033306121826,
+   "ovrl": 3.1809808003591393
+  },
+  {
+   "set": "glitch",
+   "case": "gap250",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 2.3614342212677,
+   "voice": 0.8940973281860352,
+   "ovrl": 3.2532791652292277
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+mp3",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 2.497570753097534,
+   "voice": 0.8887715935707092,
+   "ovrl": 3.215803710668299
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+noise",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 2.0649943351745605,
+   "voice": 0.8853946328163147,
+   "ovrl": 3.205960136376484
+  },
+  {
+   "set": "glitch",
+   "case": "repeats",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 3.2177157402038574,
+   "voice": 0.8869585990905762,
+   "ovrl": 3.251480455426383
+  },
+  {
+   "set": "glitch",
+   "case": "repeats+mp3",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 3.2920901775360107,
+   "voice": 0.883000373840332,
+   "ovrl": 3.290678560861647
+  },
+  {
+   "set": "glitch",
+   "case": "opus loss",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 2.4779136180877686,
+   "voice": 0.8877497315406799,
+   "ovrl": 3.248995037861103
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/6dB",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 3.2798376083374023,
+   "voice": 0.8945717811584473,
+   "ovrl": 3.238487496800985
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/0dB",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 2.612590789794922,
+   "voice": 0.8518902063369751,
+   "ovrl": 3.3075439328329126
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/6dB",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 3.0702435970306396,
+   "voice": 0.8663394451141357,
+   "ovrl": 3.1802945754201413
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/0dB",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 2.679180145263672,
+   "voice": 0.8386583924293518,
+   "ovrl": 3.231901259623674
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/6dB",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 3.0283114910125732,
+   "voice": 0.8497471213340759,
+   "ovrl": 3.2482660539611388
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/0dB",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 2.76102876663208,
+   "voice": 0.8234210014343262,
+   "ovrl": 3.2754454015583887
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 6",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 3.450587272644043,
+   "voice": 0.8644334077835083,
+   "ovrl": 3.1445256955559713
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 14",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 3.228755235671997,
+   "voice": 0.8509581089019775,
+   "ovrl": 2.8848205339726176
+  },
+  {
+   "set": "distortion",
+   "case": "A tube 12",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 3.4465718269348145,
+   "voice": 0.8616153001785278,
+   "ovrl": 3.2069140829798184
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 6",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 3.4848222732543945,
+   "voice": 0.8875264525413513,
+   "ovrl": 3.117754731352346
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 14",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 3.1722254753112793,
+   "voice": 0.8321326971054077,
+   "ovrl": 2.8074823326335845
+  },
+  {
+   "set": "distortion",
+   "case": "D clip14+mp3",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 3.1904191970825195,
+   "voice": 0.8332148790359497,
+   "ovrl": 2.98082752612854
+  },
+  {
+   "set": "distortion",
+   "case": "D wrap 3",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 3.3551132678985596,
+   "voice": 0.8912121057510376,
+   "ovrl": 3.1747424717650925
+  },
+  {
+   "set": "distortion",
+   "case": "D 8 bit",
+   "excerpt": "p004",
+   "engine": "sidon",
+   "pesq": 3.3509180545806885,
+   "voice": 0.8898137211799622,
+   "ovrl": 3.272845464495464
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 3.0159475803375244,
+   "voice": 0.8902455568313599,
+   "ovrl": 3.010537816345067
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 2.9001853466033936,
+   "voice": 0.8549103140830994,
+   "ovrl": 3.1282217224165527
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 1.5484671592712402,
+   "voice": 0.6893962621688843,
+   "ovrl": 3.1825127841351204
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 2.0203163623809814,
+   "voice": 0.6572736501693726,
+   "ovrl": 3.177301487702887
+  },
+  {
+   "set": "glitch",
+   "case": "gap20",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 2.9612607955932617,
+   "voice": 0.8963093757629395,
+   "ovrl": 3.147042244776172
+  },
+  {
+   "set": "glitch",
+   "case": "gap60",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 2.14573335647583,
+   "voice": 0.8862912654876709,
+   "ovrl": 3.084868308230454
+  },
+  {
+   "set": "glitch",
+   "case": "gap120",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 2.414033889770508,
+   "voice": 0.89060378074646,
+   "ovrl": 3.096540087983184
+  },
+  {
+   "set": "glitch",
+   "case": "gap250",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 1.9826792478561401,
+   "voice": 0.8740898370742798,
+   "ovrl": 3.01442220873614
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+mp3",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 1.9553008079528809,
+   "voice": 0.8910166025161743,
+   "ovrl": 2.999327684659246
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+noise",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 1.8983471393585205,
+   "voice": 0.8911109566688538,
+   "ovrl": 2.9045112652733875
+  },
+  {
+   "set": "glitch",
+   "case": "repeats",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 2.9506053924560547,
+   "voice": 0.8957560658454895,
+   "ovrl": 3.0338864369081686
+  },
+  {
+   "set": "glitch",
+   "case": "repeats+mp3",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 3.0822126865386963,
+   "voice": 0.9035542011260986,
+   "ovrl": 3.0891265286889857
+  },
+  {
+   "set": "glitch",
+   "case": "opus loss",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 1.8789803981781006,
+   "voice": 0.8980796337127686,
+   "ovrl": 3.162677218411812
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/6dB",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 2.9107766151428223,
+   "voice": 0.839388370513916,
+   "ovrl": 3.1817483215678126
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/0dB",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 2.59590482711792,
+   "voice": 0.8602524399757385,
+   "ovrl": 3.2848717881526928
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/6dB",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 2.5526304244995117,
+   "voice": 0.8467986583709717,
+   "ovrl": 3.268446067738651
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/0dB",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 2.4988605976104736,
+   "voice": 0.8336054682731628,
+   "ovrl": 3.242233860175751
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/6dB",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 2.65401291847229,
+   "voice": 0.8556773662567139,
+   "ovrl": 3.28888271932765
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/0dB",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 2.287205696105957,
+   "voice": 0.8026726841926575,
+   "ovrl": 3.1870743283256124
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 6",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 2.8321640491485596,
+   "voice": 0.8551396727561951,
+   "ovrl": 2.8594047359886035
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 14",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 2.795372724533081,
+   "voice": 0.8327128291130066,
+   "ovrl": 2.5767410163892897
+  },
+  {
+   "set": "distortion",
+   "case": "A tube 12",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 2.958869457244873,
+   "voice": 0.8552477955818176,
+   "ovrl": 2.8614056509719323
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 6",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 3.069669008255005,
+   "voice": 0.8837002515792847,
+   "ovrl": 2.659335617860301
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 14",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 2.745328903198242,
+   "voice": 0.8205885291099548,
+   "ovrl": 2.6334691780347765
+  },
+  {
+   "set": "distortion",
+   "case": "D clip14+mp3",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 2.7518107891082764,
+   "voice": 0.8191893100738525,
+   "ovrl": 2.6740012662834935
+  },
+  {
+   "set": "distortion",
+   "case": "D wrap 3",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 2.823685646057129,
+   "voice": 0.8734201192855835,
+   "ovrl": 2.8302589308119757
+  },
+  {
+   "set": "distortion",
+   "case": "D 8 bit",
+   "excerpt": "p001",
+   "engine": "sidon:cpp",
+   "pesq": 3.0575244426727295,
+   "voice": 0.8881525993347168,
+   "ovrl": 3.0888436165516793
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.8192789554595947,
+   "voice": 0.9050912261009216,
+   "ovrl": 2.8369129631788823
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.643873929977417,
+   "voice": 0.8581935167312622,
+   "ovrl": 2.851645536949626
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 1.4955891370773315,
+   "voice": 0.5694701671600342,
+   "ovrl": 2.839591380289273
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 1.859287142753601,
+   "voice": 0.5187329649925232,
+   "ovrl": 2.5570995424432055
+  },
+  {
+   "set": "glitch",
+   "case": "gap20",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.7954859733581543,
+   "voice": 0.9051650762557983,
+   "ovrl": 2.7962438131994634
+  },
+  {
+   "set": "glitch",
+   "case": "gap60",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.2789134979248047,
+   "voice": 0.9111368060112,
+   "ovrl": 2.8745226065591654
+  },
+  {
+   "set": "glitch",
+   "case": "gap120",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.1149635314941406,
+   "voice": 0.8851722478866577,
+   "ovrl": 2.8369478188570225
+  },
+  {
+   "set": "glitch",
+   "case": "gap250",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.090480327606201,
+   "voice": 0.8965445756912231,
+   "ovrl": 2.882228808972689
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+mp3",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.082808494567871,
+   "voice": 0.9043869376182556,
+   "ovrl": 2.4579471767598693
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+noise",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.1570568084716797,
+   "voice": 0.9037573337554932,
+   "ovrl": 2.972882950874553
+  },
+  {
+   "set": "glitch",
+   "case": "repeats",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.667171001434326,
+   "voice": 0.9097064137458801,
+   "ovrl": 2.8670212923615663
+  },
+  {
+   "set": "glitch",
+   "case": "repeats+mp3",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.7260780334472656,
+   "voice": 0.9092690348625183,
+   "ovrl": 2.80609982184978
+  },
+  {
+   "set": "glitch",
+   "case": "opus loss",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 1.8145630359649658,
+   "voice": 0.8766342997550964,
+   "ovrl": 3.1195665631235108
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/6dB",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.626760959625244,
+   "voice": 0.8895383477210999,
+   "ovrl": 2.9869906942736875
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/0dB",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.6974356174468994,
+   "voice": 0.8506536483764648,
+   "ovrl": 2.88554899103582
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/6dB",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.736074686050415,
+   "voice": 0.8790663480758667,
+   "ovrl": 2.881214314644485
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/0dB",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.4881062507629395,
+   "voice": 0.7905548214912415,
+   "ovrl": 2.8934416669943066
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/6dB",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.563957691192627,
+   "voice": 0.8639332056045532,
+   "ovrl": 2.7739791738824082
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/0dB",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.398923873901367,
+   "voice": 0.7752953767776489,
+   "ovrl": 2.8732420688885276
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 6",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.6990890502929688,
+   "voice": 0.8997765779495239,
+   "ovrl": 2.599860289523557
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 14",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.4208080768585205,
+   "voice": 0.8061888813972473,
+   "ovrl": 2.418793002591243
+  },
+  {
+   "set": "distortion",
+   "case": "A tube 12",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.6203548908233643,
+   "voice": 0.8514673709869385,
+   "ovrl": 2.5489824561201493
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 6",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.840114116668701,
+   "voice": 0.9109781980514526,
+   "ovrl": 2.5646023967762304
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 14",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.3970110416412354,
+   "voice": 0.7754673957824707,
+   "ovrl": 2.4803601839893985
+  },
+  {
+   "set": "distortion",
+   "case": "D clip14+mp3",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.294724941253662,
+   "voice": 0.7738759517669678,
+   "ovrl": 2.659053355362296
+  },
+  {
+   "set": "distortion",
+   "case": "D wrap 3",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.575329542160034,
+   "voice": 0.830946683883667,
+   "ovrl": 2.476636527597204
+  },
+  {
+   "set": "distortion",
+   "case": "D 8 bit",
+   "excerpt": "p002",
+   "engine": "sidon:cpp",
+   "pesq": 2.8674137592315674,
+   "voice": 0.8820633292198181,
+   "ovrl": 2.919217151864497
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 3.4388062953948975,
+   "voice": 0.9104506969451904,
+   "ovrl": 3.0461094264129356
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 3.098283052444458,
+   "voice": 0.8516486883163452,
+   "ovrl": 3.003213456395623
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 2.0219411849975586,
+   "voice": 0.7312467694282532,
+   "ovrl": 3.0643840364667514
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 2.565537214279175,
+   "voice": 0.72865229845047,
+   "ovrl": 3.0715987541323218
+  },
+  {
+   "set": "glitch",
+   "case": "gap20",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 2.830634117126465,
+   "voice": 0.9022918939590454,
+   "ovrl": 2.9391235772541258
+  },
+  {
+   "set": "glitch",
+   "case": "gap60",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 2.281309127807617,
+   "voice": 0.909037709236145,
+   "ovrl": 2.959488854434251
+  },
+  {
+   "set": "glitch",
+   "case": "gap120",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 2.1692447662353516,
+   "voice": 0.9045933485031128,
+   "ovrl": 2.9142361575190314
+  },
+  {
+   "set": "glitch",
+   "case": "gap250",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 2.1196866035461426,
+   "voice": 0.891743004322052,
+   "ovrl": 2.96009046743988
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+mp3",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 2.260364294052124,
+   "voice": 0.904151439666748,
+   "ovrl": 2.8097117620841487
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+noise",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 2.408437967300415,
+   "voice": 0.9022681713104248,
+   "ovrl": 2.9770216720755274
+  },
+  {
+   "set": "glitch",
+   "case": "repeats",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 2.920605182647705,
+   "voice": 0.9201818704605103,
+   "ovrl": 2.9336162323648955
+  },
+  {
+   "set": "glitch",
+   "case": "repeats+mp3",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 2.7676608562469482,
+   "voice": 0.913536787033081,
+   "ovrl": 2.915485349022069
+  },
+  {
+   "set": "glitch",
+   "case": "opus loss",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 2.30412220954895,
+   "voice": 0.8841366767883301,
+   "ovrl": 3.416486911444557
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/6dB",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 3.34186053276062,
+   "voice": 0.8952404260635376,
+   "ovrl": 3.120429203555621
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/0dB",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 3.0404212474823,
+   "voice": 0.8758711814880371,
+   "ovrl": 3.1967920648598254
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/6dB",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 2.9372024536132812,
+   "voice": 0.8820786476135254,
+   "ovrl": 3.0467495459284355
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/0dB",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 2.7539267539978027,
+   "voice": 0.8423442840576172,
+   "ovrl": 3.055819258877856
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/6dB",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 3.0093419551849365,
+   "voice": 0.8872134685516357,
+   "ovrl": 3.097986753379349
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/0dB",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 2.7542877197265625,
+   "voice": 0.8252423405647278,
+   "ovrl": 3.099196228753978
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 6",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 3.2753307819366455,
+   "voice": 0.9050507545471191,
+   "ovrl": 2.7285068690888106
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 14",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 3.2667746543884277,
+   "voice": 0.8132511973381042,
+   "ovrl": 2.6888436555691433
+  },
+  {
+   "set": "distortion",
+   "case": "A tube 12",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 3.2021002769470215,
+   "voice": 0.8847459554672241,
+   "ovrl": 2.8154039134193125
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 6",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 3.2875900268554688,
+   "voice": 0.901980459690094,
+   "ovrl": 2.7509871208023413
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 14",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 3.0053136348724365,
+   "voice": 0.8215616941452026,
+   "ovrl": 2.5337928670189993
+  },
+  {
+   "set": "distortion",
+   "case": "D clip14+mp3",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 3.029574155807495,
+   "voice": 0.8353502750396729,
+   "ovrl": 2.6899403074475905
+  },
+  {
+   "set": "distortion",
+   "case": "D wrap 3",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 2.950488805770874,
+   "voice": 0.8750626444816589,
+   "ovrl": 2.9129279470451133
+  },
+  {
+   "set": "distortion",
+   "case": "D 8 bit",
+   "excerpt": "p003",
+   "engine": "sidon:cpp",
+   "pesq": 3.193434476852417,
+   "voice": 0.9067134857177734,
+   "ovrl": 3.005084401799165
+  },
+  {
+   "set": "added",
+   "case": "clean",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 3.5719029903411865,
+   "voice": 0.8985811471939087,
+   "ovrl": 3.252751359776258
+  },
+  {
+   "set": "added",
+   "case": "office 5 dB",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 3.1526260375976562,
+   "voice": 0.8702813386917114,
+   "ovrl": 3.2995995103241005
+  },
+  {
+   "set": "added",
+   "case": "cafeteria 5 dB",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 2.0758283138275146,
+   "voice": 0.7460887432098389,
+   "ovrl": 3.2354709489475257
+  },
+  {
+   "set": "added",
+   "case": "white 5 dB",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 2.7343404293060303,
+   "voice": 0.7212415933609009,
+   "ovrl": 3.27056566626741
+  },
+  {
+   "set": "glitch",
+   "case": "gap20",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 3.5395116806030273,
+   "voice": 0.893268346786499,
+   "ovrl": 3.2176181897761618
+  },
+  {
+   "set": "glitch",
+   "case": "gap60",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 2.099788188934326,
+   "voice": 0.8895531892776489,
+   "ovrl": 3.195894468860921
+  },
+  {
+   "set": "glitch",
+   "case": "gap120",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 2.261507034301758,
+   "voice": 0.8953964710235596,
+   "ovrl": 3.1785171429028947
+  },
+  {
+   "set": "glitch",
+   "case": "gap250",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 2.3654019832611084,
+   "voice": 0.8966444730758667,
+   "ovrl": 3.2370937335079675
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+mp3",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 2.4909684658050537,
+   "voice": 0.8900123834609985,
+   "ovrl": 3.2102654675790783
+  },
+  {
+   "set": "glitch",
+   "case": "gap60+noise",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 2.067950963973999,
+   "voice": 0.8824543952941895,
+   "ovrl": 3.2081249504480938
+  },
+  {
+   "set": "glitch",
+   "case": "repeats",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 3.23787522315979,
+   "voice": 0.8853183388710022,
+   "ovrl": 3.2512240779259143
+  },
+  {
+   "set": "glitch",
+   "case": "repeats+mp3",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 3.3043458461761475,
+   "voice": 0.8873881697654724,
+   "ovrl": 3.291004268671488
+  },
+  {
+   "set": "glitch",
+   "case": "opus loss",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 2.485974073410034,
+   "voice": 0.8842939138412476,
+   "ovrl": 3.2734113822814916
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/6dB",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 3.3219661712646484,
+   "voice": 0.897556722164154,
+   "ovrl": 3.2376857381932136
+  },
+  {
+   "set": "stack",
+   "case": "0.3s/0dB",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 2.8164565563201904,
+   "voice": 0.8548898696899414,
+   "ovrl": 3.3109658464031426
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/6dB",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 3.0903985500335693,
+   "voice": 0.869556725025177,
+   "ovrl": 3.2033451143420826
+  },
+  {
+   "set": "stack",
+   "case": "0.6s/0dB",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 2.6748294830322266,
+   "voice": 0.8359411954879761,
+   "ovrl": 3.22813267359992
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/6dB",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 3.0380680561065674,
+   "voice": 0.8440185785293579,
+   "ovrl": 3.240607991612621
+  },
+  {
+   "set": "stack",
+   "case": "1.0s/0dB",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 2.770784616470337,
+   "voice": 0.8184410333633423,
+   "ovrl": 3.2655648671014386
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 6",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 3.4476616382598877,
+   "voice": 0.86041659116745,
+   "ovrl": 3.149766027703449
+  },
+  {
+   "set": "distortion",
+   "case": "A soft 14",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 3.275395393371582,
+   "voice": 0.8510410189628601,
+   "ovrl": 2.8760510893073934
+  },
+  {
+   "set": "distortion",
+   "case": "A tube 12",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 3.437561511993408,
+   "voice": 0.8623170256614685,
+   "ovrl": 3.2055476412209924
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 6",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 3.4712672233581543,
+   "voice": 0.8856182098388672,
+   "ovrl": 3.134933880389075
+  },
+  {
+   "set": "distortion",
+   "case": "D clip 14",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 3.2013280391693115,
+   "voice": 0.8222572803497314,
+   "ovrl": 2.7596677613151455
+  },
+  {
+   "set": "distortion",
+   "case": "D clip14+mp3",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 3.210700273513794,
+   "voice": 0.8281186819076538,
+   "ovrl": 2.951873352666882
+  },
+  {
+   "set": "distortion",
+   "case": "D wrap 3",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 3.3792083263397217,
+   "voice": 0.8871077299118042,
+   "ovrl": 3.1597041773118764
+  },
+  {
+   "set": "distortion",
+   "case": "D 8 bit",
+   "excerpt": "p004",
+   "engine": "sidon:cpp",
+   "pesq": 3.346320152282715,
+   "voice": 0.8920451402664185,
+   "ovrl": 3.2779628624071435
+  }
+ ]
+}

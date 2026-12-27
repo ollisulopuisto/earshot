@@ -458,6 +458,7 @@ from . import deresonate as _deresonate  # noqa: E402,F401
 from . import dpdfnet as _dpdfnet  # noqa: E402,F401
 from . import fillgaps as _fillgaps  # noqa: E402,F401
 from . import late as _late  # noqa: E402,F401
+from . import keepvoice as _keepvoice  # noqa: E402,F401
 from . import keepzero as _keepzero  # noqa: E402,F401
 from . import lavasr as _lavasr  # noqa: E402,F401
 from . import mossformer2 as _mossformer2  # noqa: E402,F401
