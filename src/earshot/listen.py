@@ -27,6 +27,7 @@ relative path, so the same directory works opened locally and published.
 
 from __future__ import annotations
 
+import hashlib
 import html
 import ipaddress
 import json
@@ -38,6 +39,21 @@ import numpy as np
 
 from . import audio as audio_io
 from .degrade import _speech_rms
+
+# No 0/O, 1/I/L, or other pairs that are taken for each other when read out or typed.
+SAMPLE_LETTERS = "234679ACDEFGHJKMNPQRTUVWXYZ"
+
+
+def _sample_id(files: list[Path]) -> str:
+    """Four letters that name this sound, the same on any page until the sound changes."""
+    whole = hashlib.sha256()
+    for path in files:
+        whole.update(hashlib.sha256(path.read_bytes()).digest())
+    number, letters = int.from_bytes(whole.digest()[:8], "big"), ""
+    for _ in range(4):
+        number, at = divmod(number, len(SAMPLE_LETTERS))
+        letters += SAMPLE_LETTERS[at]
+    return letters
 
 
 def _level_db(x: np.ndarray, rate: int) -> float:
@@ -74,6 +90,7 @@ def manifest(directory: Path) -> list[dict]:
             })
         comparisons.append({
             "id": folder.name,
+            "sample": _sample_id(files),
             "title": about.get("title", folder.name),
             "listen_for": about.get("listen_for", ""),
             "takes": takes,
@@ -288,9 +305,10 @@ class Comparison {
       <p class="saved" aria-live="polite"></p>
       <button class="switch reveal" hidden>Paljasta nimet</button>
       <div class="err" hidden></div>`;
-    this.el.querySelector("h2").textContent = cmp.title;
+    this.el.querySelector("h2").textContent = cmp.sample + " · " + cmp.title;
     const why = this.el.querySelector(".for");
-    why.textContent = cmp.listen_for; why.hidden = !cmp.listen_for;
+    const asked = cmp.takes.length === 2 ? "Onko otto A parempi vai huonompi kuin referenssi?" : "";
+    why.textContent = [cmp.listen_for, asked].filter(Boolean).join(" "); why.hidden = !why.textContent;
     this.el.querySelector(".play").onclick = () => this.toggle();
     this.el.querySelector(".bar").onclick = (e) => {
       const r = e.currentTarget.getBoundingClientRect();
@@ -301,7 +319,18 @@ class Comparison {
   }
   duration() { return this.buffers ? Math.min(...this.buffers.map(b => b.duration)) : 0; }
   visibleOrder() { return state.blind && !this.revealed ? this.order : this.cmp.takes.map((_, i) => i); }
+  // The letter is the take's place in the blind order, also when names are showing.
+  sampleOf(takeIndex) {
+    const pos = this.order.indexOf(takeIndex);
+    return this.cmp.sample + "-" + (pos === 0 ? "R" : String.fromCharCode(64 + pos));
+  }
+  // A single take has nothing to be best of; it is better or worse than the reference.
+  words() {
+    const only = this.cmp.takes.length === 2;
+    return { best: only ? "Parempi" : "Paras", worst: only ? "Huonompi" : "Huonoin" };
+  }
   render() {
+    const words = this.words();
     const box = this.el.querySelector(".takes");
     box.innerHTML = "";
     const blind = state.blind && !this.revealed;
@@ -314,7 +343,7 @@ class Comparison {
       const note = blind ? "" : t.note;
       const gain = state.match ? `tasoitus ${t.match_db >= 0 ? "+" : ""}${t.match_db.toFixed(1)} dB` : `huippu ${t.peak_db.toFixed(1)} dBFS`;
       b.innerHTML = `<span class="n">${pos + 1}</span><span class="label"></span><span class="note"></span><span class="gain"></span>`;
-      b.querySelector(".label").textContent = name;
+      b.querySelector(".label").textContent = name + " · " + this.sampleOf(takeIndex);
       b.querySelector(".note").textContent = note; b.querySelector(".note").hidden = !note;
       b.querySelector(".gain").textContent = gain;
       b.onclick = () => { this.select(takeIndex); if (!this.playing) this.play(); };
@@ -331,7 +360,7 @@ class Comparison {
       };
       // The reference is the original before damage: best by definition.
       row.append(b);
-      if (takeIndex !== 0) row.append(button("best", "Paras"), button("worst", "Huonoin"));
+      if (takeIndex !== 0) row.append(button("best", words.best), button("worst", words.worst));
       box.appendChild(row);
     });
     this.el.querySelector(".reveal").hidden = !(state.blind && !this.revealed);
@@ -343,10 +372,10 @@ class Comparison {
     this.picks[kind] = takeIndex; store(kind + "." + this.cmp.id, String(takeIndex)); this.render();
     const t = this.cmp.takes[takeIndex];
     const status = this.el.querySelector(".saved");
-    const what = kind === "best" ? "Paras" : "Huonoin";
+    const what = this.words()[kind];
     try {
       const r = await fetch("vote", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ comparison: this.cmp.id, file: t.file, label: t.label,
+        body: JSON.stringify({ comparison: this.cmp.id, sample: this.sampleOf(takeIndex), file: t.file, label: t.label,
                                shown_as: shownAs, blind: blind, kind: kind, page: document.title }) });
       status.textContent = r.ok ? what + " tallennettu." : what + " jäi vain tähän selaimeen (palvelin ei tallentanut).";
     } catch (e) {
@@ -571,7 +600,7 @@ def serve(directory: Path, port: int = 8000, host: str = "127.0.0.1"):
                 vote = json.loads(self.rfile.read(length))
                 if not isinstance(vote, dict) or any(k not in vote for k in VOTE_FIELDS):
                     raise ValueError("missing fields")
-                sent = {k: vote[k] for k in (*VOTE_FIELDS, "page") if k in vote}
+                sent = {k: vote[k] for k in (*VOTE_FIELDS, "page", "sample") if k in vote}
                 # A comparison that is a list would stop `votes` reading any pick.
                 if any(not isinstance(v, bool if k == "blind" else str) for k, v in sent.items()):
                     raise ValueError("a field of the wrong kind")
