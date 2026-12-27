@@ -291,6 +291,25 @@ Left here:
 3. The podcast repo asks for the nightly GPU pause (00:00 to 07:00 Helsinki) to be
    enforced here. It is a rule of one computer, so the owner decides where it lives.
 
+**Speed, planned 28 December, in the owner's order.** `route` on a call is 2.4 times real
+time on an M1 Max; dxRevive was 7.25 on an M2.
+1. Less for Sidon to do. It was about 16.5 of the 24.6 s a minute of a call took, and 54 %
+   of that call was silence. Pauses are now sent as one second. Estimate 3.8 times real
+   time; **not measured on the GPU yet**, nor heard: silence changed Sidon's answer before.
+2. Orchestration. Each piece starts a program that loads its model again: Sidon's 1 GB every
+   minute, RE-USE once for each of 205 stretches. The archive we already fetch has
+   `audiocpp_server`, which keeps models loaded, listens on a Unix socket and can unload
+   when memory is short. Then the CPU can repair the next minute while the GPU works.
+3. One small model for what RE-USE and Sidon do together: the end goal. **Parked until 1 and
+   2 are done** (the owner, 28 December). First fine-tune RE-USE on longer gaps and call
+   damage, if its training code is public; then one model of about its size (9.6 M
+   parameters). Targets: clean speech with damage added, not the output of dxRevive, and
+   not only that of our own two, whose faults it would learn. The owner has about 240 hours
+   of raw Finnish microphone tracks on a NAS and says they are cleared for training. Open:
+   whether they may leave this Mac, whether the model may be published, disk space (about
+   40 GB for the speech), and which series to hold out for testing. Nothing trains before
+   the owner has said yes to a written plan.
+
 **The owner's blind picks on port 8791, 27 December** (one listener, one pick a clip):
 - Bleed turned down was better than the untouched microphone in three of three.
 - Good microphones: dxRevive 50 in four of five; DPDFNet, tone, resonances in the fifth.
