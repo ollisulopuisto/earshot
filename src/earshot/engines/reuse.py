@@ -108,8 +108,13 @@ class ReuseEngine:
             raise EngineError(f"{self.name} takes 8 to 48 kHz, not {rate} Hz")
         out = x.copy()
         made = x.copy()
-        for a, b in spoken(x, rate, *SENT):
-            made[a:b] = self._convert(x[a:b], rate)
+        sent = [(a, b) for a, b in spoken(x, rate, *SENT) if b - a > SHORTEST_S * rate]
+        cut_up = {"audio_chunk_duration_sec": CHUNK_S, "audio_chunk_overlap_sec": OVERLAP_S}
+        for long, options in ((False, {}), (True, cut_up)):
+            places = [(a, b) for a, b in sent if (b - a > CHUNK_S * rate) == long]
+            pieces = self._convert([x[a:b] for a, b in places], rate, options)
+            for (a, b), piece in zip(places, pieces, strict=True):
+                made[a:b] = piece
         for a, b in spoken(x, rate, *USED):
             weight = np.ones(b - a, dtype=np.float32)
             fade = np.linspace(0, 1, min(int(FADE_S * rate), b - a), dtype=np.float32)
@@ -120,17 +125,15 @@ class ReuseEngine:
             out[a:b] += weight * (made[a:b] - x[a:b])
         return turn_back(x, out, rate) if self.name == "reuse:laughter" else out
 
-    def _convert(self, x: np.ndarray, rate: int) -> np.ndarray:
-        if len(x) <= SHORTEST_S * rate:
-            return x
-        options = {}
-        if len(x) > CHUNK_S * rate:
-            options = {"audio_chunk_duration_sec": CHUNK_S, "audio_chunk_overlap_sec": OVERLAP_S}
-        out, out_rate = audiocpp.convert(self.command, "reuse", self.model, x, rate, **options)
-        if out.shape != x.shape or out_rate != rate:
-            raise EngineError(f"{self.name} returned {len(out)} samples at {out_rate} Hz "
-                              f"for {len(x)} at {rate} Hz")
-        return out
+    def _convert(self, pieces: list[np.ndarray], rate: int, options: dict) -> list[np.ndarray]:
+        if not pieces:
+            return []
+        made = audiocpp.convert_all(self.command, "reuse", self.model, pieces, rate, **options)
+        for x, (out, out_rate) in zip(pieces, made, strict=True):
+            if out.shape != x.shape or out_rate != rate:
+                raise EngineError(f"{self.name} returned {len(out)} samples at {out_rate} Hz "
+                                  f"for {len(x)} at {rate} Hz")
+        return [out for out, _ in made]
 
 
 @register("reuse")

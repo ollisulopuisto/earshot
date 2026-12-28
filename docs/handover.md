@@ -312,8 +312,11 @@ for one that is quiet, on the same minutes.
    to be measured first; a start was 0.3 s on 24 December. `audiocpp_server` keeps models
    loaded, but **answers in 16 bits only** and does not stop for SIGTERM while it works
    (both seen 28 December), so not that. `audiocpp_cli --batch-audio-dir --out-dir` runs
-   many pieces in one session and writes 32-bit float: untested. Then let the CPU repair
-   the next minute while the GPU works, with one model on the GPU at a time.
+   many pieces in one session and writes 32-bit float: used for RE-USE since 28 December.
+   The CPU now repairs the next minute while the GPU works (`prepare` and `finish`); hum
+   removal took 15 to 25 CPU seconds a minute with the models replaced by a gain
+   (`out/bench/cpu_share.py`, load about 45, so too high). To do on the GPU: time both, check
+   that a batch gives the samples of single runs, and that its memory does not grow.
 3. One small model for what RE-USE and Sidon do together: the end goal. **Parked until 1 and
    2 are done** (the owner, 28 December). First fine-tune RE-USE on longer gaps and call
    damage, if its training code is public; then one model of about its size (9.6 M

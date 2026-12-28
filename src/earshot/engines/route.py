@@ -228,14 +228,27 @@ class SettledRoute:
         self.repaired: Counter[str] = Counter()  # in how many of the parts each did something
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
+        return self.finish(audio, self.prepare(audio, rate), rate)
+
+    def prepare(self, audio: np.ndarray, rate: int) -> tuple[np.ndarray, list[str]] | None:
+        """The repairs, which need only the CPU: hum took 15 to 25 CPU seconds for a minute
+        of a call (2026-12-28, busy M1 Max). None where there is nothing to restore."""
         x = np.asarray(audio, dtype=np.float32).reshape(-1)
-        self.parts += 1
         if not len(x) or max(_db(x[at : at + rate]) for at in range(0, len(x), rate)) < UNUSED_DB:
-            return x.copy()  # nothing to restore, and a model may invent a voice here
-        out = x.copy()
+            return None  # a model may invent a voice here
+        out, did = x.copy(), []
         for spec in self.route.repairs(x, rate, {"hum"})[0]:
             before, out = out, self.route.run(spec, out, rate)
-            self.repaired[spec] += not np.array_equal(before, out)
+            if not np.array_equal(before, out):
+                did.append(spec)
+        return out, did
+
+    def finish(self, audio: np.ndarray, prepared, rate: int) -> np.ndarray:
+        self.parts += 1
+        if prepared is None:
+            return np.asarray(audio, dtype=np.float32).reshape(-1).copy()
+        out, did = prepared
+        self.repaired.update(did)
         return self.route.run(self.model, out, rate) if self.model else out
 
     def __str__(self) -> str:

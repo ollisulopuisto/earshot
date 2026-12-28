@@ -172,6 +172,32 @@ _OUTPUT_FORMATS = {
 }
 
 
+class _Ahead:
+    """Runs ``work`` on the next chunk while the caller is busy with this one.
+
+    A daemon thread, so that a run that is stopped does not wait for it."""
+
+    def __init__(self, work, *args):
+        import threading
+
+        self._result = self._error = None
+
+        def run():
+            try:
+                self._result = work(*args)
+            except BaseException as exc:  # noqa: BLE001 - raised again where it is waited for
+                self._error = exc
+
+        self._thread = threading.Thread(target=run, daemon=True, name="earshot-ahead")
+        self._thread.start()
+
+    def result(self):
+        self._thread.join()
+        if self._error is not None:
+            raise self._error
+        return self._result
+
+
 def process_file_in_chunks(
     engine,
     source,
@@ -200,6 +226,10 @@ def process_file_in_chunks(
     ``target`` only after the last sample is processed: a failure or
     interrupt midway leaves no truncated file under the final name, and an
     existing target survives an unsuccessful run untouched.
+
+    An engine may split ``process`` in two, ``prepare(x, rate)`` for the CPU and
+    ``finish(x, prepared, rate)`` for the GPU. The next chunk is then prepared while
+    this one is finished; both still run in order and give the same samples.
 
     ``on_block(start, input, output)``, when given, is called once per
     flushed region; the regions tile the recording contiguously from 0, so
@@ -255,18 +285,31 @@ def process_file_in_chunks(
 
         pending = None  # the previous chunk's faded tail, length clamped
         pos = 0
+        prepare = getattr(engine, "prepare", None)
+
+        def read(start: int) -> np.ndarray:
+            fin.seek(start)
+            return mono(fin.read(min(chunk, total - start), dtype="float32"))
+
+        x = read(0)
+        ready = _Ahead(prepare, x, rate) if prepare else None
         while pos < total:
             stop = min(pos + chunk, total)
             # Chunks overlap in the *input* too, so this is not a sequential
             # read: step back to pos, or every chunk after the first starts
             # where the previous one ended and the crossfade joins different
             # audio.
-            fin.seek(pos)
-            x = mono(fin.read(stop - pos, dtype="float32"))
+            following = read(pos + chunk - clamped) if stop < total else None
+            if ready is None:
+                made = engine.process(x, rate)
+            else:
+                prepared = ready.result()
+                ready = _Ahead(prepare, following, rate) if following is not None else None
+                made = engine.finish(x, prepared, rate)
             # Copied, for the same reason as process_in_chunks: an engine
             # may return a view of its input, and fading that in place
             # rewrites the recording.
-            done = np.array(check_contract(x, engine.process(x, rate), name),
+            done = np.array(check_contract(x, made, name),
                             dtype=np.float32, copy=True)
 
             if pos > 0:
@@ -291,6 +334,7 @@ def process_file_in_chunks(
                 break
             pending = done[len(done) - clamped :]
             pos += chunk - clamped
+            x = following
 
     # Written beside the target and renamed on success, so a failure or
     # interrupt never leaves a truncated file under the final name and an

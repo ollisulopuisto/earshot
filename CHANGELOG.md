@@ -18,6 +18,10 @@ written afterwards from `git log`; the commit messages carry the numbers.
   owner's blind picks in 91 % of the pairs that were not close, and 73 % of all.
 - The two small models that rate quality and recognise a speaker keep to
   `EARSHOT_NUM_THREADS`. They used to take every core they could.
+- **`route` keeps the GPU busier.** The next minute's repairs, hum removal above all, now
+  run on the processor while the models work on this one, and RE-USE starts once for all
+  the stretches of a minute instead of once for each. The repairs give the same samples as
+  before; how much time it saves on a real call is not measured yet.
 
 ## [v26.12.27.2] - 2026-12-27
 

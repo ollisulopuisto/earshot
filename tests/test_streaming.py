@@ -412,3 +412,69 @@ def test_an_unknown_extension_is_refused_not_mislabelled(tmp_path):
     with pytest.raises(engines.EngineError, match="mp3"):
         engines.process_file_in_chunks(Gain(), source, target)
     assert not target.exists()
+
+
+class TwoHands(Lowpass):
+    """An engine whose first half needs only the CPU, and can run a chunk ahead."""
+
+    def __init__(self, wait=False, fail_at=None):
+        import threading
+
+        self.log, self.wait, self.fail_at = [], wait, fail_at
+        self.ahead = threading.Event()
+
+    def prepare(self, audio, rate):
+        n = sum(kind == "prepared" for kind, _ in self.log)
+        if n == self.fail_at:
+            raise engines.EngineError("cannot prepare")
+        self.log.append(("prepared", n))
+        if n:
+            self.ahead.set()
+        return np.asarray(audio, dtype=np.float32) * 0.5
+
+    def finish(self, audio, prepared, rate):
+        n = sum(kind == "finished" for kind, _ in self.log)
+        if self.wait and n == 0:
+            assert self.ahead.wait(10), "the second chunk was not prepared meanwhile"
+        out = super().process(prepared, rate)
+        self.log.append(("finished", n))
+        return out
+
+    def process(self, audio, rate):
+        return self.finish(audio, self.prepare(audio, rate), rate)
+
+
+def _noise(tmp_path, seconds=7.0):
+    x = np.random.default_rng(5).standard_normal(int(seconds * RATE)).astype(np.float32) * 0.1
+    sf.write(tmp_path / "in.wav", x, RATE)
+    return tmp_path / "in.wav"
+
+
+def test_the_next_chunk_is_prepared_while_one_is_finished(tmp_path):
+    """Hum removal took more CPU per minute of a call than all else, with the GPU idle."""
+    engine, source = TwoHands(wait=True), _noise(tmp_path)
+    engines.process_file_in_chunks(engine, source, tmp_path / "ahead.wav",
+                                   chunk_seconds=2.0, overlap_seconds=0.25)
+
+    class Plain(TwoHands):
+        prepare = None
+
+        def process(self, audio, rate):
+            return Lowpass.process(self, np.asarray(audio, np.float32) * 0.5, rate)
+
+    engines.process_file_in_chunks(Plain(), source, tmp_path / "plain.wav",
+                                   chunk_seconds=2.0, overlap_seconds=0.25)
+    assert (tmp_path / "ahead.wav").read_bytes() == (tmp_path / "plain.wav").read_bytes()
+    # In order, and never more than one chunk ahead: each one held is memory.
+    for kind in ("prepared", "finished"):
+        assert [n for k, n in engine.log if k == kind] == [0, 1, 2, 3]
+    for i, (kind, n) in enumerate(engine.log):
+        if kind == "prepared":
+            assert n <= sum(k == "finished" for k, _ in engine.log[:i]) + 1
+
+
+def test_a_chunk_that_cannot_be_prepared_fails_the_file(tmp_path):
+    with pytest.raises(engines.EngineError, match="cannot prepare"):
+        engines.process_file_in_chunks(TwoHands(fail_at=2), _noise(tmp_path), tmp_path / "o.wav",
+                                       chunk_seconds=2.0, overlap_seconds=0.25)
+    assert [p.name for p in tmp_path.iterdir()] == ["in.wav"]

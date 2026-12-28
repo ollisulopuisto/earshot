@@ -5,8 +5,9 @@ one release is pinned by checksum. It ships a build for Apple Macs, which is
 fetched on first use; anywhere else ``EARSHOT_AUDIOCPP`` names an
 ``audiocpp_cli`` of your own.
 
-One process is started for each call. That costs about 0.3 s (M1 Max,
-2026-12-24) and leaves no state behind between recordings.
+One process is started for each call of ``convert`` or ``convert_all``. That costs about
+0.3 s (M1 Max, 2026-12-24) and leaves no state behind between recordings. The project's
+server keeps models loaded, but answers in 16 bits and ignores SIGTERM while it works.
 """
 
 from __future__ import annotations
@@ -109,19 +110,32 @@ def _run(call: list[str]) -> tuple[int, str]:
 def convert(command: str, family: str, model: str, audio: np.ndarray, rate: int,
             **options) -> tuple[np.ndarray, int]:
     """Send ``audio`` through a speech-to-speech model; return the result and its rate."""
+    return convert_all(command, family, model, [audio], rate, **options)[0]
+
+
+def convert_all(command: str, family: str, model: str, pieces: list[np.ndarray], rate: int,
+                **options) -> list[tuple[np.ndarray, int]]:
+    """``convert`` for several pieces, each on its own, with the model loaded once."""
     import soundfile as sf
 
     with tempfile.TemporaryDirectory(prefix="earshot-") as folder:
-        source, made = Path(folder) / "in.wav", Path(folder) / "out.wav"
-        sf.write(source, audio, rate, subtype="FLOAT")
+        given, made = Path(folder) / "in", Path(folder) / "out"
+        given.mkdir()
+        made.mkdir()
+        names = [f"{i:04d}.wav" for i in range(len(pieces))]
+        for name, audio in zip(names, pieces, strict=True):
+            sf.write(given / name, audio, rate, subtype="FLOAT")
         call = [command, "--task", "s2s", "--family", family, "--model", str(model),
                 "--backend", os.environ.get("EARSHOT_AUDIOCPP_BACKEND", "best"),
-                "--threads", os.environ.get("EARSHOT_NUM_THREADS", "4"),
-                "--audio", str(source), "--out-format", "float32", "--out", str(made)]
+                "--threads", os.environ.get("EARSHOT_NUM_THREADS", "4"), "--out-format", "float32"]
+        if len(pieces) == 1:
+            call += ["--audio", str(given / names[0]), "--out", str(made / names[0])]
+        else:
+            call += ["--batch-audio-dir", str(given), "--batch-audio-role", "audio",
+                     "--out-dir", str(made)]
         for name, value in options.items():
             call += ["--request-option", f"{name}={value}"]
         code, said = _run(call)
-        if code or not made.exists():
+        if code or not all((made / name).exists() for name in names):
             raise EngineError(f"audio.cpp failed on {family} ({code}): {said[-600:]}")
-        out, out_rate = sf.read(made, dtype="float32")
-    return out, out_rate
+        return [sf.read(made / name, dtype="float32") for name in names]
