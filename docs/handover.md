@@ -305,7 +305,7 @@ time on an M1 Max; dxRevive was 7.25 on an M2,
 so the two were never timed on the same Mac: the owner asked for that on 28 December, and
 for one that is quiet, on the same minutes.
 1. Less for Sidon to do. It was about 16.5 of the 24.6 s a minute of a call took, and 54 %
-   of that call was silence. Pauses are now sent as one second. Estimate 3.8 times real
+   of that call was silence. Sending pauses as one second is written but not committed. Estimate 3.8 times real
    time; **not measured on the GPU yet**, nor heard: silence changed Sidon's answer before.
 2. Orchestration. Each piece starts a program that loads its model again: Sidon's 1 GB every
    minute, RE-USE once for each of 205 stretches in one call. How much time that takes is
@@ -317,6 +317,10 @@ for one that is quiet, on the same minutes.
    removal took 15 to 25 CPU seconds a minute with the models replaced by a gain
    (`out/bench/cpu_share.py`, load about 45, so too high). To do on the GPU: time both, check
    that a batch gives the samples of single runs, and that its memory does not grow.
+   The owner also asked for RE-USE's window length (28 December): 12, 8, 6, 4, 3 and 2 s on
+   the same minute of unbroken speech, for speed, peak memory and distance from today's
+   8 s (`out/bench/windows.py`, tried only with a stand-in so far). It decides whether one
+   window will do everywhere or a Mac with little memory needs a shorter one.
 3. One small model for what RE-USE and Sidon do together: the end goal. **Parked until 1 and
    2 are done** (the owner, 28 December). First fine-tune RE-USE on longer gaps and call
    damage, if its training code is public; then one model of about its size (9.6 M
