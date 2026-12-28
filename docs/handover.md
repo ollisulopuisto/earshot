@@ -310,7 +310,8 @@ manager lists a 50 W cap; a restart has not been tried).
    Done: RE-USE at 24 kHz on calls (all that is sent there ends under 10 kHz), 43 % fewer
    GPU cycles for the first five minutes of the call; RE-USE in 4 s pieces, 2.4 GB of GPU
    memory instead of 4.4 at 48 kHz and about 1 at 24; Sidon's long pauses sent as one second. **None of
-   it has been heard**: a blind page comes before a release. Next: three of those five
+   it has been heard**: VKP4, XKNV, VEFN and QC6Q on port 8798 (released, new, dxRevive; one
+   guest) wait for the owner's ears before a release. Next: three of those five
    minutes went through RE-USE whole though someone spoke for 14 s in all, because the
    microphone's own noise passed for sound. Fixed, but only 5 % less for the whole call.
    16 kHz would take another third off. **On the whole call `route` picks no model** (the
