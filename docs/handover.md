@@ -301,7 +301,9 @@ chosen on the same pairs: check it on the next listening round. Not done: a limi
 `--same-voice` from real files, and a recogniser's own unsteadiness for `--transcriber`.
 
 **Speed, planned 28 December, in the owner's order.** `route` on a call is 2.4 times real
-time on an M1 Max; dxRevive was 7.25 on an M2.
+time on an M1 Max; dxRevive was 7.25 on an M2,
+so the two were never timed on the same Mac: the owner asked for that on 28 December, and
+for one that is quiet, on the same minutes.
 1. Less for Sidon to do. It was about 16.5 of the 24.6 s a minute of a call took, and 54 %
    of that call was silence. Pauses are now sent as one second. Estimate 3.8 times real
    time; **not measured on the GPU yet**, nor heard: silence changed Sidon's answer before.
