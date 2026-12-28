@@ -276,6 +276,9 @@ def test_one_call_at_a_time_when_that_is_what_was_asked_for(tmp_path, monkeypatc
     import threading
 
     monkeypatch.setenv("EARSHOT_AUDIOCPP_CALLS", "1")
+    # The limit is made once per process, and a test that ran a call before this one has
+    # already made it from this machine's memory. Start again from the setting above.
+    monkeypatch.setattr(audiocpp, "_slots", None)
     log = tmp_path / "calls.log"
     program = _program(tmp_path, log)
     audio = np.zeros(RATE, np.float32)
