@@ -167,6 +167,9 @@ def main(argv: list[str] | None = None) -> int:
     listen.add_argument("--host", default="127.0.0.1", metavar="ADDRESS",
                         help="address to serve on; only this machine can open the page "
                              "unless you give another, such as this machine's Tailscale address")
+    listen.add_argument("--scores", action="store_true",
+                        help="ask where every take is beside the others and what is wrong "
+                             "with it, instead of the best and the worst")
     listen.add_argument("--no-build", action="store_true",
                         help="serve the page as it is, keeping its title and intro")
     listen.set_defaults(func=_listen)
@@ -438,7 +441,7 @@ def _listen(args) -> int:
 
     directory = Path(args.directory)
     if not getattr(args, "no_build", False):
-        print(f"wrote {listen.build(directory, title=args.title)}")
+        print(f"wrote {listen.build(directory, title=args.title, scores=args.scores)}")
     if getattr(args, "serve", None):
         server = listen.serve(directory, port=args.serve, host=args.host)
         print(f"serving {directory} at http://{args.host}:{args.serve}/; picks go to {directory / 'votes.jsonl'}")
@@ -450,16 +453,36 @@ def _listen(args) -> int:
 
 
 def _votes(args) -> int:
+    from operator import eq, gt
+
     from . import listen
 
     picked = listen.votes(Path(args.directory))
     if not picked:
         print("no picks yet")
         return 0
+    scores: dict[str, dict[str, int]] = {}
     for vote in picked:
         how = "blind" if vote.get("blind") else "names showing"
-        print(f"{vote['comparison']:28s} {vote['kind']:6s} {vote.get('label', '?'):32s} "
+        what = vote["kind"]
+        if what == "score":
+            scores.setdefault(vote["comparison"], {})[vote["label"]] = vote["value"]
+            what = f"score {vote['value']}"
+        elif what == "tag":
+            if not vote["on"]:
+                continue
+            what = vote["tag"] + (f" at {vote['time']:.1f} s" if "time" in vote else "")
+        print(f"{vote['comparison']:28s} {what:6s} {vote.get('label', '?'):32s} "
               f"({how}, shown as {vote.get('shown_as', '?')}, sample {vote.get('sample', '?')}; {vote['picks']} picks, last {vote.get('at', '?')})")
+    # Points mean different things from one clip to the next; places beside each other do not.
+    beside: dict[str, list[tuple[float, int]]] = {}
+    for given in scores.values():
+        for label, value in given.items() if len(given) > 1 else ():
+            above, level = (sum(op(v, value) for v in given.values()) for op in (gt, eq))
+            beside.setdefault(label, []).append((above + (level + 1) / 2, max(given.values()) - value))
+    for label, found in sorted(beside.items(), key=lambda one: sum(place for place, _ in one[1]) / len(one[1])):
+        place, behind = (sum(column) / len(found) for column in zip(*found, strict=True))
+        print(f"place {place:.1f}, {behind:.0f} behind the best: {label} ({len(found)} comparisons)")
     return 0
 
 

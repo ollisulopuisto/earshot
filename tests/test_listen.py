@@ -305,3 +305,60 @@ def test_a_label_cannot_break_the_page(tmp_path):
     line = next(x for x in page.splitlines() if x.startswith("const DATA = "))
     assert "<" not in line
     assert json.loads(line.removeprefix("const DATA = ").rstrip(";"))[0]["title"] == "<!--<script>"
+
+
+MARK = {"comparison": "hum", "file": "hum/01-quieter.wav", "label": "Hiljaisempi",
+        "shown_as": "Otto A", "blind": True, "sample": "7QFK-A"}
+
+
+def test_a_page_can_ask_for_a_score_of_every_take(tmp_path):
+    """Best and worst say who won, not by how much nor why (the owner, 2026-12-28)."""
+    assert main(["listen", str(_set(tmp_path)), "--scores"]) == 0
+    page = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "const SCORES = true;" in page and '"kurina"' in page
+    assert main(["listen", str(tmp_path)]) == 0
+    assert "const SCORES = false;" in (tmp_path / "index.html").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize(("mark", "status"), [
+    ({"kind": "score", "value": 72}, 204), ({"kind": "score", "value": 101}, 400),
+    ({"kind": "score", "value": True}, 400), ({"kind": "score"}, 400),
+    ({"kind": "tag", "tag": "kurina", "on": True, "time": 5.6}, 204),
+    ({"kind": "tag", "tag": "kurina", "on": False}, 204),
+    ({"kind": "tag", "tag": "rm -rf", "on": True}, 400),
+    ({"kind": "tag", "tag": "kurina", "on": 1}, 400),
+    ({"kind": "tag", "tag": "kurina", "on": True, "time": "5"}, 400),
+    ({"kind": "tag", "tag": "kurina", "on": True, "time": float("nan")}, 400),
+])
+def test_scores_and_faults_are_kept_or_refused(ask, tmp_path, mark, status):
+    body = json.dumps({**MARK, **mark}).encode()
+    assert ask("Host: here:1", f"Content-Length: {len(body)}", body=body) == status
+    kept = listen.votes(tmp_path)
+    assert len(kept) == (status == 204)
+    if kept:
+        assert {k: kept[0][k] for k in mark} == mark
+
+
+def test_versions_are_summed_up_by_their_place_beside_each_other(tmp_path, capsys):
+    """"Relative position is more important than abs score" (the owner, 2026-12-28)."""
+    def mark(where, label, when, **more):
+        return {**MARK, "comparison": where, "file": f"{where}/{label}.wav", "label": label,
+                "at": f"2026-12-28T10:00:{when:02d}Z", **more}
+
+    (tmp_path / "votes.jsonl").write_text("\n".join(json.dumps(v) for v in [
+        mark("one", "Uusi", 1, kind="score", value=10), mark("one", "Uusi", 2, kind="score", value=60),
+        mark("two", "Uusi", 3, kind="score", value=20), mark("one", "dx", 4, kind="score", value=90),
+        mark("two", "dx", 8, kind="score", value=30), mark("three", "Uusi", 9, kind="score", value=99),
+        mark("one", "Vanha", 10, kind="score", value=60), mark("two", "Vanha", 11, kind="score", value=10),
+        mark("one", "Uusi", 5, kind="tag", tag="kurina", on=True, time=5.6),
+        mark("one", "Uusi", 6, kind="tag", tag="kohina", on=True),
+        mark("one", "Uusi", 7, kind="tag", tag="kohina", on=False),
+    ]) + "\n")
+    assert main(["votes", str(tmp_path)]) == 0
+    out = capsys.readouterr().out
+    # "three" has nothing beside it, so it says nothing; a tie shares the place.
+    assert "place 1.0, 0 behind the best: dx (2 comparisons)" in out
+    assert "place 2.2, 20 behind the best: Uusi (2 comparisons)" in out
+    assert "place 2.8, 25 behind the best: Vanha (2 comparisons)" in out
+    assert out.index(": dx") < out.index(": Uusi") < out.index(": Vanha")
+    assert "kurina at 5.6 s" in out and "kohina" not in out

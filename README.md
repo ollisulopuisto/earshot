@@ -538,6 +538,7 @@ silence through whole; `keepzero` is only for an engine used alone.
 ```bash
 uv run python scripts/listening_set.py material/local/ears out/kuuntelu
 earshot listen out/kuuntelu        # rebuild the page for any folder set
+earshot listen out/kuuntelu --scores   # place the takes beside each other, and mark what is wrong
 ```
 
 One folder per comparison, the untouched original first; the page plays

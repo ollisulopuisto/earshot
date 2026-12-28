@@ -314,8 +314,10 @@ manager lists a 50 W cap; a restart has not been tried).
    heard on 28 December in VKP4, XKNV, VEFN and QC6Q (port 8798:
    released, new, dxRevive; one guest). **dxRevive 50 % was best in four of four.** Both
    earshots gurgle in XKNV: Sidon speaks faint sounds between the words, 5 to 12 dB louder
-   than they were, where dxRevive turns them down by as much. QX2P and 939P (port 8799) ask
-   whether leaving those to the recording cures it, or RE-USE alone does. Next: three of those five
+   than they were, where dxRevive turns them down by as much. In QX2P and 939P dxRevive was best
+   too, over RE-USE alone and Sidon only in speech. Best and worst do not say by how much or
+   why, so port 8800 asks for places beside each other and faults (4CVY, WJTF, HEWG, YEPE,
+   M374); the owner: relative position matters more than an absolute score. Next: three of those five
    minutes went through RE-USE whole though someone spoke for 14 s in all, because the
    microphone's own noise passed for sound. Fixed, but only 5 % less for the whole call.
    16 kHz would take another third off. **On the whole call `route` picks no model** (the

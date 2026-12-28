@@ -13,6 +13,10 @@ written afterwards from `git log`; the commit messages carry the numbers.
   the recording is silent, so it also says how much of the file that was. With
   `--transcriber COMMAND` it names the words that a speech recogniser of your own hears
   differently, and `--same-voice 0.8` fails when the speaker has changed that much.
+- **Listening pages can ask where every take is beside the others**, the original too, not
+  only for the best and the worst: `earshot listen DIR --scores`. What is wrong with a take
+  is marked with a button, which also saves the moment it was heard at. `earshot votes` then
+  gives each version's average place and how far it was behind the best.
 - **`earshot rank recording.wav a.wav b.wav …`** puts restored versions in order and says
   which are too close to call, so only those need a listener. Its score agreed with the
   owner's blind picks in 91 % of the pairs that were not close, and 73 % of all.
