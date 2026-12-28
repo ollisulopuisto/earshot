@@ -197,6 +197,16 @@ def _listening(*replies, minute=60, rest_db=-97.0):
     return x.astype(np.float32)
 
 
+def test_the_microphones_own_noise_is_not_sent_for_a_faint_sound(monkeypatch):
+    """A minute of a real call: a bleed at -43 dBFS, and noise at -85 that counted as sound."""
+    sizes = []
+    x = np.random.default_rng(0).normal(0, 10 ** (-85 / 20), 60 * RATE).astype(np.float32)
+    x[20 * RATE: 21 * RATE] *= 10 ** (42 / 20)
+    y = _pretend(monkeypatch, _echoing(sizes)).process(x, RATE)
+    assert sum(sizes) <= 2.2 * RATE
+    np.testing.assert_allclose(y[20 * RATE: 21 * RATE], x[20 * RATE: 21 * RATE] / 2, atol=1e-6)
+
+
 def test_next_to_nothing_is_silence_also_when_someone_mostly_listens(monkeypatch):
     """83 of 160 real minutes, 2026-12-25: silence was judged against silence, so all of it
     was used, and the model made sounds of -20 dBFS where the recording had -101."""

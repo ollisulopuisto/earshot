@@ -51,6 +51,11 @@ RATES = (8000, 48000)
 # Nothing is said this far under the loud parts, nor this quietly at all. In eight real
 # podcast tracks 26 to 59 % of the time was under -65 dBFS for over 1.5 s (2026-12-24).
 SILENT_DB, UNDER_LOUD_DB = -65.0, 45.0
+# Nor this near the noise that is always there. Where someone only listens, the loudest is a
+# faint bleed, and 45 dB under it was the microphone's own noise: whole minutes were sent. In
+# ten real tracks the loudest thing this leaves out is at -68 dBFS (2026-12-28).
+# Never what is within 35 dB of the loud parts: a quiet recording has quiet speech.
+OVER_NOISE_DB, NEAR_LOUD_DB = 6.0, 35.0
 LOUDEST = 4  # frames of 50 ms
 # Seconds of silence that end a stretch, and of margin around it. The first pair is for
 # what is sent to the model: starting it again costs as much as half a second of sound.
@@ -92,7 +97,8 @@ def spoken(x: np.ndarray, rate: int, pause: float, margin: float) -> list[tuple[
     top = np.sort(level)[-min(LOUDEST, n)]
     if top < SILENT_DB:
         return []
-    loud = np.flatnonzero(level > min(SILENT_DB, top - UNDER_LOUD_DB))
+    noise = min(np.percentile(level, 10) + OVER_NOISE_DB, top - NEAR_LOUD_DB)
+    loud = np.flatnonzero(level > min(SILENT_DB, max(top - UNDER_LOUD_DB, noise)))
     margin = round(margin * 20)
     breaks = np.flatnonzero(np.diff(loud) > pause * 20)
     starts, ends = loud[np.r_[0, breaks + 1]], loud[np.r_[breaks, len(loud) - 1]] + 1
