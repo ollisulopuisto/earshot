@@ -14,7 +14,7 @@ it needs.
 from __future__ import annotations
 
 import time
-from collections import Counter
+from collections import Counter, deque
 from concurrent.futures import ThreadPoolExecutor
 from typing import NamedTuple
 
@@ -163,29 +163,56 @@ class RouteEngine:
                 return self.choose(x, rate)
 
             gate.warm_up()  # its models load once, before the threads ask for them
-            with ThreadPoolExecutor(min(cpu_thread_budget(), max(1, len(stretches)))) as pool:
-                choices = list(pool.map(listen, [start for start, _ in stretches]))
-        votes: Counter[str | None] = Counter()
-        why: dict[str | None, str] = {}  # the first sample that said so
-        for (_, seconds), choice in zip(stretches, choices, strict=True):
-            votes[choice.model] += seconds
-            why.setdefault(choice.model, choice.why)
+            votes: Counter[str | None] = Counter()
+            why: dict[str | None, str] = {}  # the first sample that said so
+            left = sum(seconds for _, seconds in stretches)
+            listeners = min(cpu_thread_budget(), LISTENERS)
+            with ThreadPoolExecutor(listeners) as pool:
+                coming = deque(pool.submit(listen, start) for start, _ in stretches[:listeners])
+                for i, (_, seconds) in enumerate(stretches):
+                    said = coming.popleft().result()
+                    votes[said.model] += seconds
+                    why.setdefault(said.model, said.why)
+                    left -= seconds
+                    if self._decided(votes, left):
+                        break
+                    if i + listeners < len(stretches):
+                        coming.append(pool.submit(listen, stretches[i + listeners][0]))
+        model = self._most_needed(votes)
+        return SettledRoute(self, model, why.get(model, ""),
+                            votes[model] / votes.total() if votes else 0.0)
+
+    def _most_needed(self, votes: Counter[str | None]) -> str | None:
         # Untouched unless at least half of the speech needs something: a model
         # that was not needed costs more of the voice than one that was missed.
         needed = {model: seconds for model, seconds in votes.items() if model}
-        model = None
-        if needed and sum(needed.values()) >= 0.5 * votes.total():
-            # Zeros last here too: they are pauses, not a fault in the voice.
-            silence = self.models.get("zero")
-            model = max(needed, key=lambda spec: (spec != silence, needed[spec]))
-        return SettledRoute(self, model, why.get(model, ""),
-                            votes[model] / votes.total() if votes else 0.0)
+        if not needed or sum(needed.values()) < 0.5 * votes.total():
+            return None
+        # Zeros last here too: they are pauses, not a fault in the voice.
+        silence = self.models.get("zero")
+        return max(needed, key=lambda spec: (spec != silence, needed[spec]))
+
+    def _decided(self, votes: Counter[str | None], left: float) -> bool:
+        """Whether ``left`` more seconds of speech can no longer change the choice."""
+        half = 0.5 * (votes.total() + left)
+        needed = {model: seconds for model, seconds in votes.items() if model}
+        so_far = sum(needed.values())
+        if so_far + left < half:
+            return True
+        leader = self._most_needed(votes)
+        if so_far < half or leader in (None, self.models.get("zero")):
+            return False
+        others = [v for m, v in needed.items() if m not in (leader, self.models.get("zero"))]
+        return needed[leader] > max(others, default=0) + left or left == 0
 
 
 # Ten seconds is what the detectors' limits were measured on. A longer sample more
 # often straddles a good and a bad stretch; sixteen make under three minutes to
 # listen to, whatever the track's length.
 SAMPLE_S, SAMPLES = 10, 16
+# Samples heard at once. On a 56-minute call four took as long as nine, 19 s, for 37 % less
+# CPU, as they can stop early; on five minutes they took 3 s more (2026-12-28, M1 Max).
+LISTENERS = 4
 # A second belongs to the owner of the microphone when it is this close to the
 # track's loud seconds. Bleed in real sessions sat 14 to 16 dB under the owner's
 # voice (docs/handover.md, 2026-12-24).

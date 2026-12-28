@@ -136,3 +136,47 @@ def test_an_option_that_would_do_nothing_is_refused(monkeypatch):
     monkeypatch.setattr(route_engine, "default_route", lambda: dict(route_engine.PICKED_ROUTE))
     with pytest.raises(engines.EngineError, match="voices, all or none"):
         route_engine.parse("keep=some")
+
+
+def _settle(monkeypatch, tmp_path, said, workers=1):
+    """What is chosen when sample ``i`` needs ``said[i]``, and how many were listened to."""
+    monkeypatch.setenv("EARSHOT_NUM_THREADS", str(workers))
+    path = tmp_path / "mic.wav"
+    sf.write(path, np.zeros(RATE), RATE)
+    heard = []
+
+    def choose(x, rate):
+        heard.append(1)
+        model = said[len(heard) - 1]
+        return route_engine.Choice(x, [], model, str(model), [])
+
+    route = route_engine.RouteEngine({"band": "a", "bak": "b", "zero": "quiet"})
+    monkeypatch.setattr(route, "choose", choose)
+    monkeypatch.setattr(route_engine, "_samples", lambda level: [(0, 10.0)] * len(said))
+    monkeypatch.setattr(gate, "warm_up", lambda: None)
+    return route.settle(path).model, len(heard)
+
+
+@pytest.mark.parametrize(("said", "model", "heard"), [
+    ([None] * 10, None, 6),
+    (["a"] * 10, "a", 6),
+    (["a", "a", "a", None, None, None, "b", "a", "a", "a"], "a", 8),
+    (["quiet"] * 9 + ["b"], "b", 10),  # anything outvotes silence, so all have to be heard
+    ([None, "a"] * 5, "a", 10),
+])
+def test_it_stops_listening_when_the_rest_cannot_change_the_choice(
+        monkeypatch, tmp_path, said, model, heard):
+    assert _settle(monkeypatch, tmp_path, said) == (model, heard)
+
+
+def test_stopping_early_never_changes_the_choice(monkeypatch, tmp_path):
+    rng = np.random.default_rng(3)
+    for _ in range(60):
+        said = list(rng.choice(np.array([None, "a", "b", "quiet"], object), 8))
+        votes = {m: said.count(m) for m in said if m}
+        want = None
+        if sum(votes.values()) >= 4:
+            want = max(votes, key=lambda m: (m != "quiet", votes[m]))
+        assert _settle(monkeypatch, tmp_path, said)[0] in {
+            m for m in votes if want != "quiet" and m != "quiet" and votes[m] == votes[want]
+        } | {want}
