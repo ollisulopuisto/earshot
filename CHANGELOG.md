@@ -25,10 +25,6 @@ written afterwards from `git log`; the commit messages carry the numbers.
 - **RE-USE needs about half the memory:** 2.4 GB of the GPU's instead of 4.4, on every Mac
   and with nothing to set. It now works in pieces of 4 seconds, not 8, which takes about 7 %
   more of its time. On two voices the sound differed by 0.4 dB.
-- **Sidon no longer works on long silences** on Apple Macs (`sidon:cpp`, and `route` for
-  calls): a pause over a second is sent as one second and comes back silent. It says the
-  rest a little differently than before: in three minutes of one call it was nearer to the
-  recording, with the same quality score. **Nobody has listened to it yet.**
 - **Calls take 43 % less of the GPU's work** with `route` on Apple Macs, measured on the first
   five minutes of a real call: RE-USE, which did 90 % of it, now works at 24 kHz there.
   A call with nothing above 10 kHz loses nothing by it. Any use can ask for it with
