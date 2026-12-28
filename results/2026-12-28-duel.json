@@ -1,5 +1,5 @@
 {
- "what": "dxRevive (VST3, mix 50, one core, no GPU) against earshot on one M1 Max, same minutes of one call, 28 December 2026, 08:15 to 09:30 Helsinki. out/bench/duel.sh, race.py, calls.py",
+ "what": "dxRevive (VST3, mix 50, one core, no GPU) against earshot on one M1 Max, same minutes of one call, 28 December 2026, 08:15 to 10:50 Helsinki. out/bench/duel.sh, race.py, calls.py",
  "earshot": {
   "old": "v26.12.27.2 (947c876)",
   "new": "cec6528: RE-USE in 4 s pieces, started once a minute, repairs ahead, Sidon's pauses short",
@@ -166,5 +166,17 @@
    "dnsmos_ovrl_after_sidon": 2.8
   }
  },
- "note": "Seconds with a model cannot be compared between earshot versions: the GPU's clock fell from 1296 to 388 MHz under load and the same version took 131 and 396 s. Giga-cycles (clock x busy share x time, sampled each second or quarter) can."
+ "note": "Seconds with a model cannot be compared between earshot versions: the GPU's clock fell from 1296 to 388 MHz under load and the same version took 131 and 396 s. Giga-cycles (clock x busy share x time, sampled each second or quarter) can.",
+ "whole_call (55.9 min; route: no model)": {
+  "dxr_s": 188.8,
+  "old_s": 227.1,
+  "new_s_9edd47b": 223.9,
+  "new_s_two_minutes_at_once_one_mains": 152.6,
+  "peak_gb": {
+   "dxr": 1.93,
+   "old": 4.51,
+   "new": 3.24
+  },
+  "note": "one run each. Outputs of old and new differ in a few minutes by -85 dBFS at most; so do two runs of the released hum removal (-94), by where its data lies in memory"
+ }
 }

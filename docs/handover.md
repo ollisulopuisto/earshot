@@ -312,8 +312,12 @@ manager lists a 50 W cap; a restart has not been tried).
    memory instead of 4.4 at 48 kHz and about 1 at 24; Sidon's long pauses sent as one second. **None of
    it has been heard**: a blind page comes before a release. Next: three of those five
    minutes went through RE-USE whole though someone spoke for 14 s in all, because the
-   microphone's own noise passes for sound (`reuse.spoken`); 16 kHz would take another
-   third off; and 37 s for five minutes that need no model, most of it to be found out.
+   microphone's own noise passed for sound. Fixed, but only 5 % less for the whole call.
+   16 kHz would take another third off. **On the whole call `route` picks no model** (the
+   released version neither), so what counts there is the listening and the hum removal:
+   227 -> 153 s for 56 minutes, dxRevive 189. Hum removal still takes 3 GB, and its result
+   varies by up to -85 dBFS from run to run, before this work too (rounding, by where its
+   data lies in memory).
 2. Orchestration. Done: the next minute's repairs run on the CPU while the GPU works, and
    RE-USE starts once for all stretches of a minute (`--batch-audio-dir`; the server answers
    in 16 bits and does not stop for SIGTERM). Neither changed the GPU's work. Not checked:

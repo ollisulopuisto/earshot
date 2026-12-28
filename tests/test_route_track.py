@@ -180,3 +180,36 @@ def test_stopping_early_never_changes_the_choice(monkeypatch, tmp_path):
         assert _settle(monkeypatch, tmp_path, said)[0] in {
             m for m in votes if want != "quiet" and m != "quiet" and votes[m] == votes[want]
         } | {want}
+
+
+def test_the_mains_frequency_is_learnt_while_listening(monkeypatch, tmp_path):
+    """Both 50 and 60 Hz were searched for in every minute of a file that has one of them."""
+    monkeypatch.setenv("EARSHOT_NUM_THREADS", "1")
+    path = tmp_path / "mic.wav"
+    sf.write(path, np.zeros(RATE), RATE)
+    monkeypatch.setattr(route_engine, "_samples", lambda level: [(0, 10.0)] * 4)
+    monkeypatch.setattr(gate, "warm_up", lambda: None)
+    for hums, spec in (([50, None, 50, None], "dehum:50"), ([None] * 4, "dehum"),
+                       ([50, 60, 50, 50], "dehum")):
+        said = iter(hums)
+
+        def choose(x, rate, said=said):
+            hum = next(said)
+            why = [f"mains hum: {hum} Hz (9 harmonics)"] if hum else []
+            return route_engine.Choice(x, [], "passthrough:3", "", why)
+
+        ran = []
+        route = route_engine.RouteEngine({"hum": "dehum", "bak": "passthrough:3"})
+        monkeypatch.setattr(route, "choose", choose)
+        monkeypatch.setattr(route_engine.RouteEngine, "_decided", lambda *a: False)
+        settled = route.settle(path)
+        monkeypatch.setattr(route, "run", lambda s, x, rate, ran=ran: ran.append(s) or x * 0.5)
+        settled.process(_voice(1.0), RATE)
+        assert ran == [spec, "passthrough:3"]
+        assert list(settled.repaired) == ["dehum"], "said by its plain name"
+
+
+def test_more_is_prepared_ahead_only_without_a_model():
+    route = route_engine.RouteEngine({"hum": "dehum"})
+    assert route_engine.SettledRoute(route, None, "", 1.0).ahead == 2
+    assert route_engine.SettledRoute(route, "passthrough:3", "", 1.0).ahead == 1

@@ -23,6 +23,7 @@ which the bench reports rather than swallowing.
 
 from __future__ import annotations
 
+from collections import deque
 from dataclasses import dataclass, field
 from typing import Protocol
 
@@ -229,7 +230,8 @@ def process_file_in_chunks(
 
     An engine may split ``process`` in two, ``prepare(x, rate)`` for the CPU and
     ``finish(x, prepared, rate)`` for the GPU. The next chunk is then prepared while
-    this one is finished; both still run in order and give the same samples.
+    this one is finished; ``finish`` runs in order, and the samples are the same. With
+    an attribute ``ahead`` that many are prepared at once, side by side.
 
     ``on_block(start, input, output)``, when given, is called once per
     flushed region; the regions tile the recording contiguously from 0, so
@@ -291,20 +293,33 @@ def process_file_in_chunks(
             fin.seek(start)
             return mono(fin.read(min(chunk, total - start), dtype="float32"))
 
-        x = read(0)
-        ready = _Ahead(prepare, x, rate) if prepare else None
+        # The chunks after this one that are being prepared. Each one held is memory.
+        ahead = max(1, getattr(engine, "ahead", 1))
+        coming: deque = deque()
+        unread = 0  # where the next chunk to read starts
+
+        def fill(count: int) -> None:
+            nonlocal unread
+            while len(coming) < count and unread is not None:
+                part = read(unread)
+                coming.append((part, _Ahead(prepare, part, rate) if prepare else None))
+                last = unread + chunk >= total
+                unread = None if last else unread + chunk - clamped
+
+        fill(ahead if prepare else 1)
         while pos < total:
             stop = min(pos + chunk, total)
             # Chunks overlap in the *input* too, so this is not a sequential
             # read: step back to pos, or every chunk after the first starts
             # where the previous one ended and the crossfade joins different
             # audio.
-            following = read(pos + chunk - clamped) if stop < total else None
+            x, ready = coming.popleft()
             if ready is None:
                 made = engine.process(x, rate)
+                fill(1)
             else:
                 prepared = ready.result()
-                ready = _Ahead(prepare, following, rate) if following is not None else None
+                fill(ahead)
                 made = engine.finish(x, prepared, rate)
             # Copied, for the same reason as process_in_chunks: an engine
             # may return a view of its input, and fading that in place
@@ -334,7 +349,6 @@ def process_file_in_chunks(
                 break
             pending = done[len(done) - clamped :]
             pos += chunk - clamped
-            x = following
 
     # Written beside the target and renamed on success, so a failure or
     # interrupt never leaves a truncated file under the final name and an

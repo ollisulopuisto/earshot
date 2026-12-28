@@ -13,6 +13,7 @@ it needs.
 
 from __future__ import annotations
 
+import re
 import time
 from collections import Counter, deque
 from concurrent.futures import ThreadPoolExecutor
@@ -27,6 +28,8 @@ from .fillgaps import gaps
 # In the order they choose a model. Zeros last: any engine that treats
 # something worse is preferred to one that only guards silence.
 KINDS = ("band", "clip", "gap", "hum", "sig", "bak", "zero")
+
+HUM_AT = re.compile(r"mains hum: (\d+) Hz")
 
 # These rebuild only the samples that are damaged and return the rest exactly,
 # so the route may run them on audio with no other finding, however little
@@ -165,6 +168,7 @@ class RouteEngine:
             gate.warm_up()  # its models load once, before the threads ask for them
             votes: Counter[str | None] = Counter()
             why: dict[str | None, str] = {}  # the first sample that said so
+            mains = set()
             left = sum(seconds for _, seconds in stretches)
             listeners = min(cpu_thread_budget(), LISTENERS)
             with ThreadPoolExecutor(listeners) as pool:
@@ -173,6 +177,7 @@ class RouteEngine:
                     said = coming.popleft().result()
                     votes[said.model] += seconds
                     why.setdefault(said.model, said.why)
+                    mains.update(HUM_AT.findall(" ".join(said.reasons)))
                     left -= seconds
                     if self._decided(votes, left):
                         break
@@ -180,7 +185,8 @@ class RouteEngine:
                         coming.append(pool.submit(listen, stretches[i + listeners][0]))
         model = self._most_needed(votes)
         return SettledRoute(self, model, why.get(model, ""),
-                            votes[model] / votes.total() if votes else 0.0)
+                            votes[model] / votes.total() if votes else 0.0,
+                            mains.pop() if len(mains) == 1 else None)
 
     def _most_needed(self, votes: Counter[str | None]) -> str | None:
         # Untouched unless at least half of the speech needs something: a model
@@ -250,8 +256,12 @@ class SettledRoute:
     Clipping, gaps and hum are still found where they are: their repairs touch only what
     they find. Hum above all, which ten seconds are often too short to hear."""
 
-    def __init__(self, route: RouteEngine, model: str | None, reason: str, share: float):
+    def __init__(self, route: RouteEngine, model: str | None, reason: str, share: float,
+                 mains: str | None = None):
         self.route, self.model, self.reason, self.share = route, model, reason, share
+        self.mains = mains  # hertz, where every sample with a hum had the same
+        # Without a model the CPU has all the work, so two minutes are repaired at once.
+        self.ahead = 1 if model else 2
         self.name = route.name
         self.parts = 0
         self.repaired: Counter[str] = Counter()  # in how many of the parts each did something
@@ -267,7 +277,8 @@ class SettledRoute:
             return None  # a model may invent a voice here
         out, did = x.copy(), []
         for spec in self.route.repairs(x, rate, {"hum"})[0]:
-            before, out = out, self.route.run(spec, out, rate)
+            here = f"{spec}:{self.mains}" if spec == "dehum" and self.mains else spec
+            before, out = out, self.route.run(here, out, rate)
             if not np.array_equal(before, out):
                 did.append(spec)
         return out, did

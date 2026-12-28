@@ -34,8 +34,12 @@ written afterwards from `git log`; the commit messages carry the numbers.
   A call with nothing above 10 kHz loses nothing by it. Any use can ask for it with
   `reuse:laughter:24000`. On the same Mac dxRevive is still several times faster.
   **Nobody has listened to it yet.**
+- **A recording that needs no model is done in two thirds of the time.** A 56-minute call
+  took 153 s instead of 227 on an M1 Max, 22 times real time; dxRevive took 189 s on the same
+  Mac, on one core where this uses several. `route` learns the mains frequency while it
+  listens and searches for that one only, and repairs two minutes at once.
 - **Hum removal needs less memory**: 2.4 GB instead of 4.0 for a minute at 48 kHz, with the
-  same samples and in the same time.
+  same sound and in the same time.
 - `route` stops listening to a file when the rest can no longer change its choice. On a
   56-minute call that took 37 % less processor work and as long as before.
 - RE-USE no longer works on minutes where the microphone's own noise is all there is.
