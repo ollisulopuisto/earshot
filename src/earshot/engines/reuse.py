@@ -38,9 +38,11 @@ MODELS = {
     )
 }
 
-# Eight seconds at 48 kHz took 4.4 GB (M1 Max, 2026-12-24) and memory grows with
-# the length, so longer recordings go through in overlapping pieces.
-CHUNK_S = 8
+# Memory grows with the length: 8 s at 48 kHz took 4.4 GB of the GPU's, 6 s 3.4, 4 s 2.4,
+# 3 s 1.9 (M1 Max, 2026-12-28). Four seconds costs about 7 % more time than eight, three 19.
+# Against pieces of 8 s the sound differed by 0.4 dB (median over the spectrum, two voices),
+# as much as with 6 s, and DNSMOS by 0.02 or less.
+CHUNK_S = 4
 OVERLAP_S = 1
 SHORTEST_S = 0.025  # the model refuses 20 ms and less
 RATES = (8000, 48000)

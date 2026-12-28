@@ -22,6 +22,9 @@ written afterwards from `git log`; the commit messages carry the numbers.
   run on the processor while the models work on this one, and RE-USE starts once for all
   the stretches of a minute instead of once for each. The repairs give the same samples as
   before; how much time it saves on a real call is not measured yet.
+- **RE-USE needs about half the memory:** 2.4 GB of the GPU's instead of 4.4, on every Mac
+  and with nothing to set. It now works in pieces of 4 seconds, not 8, which takes about 7 %
+  more of its time. On two voices the sound differed by 0.4 dB.
 
 ## [v26.12.27.2] - 2026-12-27
 

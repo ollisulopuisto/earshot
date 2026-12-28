@@ -147,7 +147,7 @@ def test_the_program_starts_once_for_many_stretches(monkeypatch):
     y = _pretend(monkeypatch, _echoing(sizes), starts).process(x, RATE)
     assert len(sizes) == 6
     assert len(starts) == 2  # the long one is cut up by audio.cpp, the others are not
-    assert [("audio_chunk_duration_sec=8" in c) for c in starts].count(True) == 1
+    assert [("audio_chunk_duration_sec=4" in c) for c in starts].count(True) == 1
     np.testing.assert_allclose(y[int(1.2 * RATE): int(1.8 * RATE)],
                                x[int(1.2 * RATE): int(1.8 * RATE)] / 2, atol=1e-6)
     np.testing.assert_allclose(y[28 * RATE: 33 * RATE], x[28 * RATE: 33 * RATE] / 2, atol=1e-6)
