@@ -66,9 +66,11 @@ DEFAULT_ROUTE = {
 # audio.cpp: RE-USE then Sidon on real calls, WPE then RE-USE in a room, and the
 # RE-USE that keeps laughter, where MossFormer2 removed some. keepvoice since 2026-12-27:
 # Sidon left out a reply that RE-USE had kept, the worst of three in the owner's ears.
+# RE-USE at 24 kHz on calls since 2026-12-28: it was 90 % of the GPU's work there and takes
+# half the time of 48 kHz. Sidon after it hears 16 kHz, and a call ends below 12.
 PICKED_ROUTE = {
     **DEFAULT_ROUTE,
-    "band": "chain:reuse:laughter+keepvoice:sidon:cpp",
+    "band": "chain:reuse:laughter:24000+keepvoice:sidon:cpp",
     "sig": "chain:wpe+reuse:laughter",
     "bak": "reuse:laughter",
 }

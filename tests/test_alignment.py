@@ -23,7 +23,7 @@ def speech(ears):
 
 
 @pytest.mark.parametrize("spec", [
-    "dpdfnet", "dpdfnet-small", "mossformer2", "wpe", "lavasr", "reuse", "reuse:laughter", "sidon",
+    "dpdfnet", "dpdfnet-small", "mossformer2", "wpe", "lavasr", "reuse", "reuse:laughter", "reuse:laughter:24000", "sidon",
     "sidon:cpp", "tonematch:sidon", "unipase"])
 def test_a_model_leaves_speech_where_it_was(spec, speech):
     with skip_if_missing(spec):

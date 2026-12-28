@@ -300,27 +300,26 @@ in 91 % of pairs at least 0.1 apart (`results/2026-12-28-measures-and-picks.json
 chosen on the same pairs: check it on the next listening round. Not done: a limit for
 `--same-voice` from real files, and a recogniser's own unsteadiness for `--transcriber`.
 
-**Speed, planned 28 December, in the owner's order.** `route` on a call is 2.4 times real
-time on an M1 Max; dxRevive was 7.25 on an M2,
-so the two were never timed on the same Mac: the owner asked for that on 28 December, and
-for one that is quiet, on the same minutes.
-1. Less for Sidon to do. It was about 16.5 of the 24.6 s a minute of a call took, and 54 %
-   of that call was silence. Sending pauses as one second is written but not committed. Estimate 3.8 times real
-   time; **not measured on the GPU yet**, nor heard: silence changed Sidon's answer before.
-2. Orchestration. Each piece starts a program that loads its model again: Sidon's 1 GB every
-   minute, RE-USE once for each of 205 stretches in one call. How much time that takes is
-   to be measured first; a start was 0.3 s on 24 December. `audiocpp_server` keeps models
-   loaded, but **answers in 16 bits only** and does not stop for SIGTERM while it works
-   (both seen 28 December), so not that. `audiocpp_cli --batch-audio-dir --out-dir` runs
-   many pieces in one session and writes 32-bit float: used for RE-USE since 28 December.
-   The CPU now repairs the next minute while the GPU works (`prepare` and `finish`); hum
-   removal took 15 to 25 CPU seconds a minute with the models replaced by a gain
-   (`out/bench/cpu_share.py`, load about 45, so too high). To do on the GPU: time both, check
-   that a batch gives the samples of single runs, and that its memory does not grow.
-   The owner also asked for RE-USE's window length (28 December): 12, 8, 6, 4, 3 and 2 s on
-   the same minute of unbroken speech, for speed, peak memory and distance from today's
-   8 s (`out/bench/windows.py`, tried only with a stand-in so far). It decides whether one
-   window will do everywhere or a Mac with little memory needs a shorter one.
+**Speed, 28 December, in the owner's order.** Timed on the same M1 Max and minutes
+(`results/2026-12-28-duel.json`): **dxRevive 13 to 19 times real time on one core, earshot
+0.7 to 2.4 with the call models and 8 where `route` finds that no model is needed.** Under
+load this Mac's GPU falls from 1296 to 388 MHz within seconds at 60 C, so one version took
+131 and 396 s; count GPU cycles instead (`out/bench/calls.py`). Cause unknown (the power
+manager lists a 50 W cap; a restart has not been tried).
+1. Less work. **RE-USE was 90 % of the GPU's work, not Sidon**, as this file said before.
+   Done: RE-USE at 24 kHz on calls (all that is sent there ends under 10 kHz), 43 % fewer
+   GPU cycles for the first five minutes of the call; RE-USE in 4 s pieces, 2.4 GB of GPU
+   memory instead of 4.4 at 48 kHz and about 1 at 24; Sidon's long pauses sent as one second. **None of
+   it has been heard**: a blind page comes before a release. Next: three of those five
+   minutes went through RE-USE whole though someone spoke for 14 s in all, because the
+   microphone's own noise passes for sound (`reuse.spoken`); 16 kHz would take another
+   third off; and 37 s for five minutes that need no model, most of it to be found out.
+2. Orchestration. Done: the next minute's repairs run on the CPU while the GPU works, and
+   RE-USE starts once for all stretches of a minute (`--batch-audio-dir`; the server answers
+   in 16 bits and does not stop for SIGTERM). Neither changed the GPU's work. Not checked:
+   that a batch gives the samples of single runs on the real model. audio.cpp waits up to
+   half a second at each exit for a helper thread; `GGML_METAL_NO_RESIDENCY=1` removes it,
+   but the model itself was not faster with it, so it is not set.
 3. One small model for what RE-USE and Sidon do together: the end goal. **Parked until 1 and
    2 are done** (the owner, 28 December). First fine-tune RE-USE on longer gaps and call
    damage, if its training code is public; then one model of about its size (9.6 M

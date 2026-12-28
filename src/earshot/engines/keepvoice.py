@@ -1,6 +1,6 @@
 """Put back sounds that a model left out altogether.
 
-    earshot restore call.wav --engine 'chain:reuse:laughter+keepvoice:sidon:cpp'
+    earshot restore call.wav --engine 'chain:reuse:laughter:24000+keepvoice:sidon:cpp'
 
 A model that speaks the recording again, as Sidon does, can decide that a short sound
 was not speech. On a real 56-minute call (2026-12-25) it left out twelve short "mm"

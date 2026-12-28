@@ -21,7 +21,7 @@ written afterwards from `git log`; the commit messages carry the numbers.
 - **`route` keeps the GPU busier.** The next minute's repairs, hum removal above all, now
   run on the processor while the models work on this one, and RE-USE starts once for all
   the stretches of a minute instead of once for each. The repairs give the same samples as
-  before; how much time it saves on a real call is not measured yet.
+  before. It did not reduce the GPU's work.
 - **RE-USE needs about half the memory:** 2.4 GB of the GPU's instead of 4.4, on every Mac
   and with nothing to set. It now works in pieces of 4 seconds, not 8, which takes about 7 %
   more of its time. On two voices the sound differed by 0.4 dB.
@@ -29,6 +29,11 @@ written afterwards from `git log`; the commit messages carry the numbers.
   calls): a pause over a second is sent as one second and comes back silent. It says the
   rest a little differently than before: in three minutes of one call it was nearer to the
   recording, with the same quality score. **Nobody has listened to it yet.**
+- **Calls take 43 % less of the GPU's work** with `route` on Apple Macs, measured on the first
+  five minutes of a real call: RE-USE, which did 90 % of it, now works at 24 kHz there.
+  A call with nothing above 10 kHz loses nothing by it. Any use can ask for it with
+  `reuse:laughter:24000`. On the same Mac dxRevive is still several times faster.
+  **Nobody has listened to it yet.**
 
 ## [v26.12.27.2] - 2026-12-27
 

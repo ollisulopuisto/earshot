@@ -125,7 +125,7 @@ def test_how_much_is_put_back_is_an_option(keep, monkeypatch):
     monkeypatch.setattr(route_engine, "default_route", lambda: dict(route_engine.PICKED_ROUTE))
     rules = route_engine.parse(f"keep={keep}")
     assert rules == {**route_engine.PICKED_ROUTE,
-                     "band": f"chain:reuse:laughter+keepvoice:{keep}:sidon:cpp"}
+                     "band": f"chain:reuse:laughter:24000+keepvoice:{keep}:sidon:cpp"}
     assert route_engine.parse("keep=voices") == route_engine.PICKED_ROUTE
 
 

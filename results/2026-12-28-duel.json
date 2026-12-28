@@ -1,0 +1,170 @@
+{
+ "what": "dxRevive (VST3, mix 50, one core, no GPU) against earshot on one M1 Max, same minutes of one call, 28 December 2026, 08:15 to 09:30 Helsinki. out/bench/duel.sh, race.py, calls.py",
+ "earshot": {
+  "old": "v26.12.27.2 (947c876)",
+  "new": "cec6528: RE-USE in 4 s pieces, started once a minute, repairs ahead, Sidon's pauses short",
+  "24k": "new, and RE-USE at 24 kHz"
+ },
+ "no_model_needed (900 s in, 5 min)": {
+  "dxr_s": [
+   16.4,
+   16.7
+  ],
+  "old_s": [
+   38.8,
+   36.4
+  ],
+  "new_s": [
+   37.1,
+   37.0
+  ]
+ },
+ "rows": [
+  {
+   "who": "old",
+   "start": 0,
+   "seconds": 131.2,
+   "giga_cycles": 113.5,
+   "gpu_idle_s": 42.2,
+   "at_full_clock_s": 129.8,
+   "peak_gpu_gb": 6.64
+  },
+  {
+   "who": "new",
+   "start": 0,
+   "seconds": 409.5,
+   "giga_cycles": 116.6,
+   "gpu_idle_s": 190.5,
+   "at_full_clock_s": 280.5,
+   "peak_gpu_gb": 4.63
+  },
+  {
+   "who": "dxr",
+   "start": 0,
+   "seconds": 22.6,
+   "giga_cycles": 0.7,
+   "gpu_idle_s": 21.8,
+   "at_full_clock_s": 22.4,
+   "peak_gpu_gb": 0.1
+  },
+  {
+   "who": "dxr",
+   "start": 0,
+   "seconds": 16.4,
+   "giga_cycles": 0.6,
+   "gpu_idle_s": 16.1,
+   "at_full_clock_s": 16.5,
+   "peak_gpu_gb": 0.11
+  },
+  {
+   "who": "new",
+   "start": 0,
+   "seconds": 258.7,
+   "giga_cycles": 113.3,
+   "gpu_idle_s": 93.2,
+   "at_full_clock_s": 180.6,
+   "peak_gpu_gb": 4.62
+  },
+  {
+   "who": "old",
+   "start": 0,
+   "seconds": 395.9,
+   "giga_cycles": 110.5,
+   "gpu_idle_s": 128.6,
+   "at_full_clock_s": 213.9,
+   "peak_gpu_gb": 6.77
+  },
+  {
+   "who": "old",
+   "start": 300,
+   "seconds": 99.9,
+   "giga_cycles": 48.1,
+   "gpu_idle_s": 8.9,
+   "at_full_clock_s": 46.1,
+   "peak_gpu_gb": 6.41
+  },
+  {
+   "who": "new",
+   "start": 300,
+   "seconds": 166.4,
+   "giga_cycles": 50.2,
+   "gpu_idle_s": 45.7,
+   "at_full_clock_s": 84.4,
+   "peak_gpu_gb": 5.29
+  },
+  {
+   "who": "dxr",
+   "start": 300,
+   "seconds": 6.4,
+   "giga_cycles": 0.2,
+   "gpu_idle_s": 6.6,
+   "at_full_clock_s": 6.8,
+   "peak_gpu_gb": 0.11
+  },
+  {
+   "who": "dxr",
+   "start": 300,
+   "seconds": 6.4,
+   "giga_cycles": 0.3,
+   "gpu_idle_s": 6.6,
+   "at_full_clock_s": 6.8,
+   "peak_gpu_gb": 0.22
+  },
+  {
+   "who": "new",
+   "start": 300,
+   "seconds": 49.7,
+   "giga_cycles": 49.8,
+   "gpu_idle_s": 6.3,
+   "at_full_clock_s": 44.7,
+   "peak_gpu_gb": 5.28
+  },
+  {
+   "who": "old",
+   "start": 300,
+   "seconds": 71.5,
+   "giga_cycles": 49.5,
+   "gpu_idle_s": 8.6,
+   "at_full_clock_s": 46.7,
+   "peak_gpu_gb": 4.64
+  },
+  {
+   "who": "24k",
+   "start": 0,
+   "seconds": 232.1,
+   "giga_cycles": 64.2
+  }
+ ],
+ "work_by_model (start 0, 5 min, giga-cycles)": {
+  "new": {
+   "reuse": 100.8,
+   "sidon": 11.9
+  },
+  "24k": {
+   "reuse": 52.6,
+   "sidon": 11.6
+  }
+ },
+ "rate_test (28 s of speech, 2160 s in)": {
+  "48000": {
+   "network_s_for_4_s": 1.34,
+   "workspace_gb": 2.05,
+   "dnsmos_ovrl_after_sidon": 2.84
+  },
+  "24000": {
+   "network_s_for_4_s": 0.69,
+   "workspace_gb": 1.03,
+   "reuse_band_db": 0.1,
+   "sidon_band_db": 0.87,
+   "dnsmos_ovrl_after_sidon": 2.8
+  },
+  "16000": {
+   "network_s_for_4_s": 0.48,
+   "workspace_gb": 0.69,
+   "reuse_band_db": 0.15,
+   "sidon_band_db": 0.73,
+   "dnsmos_ovrl_after_sidon": 2.8
+  }
+ },
+ "note": "Seconds with a model cannot be compared between earshot versions: the GPU's clock fell from 1296 to 388 MHz under load and the same version took 131 and 396 s. Giga-cycles (clock x busy share x time, sampled each second or quarter) can."
+}

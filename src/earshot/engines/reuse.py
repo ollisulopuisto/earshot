@@ -2,6 +2,7 @@
 
     earshot bench --engine reuse
     earshot bench --engine reuse:laughter
+    earshot bench --engine reuse:laughter:24000    # works at 24 kHz: half the time and memory
 
 The survey's strongest discriminative candidate (docs/research/2026-10-03-
 speech-restoration-survey.md). It was put aside there because the first weights
@@ -21,6 +22,7 @@ import time
 
 import numpy as np
 
+from ..audio import resample
 from ..fetch import Asset, ensure
 from . import EngineError, Loaded, audiocpp, register
 
@@ -99,11 +101,19 @@ def spoken(x: np.ndarray, rate: int, pause: float, margin: float) -> list[tuple[
 
 
 class ReuseEngine:
-    def __init__(self, command: str, model, name: str):
+    def __init__(self, command: str, model, name: str, rate: int | None = None):
         self.command, self.model, self.name = command, model, name
+        self.rate = rate  # the highest to work at; what is above half of it is lost
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
         x = np.asarray(audio, dtype=np.float32).reshape(-1)
+        if not self.rate or rate <= self.rate:
+            return self._process(x, rate)
+        low = resample(x, rate, self.rate).astype(np.float32)
+        out = resample(self._process(low, self.rate), self.rate, rate).astype(np.float32)
+        return np.pad(out, (0, max(0, len(x) - len(out))))[: len(x)]
+
+    def _process(self, x: np.ndarray, rate: int) -> np.ndarray:
         if len(x) <= SHORTEST_S * rate or np.abs(x).max() < 1e-9:
             return x.copy()
         if not RATES[0] <= rate <= RATES[1]:
@@ -125,7 +135,7 @@ class ReuseEngine:
             if b < len(x):
                 weight[len(weight) - len(fade):] *= fade[::-1]
             out[a:b] += weight * (made[a:b] - x[a:b])
-        return turn_back(x, out, rate) if self.name == "reuse:laughter" else out
+        return turn_back(x, out, rate) if self.name.startswith("reuse:laughter") else out
 
     def _convert(self, pieces: list[np.ndarray], rate: int, options: dict) -> list[np.ndarray]:
         if not pieces:
@@ -140,10 +150,14 @@ class ReuseEngine:
 
 @register("reuse")
 def _load(argument: str) -> Loaded:
-    if argument not in MODELS:
-        raise EngineError(f"unknown RE-USE model {argument!r}; there is only 'laughter'")
+    which, _, rate = argument.partition(":")
+    if which not in MODELS:
+        raise EngineError(f"unknown RE-USE model {which!r}; there is only 'laughter'")
+    if rate and not (rate.isdecimal() and RATES[0] <= int(rate) <= RATES[1]):
+        raise EngineError(f"RE-USE works at 8000 to 48000 Hz, not {rate!r}")
     started = time.perf_counter()
-    engine = ReuseEngine(audiocpp.program(), ensure(MODELS[argument]),
-                         f"reuse:{argument}" if argument else "reuse")
+    engine = ReuseEngine(audiocpp.program(), ensure(MODELS[which]),
+                         f"reuse:{argument}" if argument else "reuse",
+                         int(rate) if rate else None)
     return Loaded(engine, load_seconds=time.perf_counter() - started,
                   notes={"revision": _REVISION, "audio.cpp": audiocpp.VERSION})

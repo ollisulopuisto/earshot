@@ -230,7 +230,34 @@ def test_silence_and_scraps_never_reach_the_program(monkeypatch):
         assert np.array_equal(engine.process(x, RATE), x)
 
 
-@pytest.mark.parametrize("spec", ["reuse", "reuse:laughter"])
+def test_a_lower_rate_of_its_own_comes_back_whole_and_in_place(monkeypatch):
+    """Half the rate is half the work, and what follows it on a call hears no more."""
+    rates = []
+
+    def halving(command, **_):
+        x, rate = sf.read(command[command.index("--audio") + 1], dtype="float32")
+        rates.append(rate)
+        sf.write(command[command.index("--out") + 1], x / 2, rate, subtype="FLOAT")
+        return subprocess.CompletedProcess(command, 0, "", "")
+
+    engine = _pretend(monkeypatch, halving)
+    engine.rate = 24000
+    t = np.arange(2 * 48000 + 1) / 48000
+    x = (0.1 * np.sin(2 * np.pi * 440 * t) + 0.1 * np.sin(2 * np.pi * 15000 * t)).astype(np.float32)
+    y = engine.process(x, 48000)
+    assert rates == [24000] and y.shape == x.shape and y.dtype == np.float32
+    np.testing.assert_allclose(y[2000:-2000], 0.05 * np.sin(2 * np.pi * 440 * t)[2000:-2000], atol=1e-3)
+    engine.process(x[:32000], 16000)
+    assert rates[-1] == 16000, "never raised to its rate"
+
+
+@pytest.mark.parametrize("argument", ["laughter:7000", "laughter:x", ":24000:1"])
+def test_a_rate_it_cannot_work_at_is_refused(argument):
+    with pytest.raises(engines.EngineError):
+        engines.load(f"reuse:{argument}")
+
+
+@pytest.mark.parametrize("spec", ["reuse", "reuse:laughter", "reuse:laughter:24000"])
 def test_the_real_model_keeps_the_contract(spec):
     from earshot.testing import assert_engine_contract
 

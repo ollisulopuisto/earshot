@@ -255,7 +255,7 @@ def test_it_needs_an_engine_to_wrap():
 
 
 def test_route_does_not_let_sidon_delete_what_re_use_kept():
-    assert route.PICKED_ROUTE["band"] == "chain:reuse:laughter+keepvoice:sidon:cpp"
+    assert route.PICKED_ROUTE["band"] == "chain:reuse:laughter:24000+keepvoice:sidon:cpp"
 
 
 def test_a_host_is_told_what_the_wrapped_engine_needs():
