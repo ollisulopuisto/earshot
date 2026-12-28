@@ -80,6 +80,9 @@ TOP_HZ = 6000.0
 # The fundamental is re-estimated over windows this long.
 TRACK_S = 2.0
 
+# Harmonics worked on at once.
+WORKERS = 4
+
 # Search range around the nominal mains frequency.
 SEARCH_HZ = 1.0
 
@@ -376,15 +379,22 @@ class DehumEngine:
             harm_est = 2 * np.real((re + 1j * im) * np.conj(rotation))
             return k, harm_est
 
-        with concurrent.futures.ThreadPoolExecutor(cpu_thread_budget()) as pool:
-            results = list(pool.map(eval_harmonic, lowest))
-            if first and not any(results):
-                return nothing
-            results += pool.map(eval_harmonic, harmonics[len(lowest):])
+        # Each harmonic's wave is as long as the recording, and so is all that a worker needs
+        # to find it. They are added up as they come, in order, and few are worked on at once:
+        # a minute of a call took 4 GB with nine workers and all the waves kept (2026-12-28).
+        workers = min(cpu_thread_budget(), WORKERS)
+        with concurrent.futures.ThreadPoolExecutor(workers) as pool:
+            def add(which):
+                for at in range(0, len(which), workers):
+                    for one in pool.map(eval_harmonic, which[at:at + workers]):
+                        if one:
+                            treated.append(one[0])
+                            np.add(estimate, one[1], out=estimate)
 
-        for k, harm_est in filter(None, results):
-            estimate += harm_est
-            treated.append(k)
+            add(lowest)
+            if first and not treated:
+                return nothing
+            add(harmonics[len(lowest):])
 
         return (x - estimate).astype(np.float32), {
             "nominal": nominal, "harmonics": treated, "mean_frequency": float(frequency.mean())}

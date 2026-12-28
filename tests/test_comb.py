@@ -176,3 +176,21 @@ def test_reconstructing_a_mains_cycle_ignores_frames_with_zero_weight(monkeypatc
     assert np.max(np.abs(hum.wave)) > 0.02
     radius = 40 * comb.STRENGTH_S * nominal / 2
     assert max(sizes) <= int(2 * radius / comb.HOP) + 1
+def test_many_harmonics_are_not_all_held_at_once(monkeypatch):
+    """One minute of a call took 4 GB: every harmonic's own wave was kept until the last."""
+    import tracemalloc
+
+    from earshot.engines import dehum
+
+    monkeypatch.setenv("EARSHOT_NUM_THREADS", "9")
+    rate = 16000
+    t = np.arange(20 * rate) / rate
+    x = np.random.default_rng(0).normal(0, 1e-3, len(t))
+    x += sum(0.01 * np.sin(2 * np.pi * 50 * k * t + k) for k in range(1, 61))
+    engine = dehum.DehumEngine()
+    tracemalloc.start()
+    y, found = engine.treat(x, rate)
+    peak = tracemalloc.get_traced_memory()[1] / (8 * len(x))
+    tracemalloc.stop()
+    assert len(found["harmonics"]) == 60 and y.std() < 0.1 * x.std()
+    assert peak < 80, f"{peak:.0f} times the recording"
