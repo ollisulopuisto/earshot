@@ -79,6 +79,59 @@ def test_the_audiocpp_result_is_brought_back_in_time_and_level(monkeypatch):
     np.testing.assert_allclose(out, x, atol=1e-6)
 
 
+def _talk(*places, seconds=20.0, rate=48000):
+    """A buzz for a second at each of ``places``, silence elsewhere."""
+    x = np.zeros(int(seconds * rate), dtype=np.float32)
+    t = np.arange(rate) / rate
+    for start in places:
+        buzz = 0.1 * np.sign(np.sin(2 * np.pi * (110 + start) * t)) * np.hanning(rate)
+        x[int(start * rate):int(start * rate) + rate] = buzz
+    return x
+
+
+@pytest.fixture
+def heard(monkeypatch):
+    """Lengths of what the model was given; it answers with its input, 360 samples late."""
+    lengths = []
+
+    def model(command, family, weights, audio, rate, **options):
+        lengths.append(len(audio) / rate)
+        late = np.concatenate([np.zeros(sidon.DELAY, np.float32), audio])
+        return late * np.float32(0.9 / np.abs(audio).max()), sidon.OUTPUT_RATE
+
+    monkeypatch.setattr(sidon.audiocpp, "convert", model)
+    return lengths
+
+
+def test_long_silence_is_not_sent_and_nothing_moves(heard):
+    """Of a real call 54 % was pauses of over two seconds, and Sidon was two thirds of
+    the time a minute took (2026-12-28)."""
+    x = _talk(2, 10, 17)
+    y = sidon.SidonCppEngine("cmd", "weights").process(x, 48000)
+    assert len(heard) == 1 and heard[0] < 7  # in one go, so that it hears the context
+    assert len(y) == len(x)
+    assert np.abs(y - x).max() < 1e-4
+    assert np.abs(y[5 * 48000:8 * 48000]).max() == 0
+
+
+def test_speech_without_long_silence_is_sent_whole(heard):
+    x = _talk(0, 1, 2.5, 4, seconds=5.0)
+    sidon.SidonCppEngine("cmd", "weights").process(x, 48000)
+    assert heard[0] == pytest.approx(5.01, abs=0.001)
+
+
+def test_a_noisy_floor_is_not_silence(heard):
+    x = _talk(2, 17) + np.random.default_rng(0).normal(0, 0.003, 20 * 48000).astype(np.float32)
+    sidon.SidonCppEngine("cmd", "weights").process(x, 48000)
+    assert heard[0] == pytest.approx(20.01, abs=0.001)
+
+
+def test_nothing_but_murmur_far_down_comes_back_silent(heard):
+    x = 1e-4 * _talk(2)
+    y = sidon.SidonCppEngine("cmd", "weights").process(x, 48000)
+    assert heard == [] and np.abs(y).max() == 0
+
+
 def _engine(spec="sidon"):
     with skip_if_missing(spec):
         return engines.load(spec).engine

@@ -39,7 +39,9 @@ from . import (
     register,
     torch_device,
 )
+from .reuse import FADE_S, spoken
 
+PAUSE_S = 1.0  # a longer silence is sent as one of this length
 _REVISION = "b3b02d8bbd55fdbc410e6e46e76ef95ace4fbf52"
 _BASE = f"https://huggingface.co/sarulab-speech/sidon-v0.1/resolve/{_REVISION}/"
 _W2V_REVISION = "da985ba0987f70aaeb84a80f2851cfac8c697a7b"
@@ -149,6 +151,27 @@ class SidonEngine:
         return _fit(out, rate, len(x))
 
 
+def _said(x: np.ndarray, rate: int) -> list[tuple[int, int]]:
+    """The parts of ``x`` with sound in them, each with half a pause on either side."""
+    return spoken(x, rate, PAUSE_S, PAUSE_S / 2)
+
+
+def _apart(y: np.ndarray, parts: list[tuple[int, int]], n: int, rate: int) -> np.ndarray:
+    """Put what was sent as one back where each part was, with silence between."""
+    out = np.zeros(n, dtype=np.float32)
+    at = 0
+    for a, b in parts:
+        piece = y[at:at + b - a].copy()
+        at += b - a
+        fade = np.linspace(0, 1, min(round(FADE_S * rate), len(piece)), dtype=np.float32)
+        if a > 0:
+            piece[: len(fade)] *= fade
+        if b < n:
+            piece[len(piece) - len(fade):] *= fade[::-1]
+        out[a:b] = piece
+    return out
+
+
 def _fit(out: np.ndarray, rate: int, n: int) -> np.ndarray:
     """From 48 kHz to ``n`` samples at ``rate``."""
     if rate != OUTPUT_RATE:
@@ -165,15 +188,21 @@ class SidonCppEngine:
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
         x = np.asarray(audio, dtype=np.float32).reshape(-1)
         peak = float(np.abs(x).max()) if len(x) else 0.0
-        if peak < 1e-9:
+        parts = _said(x, rate) if peak >= 1e-9 else []
+        if not parts:
             return np.zeros_like(x)
+        # Someone who listens is silent for most of a minute, which took as long as speech.
+        # Pauses are shortened, not cut out, and it all goes in one piece: Sidon hears the
+        # same words before and after, and the model is loaded once.
+        sent = x if parts == [(0, len(x))] else np.concatenate([x[a:b] for a, b in parts])
         # Room for the delay and no more: half a second of silence here changed how
         # Sidon spoke the rest, down to a correlation of 0.72 with ``sidon``.
-        padded = np.concatenate([x, np.zeros(-(-rate // 100), dtype=np.float32)])
+        padded = np.concatenate([sent, np.zeros(-(-rate // 100), dtype=np.float32)])
         out, out_rate = audiocpp.convert(self.command, "sidon", self.model, padded, rate)
         if out_rate != OUTPUT_RATE:
             raise EngineError(f"{self.name} returned {out_rate} Hz, not {OUTPUT_RATE}")
-        return _fit(out[DELAY:] * np.float32(peak / 0.9), rate, len(x))
+        out = _fit(out[DELAY:] * np.float32(peak / 0.9), rate, len(sent))
+        return out if sent is x else _apart(out, parts, len(x), rate)
 
 
 @register("sidon")

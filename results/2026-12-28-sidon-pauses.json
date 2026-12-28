@@ -1,0 +1,69 @@
+{
+ "what": "Sidon with pauses over 1 s sent as 1 s (short), against whole minutes (whole) and whole minutes begun 2 s later (later). One call, one guest, three minutes; out/bench/sidon_pause.py",
+ "minutes": {
+  "00116": {
+   "sent_s": 16.9,
+   "seconds": {
+    "whole": 7.3,
+    "short": 2.8
+   },
+   "band_error_from_input_db": {
+    "whole": 3.11,
+    "short": 2.21,
+    "later": 3.04
+   },
+   "dnsmos_ovrl": {
+    "whole": 2.4,
+    "short": 2.45,
+    "later": 2.45
+   },
+   "corr_with_whole": {
+    "short": -0.011,
+    "later": 0.896
+   }
+  },
+  "00580": {
+   "sent_s": 43.6,
+   "seconds": {
+    "whole": 16.4,
+    "short": 12.9
+   },
+   "band_error_from_input_db": {
+    "whole": 6.02,
+    "short": 5.45,
+    "later": 6.11
+   },
+   "dnsmos_ovrl": {
+    "whole": 3.19,
+    "short": 3.22,
+    "later": 3.19
+   },
+   "corr_with_whole": {
+    "short": 0.672,
+    "later": 0.969
+   }
+  },
+  "01160": {
+   "sent_s": 50.4,
+   "seconds": {
+    "whole": 23.9,
+    "short": 14.9
+   },
+   "band_error_from_input_db": {
+    "whole": 4.49,
+    "short": 4.25,
+    "later": 4.52
+   },
+   "dnsmos_ovrl": {
+    "whole": 3.07,
+    "short": 3.06,
+    "later": 3.08
+   },
+   "corr_with_whole": {
+    "short": 0.276,
+    "later": 0.978
+   }
+  }
+ },
+ "note": "seconds were taken while the GPU slowed down, so they are only a direction"
+}
