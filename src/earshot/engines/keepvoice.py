@@ -29,7 +29,7 @@ from typing import NamedTuple
 
 import numpy as np
 
-from . import EngineError, Loaded, check_contract, register
+from . import EngineError, Loaded, check_contract, process_all, register
 from .body import pitch_track
 
 KEEP = ("voices", "all", "none")  # the first is the default
@@ -179,8 +179,18 @@ class KeepVoiceEngine:
 
     def process(self, audio: np.ndarray, rate: int,
                 original: np.ndarray | None = None) -> np.ndarray:
-        x = np.asarray(audio, dtype=np.float32).reshape(-1)
-        y = check_contract(x, self.inner.engine.process(x, rate), self.inner.engine.name)
+        return self.process_all([audio], rate, [original])[0]
+
+    def process_all(self, pieces: list[np.ndarray], rate: int,
+                    originals: list[np.ndarray | None] | None = None) -> list[np.ndarray]:
+        pieces = [np.asarray(x, dtype=np.float32).reshape(-1) for x in pieces]
+        made = process_all(self.inner.engine, pieces, rate)
+        return [self._kept(x, check_contract(x, y, self.inner.engine.name), rate, original)
+                for x, y, original in zip(pieces, made, originals or [None] * len(pieces),
+                                          strict=True)]
+
+    def _kept(self, x: np.ndarray, y: np.ndarray, rate: int,
+              original: np.ndarray | None) -> np.ndarray:
         if original is None:
             sounds = left_out(x, y, rate) if self.keep != "none" else []
         else:

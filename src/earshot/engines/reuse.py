@@ -112,27 +112,37 @@ class ReuseEngine:
         self.rate = rate  # the highest to work at; what is above half of it is lost
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
-        x = np.asarray(audio, dtype=np.float32).reshape(-1)
-        if not self.rate or rate <= self.rate:
-            return self._process(x, rate)
-        low = resample(x, rate, self.rate).astype(np.float32)
-        out = resample(self._process(low, self.rate), self.rate, rate).astype(np.float32)
-        return np.pad(out, (0, max(0, len(x) - len(out))))[: len(x)]
+        return self.process_all([audio], rate)[0]
 
-    def _process(self, x: np.ndarray, rate: int) -> np.ndarray:
-        if len(x) <= SHORTEST_S * rate or np.abs(x).max() < 1e-9:
-            return x.copy()
-        if not RATES[0] <= rate <= RATES[1]:
+    def process_all(self, pieces: list[np.ndarray], rate: int) -> list[np.ndarray]:
+        pieces = [np.asarray(x, dtype=np.float32).reshape(-1) for x in pieces]
+        if not self.rate or rate <= self.rate:
+            return self._process(pieces, rate)
+        low = [resample(x, rate, self.rate).astype(np.float32) for x in pieces]
+        out = [resample(y, self.rate, rate).astype(np.float32)
+               for y in self._process(low, self.rate)]
+        return [np.pad(y, (0, max(0, len(x) - len(y))))[: len(x)]
+                for x, y in zip(pieces, out, strict=True)]
+
+    def _process(self, xs: list[np.ndarray], rate: int) -> list[np.ndarray]:
+        heard = [len(x) > SHORTEST_S * rate and np.abs(x).max() >= 1e-9 for x in xs]
+        if any(heard) and not RATES[0] <= rate <= RATES[1]:
             raise EngineError(f"{self.name} takes 8 to 48 kHz, not {rate} Hz")
-        out = x.copy()
-        made = x.copy()
-        sent = [(a, b) for a, b in spoken(x, rate, *SENT) if b - a > SHORTEST_S * rate]
+        made = [x.copy() for x in xs]
+        sent = [(i, a, b) for i, x in enumerate(xs) if heard[i]
+                for a, b in spoken(x, rate, *SENT) if b - a > SHORTEST_S * rate]
         cut_up = {"audio_chunk_duration_sec": CHUNK_S, "audio_chunk_overlap_sec": OVERLAP_S}
         for long, options in ((False, {}), (True, cut_up)):
-            places = [(a, b) for a, b in sent if (b - a > CHUNK_S * rate) == long]
-            pieces = self._convert([x[a:b] for a, b in places], rate, options)
-            for (a, b), piece in zip(places, pieces, strict=True):
-                made[a:b] = piece
+            places = [(i, a, b) for i, a, b in sent if (b - a > CHUNK_S * rate) == long]
+            pieces = self._convert([xs[i][a:b] for i, a, b in places], rate, options)
+            for (i, a, b), piece in zip(places, pieces, strict=True):
+                made[i][a:b] = piece
+        return [self._used(x, y, rate) if was else y
+                for x, y, was in zip(xs, made, heard, strict=True)]
+
+    def _used(self, x: np.ndarray, made: np.ndarray, rate: int) -> np.ndarray:
+        """The recording with the model's answer where something is said."""
+        out = x.copy()
         for a, b in spoken(x, rate, *USED):
             weight = np.ones(b - a, dtype=np.float32)
             fade = np.linspace(0, 1, min(int(FADE_S * rate), b - a), dtype=np.float32)

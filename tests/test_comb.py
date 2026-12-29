@@ -212,3 +212,14 @@ def test_a_harmonic_is_brought_down_the_same_in_pieces_as_at_once(seconds):
     whole = whole[2 * odd :][:n]
     whole = np.array([whole[a : a + block].mean() for a in range(0, n, block)])
     assert np.allclose(dehum._baseband(x, phase, 3, block), whole, rtol=0, atol=1e-12)
+
+
+@pytest.mark.parametrize("nominal", [50.0, 60.0])
+def test_the_quietest_moment_is_never_under_the_hum(nominal):
+    t = np.arange(30 * RATE) / RATE
+    hum = 1e-3 * sum(np.sin(2 * np.pi * nominal * k * t + k * k) / k for k in range(1, 20))
+    level = 10 * np.log10(np.mean(hum**2))
+    talk = np.random.default_rng(0).standard_normal(len(t)) * 0.1 * (t % 5 < 4)
+    assert abs(comb.at_most(hum + talk, RATE) - level) < 0.5
+    assert comb.at_most(hum + talk + 0.01, RATE) < level + 0.5  # an offset is not hum
+    assert comb.at_most(np.zeros(RATE), RATE) < -190

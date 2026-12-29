@@ -31,7 +31,7 @@ import time
 
 import numpy as np
 
-from . import EngineError, Loaded, check_contract, register
+from . import EngineError, Loaded, check_contract, process_all, register
 
 
 class ChainEngine:
@@ -47,14 +47,17 @@ class ChainEngine:
         self.name = "chain(" + " → ".join(s.engine.name for s in stages) + ")"
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
-        given = out = np.asarray(audio)
+        return self.process_all([audio], rate)[0]
+
+    def process_all(self, pieces: list[np.ndarray], rate: int) -> list[np.ndarray]:
+        given = out = [np.asarray(audio) for audio in pieces]
         for stage in self.stages:
             name = stage.engine.name
             try:
                 # Some judge the stage before them, and need to know what it was given.
                 hears = getattr(stage.engine, "hears_original", False)
-                produced = (stage.engine.process(out, rate, given) if hears
-                            else stage.engine.process(out, rate))
+                produced = (stage.engine.process_all(out, rate, given) if hears
+                            else process_all(stage.engine, out, rate))
             except EngineError:
                 raise
             except Exception as exc:
@@ -62,7 +65,7 @@ class ChainEngine:
             # Checked here, not only at the end: a chain that changes length
             # should name the stage that did it, or debugging means bisecting
             # by hand.
-            out = check_contract(out, produced, name)
+            out = [check_contract(x, y, name) for x, y in zip(out, produced, strict=True)]
         return out
 
 

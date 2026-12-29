@@ -501,3 +501,23 @@ def test_a_chunk_that_cannot_be_prepared_fails_the_file(tmp_path):
         engines.process_file_in_chunks(TwoHands(fail_at=2), _noise(tmp_path), tmp_path / "o.wav",
                                        chunk_seconds=2.0, overlap_seconds=0.25)
     assert [p.name for p in tmp_path.iterdir()] == ["in.wav"]
+
+
+@pytest.mark.parametrize("at_once", [1, 2, 3, 9])
+def test_several_chunks_may_be_finished_in_one_go(tmp_path, at_once):
+    """Each start of audio.cpp loads its model again."""
+    class Several(TwoHands):
+        def __init__(self):
+            super().__init__()
+            self.at_once, self.ahead, self.went = at_once, at_once, []
+
+        def finish_all(self, chunks, prepared, rate):
+            self.went.append(len(chunks))
+            return [self.finish(x, p, rate) for x, p in zip(chunks, prepared, strict=True)]
+
+    several, one, source = Several(), TwoHands(), _noise(tmp_path)
+    for engine, name in ((several, "several.wav"), (one, "one.wav")):
+        engines.process_file_in_chunks(engine, source, tmp_path / name,
+                                       chunk_seconds=2.0, overlap_seconds=0.25)
+    assert (tmp_path / "several.wav").read_bytes() == (tmp_path / "one.wav").read_bytes()
+    assert several.went == {1: [], 2: [2, 2], 3: [3, 1], 9: [4]}[at_once]

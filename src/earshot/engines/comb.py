@@ -332,6 +332,20 @@ def _highpass(rate: int):
     return signal.butter(4, 20.0 / (rate / 2), btype="high", output="sos")
 
 
+def at_most(x: np.ndarray, rate: int) -> float:
+    """The loudest a steady hum in ``x`` can be, dB: what is steady is there in the quietest
+    moment too. A moment is 100 ms, whole cycles of both mains frequencies, so the answer
+    does not depend on where in a cycle it falls. A gate breaks the promise."""
+    from scipy import signal
+
+    x = np.asarray(x, dtype=np.float64)
+    power = signal.sosfiltfilt(_highpass(rate), x - x.mean()) ** 2
+    total = np.concatenate([[0.0], np.cumsum(power)])
+    long = min(len(x), rate // 10)
+    starts = np.arange(0, len(x) - long + 1, max(1, rate // 50))
+    return float(10 * np.log10(max(0.0, (total[starts + long] - total[starts]).min()) / long + 1e-20))
+
+
 class Hum(NamedTuple):
     wave: np.ndarray  # the hum alone, to be subtracted
     harmonics: list[int]

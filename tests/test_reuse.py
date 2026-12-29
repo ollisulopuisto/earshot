@@ -153,6 +153,16 @@ def test_the_program_starts_once_for_many_stretches(monkeypatch):
     np.testing.assert_allclose(y[28 * RATE: 33 * RATE], x[28 * RATE: 33 * RATE] / 2, atol=1e-6)
 
 
+def test_the_program_starts_once_for_many_minutes(monkeypatch):
+    x, starts = _five_stretches(), []
+    minutes = [x, np.zeros(RATE, np.float32), -0.5 * x]
+    engine = _pretend(monkeypatch, _echoing([]), starts)
+    made = engine.process_all(minutes, RATE)
+    assert len(starts) == 2
+    for minute, out in zip(minutes, made, strict=True):
+        np.testing.assert_array_equal(out, engine.process(minute, RATE))
+
+
 def test_a_stretch_the_program_left_out_is_an_error(monkeypatch):
     def forgets(command, **_):
         done = _echoing([])(command)

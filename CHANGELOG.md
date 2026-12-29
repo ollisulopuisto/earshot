@@ -6,6 +6,13 @@ written afterwards from `git log`; the commit messages carry the numbers.
 
 ## [Unreleased]
 
+- **`route` looks for hum only where there can be some.** A steady hum is there in the
+  quietest moment too, so where each half minute has a moment 70 dB under the speech, and
+  listening found no audible hum in the speech either, the search is skipped. That is 45 of
+  the 57 one-minute pieces of a real call. Five of those took 4.7 processor seconds
+  instead of 53.7; no sample changed by more than -81 dBFS. In one near-silent minute the old search also took out something that was not hum.
+- **The call models start once for two minutes instead of for each.** Same samples, no more
+  memory. The progress bar moves two minutes at a time.
 - **New command `earshot verify RECORDING RESTORED`** says what a restored file lost and
   what it made up, with the times to listen to, and fails when that is too much. It takes
   about 10 seconds for a 56-minute call. On one real call v26.12.26.1 lost 8 sounds of a

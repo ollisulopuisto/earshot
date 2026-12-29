@@ -69,14 +69,21 @@ def test_no_download_names_the_files(tmp_path, monkeypatch):
 
 def test_the_audiocpp_result_is_brought_back_in_time_and_level(monkeypatch):
     """That build comes back 7.5 ms late, with its input scaled to a 0.9 peak."""
-    def model(command, family, path, audio, rate, **_):
-        late = np.concatenate([np.zeros(360, np.float32), audio])
-        return late[: len(audio)] * 0.9 / np.abs(audio).max(), rate
+    def model(command, family, path, pieces, rate, **_):
+        starts.append(len(pieces))
+        late = [np.concatenate([np.zeros(360, np.float32), audio]) for audio in pieces]
+        return [(y[: len(x)] * 0.9 / np.abs(x).max(), rate)
+                for x, y in zip(pieces, late, strict=True)]
 
-    monkeypatch.setattr(sidon.audiocpp, "convert", model)
+    starts = []
+    monkeypatch.setattr(sidon.audiocpp, "convert_all", model)
     x = np.random.default_rng(0).normal(0, 0.05, RATE).astype(np.float32)
-    out = sidon.SidonCppEngine("program", "model").process(x, RATE)
-    np.testing.assert_allclose(out, x, atol=1e-6)
+    engine = sidon.SidonCppEngine("program", "model")
+    np.testing.assert_allclose(engine.process(x, RATE), x, atol=1e-6)
+    minutes = [x, np.zeros(RATE, np.float32), 0.1 * x[:9000]]
+    for given, out in zip(minutes, engine.process_all(minutes, RATE), strict=True):
+        np.testing.assert_allclose(out, given, atol=1e-6)
+    assert starts == [1, 2], "one start for all, and none for silence"
 
 
 def _engine(spec="sidon"):
@@ -153,11 +160,11 @@ def test_a_minute_goes_in_with_its_pauses_as_they_are(monkeypatch):
 
     sent = []
 
-    def convert(command, family, model, audio, rate, **options):
-        sent.append(len(audio))
-        return np.zeros(len(audio) + sidon.DELAY, np.float32), rate
+    def convert_all(command, family, model, pieces, rate, **options):
+        sent.extend(map(len, pieces))
+        return [(np.zeros(len(x) + sidon.DELAY, np.float32), rate) for x in pieces]
 
-    monkeypatch.setattr(audiocpp, "convert", convert)
+    monkeypatch.setattr(audiocpp, "convert_all", convert_all)
     x = np.zeros(20 * 48000, np.float32)
     x[48000:2 * 48000] = x[-48000:] = 0.1
     y = sidon.SidonCppEngine("/bin/echo", "model.gguf").process(x, 48000)

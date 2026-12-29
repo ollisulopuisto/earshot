@@ -21,7 +21,7 @@ from typing import NamedTuple
 
 import numpy as np
 
-from . import EngineError, Loaded, cpu_thread_budget, gate, keepvoice, register
+from . import EngineError, Loaded, comb, cpu_thread_budget, gate, keepvoice, register
 from .declip import clipped
 from .fillgaps import gaps
 
@@ -91,6 +91,7 @@ class Choice(NamedTuple):
     model: str | None
     why: str  # it needs that model
     reasons: list[str]
+    hum_db: float = -np.inf  # level of the hum that was taken out
 
 
 class RouteEngine:
@@ -112,9 +113,11 @@ class RouteEngine:
         found = gate.measured(x, rate)
         repairs, notes = self.repairs(x, rate, {kind for kind, _ in found})
         reasons = [why for _, why in found] + notes
-        out = x.copy()
+        out, hum_db = x.copy(), -np.inf
         for spec in repairs:
-            out = self.run(spec, out, rate)
+            before, out = out, self.run(spec, out, rate)
+            if spec == REPAIRS["hum"]:
+                hum_db = _db(before - out)
         if repairs:  # they may have been all it needed
             found = gate.measured(out, rate)
         kinds = {kind for kind, _ in found}
@@ -124,14 +127,19 @@ class RouteEngine:
             if noise:
                 first, found, reasons = "bak", noise, reasons + [why for _, why in noise]
         why = next((why for kind, why in found if kind == first), "")
-        return Choice(out, repairs, self.models.get(first), why, reasons)
+        return Choice(out, repairs, self.models.get(first), why, reasons, hum_db)
 
     def run(self, spec: str, x: np.ndarray, rate: int) -> np.ndarray:
+        return self.run_all(spec, [x], rate)[0]
+
+    def run_all(self, spec: str, xs: list[np.ndarray], rate: int) -> list[np.ndarray]:
         from . import load as load_engine
+        from . import process_all
 
         if spec not in self._loaded:
             self._loaded[spec] = load_engine(spec).engine
-        return np.asarray(self._loaded[spec].process(x, rate), dtype=np.float32)
+        return [np.asarray(y, dtype=np.float32)
+                for y in process_all(self._loaded[spec], xs, rate)]
 
     def repairs(self, x: np.ndarray, rate: int, kinds: set[str]) -> tuple[list[str], list[str]]:
         """The repairs that are due, the exact ones however little there is to repair,
@@ -157,7 +165,8 @@ class RouteEngine:
 
         with sf.SoundFile(str(path)) as file:
             rate = file.samplerate
-            stretches = _samples(_levels(file))
+            levels = _levels(file)
+            stretches = _samples(levels)
 
             def listen(start: int) -> Choice:
                 with sf.SoundFile(str(path)) as own:
@@ -168,7 +177,7 @@ class RouteEngine:
             gate.warm_up()  # its models load once, before the threads ask for them
             votes: Counter[str | None] = Counter()
             why: dict[str | None, str] = {}  # the first sample that said so
-            mains = set()
+            mains, hum_db = set(), -np.inf
             left = sum(seconds for _, seconds in stretches)
             listeners = min(cpu_thread_budget(), LISTENERS)
             with ThreadPoolExecutor(listeners) as pool:
@@ -178,15 +187,18 @@ class RouteEngine:
                     votes[said.model] += seconds
                     why.setdefault(said.model, said.why)
                     mains.update(HUM_AT.findall(" ".join(said.reasons)))
+                    hum_db = max(hum_db, said.hum_db)
                     left -= seconds
                     if self._decided(votes, left):
                         break
                     if i + listeners < len(stretches):
                         coming.append(pool.submit(listen, stretches[i + listeners][0]))
         model = self._most_needed(votes)
+        unheard = np.percentile(levels, 95) - UNHEARD_DB if votes else -np.inf
         return SettledRoute(self, model, why.get(model, ""),
                             votes[model] / votes.total() if votes else 0.0,
-                            mains.pop() if len(mains) == 1 else None)
+                            mains.pop() if len(mains) == 1 else None,
+                            unheard if hum_db < unheard else -np.inf)
 
     def _most_needed(self, votes: Counter[str | None]) -> str | None:
         # Untouched unless at least half of the speech needs something: a model
@@ -223,6 +235,13 @@ LISTENERS = 4
 # track's loud seconds. Bleed in real sessions sat 14 to 16 dB under the owner's
 # voice (docs/handover.md, 2026-12-24).
 OWN_WITHIN_DB = 12.0
+# Hum this far under the loud seconds is not heard: with speech at 70 dB SPL, a loud
+# conversation, it is at 0. Where the pauses leave no room for more, the search for it is
+# skipped: most of the CPU work on 45 of the 57 pieces of a real call (2026-12-29), where it
+# also "found" -86 dB of hum in a minute whose quietest moment was at -132. A gate can hide
+# hum in the pauses, so listening must not have found any in the speech either.
+UNHEARD_DB = 70.0
+STEADY_S = 30  # hum may start in the middle of a minute, so each of these needs its pause
 # Below this no one spoke into the microphone; `reuse` draws the same line.
 UNUSED_DB = -65.0
 
@@ -257,11 +276,12 @@ class SettledRoute:
     they find. Hum above all, which ten seconds are often too short to hear."""
 
     def __init__(self, route: RouteEngine, model: str | None, reason: str, share: float,
-                 mains: str | None = None):
+                 mains: str | None = None, unheard: float = -np.inf):
         self.route, self.model, self.reason, self.share = route, model, reason, share
         self.mains = mains  # hertz, where every sample with a hum had the same
-        # Without a model the CPU has all the work, so two minutes are repaired at once.
-        self.ahead = 1 if model else 2
+        self.unheard = unheard  # dB; hum under this may stay
+        # Two minutes are repaired side by side, and go to a model in one start.
+        self.ahead, self.at_once = 2, 2 if model else 1
         self.name = route.name
         self.parts = 0
         self.repaired: Counter[str] = Counter()  # in how many of the parts each did something
@@ -276,20 +296,36 @@ class SettledRoute:
         if not len(x) or max(_db(x[at : at + rate]) for at in range(0, len(x), rate)) < UNUSED_DB:
             return None  # a model may invent a voice here
         out, did = x.copy(), []
-        for spec in self.route.repairs(x, rate, {"hum"})[0]:
+        for spec in self.route.repairs(x, rate, {"hum"} if self._may_hum(x, rate) else set())[0]:
             here = f"{spec}:{self.mains}" if spec == "dehum" and self.mains else spec
             before, out = out, self.route.run(here, out, rate)
             if not np.array_equal(before, out):
                 did.append(spec)
         return out, did
 
+    def _may_hum(self, x: np.ndarray, rate: int) -> bool:
+        parts = np.array_split(x, max(1, len(x) // (STEADY_S * rate)))
+        return any(comb.at_most(part, rate) >= self.unheard for part in parts)
+
     def finish(self, audio: np.ndarray, prepared, rate: int) -> np.ndarray:
-        self.parts += 1
-        if prepared is None:
-            return np.asarray(audio, dtype=np.float32).reshape(-1).copy()
-        out, did = prepared
-        self.repaired.update(did)
-        return self.route.run(self.model, out, rate) if self.model else out
+        return self.finish_all([audio], [prepared], rate)[0]
+
+    def finish_all(self, chunks, prepared, rate: int) -> list[np.ndarray]:
+        """``finish`` for several chunks, in the order of the recording."""
+        self.parts += len(chunks)
+        out = []
+        for audio, one in zip(chunks, prepared, strict=True):
+            if one is None:
+                out.append(np.asarray(audio, dtype=np.float32).reshape(-1).copy())
+            else:
+                out.append(one[0])
+                self.repaired.update(one[1])
+        sent = [i for i, one in enumerate(prepared) if one is not None] if self.model else []
+        if sent:
+            for i, y in zip(sent, self.route.run_all(self.model, [out[i] for i in sent], rate),
+                            strict=True):
+                out[i] = y
+        return out
 
     def __str__(self) -> str:
         if not self.model:

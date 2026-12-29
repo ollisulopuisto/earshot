@@ -164,6 +164,14 @@ def process_in_chunks(
     return out
 
 
+def process_all(engine, pieces: list[np.ndarray], rate: int) -> list[np.ndarray]:
+    """``engine.process`` for several recordings, each on its own. An engine with a
+    ``process_all`` gets them together: one that starts a program for each call starts it once."""
+    if len(pieces) > 1 and hasattr(engine, "process_all"):
+        return engine.process_all(pieces, rate)
+    return [engine.process(x, rate) for x in pieces]
+
+
 # What a restored file can be written as, by extension.
 _OUTPUT_FORMATS = {
     ".wav": ("WAV", "PCM_24"), ".wave": ("WAV", "PCM_24"), "": ("WAV", "PCM_24"),
@@ -231,7 +239,8 @@ def process_file_in_chunks(
     An engine may split ``process`` in two, ``prepare(x, rate)`` for the CPU and
     ``finish(x, prepared, rate)`` for the GPU. The next chunk is then prepared while
     this one is finished; ``finish`` runs in order, and the samples are the same. With
-    an attribute ``ahead`` that many are prepared at once, side by side.
+    an attribute ``ahead`` that many are prepared at once, side by side. With ``at_once``
+    that many go through ``finish_all(chunks, prepared, rate)`` together.
 
     ``on_block(start, input, output)``, when given, is called once per
     flushed region; the regions tile the recording contiguously from 0, so
@@ -296,6 +305,8 @@ def process_file_in_chunks(
         # The chunks after this one that are being prepared. Each one held is memory.
         ahead = max(1, getattr(engine, "ahead", 1))
         coming: deque = deque()
+        at_once = getattr(engine, "at_once", 1) if prepare else 1
+        finished: deque = deque()  # (chunk, result), when several are finished together
         unread = 0  # where the next chunk to read starts
 
         def fill(count: int) -> None:
@@ -313,14 +324,25 @@ def process_file_in_chunks(
             # read: step back to pos, or every chunk after the first starts
             # where the previous one ended and the crossfade joins different
             # audio.
-            x, ready = coming.popleft()
-            if ready is None:
-                made = engine.process(x, rate)
-                fill(1)
-            else:
-                prepared = ready.result()
+            if finished:
+                x, made = finished.popleft()
+            elif at_once > 1:
+                fill(at_once)
+                chunks, waiting = zip(*(coming.popleft() for _ in range(min(at_once, len(coming)))),
+                                      strict=True)
+                prepared = [one.result() for one in waiting]
                 fill(ahead)
-                made = engine.finish(x, prepared, rate)
+                finished.extend(zip(chunks, engine.finish_all(chunks, prepared, rate), strict=True))
+                x, made = finished.popleft()
+            else:
+                x, ready = coming.popleft()
+                if ready is None:
+                    made = engine.process(x, rate)
+                    fill(1)
+                else:
+                    prepared = ready.result()
+                    fill(ahead)
+                    made = engine.finish(x, prepared, rate)
             # Copied, for the same reason as process_in_chunks: an engine
             # may return a view of its input, and fading that in place
             # rewrites the recording.

@@ -1,0 +1,75 @@
+{
+ "what": "The hum search skipped where the pauses leave no room for hum, and call models started once for two minutes; M1 Max, 29 December 2026, load near 300, so CPU seconds and no wall times. out/bench/skip_real.py, skip.py, bound.py, pair.py, batch.py, matrix.py, isobatch.py, chipmunk.py",
+ "hum search, whole 56-minute call": {
+  "pieces": 57,
+  "skipped": 45,
+  "cpu_s, asking about all": 15,
+  "five skipped pieces, cpu_s": {
+   "before": [
+    11.7,
+    7.7,
+    12.4,
+    6.8,
+    15.1
+   ],
+   "after": [
+    0.5,
+    0.5,
+    0.6,
+    0.5,
+    2.6
+   ]
+  },
+  "biggest changed sample, dbfs": [
+   -99,
+   -81,
+   -87,
+   -97,
+   null
+  ]
+ },
+ "one start for several": {
+  "sidon, 4 pieces of 20 s, s": {
+   "four starts": [
+    42.2,
+    41.9
+   ],
+   "one start": [
+    36.2,
+    36.2
+   ]
+  },
+  "peak_gb": {
+   "four starts": 0.98,
+   "one start": 1.0
+  },
+  "largest difference": 0.0,
+  "call chain, 2 pieces of 30 s, largest difference": 0.0
+ },
+ "not built": {
+  "60 harmonics by one matrix product, cpu_s": {
+   "before": 5.8,
+   "after": 0.96
+  },
+  "isolator per 10 ms frame, ms, loaded Mac": {
+   "cpu": 141,
+   "coreml neural engine": 189,
+   "coreml gpu": 157,
+   "coreml answer": "NaN"
+  },
+  "RE-USE on faster speech, one 20 s clip, DNSMOS sig/bak": {
+   "1x": [
+    2.71,
+    3.92
+   ],
+   "1.5x": [
+    2.85,
+    3.85
+   ],
+   "2x": [
+    2.93,
+    3.88
+   ]
+  }
+ }
+}

@@ -102,7 +102,7 @@ def test_hum_is_looked_for_in_every_chunk_whatever_the_samples_said(monkeypatch)
     ``dehum`` leaves sound without hum as it was, so asking it costs nothing."""
     ran = []
     route = route_engine.RouteEngine({"hum": "dehum", "bak": "passthrough:3"})
-    monkeypatch.setattr(route, "run", lambda spec, x, rate: ran.append(spec) or x)
+    monkeypatch.setattr(route, "run_all", lambda spec, xs, rate: ran.append(spec) or xs)
     route_engine.SettledRoute(route, "passthrough:3", "noise", 1.0).process(_voice(1.0), RATE)
     assert ran == ["dehum", "passthrough:3"]
 
@@ -203,13 +203,68 @@ def test_the_mains_frequency_is_learnt_while_listening(monkeypatch, tmp_path):
         monkeypatch.setattr(route, "choose", choose)
         monkeypatch.setattr(route_engine.RouteEngine, "_decided", lambda *a: False)
         settled = route.settle(path)
-        monkeypatch.setattr(route, "run", lambda s, x, rate, ran=ran: ran.append(s) or x * 0.5)
+        monkeypatch.setattr(route, "run_all",
+                            lambda s, xs, rate, ran=ran: ran.append(s) or [x * 0.5 for x in xs])
         settled.process(_voice(1.0), RATE)
         assert ran == [spec, "passthrough:3"]
         assert list(settled.repaired) == ["dehum"], "said by its plain name"
 
 
-def test_more_is_prepared_ahead_only_without_a_model():
+def test_two_minutes_are_prepared_ahead():
     route = route_engine.RouteEngine({"hum": "dehum"})
     assert route_engine.SettledRoute(route, None, "", 1.0).ahead == 2
-    assert route_engine.SettledRoute(route, "passthrough:3", "", 1.0).ahead == 1
+    # A model gets two minutes in one start, so two are ready for it.
+    with_model = route_engine.SettledRoute(route, "passthrough:3", "", 1.0)
+    assert (with_model.ahead, with_model.at_once) == (2, 2)
+
+
+def test_minutes_done_together_come_out_as_one_by_one():
+    clean = _voice(3.0)
+    route = route_engine.RouteEngine({"band": "passthrough:3"})
+    settled = route_engine.SettledRoute(route, "passthrough:3", "", 1.0)
+    assert route_engine.SettledRoute(route, None, "", 1.0).at_once == 1
+    minutes = [clean, np.zeros(RATE, np.float32), 0.5 * clean]
+    ready = [settled.prepare(x, RATE) for x in minutes]
+    made = settled.finish_all(minutes, ready, RATE)
+    assert settled.parts == 3
+    for x, one, y in zip(minutes, ready, made, strict=True):
+        np.testing.assert_array_equal(y, settled.finish(x, one, RATE))
+
+
+def _hummed(level_db, gated=False, seconds=20.0):
+    """A voice with full pauses, a 50 Hz buzz this far under it, and maybe a gate after both."""
+    x = _voice(seconds).astype(np.float64)
+    x /= np.sqrt(np.mean(x**2))
+    t = np.arange(len(x)) / RATE
+    talking = (t % 4 < 3).astype(float)
+    buzz = sum(np.sin(2 * np.pi * 50 * k * t + k) / k for k in range(1, 13))
+    buzz *= 10 ** (level_db / 20) / np.sqrt(np.mean(buzz**2))
+    y = x * talking + buzz * (talking if gated else 1.0)
+    return (0.1 * y + 1e-7 * np.random.default_rng(0).standard_normal(len(y))).astype(np.float32)
+
+
+@pytest.mark.parametrize(("level_db", "gated", "looked"), [
+    (-90.0, False, False),  # no one can hear it
+    (-45.0, False, True),
+    (-45.0, True, True),  # silent pauses prove nothing about a gated recording
+])
+def test_hum_is_not_searched_for_where_the_pauses_leave_no_room_for_it(
+        tmp_path, monkeypatch, level_db, gated, looked):
+    sf.write(tmp_path / "x.wav", _hummed(level_db, gated), RATE, subtype="FLOAT")
+    route = route_engine.RouteEngine({"hum": "dehum"})
+    settled = route.settle(tmp_path / "x.wav")
+    ran = []
+    monkeypatch.setattr(route, "run_all", lambda spec, xs, rate: ran.append(spec) or xs)
+    settled.process(_hummed(level_db, gated), RATE)
+    assert bool(ran) == looked
+
+
+def test_hum_that_starts_in_the_middle_of_a_minute_is_searched_for(tmp_path, monkeypatch):
+    quiet, buzzing = _hummed(-200.0), _hummed(-45.0)
+    sf.write(tmp_path / "x.wav", quiet, RATE, subtype="FLOAT")
+    route = route_engine.RouteEngine({"hum": "dehum"})
+    settled = route.settle(tmp_path / "x.wav")
+    ran = []
+    monkeypatch.setattr(route, "run_all", lambda spec, xs, rate: ran.append(spec) or xs)
+    settled.process(np.concatenate([quiet, quiet, buzzing, buzzing]), RATE)
+    assert ran

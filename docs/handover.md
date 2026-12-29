@@ -343,6 +343,20 @@ manager lists a 50 W cap; a restart has not been tried).
    that a batch gives the samples of single runs on the real model. audio.cpp waits up to
    half a second at each exit for a helper thread; `GGML_METAL_NO_RESIDENCY=1` removes it,
    but the model itself was not faster with it, so it is not set.
+   29 December, eight wild ideas, the owner: "build em all". Built: the hum search is skipped
+   where the pauses prove there is none to hear (`comb.at_most`, `SettledRoute._may_hum`), and
+   two minutes share a start of each call model (`process_all`, `finish_all`). Tried and
+   dropped: every harmonic in one matrix product (6 times less CPU for 60 harmonics, but only
+   the fallback works that way, and in 36 real minutes it had one or two); the voice isolator
+   through CoreML (Neural Engine 189 ms a frame, GPU 157, CPU 141 on a loaded Mac, and the
+   answer was NaN), which also takes one frame of one recording at a time, so no batch;
+   speech cut out as one dense tape for Sidon (58 % of what reaches it is speech, but
+   shortened pauses are what made VKP4 sizzle). RE-USE on speech sped up 1.5 times
+   (one 20 s clip: DNSMOS 2.85/3.85 against 2.71/3.92, not listened to) loses what is over
+   8 kHz, so plain 16 kHz should save as much without the trick: that is the next one to hear. Not
+   tried: one mains phase for several guests (no two tracks here hum), and Sidon on the
+   Neural Engine (needs coremltools, not installed). The "hum" of this call repeats every
+   960 samples to the sample, so it is probably a 20 ms digital clock and not mains.
 3. One small model for what RE-USE and Sidon do together: the end goal. **Parked until 1 and
    2 are done** (the owner, 28 December). First fine-tune RE-USE on longer gaps and call
    damage, if its training code is public; then one model of about its size (9.6 M
