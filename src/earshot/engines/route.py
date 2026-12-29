@@ -21,7 +21,16 @@ from typing import NamedTuple
 
 import numpy as np
 
-from . import EngineError, Loaded, comb, cpu_thread_budget, gate, keepvoice, register
+from . import (
+    EngineError,
+    Loaded,
+    comb,
+    cpu_thread_budget,
+    gate,
+    keepvoice,
+    mlx_gpu,
+    register,
+)
 from .declip import clipped
 from .fillgaps import gaps
 
@@ -298,7 +307,8 @@ class SettledRoute:
         out, did = x.copy(), []
         for spec in self.route.repairs(x, rate, {"hum"} if self._may_hum(x, rate) else set())[0]:
             here = f"{spec}:{self.mains}" if spec == "dehum" and self.mains else spec
-            before, out = out, self.route.run(here, out, rate)
+            with mlx_gpu.left_alone(bool(self.model)):  # the model before needs the GPU
+                before, out = out, self.route.run(here, out, rate)
             if not np.array_equal(before, out):
                 did.append(spec)
         return out, did

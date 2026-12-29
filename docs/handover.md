@@ -353,7 +353,17 @@ manager lists a 50 W cap; a restart has not been tried).
    speech cut out as one dense tape for Sidon (58 % of what reaches it is speech, but
    shortened pauses are what made VKP4 sizzle). RE-USE on speech sped up 1.5 times
    (one 20 s clip: DNSMOS 2.85/3.85 against 2.71/3.92, not listened to) loses what is over
-   8 kHz, so plain 16 kHz should save as much without the trick: that is the next one to hear. Not
+   8 kHz, so plain 16 kHz should save as much without the trick: that is the next one to hear.
+   Later that day, the owner: "go MLX whenever possible on the mac port". Built behind the
+   `mlx` extra: the hum search and the voice isolator. Choosing for the 56-minute call: 208 ->
+   50 CPU s, 113 -> 68 to 80 s of wall time, peak memory 0.6 -> 1.3 to 1.9 GB. The GPU was
+   not well: 1.5 TFLOPS at best in a matrix product, where 10 is expected, so time it again
+   after a restart (`out/bench/gpu_health.py`, `where.py`). Learned: small jobs that wait for
+   an answer lose (the hum's refinement loop stayed on the processor); one stretch leaves the
+   GPU idle, so those that wait go in together (four: 23 -> 15 s); macOS ends a job that is
+   too long, so layers along time go 256 steps at a time and a failure falls back to the
+   processor. Kept off the GPU while a call model needs it. Not tried on an 8 GB Mac. Next
+   for MLX: `wpe`, the heaviest repair on the processor. Not
    tried: one mains phase for several guests (no two tracks here hum), and Sidon on the
    Neural Engine (needs coremltools, not installed). The "hum" of this call repeats every
    960 samples to the sample, so it is probably a 20 ms digital clock and not mains.
@@ -485,7 +495,12 @@ Left:
 5. `measure_denoise.py` lets the speaker and DNSMOS models use every core in
    every worker. Capped from outside for this run; not fixed in the script.
 
-**DPDFNet on a GPU, prepared but not built** (2026-12-23). The ONNX export
+**DPDFNet on a GPU: built for the Mac on 2026-12-29** (`dpdfnet_mlx.py`, the `mlx` extra),
+from the graph and the pinned weights, so the PyTorch route below is only of use for CUDA.
+Each layer goes through the whole recording before the next one. Output -159 dBFS from
+onnxruntime's with the sound at -23.
+
+The older plan (2026-12-23): the ONNX export
 takes one 10 ms frame at a time, so a GPU would only wait. The authors'
 PyTorch model (github.com/ceva-ip/DPDFNet, commit `9bd9844`,
 `model/dpdfnet_48khz_hr.py` and four files beside it, Apache-2.0; checkpoint

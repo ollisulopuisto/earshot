@@ -1,5 +1,7 @@
 """The joint hum fit: what it removes, and that it abstains without hum."""
 
+from concurrent.futures import ThreadPoolExecutor
+
 import numpy as np
 import pytest
 
@@ -223,3 +225,56 @@ def test_the_quietest_moment_is_never_under_the_hum(nominal):
     assert abs(comb.at_most(hum + talk, RATE) - level) < 0.5
     assert comb.at_most(hum + talk + 0.01, RATE) < level + 0.5  # an offset is not hum
     assert comb.at_most(np.zeros(RATE), RATE) < -190
+
+
+def test_the_gpu_is_left_to_the_models_and_to_those_who_ask(monkeypatch):
+    from earshot.engines import mlx_gpu
+
+    monkeypatch.setattr(mlx_gpu, "mlx", lambda: object())
+    monkeypatch.delenv("EARSHOT_DEVICE", raising=False)
+    assert mlx_gpu.wanted()
+    with mlx_gpu.left_alone():
+        assert not mlx_gpu.wanted()
+        with ThreadPoolExecutor(1) as pool:
+            assert pool.submit(mlx_gpu.wanted).result(), "another recording has its own say"
+    with mlx_gpu.left_alone(False):
+        assert mlx_gpu.wanted()
+    monkeypatch.setenv("EARSHOT_DEVICE", "cpu")
+    assert not mlx_gpu.wanted()
+
+
+def test_without_mlx_the_processor_does_it(monkeypatch):
+    from earshot.engines import mlx_gpu
+
+    monkeypatch.setattr(mlx_gpu, "mlx", lambda: None)
+    assert comb._sound(np.zeros(RATE), RATE).on_gpu is None
+
+
+@pytest.mark.parametrize("rate", [8000, 44100, 48000])
+def test_the_gpu_finds_the_same_hum(monkeypatch, rate):
+    from earshot.engines import mlx_gpu
+
+    monkeypatch.delenv("EARSHOT_DEVICE", raising=False)
+    if mlx_gpu.mlx() is None:
+        pytest.skip("needs earshot[mlx] on an Apple Mac")
+    t = np.arange(12 * rate) / rate
+    phase = 50 * t + 0.02 * np.sin(2 * np.pi * t / 9)
+    x = 1e-3 * sum(np.cos(2 * np.pi * k * phase + k * k) / k for k in range(1, 30))
+    x += np.random.default_rng(0).standard_normal(len(t)) * 0.02 * (t % 3 < 2)
+    with mlx_gpu.left_alone():
+        by_hand = comb._sound(x, rate)
+    there = comb._sound(x, rate)
+    assert there.on_gpu is not None and by_hand.on_gpu is None
+    one, two = (comb._frames(sound, phase, 60) for sound in (by_hand, there))
+    np.testing.assert_array_equal(one.centres, two.centres)
+    # 32 bits have a noise of their own, 130 dB under the sound.
+    np.testing.assert_allclose(two.lines, one.lines, rtol=0, atol=3e-7 * np.abs(x).max())
+    np.testing.assert_allclose(two.between, one.between, rtol=1e-3, atol=1e-12)
+
+    with ThreadPoolExecutor(4) as pool:  # `route` hears four stretches at once
+        found = list(pool.map(lambda _: comb.strongest(x, rate), range(4)))
+    with mlx_gpu.left_alone():
+        want = comb.strongest(x, rate)
+    for hum in found:
+        assert hum.harmonics == want.harmonics
+        assert np.abs(hum.wave - want.wave).max() < 1e-3 * np.abs(want.wave).max()

@@ -66,6 +66,10 @@ dash instead of the +1.00 it used to.
 ```bash
 uv pip install -e ".[dev]"
 
+# On an Apple Mac: the hum search and the noise check on the GPU, about a quarter of the
+# processor work. Another 177 MB; EARSHOT_DEVICE=cpu does without it.
+uv pip install -e ".[mlx]"
+
 # Works with nothing installed: synthetic material, the passthrough control
 earshot bench
 

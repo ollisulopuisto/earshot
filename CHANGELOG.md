@@ -11,6 +11,11 @@ written afterwards from `git log`; the commit messages carry the numbers.
   listening found no audible hum in the speech either, the search is skipped. That is 45 of
   the 57 one-minute pieces of a real call. Five of those took 4.7 processor seconds
   instead of 53.7; no sample changed by more than -81 dBFS. In one near-silent minute the old search also took out something that was not hum.
+- **On Apple Macs the hum search and the noise check can use the GPU**, with
+  `pip install earshot[mlx]` (Apple's MLX, 177 MB). Choosing for a 56-minute call took 50
+  processor seconds instead of 208 and 68 to 80 s instead of 113, with up to 1.9 GB of
+  memory instead of 0.6. `EARSHOT_DEVICE=cpu` turns it off, and if the GPU fails the
+  processor takes over. Without the extra nothing changes.
 - **The call models start once for two minutes instead of for each.** Same samples, no more
   memory. The progress bar moves two minutes at a time.
 - **New command `earshot verify RECORDING RESTORED`** says what a restored file lost and

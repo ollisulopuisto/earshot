@@ -1,0 +1,62 @@
+{
+ "what": "The hum search and DPDFNet-8 through MLX 0.33.0 on an M1 Max, 29 December 2026. Other programs were running (load 7 to 240) and the GPU was slow, so wall times are pessimistic. out/bench/mlx_real.py, together.py, gpu_health.py, dpdf_try.py",
+ "gpu that day": {
+  "matmul 3072, tflops": {
+   "best": 1.54,
+   "worst": 0.13,
+   "on paper": 10.6
+  }
+ },
+ "choosing for a 56-minute call": {
+  "processor": {
+   "wall_s": 113.1,
+   "cpu_s": 208,
+   "peak_gb": 0.62
+  },
+  "gpu, one stretch at a time": {
+   "wall_s": 68.1,
+   "cpu_s": 50,
+   "peak_gb": 1.31
+  },
+  "gpu, waiting stretches together": {
+   "wall_s": [
+    80.5,
+    70.6
+   ],
+   "cpu_s": 52,
+   "peak_gb": 1.89
+  },
+  "choice": "the same: no model, mains 50, unheard -89.1"
+ },
+ "isolator": {
+  "difference from onnxruntime, dbfs": -159.5,
+  "level of the sound, dbfs": -23.2,
+  "10 s of sound, cpu_s": {
+   "processor": [
+    5.8,
+    13.9
+   ],
+   "gpu": [
+    0.41,
+    0.49
+   ]
+  },
+  "four stretches of 10 s, wall_s": {
+   "one at a time": 23.3,
+   "together": [
+    14.5,
+    16.0
+   ],
+   "largest difference between the two": 0.0
+  },
+  "same yes or no, stretches": "14 of 14, 12 of them yes"
+ },
+ "hum search, a minute with hum, cpu_s": {
+  "processor": 12.3,
+  "gpu": 4.1,
+  "hum apart, dbfs": [
+   -108,
+   -121
+  ]
+ }
+}
