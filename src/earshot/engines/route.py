@@ -21,6 +21,7 @@ from typing import NamedTuple
 
 import numpy as np
 
+from .. import speech as speech_times
 from . import (
     EngineError,
     Loaded,
@@ -163,19 +164,22 @@ class RouteEngine:
         return ([REPAIRS[kind] for kind in due],
                 [f"{present[kind]} {unit[kind]}" for kind in due if kind not in kinds])
 
-    def settle(self, path) -> SettledRoute:
+    def settle(self, path, speech: list[tuple[float, float]] | None = None) -> SettledRoute:
         """Choose once for a whole file: one microphone, one speaker.
 
         Listens to the stretches where the owner of the microphone is loudest, spread
         over the track, and takes the model that most of that speech needs. Reading
         everything would run a voice isolator over the hour just to choose.
+
+        ``speech``, from ``earshot.speech.read``, says when the owner speaks. Then nothing
+        else is listened to, and the model gets nothing else.
         """
         import soundfile as sf
 
         with sf.SoundFile(str(path)) as file:
             rate = file.samplerate
             levels = _levels(file)
-            stretches = _samples(levels)
+            stretches = _samples(levels, speech)
 
             def listen(start: int) -> Choice:
                 with sf.SoundFile(str(path)) as own:
@@ -207,7 +211,8 @@ class RouteEngine:
         return SettledRoute(self, model, why.get(model, ""),
                             votes[model] / votes.total() if votes else 0.0,
                             mains.pop() if len(mains) == 1 else None,
-                            unheard if hum_db < unheard else -np.inf)
+                            unheard if hum_db < unheard else -np.inf, speech,
+                            _loud(levels, speech))
 
     def _most_needed(self, votes: Counter[str | None]) -> str | None:
         # Untouched unless at least half of the speech needs something: a model
@@ -253,6 +258,7 @@ UNHEARD_DB = 70.0
 STEADY_S = 30  # hum may start in the middle of a minute, so each of these needs its pause
 # Below this no one spoke into the microphone; `reuse` draws the same line.
 UNUSED_DB = -65.0
+LEARN_S = 5
 
 
 def _db(x: np.ndarray) -> float:
@@ -265,11 +271,31 @@ def _levels(file) -> np.ndarray:
                      for block in file.blocks(file.samplerate, dtype="float32", always_2d=True)])
 
 
-def _samples(level: np.ndarray) -> list[tuple[int, float]]:
+def _told(level: np.ndarray, speech) -> np.ndarray:
+    """Which seconds are the owner's, by at least half; all of them when nobody told."""
+    if speech is None:
+        return np.ones(len(level), dtype=bool)
+    share = np.zeros(len(level))
+    for a, b in speech:
+        for i in range(int(a), min(len(level), int(np.ceil(b)))):
+            share[i] += min(b, i + 1) - max(a, i)
+    return share >= 0.5
+
+
+def _loud(level: np.ndarray, speech) -> float:
+    """dB above which a sound is as loud as the owner's own speech."""
+    told = _told(level, speech)
+    if speech is None or not told.any():
+        return np.inf
+    return float(np.percentile(level[told], 95)) - speech_times.MISSED_WITHIN_DB
+
+
+def _samples(level: np.ndarray, speech=None) -> list[tuple[int, float]]:
     """``(start, seconds of the owner's speech)``: the best stretch of each part of the track."""
-    if not len(level) or np.percentile(level, 95) < UNUSED_DB:
+    told = _told(level, speech)
+    if not told.any() or np.percentile(level[told], 95) < UNUSED_DB:
         return []
-    own = level > np.percentile(level, 95) - OWN_WITHIN_DB
+    own = told & (level > np.percentile(level[told], 95) - OWN_WITHIN_DB)
     total = np.concatenate([[0], np.cumsum(own)])
     starts = np.arange(0, max(1, len(level) - SAMPLE_S + 1), SAMPLE_S)
     speech = total[np.minimum(starts + SAMPLE_S, len(level))] - total[starts]
@@ -285,10 +311,13 @@ class SettledRoute:
     they find. Hum above all, which ten seconds are often too short to hear."""
 
     def __init__(self, route: RouteEngine, model: str | None, reason: str, share: float,
-                 mains: str | None = None, unheard: float = -np.inf):
+                 mains: str | None = None, unheard: float = -np.inf,
+                 speech: list[tuple[float, float]] | None = None, loud_db: float = np.inf):
         self.route, self.model, self.reason, self.share = route, model, reason, share
         self.mains = mains  # hertz, where every sample with a hum had the same
         self.unheard = unheard  # dB; hum under this may stay
+        self.speech, self.loud_db = speech, loud_db  # None: the model gets everything
+        self.background_db: float | None = None  # what the model last did to it
         # Two minutes are repaired side by side, and go to a model in one start.
         self.ahead, self.at_once = 2, 2 if model else 1
         self.name = route.name
@@ -298,7 +327,8 @@ class SettledRoute:
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
         return self.finish(audio, self.prepare(audio, rate), rate)
 
-    def prepare(self, audio: np.ndarray, rate: int) -> tuple[np.ndarray, list[str]] | None:
+    def prepare(self, audio: np.ndarray, rate: int,
+                start: int = 0) -> tuple[np.ndarray, list[str], list[tuple[int, int]]] | None:
         """The repairs, which need only the CPU: hum took 15 to 25 CPU seconds for a minute
         of a call (2026-12-28, busy M1 Max). None where there is nothing to restore."""
         x = np.asarray(audio, dtype=np.float32).reshape(-1)
@@ -311,7 +341,9 @@ class SettledRoute:
                 before, out = out, self.route.run(here, out, rate)
             if not np.array_equal(before, out):
                 did.append(spec)
-        return out, did
+        if self.speech is None:
+            return out, did, [(0, len(out))]
+        return out, did, speech_times.within(self.speech, start, out, rate, self.loud_db)
 
     def _may_hum(self, x: np.ndarray, rate: int) -> bool:
         parts = np.array_split(x, max(1, len(x) // (STEADY_S * rate)))
@@ -331,10 +363,26 @@ class SettledRoute:
                 out.append(one[0])
                 self.repaired.update(one[1])
         sent = [i for i, one in enumerate(prepared) if one is not None] if self.model else []
-        if sent:
-            for i, y in zip(sent, self.route.run_all(self.model, [out[i] for i in sent], rate),
-                            strict=True):
-                out[i] = y
+        pieces = [out[i][a:b] for i in sent for a, b in prepared[i][2]]
+        made = iter(self.route.run_all(self.model, pieces, rate) if pieces else [])
+        for i in sent:
+            spans = prepared[i][2]
+            here = [next(made) for _ in spans]
+            if self.speech is not None:
+                here = [speech_times.as_loud(out[i][a:b], y, rate, speech_times.TURN_DB)
+                        for (a, b), y in zip(spans, here, strict=True)]
+            if self.background_db is None and not spans:
+                # Before the first turn: a few seconds are enough to hear what it will do.
+                part = out[i][: LEARN_S * rate]
+                self.background_db = speech_times.quieter_db(
+                    [part], self.route.run_all(self.model, [part], rate), rate)
+            if spans == [(0, len(out[i]))]:
+                out[i] = here[0]
+                continue
+            quieter = speech_times.quieter_db([out[i][a:b] for a, b in spans], here, rate)
+            if quieter is not None:
+                self.background_db = quieter
+            out[i] = speech_times.placed(out[i], spans, here, self.background_db, rate)
         return out
 
     def __str__(self) -> str:

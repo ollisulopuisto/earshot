@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 
 from . import audio as audio_io, memory
-from . import degrade, engines, hosts, material, metrics, probes, ready, report
+from . import degrade, engines, hosts, material, metrics, probes, ready, report, speech
 from .engines import audiocpp
 
 
@@ -117,6 +117,12 @@ def main(argv: list[str] | None = None) -> int:
     restore.add_argument(
         "--no-download", action="store_true",
         help="fail rather than fetch weights that are missing; see check",
+    )
+    restore.add_argument(
+        "--speech", metavar="JSON",
+        help='when the owner of this microphone speaks, {"speech": [[start, end], ...]} in '
+             "seconds, from a program that hears every microphone. route then restores that, "
+             "and turns the rest down as far as the background went",
     )
     restore.set_defaults(func=_restore)
 
@@ -310,6 +316,14 @@ def _restore(args) -> int:
     files = material.recordings(source)
     if not files:
         return _refuse(said, f"no recordings under {source}")
+    args.turns = None
+    if args.speech:
+        if len(files) != 1 or not hasattr(loaded.engine, "settle"):
+            return _refuse(said, "--speech is for one recording and --engine route")
+        try:
+            args.turns = speech.read(args.speech)
+        except ValueError as exc:
+            return _refuse(said, str(exc))
     try:
         plan = _targets(files, args.out, loaded.engine.name)
     except ValueError as exc:
@@ -410,7 +424,7 @@ def _restore_file(path: Path, target: Path, engine, args, said: hosts.Reporter) 
         settled = None
         if hasattr(engine, "settle"):
             said.progress(path, 0, f"listening to {path.name}")
-            engine = settled = engine.settle(path)
+            engine = settled = engine.settle(path, args.turns)
             first = hosts.LISTENING
         said.progress(path, first, f"restoring {path.name}")
         frames, rate = engines.process_file_in_chunks(

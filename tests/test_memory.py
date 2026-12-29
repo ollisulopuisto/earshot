@@ -69,3 +69,9 @@ def test_a_single_file_says_nothing_about_calls(tmp_path, monkeypatch, capsys):
     assert cli.main(["restore", str(tmp_path / "one.wav"), "--engine", "passthrough",
                      "-o", str(tmp_path / "out.wav")]) == 0
     assert "audio.cpp calls run" not in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(("ram", "small"), [(8.0, True), (16.0, False), (32.0, False), (None, False)])
+def test_a_small_machine_takes_less_at_a_time(monkeypatch, ram, small):
+    monkeypatch.setattr(memory, "physical_memory_gb", lambda: ram)
+    assert memory.is_small() is small

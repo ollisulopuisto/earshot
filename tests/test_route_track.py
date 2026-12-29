@@ -152,7 +152,7 @@ def _settle(monkeypatch, tmp_path, said, workers=1):
 
     route = route_engine.RouteEngine({"band": "a", "bak": "b", "zero": "quiet"})
     monkeypatch.setattr(route, "choose", choose)
-    monkeypatch.setattr(route_engine, "_samples", lambda level: [(0, 10.0)] * len(said))
+    monkeypatch.setattr(route_engine, "_samples", lambda level, speech: [(0, 10.0)] * len(said))
     monkeypatch.setattr(gate, "warm_up", lambda: None)
     return route.settle(path).model, len(heard)
 
@@ -187,7 +187,7 @@ def test_the_mains_frequency_is_learnt_while_listening(monkeypatch, tmp_path):
     monkeypatch.setenv("EARSHOT_NUM_THREADS", "1")
     path = tmp_path / "mic.wav"
     sf.write(path, np.zeros(RATE), RATE)
-    monkeypatch.setattr(route_engine, "_samples", lambda level: [(0, 10.0)] * 4)
+    monkeypatch.setattr(route_engine, "_samples", lambda level, speech: [(0, 10.0)] * 4)
     monkeypatch.setattr(gate, "warm_up", lambda: None)
     for hums, spec in (([50, None, 50, None], "dehum:50"), ([None] * 4, "dehum"),
                        ([50, 60, 50, 50], "dehum")):

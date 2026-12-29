@@ -161,6 +161,7 @@ def check(spec: str) -> dict:
         "schema": 1,
         "engine": spec,
         "version": __version__,
+        "takes": ["speech"] if spec.partition(":")[0] == "route" else [],  # restore --speech
         "usable": not problems,
         "problems": problems,
         "models": list(needed.engines) or [spec],

@@ -335,6 +335,12 @@ manager lists a 50 W cap; a restart has not been tried).
    data lies in memory).
    In a batch, memory limits how many audio.cpp calls run at once (`memory.py`: one with 8 GB,
    four with 32), 4.5 GB each, measured on the 32 GB M1 Max. **Not tried on an 8 GB Mac.**
+   The owner, 29 December: "low-memory macs can run slower, that's fine". Under 12 GB
+   (`memory.is_small`) Sidon gets 15 s at a time, 2.8 GB instead of 4.5. macOS leaves that
+   memory out of a process's own footprint (1.1 GB), so look at the GPU's in `ioreg`
+   (`out/bench/sidon_mem3.py`). Sidon speaks at a loudness of its own: where the owner of
+   the microphone talks, neighbouring 15 s pieces came out up to 7 dB apart. Each is now moved
+   to the level of the recording, by 3 dB at most so that bleed stays down: 0.7 and 2.1 since.
    Dependabot's Python updates fail because DeepFilterNet's requirements conflict with the
    newer numpy, scipy and pytest; nothing is broken. `.github/dependabot.yml` could skip them.
 2. Orchestration. Done: the next minute's repairs run on the CPU while the GPU works, and
@@ -395,6 +401,19 @@ manager lists a 50 W cap; a restart has not been tried).
 
 `speechmix` already subtracts bleed with a fitted filter, so no separate tool is planned
 here; the clips on port 8791 tell whether turning down the rest is worth adding there.
+
+**The main use is automix in Kuulas** (the owner, 29 December); standalone comes second. Bleed
+and gating belong in the mix, which has every track, and the gate goes after earshot. The idea
+came first: automix knows who speaks when, so it could hand each track's own speaking times over, and
+the call models would skip the rest. Built the same day, the owner: "yes please!"
+(`restore --speech`, `speech.py`; the podcast repo's branch `claude/earshot-speech-times`).
+By level alone the owner spoke 21 to 76 % of seven real tracks, where RE-USE now gets 45 to
+100 % and Sidon whole minutes. Automix turns a closed microphone down by 9 dB only, so what is
+skipped is turned down like the background in the turns, or hiss would come and go. Two minutes
+with 45 s of the owner: Sidon 38 s instead of 88, nothing lost or made up, the same voice. RE-USE
+had no gain there (it skips silence itself) and is most of the time, 153 to 328 s for the same
+sound on a GPU that is not well. **To do:**
+the owner's ears, a whole automix, a release, and the podcast repo naming that release.
 
 **Bleed between tracks** (the owner, 24 December: "yes they do"). Measured in 4 s windows
 where one speaker is alone, five minutes a session, against the same windows with the

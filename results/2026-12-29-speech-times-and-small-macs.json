@@ -1,0 +1,19 @@
+{
+ "what": "restore --speech and Sidon in short pieces for small machines; M1 Max, 29 December 2026. Speaking times guessed from level, not from a mix. The GPU was slow and uneven. out/bench/turns.py, turns_time.py, turns_look.py, share2.py, small_level.py, sidon_mem3.py",
+ "share of a track for the models, eight tracks, first 20 min at most": [0.33, 0.67, 0.34, 0.24, 0.74, 0.76, 0.77, 0.37],
+ "two minutes, owner in 45 s of them": {
+  "order": ["told", "all", "all", "told"],
+  "sidon_s": [43, 88, 89, 33],
+  "reuse_s, same 45 s of sound each time": [328, 153, 208, 160],
+  "wall_s": [379, 242, 298, 193],
+  "voice likeness on the turns": {"told": 0.866, "all": 0.876},
+  "peak in the pauses, dbfs": {"recording": -68, "told": -68, "all": -45},
+  "speech level against the recording, db": {"told": 0.2, "all": 5.6},
+  "voices lost, s made up": {"told": [0, 0.0], "all": [0, 0.0]}
+ },
+ "sidon, GPU memory by length of piece": {"5 s": 1.84, "10 s": 2.33, "15 s": 2.84, "20 s": 3.37, "30 s": 4.48, "45 s": 4.21, "60 s": 4.68},
+ "45 s in pieces of 15 s, level of each piece against the recording, db": {
+  "file 5": {"whole": [4.5, 4.4, 2.9, 4.0], "short, before the correction": [-1.3, 0.8, -2.4, 4.9], "short": [0.0, -0.2, 0.1, 1.9], "voice whole and short": [0.934, 0.938], "dnsmos ovrl whole and short": [3.37, 3.34]},
+  "file 3": {"whole": [1.3, 0.1, -1.4, -0.9], "short, before the correction": [-2.1, -1.7, 1.8, -2.8], "short": [-0.2, 0.4, 0.5, -0.3], "voice whole and short": [0.884, 0.883], "dnsmos ovrl whole and short": [3.28, 3.33]}
+ }
+}

@@ -22,6 +22,9 @@ CALL_GB = 4.5
 # Of physical memory, for the process, the system and the spikes a model makes while it
 # works. Not measured: a machine that cannot spare this is already short of memory.
 SHARE = 0.6
+# Under this a machine is small: models get less at a time, which takes longer. The next
+# size up from 8 GB in Macs is 16, where one call of CALL_GB fits as it is.
+SMALL_UNDER_GB = 12.0
 
 
 @functools.lru_cache(maxsize=1)
@@ -63,3 +66,12 @@ def calls_at_once(ram_gb: float | None = None) -> int | None:
     if ram_gb is None:
         return None
     return max(1, int(SHARE * ram_gb / CALL_GB))
+
+
+def is_small() -> bool:
+    """Whether to go slower for less memory. ``EARSHOT_SMALL_MEMORY`` = 1 or 0 decides it."""
+    asked = os.environ.get("EARSHOT_SMALL_MEMORY", "").strip()
+    if asked in ("0", "1"):
+        return asked == "1"
+    ram_gb = physical_memory_gb()
+    return ram_gb is not None and ram_gb < SMALL_UNDER_GB

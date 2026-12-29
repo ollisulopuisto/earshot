@@ -17,6 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .. import memory
 from .mlx_gpu import mlx
 
 BINS, LOW = 481, 96  # of the spectrum, and those that the deep filter makes
@@ -213,7 +214,8 @@ class Network:
             name="earshot_gru", output_names=["out"], source=_GRU,
             input_names=["given", "from_state", "state_bias", "before", "size"])
         # One stretch leaves most of the GPU idle: four took it 1.4 times as long.
-        self.together = Together(self._batch)
+        # That peaked at 1.9 GB instead of 1.3, choosing for a 56-minute call.
+        self.together = Together(self._batch, most=1 if memory.is_small() else 4)
 
     def _recur(self, x, w, r, b, c):
         """``x`` is (rows, steps, inputs); a second set of weights reads it backwards."""

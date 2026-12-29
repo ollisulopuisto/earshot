@@ -240,7 +240,8 @@ def process_file_in_chunks(
     ``finish(x, prepared, rate)`` for the GPU. The next chunk is then prepared while
     this one is finished; ``finish`` runs in order, and the samples are the same. With
     an attribute ``ahead`` that many are prepared at once, side by side. With ``at_once``
-    that many go through ``finish_all(chunks, prepared, rate)`` together.
+    that many go through ``finish_all(chunks, prepared, rate)`` together. One whose
+    ``speech`` is not None is also told at which sample of the file the chunk starts.
 
     ``on_block(start, input, output)``, when given, is called once per
     flushed region; the regions tile the recording contiguously from 0, so
@@ -313,7 +314,8 @@ def process_file_in_chunks(
             nonlocal unread
             while len(coming) < count and unread is not None:
                 part = read(unread)
-                coming.append((part, _Ahead(prepare, part, rate) if prepare else None))
+                where = (unread,) if getattr(engine, "speech", None) is not None else ()
+                coming.append((part, _Ahead(prepare, part, rate, *where) if prepare else None))
                 last = unread + chunk >= total
                 unread = None if last else unread + chunk - clamped
 

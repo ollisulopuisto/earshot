@@ -16,6 +16,17 @@ written afterwards from `git log`; the commit messages carry the numbers.
   processor seconds instead of 208 and 68 to 80 s instead of 113, with up to 1.9 GB of
   memory instead of 0.6. `EARSHOT_DEVICE=cpu` turns it off, and if the GPU fails the
   processor takes over. Without the extra nothing changes.
+- **A mixing program can say when the owner of a microphone speaks**: `earshot restore
+  guest.wav --engine route --speech times.json`, with `{"speech": [[12.4, 19.0], ...]}` in
+  seconds. `route` then judges the track by the owner only and the models restore only the
+  owner's turns, each as loud as it was. The rest stays as recorded, turned down as far as
+  the model took the background down in the turns. A sound nearly as loud as the owner is
+  restored even where nobody told of it. `earshot check --json` lists it under `takes`.
+- **Macs with 8 GB go slower for less memory.** Below 12 GB, Sidon gets at most 15 seconds
+  at a time, cut in the pauses: 2.8 GB of the GPU's memory instead of 4.5, with the same
+  voice and quality scores on two 45 s excerpts. The noise check
+  on the GPU takes one stretch at a time. `EARSHOT_SMALL_MEMORY=1` asks for this on any
+  machine and `0` refuses it. Not yet tried on a real 8 GB Mac.
 - **The call models start once for two minutes instead of for each.** Same samples, no more
   memory. The progress bar moves two minutes at a time.
 - **New command `earshot verify RECORDING RESTORED`** says what a restored file lost and
