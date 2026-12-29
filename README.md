@@ -559,6 +559,9 @@ never writes over its input and keeps the length and sample rate — the same
 contract the bench enforces, because an engine that shifts a file is useless
 to an editor however it scores.
 
+A batch runs only as many audio.cpp calls at once as the computer's memory holds;
+`EARSHOT_AUDIOCPP_CALLS` sets another number.
+
 A program that runs earshot for its user adds `--progress`: percentages while it works, and
 one line of JSON per file with the model chosen, the reason, and what was repaired.
 `earshot check --engine route` says beforehand whether the engine can run on this computer

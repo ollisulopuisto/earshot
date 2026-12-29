@@ -25,6 +25,7 @@ laugh RE-USE's version was picked (blind, 2026-12-27).
 from __future__ import annotations
 
 import time
+from typing import NamedTuple
 
 import numpy as np
 
@@ -58,6 +59,31 @@ AROUND_S = 0.05  # the pitch tracker needs a little on both sides
 def _levels(x: np.ndarray, hop: int, n: int) -> np.ndarray:
     frames = x[: n * hop].astype(np.float64).reshape(n, hop)
     return 10 * np.log10((frames**2).mean(axis=1) + 1e-12)
+
+
+class _Measured(NamedTuple):
+    """One chunk's levels, read once however many sounds come back from it.
+
+    The stage runs on every chunk of a call. Until 2026-12-28 each sound squared the
+    whole recording again for its beside windows, and the speech gain levelled the
+    recording and the model's output a second time: eight passes over a 30 s chunk
+    with three sounds, three now.
+    """
+
+    hop: int
+    before: np.ndarray      # the model's input, frame by frame
+    after: np.ndarray       # its output
+    recording: np.ndarray | None  # what the chain was given, when it is known
+    power: np.ndarray | None      # the recording squared, for the beside windows
+
+
+def measure(x: np.ndarray, y: np.ndarray, rate: int,
+            original: np.ndarray | None = None) -> _Measured:
+    hop = max(1, round(FRAME_S * rate))
+    n = len(x) // hop
+    return _Measured(hop, _levels(x, hop, n), _levels(y, hop, n),
+                     None if original is None else _levels(original, hop, n),
+                     None if original is None else original.astype(np.float64) ** 2)
 
 
 def _runs(flags: np.ndarray) -> np.ndarray:
@@ -94,13 +120,14 @@ def _whole(found: list[tuple[int, int]], turned_down: np.ndarray) -> list[tuple[
 
 
 def left_out(x: np.ndarray, y: np.ndarray, rate: int,
-             original: np.ndarray | None = None) -> list[tuple[int, int]]:
+             original: np.ndarray | None = None,
+             measured: _Measured | None = None) -> list[tuple[int, int]]:
     """Sample ranges of ``x`` whose sound is missing from ``y`` and was in ``original``."""
-    hop = max(1, round(FRAME_S * rate))
-    n = len(x) // hop
+    measured = measured or measure(x, y, rate, original)
+    hop, before, after = measured.hop, measured.before, measured.after
+    n = len(before)
     if n < SHORTEST_S / FRAME_S:
         return []
-    before, after = _levels(x, hop, n), _levels(y, hop, n)
     # The 99th percentile: in a minute of listening the replies are a second or two.
     top = np.percentile(before, 99)
     sound = before > max(top - UNDER_LOUD_DB, QUIET_DB)
@@ -112,7 +139,7 @@ def left_out(x: np.ndarray, y: np.ndarray, rate: int,
     part_of_it = (before > top - FADED_DB) & (fell > SHARED_DB)
     gone = sound & (fell > LEFT_OUT_DB)
     if original is not None:
-        level = np.pad(_levels(original, hop, n), 1, constant_values=-120.0)
+        level = np.pad(measured.recording, 1, constant_values=-120.0)
         near = np.maximum(np.maximum(level[:-2], level[2:]), level[1:-1])
         part_of_it &= near > before - RAISED_DB
         turned_down &= near > before - RAISED_DB
@@ -121,20 +148,21 @@ def left_out(x: np.ndarray, y: np.ndarray, rate: int,
     return [(a * hop, len(x) if b == n else b * hop) for a, b in _whole(found, turned_down)]
 
 
-def _alone(original: np.ndarray, a: int, b: int, rate: int) -> bool:
+def _alone(measured: _Measured, a: int, b: int, rate: int) -> bool:
     """Whether the recording is near silence just before and just after ``a:b``."""
-    side, power = round(BESIDE_S * rate), original.astype(np.float64) ** 2
-    hop = max(1, round(FRAME_S * rate))
-    loudest = _levels(original[a:b], hop, (b - a) // hop).max()
+    side, power, hop = round(BESIDE_S * rate), measured.power, measured.hop
+    start = a // hop
+    inside = measured.recording[start : start + (b - a) // hop]
+    if not len(inside):
+        return False
+    loudest = inside.max()
     return all(10 * np.log10(p.mean() + 1e-12) < loudest - ALONE_DB
                for p in (power[max(0, a - side):a], power[b:b + side]) if len(p))
 
 
-def _speech_gain(original: np.ndarray, y: np.ndarray, rate: int) -> float:
+def _speech_gain(measured: _Measured) -> float:
     """How much louder the models made the speech they kept."""
-    hop = max(1, round(FRAME_S * rate))
-    n = len(y) // hop
-    before, after = _levels(original, hop, n), _levels(y, hop, n)
+    before, after = measured.recording, measured.after
     kept = (before > np.percentile(before, 99) - LOUD_DB) & (before - after < LEFT_OUT_DB)
     if not kept.any():
         return 1.0
@@ -177,10 +205,14 @@ class KeepVoiceEngine:
         A sound on its own is the recording's or silence, never the trace a model left of
         it; the owner called one the worst choice of all (2026-12-27).
         """
-        x, gain, sounds = x.copy(), _speech_gain(original, y, rate), []
+        x, sounds = x.copy(), []
         more, fade = round(AROUND_S * rate), round(FADE_S * rate)
-        for a, b in left_out(x, y, rate, original):
-            alone = _alone(original, a, b, rate)
+        measured = measure(x, y, rate, original)
+        if len(measured.before) < SHORTEST_S / FRAME_S:
+            return x, sounds
+        gain = _speech_gain(measured)
+        for a, b in left_out(x, y, rate, original, measured):
+            alone = _alone(measured, a, b, rate)
             wanted = self.keep == "all" or (
                 self.keep == "voices" and _has_voice(original[max(0, a - more):b + more], rate))
             if alone:

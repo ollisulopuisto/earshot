@@ -114,6 +114,38 @@ def test_silence_and_scraps_pass(audio):
     assert len(_wrapped(_Model()).process(x, RATE)) == len(x)
 
 
+def _three_replies():
+    """Thirty seconds: speech, and three short replies with quiet around each."""
+    x = np.zeros(30 * RATE, dtype=np.float32)
+    for start, hz in ((0.5, 120), (1.6, 140), (26.0, 130), (27.2, 110)):
+        s = int(start * RATE)
+        x[s:s + RATE] += _tone(1.0, hz, 0.1)
+    for at in (5.0, 12.0, 20.0):
+        s = int(at * RATE)
+        x[s:s + int(0.25 * RATE)] += _tone(0.25, 100, 0.05)
+    return x
+
+
+def test_the_recording_is_levelled_once_however_many_sounds_come_back(monkeypatch):
+    """The stage runs on every chunk of a call, so its work must not grow with the
+    sounds in that chunk. Until 2026-12-28 each sound squared the whole recording
+    again for its beside windows, and the speech gain levelled the recording and the
+    model's output a second time: eight passes here for three sounds."""
+    passes, levels = [], keepvoice._levels
+
+    def counted(x, hop, n):
+        passes.append(len(x))
+        return levels(x, hop, n)
+
+    monkeypatch.setattr(keepvoice, "_levels", counted)
+    recording = _three_replies()
+    engine = _wrapped(_Model((4.3, 5.3), (11.3, 12.3), (19.3, 20.3)))
+    out = engine.process(recording, RATE, recording)
+    for at in (5.0, 12.0, 20.0):
+        assert np.array_equal(_part(out, at, at + 0.25), _part(recording, at, at + 0.25)), at
+    assert len(passes) == 3, passes  # the model's input, its output, and the recording
+
+
 def test_a_sound_the_recording_never_had_stays_out():
     """RE-USE can answer silence with a murmur; Sidon is right to leave that out."""
     cleaned = _call()

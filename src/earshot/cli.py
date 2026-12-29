@@ -26,7 +26,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import audio as audio_io
+from . import audio as audio_io, memory
 from . import degrade, engines, hosts, material, metrics, probes, ready, report
 from .engines import audiocpp
 
@@ -106,7 +106,8 @@ def main(argv: list[str] | None = None) -> int:
     restore.add_argument(
         "--workers", metavar="N", type=int, default=None,
         help="number of parallel file restoration workers (default: "
-             "responsive CPU budget leaving 1 core free)",
+             "responsive CPU budget leaving 1 core free). audio.cpp calls are "
+             "counted apart, from this machine's memory: see EARSHOT_AUDIOCPP_CALLS",
     )
     restore.add_argument(
         "--progress", action="store_true",
@@ -317,6 +318,16 @@ def _restore(args) -> int:
     said = hosts.Reporter(args.progress, len(plan))
     budget = args.workers if args.workers is not None else engines.cpu_thread_budget()
     workers = max(1, min(budget, len(plan)))
+
+    # One audio.cpp call holds a model and its workspace, so this machine's memory, not
+    # its cores, decides how many of those run at once. Said out loud, because that is the
+    # difference between a batch finishing and a small MacBook being killed.
+    calls = memory.calls_at_once()
+    models = ready.needs(args.engine).assets
+    if (calls is not None and calls < workers
+            and any(asset.name.startswith("audiocpp/") for asset in models)):
+        said.say(f"{len(plan)} files, {workers} at a time; audio.cpp calls run {calls} at a "
+                 f"time on this machine's memory")
 
     def one(pair: tuple[Path, Path]) -> Path | None:
         return _restore_file(*pair, loaded.engine, args, said)

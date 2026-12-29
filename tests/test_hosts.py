@@ -156,8 +156,11 @@ def test_stopping_takes_the_child_programs_along_and_leaves_no_file(tmp_path, fi
         sys.exit(cli.main(["restore", {str(inputs)!r}, "-o", {str(outputs / "a.wav") if files == 1 else str(outputs)!r},
                            "--engine", "reuse", "--workers", "2", "--progress"]))
     """)
+    # Two calls at once, whatever this machine's memory would allow: that is what the
+    # test is about, and the limit itself is tested in test_reuse.
     run = subprocess.Popen([sys.executable, "-c", code], text=True, stdout=subprocess.PIPE,
-                           env={**os.environ, "EARSHOT_AUDIOCPP": str(slow), "EARSHOT_NO_DOWNLOAD": "1"})
+                           env={**os.environ, "EARSHOT_AUDIOCPP": str(slow), "EARSHOT_NO_DOWNLOAD": "1",
+                                "EARSHOT_AUDIOCPP_CALLS": "2"})
     children = tmp_path / "children"
     wanted = min(files, 2)
     until = time.monotonic() + 30

@@ -1,0 +1,46 @@
+{
+  "what": "What the audio.cpp call limit changes, and what the framework itself costs.",
+  "environment": {
+    "python": "3.10.12",
+    "platform": "Linux-7.3.4-x86_64-with-glibc2.35",
+    "visible_cpus": 1,
+    "ram_gb": 1.9
+  },
+  "command": "EARSHOT_NO_DOWNLOAD=1 PYTHONPATH=src uv run python scripts/measure_call_limit.py ; and a restore of ten minutes with --engine passthrough --chunk 60",
+  "mechanism": {
+    "note": "No model is involved: a stand-in for audiocpp_cli holds 300 MiB for 0.4 s and copies its input to its output, which is the shape of a real call. The numbers are about how many calls run at once and what they add up to, not about what RE-USE or Sidon would need.",
+    "rows": [
+      {
+        "limit": "1 (what an 8 GB MacBook gets)",
+        "files": 3,
+        "calls_at_once": 1,
+        "per_call_peak_mib": 312,
+        "peak_held_mib": 312
+      },
+      {
+        "limit": "none (what it was)",
+        "files": 3,
+        "calls_at_once": 3,
+        "per_call_peak_mib": 312,
+        "peak_held_mib": 936
+      }
+    ]
+  },
+  "framework": {
+    "note": "Peak memory of one restore process on ten minutes of audio with an engine that does nothing, so the file streaming and the meters are the whole cost. The models are not in it.",
+    "seconds": 600,
+    "rate": 48000,
+    "chunk_seconds": 60,
+    "peak_mib": 366
+  },
+  "scaled_from_the_repo": {
+    "reuse": "4.4 GB for eight seconds of sound at 48 kHz, M1 Max, 2026-12-24 (engines/reuse.py)",
+    "sidon": "984 MB model; its workspace has not been measured",
+    "per_call_gb_used": 4.4,
+    "share_of_memory_used": 0.6
+  },
+  "unverified": [
+    "No Apple Mac was available, so nothing here is a measurement of RE-USE or Sidon.",
+    "Whether a whole route on an 8 GB MacBook now fits has not been run: the limit makes the calls sequential, and the model's own workspace is unchanged."
+  ]
+}

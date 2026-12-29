@@ -325,6 +325,10 @@ manager lists a 50 W cap; a restart has not been tried).
    227 -> 153 s for 56 minutes, dxRevive 189. Hum removal still takes 3 GB, and its result
    varies by up to -85 dBFS from run to run, before this work too (rounding, by where its
    data lies in memory).
+   In a batch, memory limits how many audio.cpp calls run at once (`memory.py`: one with 8 GB,
+   four with 32), 4.5 GB each, measured on the 32 GB M1 Max. **Not tried on an 8 GB Mac.**
+   Dependabot's Python updates fail because DeepFilterNet's requirements conflict with the
+   newer numpy, scipy and pytest; nothing is broken. `.github/dependabot.yml` could skip them.
 2. Orchestration. Done: the next minute's repairs run on the CPU while the GPU works, and
    RE-USE starts once for all stretches of a minute (`--batch-audio-dir`; the server answers
    in 16 bits and does not stop for SIGTERM). Neither changed the GPU's work. Not checked:

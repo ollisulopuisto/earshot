@@ -22,6 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .. import memory
 from ..fetch import Asset, digest, ensure
 from . import EngineError
 
@@ -75,6 +76,21 @@ def program() -> str:
 
 _running: set[subprocess.Popen] = set()
 _stopped = threading.Event()
+
+# One call holds a model and its workspace (4.5 GB for a minute of Sidon, M1 Max,
+# 2026-12-29), so the machine's memory decides how many run at once - see ``memory``.
+_slots: threading.BoundedSemaphore | None = None
+_slots_lock = threading.Lock()
+
+
+def _slot() -> threading.BoundedSemaphore | None:
+    """The semaphore that keeps a batch from starting more calls than fit, made once."""
+    global _slots
+    with _slots_lock:
+        if _slots is None:
+            allowed = memory.calls_at_once()
+            _slots = threading.BoundedSemaphore(allowed) if allowed else None
+    return _slots
 
 
 def stop() -> None:
@@ -135,7 +151,12 @@ def convert_all(command: str, family: str, model: str, pieces: list[np.ndarray],
                      "--out-dir", str(made)]
         for name, value in options.items():
             call += ["--request-option", f"{name}={value}"]
-        code, said = _run(call)
+        slot = _slot()
+        if slot is None:
+            code, said = _run(call)
+        else:
+            with slot:
+                code, said = _run(call)
         if code or not all((made / name).exists() for name in names):
             raise EngineError(f"audio.cpp failed on {family} ({code}): {said[-600:]}")
         return [sf.read(made / name, dtype="float32") for name in names]

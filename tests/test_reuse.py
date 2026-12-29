@@ -321,3 +321,56 @@ def test_the_program_is_not_handed_the_whole_environment(tmp_path, monkeypatch):
         audiocpp.convert(str(program), "reuse", "model", np.ones(RATE, np.float32), RATE)
     seen = (tmp_path / "seen").read_text()
     assert "PATH=" in seen and "secret" not in seen
+
+
+def _program(folder, log, seconds=0.05):
+    """A stand-in for audiocpp_cli: it copies its input to its output and logs when."""
+    import sys
+
+    script = folder / "audiocpp_cli"
+    script.write_text(f"""#!{sys.executable}
+import sys, time, shutil
+call = sys.argv[1:]
+with open({str(log)!r}, "a") as handle:
+    handle.write("start %f\\n" % time.time())
+time.sleep({seconds})
+shutil.copyfile(call[call.index("--audio") + 1], call[call.index("--out") + 1])
+with open({str(log)!r}, "a") as handle:
+    handle.write("stop %f\\n" % time.time())
+""")
+    script.chmod(0o755)
+    return str(script)
+
+
+def _most_at_once(log):
+    events = [line.split() for line in log.read_text().splitlines() if line]
+    events.sort(key=lambda e: (float(e[1]), e[0] == "stop"))
+    running = most = 0
+    for kind, _ in events:
+        running += 1 if kind == "start" else -1
+        most = max(most, running)
+    return most
+
+
+def test_one_call_at_a_time_when_that_is_what_was_asked_for(tmp_path, monkeypatch):
+    """Each call holds a model and its workspace - 4.4 GB for eight seconds of RE-USE on
+    an M1 Max - so a batch of files must not start several on a small machine."""
+    import threading
+
+    monkeypatch.setenv("EARSHOT_AUDIOCPP_CALLS", "1")
+    # The limit is made once per process, and a test that ran a call before this one has
+    # already made it from this machine's memory. Start again from the setting above.
+    monkeypatch.setattr(audiocpp, "_slots", None)
+    log = tmp_path / "calls.log"
+    program = _program(tmp_path, log)
+    audio = np.zeros(RATE, np.float32)
+
+    def one():
+        audiocpp.convert(program, "reuse", tmp_path / "model.gguf", audio, RATE)
+
+    threads = [threading.Thread(target=one) for _ in range(3)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    assert _most_at_once(log) == 1

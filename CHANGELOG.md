@@ -42,6 +42,12 @@ written afterwards from `git log`; the commit messages carry the numbers.
   same sound and in the same time.
 - `route` stops listening to a file when the rest can no longer change its choice. On a
   56-minute call that took 37 % less processor work and as long as before.
+- **Several files at once no longer start more models than fit in memory.** The computer's
+  memory now sets how many audio.cpp calls run at a time: one with 8 GB, two with 16, four
+  with 32. On a 32 GB M1 Max four files took 28 s one at a time and 25 s four at a time.
+  `EARSHOT_AUDIOCPP_CALLS` sets another number. Not tried on an 8 GB Mac.
+- Putting sounds back after Sidon (`keepvoice`) measures each stretch once, with the same
+  result, and no longer fails on a recording shorter than 20 ms.
 - RE-USE no longer works on minutes where the microphone's own noise is all there is.
 
 ## [v26.12.27.2] - 2026-12-27
