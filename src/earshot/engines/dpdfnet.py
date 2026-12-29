@@ -83,7 +83,7 @@ class DPDFNetEngine:
         self.attenuation_db = attenuation_db
         self.name = f"{model}@{attenuation_db:g}dB" if attenuation_db else model
 
-    def _clean(self, x: np.ndarray) -> np.ndarray:
+    def _clean(self, x: np.ndarray, enough=None) -> np.ndarray:
         window = _window()
         frames = -(-len(x) // HOP) + 1
         padded = np.zeros((frames + LAG + 1) * HOP)
@@ -99,15 +99,17 @@ class DPDFNetEngine:
             if at >= 0:
                 bins = pair[0, 0, :, 0] + 1j * pair[0, 0, :, 1]
                 out[at : at + SIZE] += np.fft.irfft(bins, SIZE) * window
+                if enough and at % MODEL_RATE == 0 and at and enough(out[HOP : at + HOP]):
+                    break
         return out[HOP : HOP + len(x)]
 
-    def _pieces(self, x: np.ndarray) -> np.ndarray:
+    def _pieces(self, x: np.ndarray, enough=None) -> np.ndarray:
         from concurrent.futures import ThreadPoolExecutor
 
         piece, lead, fade = (int(s * MODEL_RATE) for s in (PIECE_S, LEAD_S, FADE_S))
         starts = list(range(0, max(1, len(x) - lead), piece))
         if len(starts) == 1:
-            return self._clean(x)
+            return self._clean(x, enough) if enough else self._clean(x)
 
         def clean(start):
             # The lead-in's last moment is kept, to fade over from the piece before.
@@ -127,7 +129,9 @@ class DPDFNetEngine:
             out[start : start - fade + len(part)] = part[fade:]
         return out
 
-    def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
+    def process(self, audio: np.ndarray, rate: int, enough=None) -> np.ndarray:
+        """``enough(the result so far)`` is asked after each second of a recording short
+        enough to go in whole, at 48 kHz. At its yes the rest is left silent."""
         from math import gcd
 
         from scipy.signal import resample_poly
@@ -137,7 +141,7 @@ class DPDFNetEngine:
             return x.astype(np.float32)
         common = gcd(int(rate), MODEL_RATE)
         up, down = MODEL_RATE // common, rate // common
-        out = self._pieces(x if up == down else resample_poly(x, up, down))
+        out = self._pieces(x, enough) if up == down else self._pieces(resample_poly(x, up, down))
         if up != down:
             out = resample_poly(out, down, up)
             out = np.pad(out, (0, max(0, len(x) - len(out))))[: len(x)]

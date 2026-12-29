@@ -1,0 +1,35 @@
+{
+ "what": "Memory of route without a model, and the isolator stopped early; M1 Max, 29 December 2026, busy with other work, so no wall times. out/bench/ram.py, dehum_ab.py, isolate_early.py, isolate_same.py",
+ "footprint_peak_gb": {
+  "ten minutes of a call": {
+   "before (6f7f14f)": 1.0,
+   "after": 0.65,
+   "dxRevive": 0.39
+  },
+  "whole 56-minute call": {
+   "before (6f7f14f)": 0.93,
+   "after": 0.8
+  }
+ },
+ "resident_peak_gb, ten minutes": {
+  "before": 3.19,
+  "after": 2.29
+ },
+ "samples differing, ten minutes": 0,
+ "dehum one by one, minute at 900 s, numpy peak MB": {
+  "before": 1265,
+  "after": 132
+ },
+ "isolator": {
+  "recordings": 11,
+  "stretches compared": 54,
+  "different answers": 0,
+  "cpu_s before": 695,
+  "cpu_s after": 440,
+  "mean seconds heard of 10 (51 stretches)": 5.8
+ },
+ "whole call": {
+  "samples_differing_percent": 0.36,
+  "biggest_difference_dbfs": -93.7
+ }
+}

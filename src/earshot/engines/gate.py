@@ -198,9 +198,29 @@ def isolated(audio: np.ndarray, rate: int) -> list[tuple[str, str]]:
     from scipy.signal import butter, sosfiltfilt
 
     above = butter(4, ISOLATE_FROM_HZ, "high", fs=rate, output="sos")
-    kept = sosfiltfilt(above, isolator.process(x, rate))
-    voice = sosfiltfilt(above, x)
-    removed = 10 * np.log10(np.mean((voice - kept) ** 2) / max(np.mean(voice**2), 1e-20) + 1e-20)
+    voice = max(float(np.sum(sosfiltfilt(above, x) ** 2)), 1e-20)
+
+    def removed_db(kept):
+        gone = sosfiltfilt(above, x[: len(kept)] - kept)
+        if len(kept) < len(x):  # the filter has not settled at a cut
+            gone = gone[: -rate // 20]
+        return 10 * np.log10(np.sum(gone**2) / voice + 1e-20)
+
+    # Measured against the whole recording's voice, what is removed can only add up: once
+    # over the limit the rest cannot change the answer. On 51 stretches of 11 recordings it
+    # was heard 5.8 s of 10 (2026-12-29), and it was most of the CPU work of listening.
+    sure = []
+
+    def enough(kept):
+        removed = removed_db(kept)
+        if removed > ISOLATE_ABOVE_DB:
+            sure.append(removed)
+        return bool(sure)
+
+    kept = isolator.process(x, rate, enough)
+    if sure:
+        return [("bak", f"voice isolation would remove at least {sure[0]:.1f} dB")]
+    removed = removed_db(kept)
     return [("bak", f"voice isolation would remove {removed:.1f} dB")] if removed > ISOLATE_ABOVE_DB else []
 
 

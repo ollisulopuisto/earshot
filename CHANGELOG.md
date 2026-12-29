@@ -38,8 +38,13 @@ written afterwards from `git log`; the commit messages carry the numbers.
   took 153 s instead of 227 on an M1 Max, 22 times real time; dxRevive took 189 s on the same
   Mac, on one core where this uses several. `route` learns the mains frequency while it
   listens and searches for that one only, and repairs two minutes at once.
-- **Hum removal needs less memory**: 2.4 GB instead of 4.0 for a minute at 48 kHz, with the
-  same sound and in the same time.
+- **Hum removal needs far less memory**: its largest step holds 0.13 GB for a minute at
+  48 kHz, where it held 4.0, with the same sound. A call that needed no model now peaks at
+  0.65 GB instead of 1.00 for ten minutes and 0.80 instead of 0.93 for all 56, in Activity
+  Monitor's count.
+- **Listening to noisy recordings takes less work.** `route` stops the voice isolator as
+  soon as there is certainly too much noise: 37 % less of its work on 54 stretches of 11
+  recordings, with the same answers. The report then says "at least" how much would be removed.
 - `route` stops listening to a file when the rest can no longer change its choice. On a
   56-minute call that took 37 % less processor work and as long as before.
 - **Several files at once no longer start more models than fit in memory.** The computer's

@@ -83,6 +83,9 @@ TRACK_S = 2.0
 # Harmonics worked on at once.
 WORKERS = 4
 
+# Blocks demodulated or put back at a time: a second, which stays in the cache.
+PIECE_BLOCKS = 100
+
 # Search range around the nominal mains frequency.
 SEARCH_HZ = 1.0
 
@@ -103,8 +106,11 @@ def _moving_average(z: np.ndarray, length: int) -> np.ndarray:
         (c[n] - c[n - 2 * half : n - half]) / rising[::-1]])
 
 
-def _blocks(shifted: np.ndarray, block: int) -> np.ndarray:
-    """A signal already moved to 0 Hz, lowpassed and averaged into blocks.
+def _baseband(x: np.ndarray, phase: np.ndarray, k: int, block: int) -> np.ndarray:
+    """Harmonic ``k`` of ``x`` moved to 0 Hz, lowpassed and averaged into blocks.
+
+    A piece at a time, with what the averages reach beside it: the same values as at
+    once, where each worker held 1/3 GB for a minute at 48 kHz (2026-12-29).
 
     A single block average is not enough, and measured to matter: its
     response has sidelobes, and decimating to 100 Hz folds a voice's
@@ -120,15 +126,21 @@ def _blocks(shifted: np.ndarray, block: int) -> np.ndarray:
     # the smoothing after this extends the ends by odd reflection, so one
     # contaminated edge block was amplified into -49 dB of error in the first
     # half-second of every excerpt, louder than the hum it was removing.
-    edge = min(2 * odd, len(shifted) - 1)
-    padded = np.pad(shifted, edge, mode="reflect") if edge > 0 else shifted
-    padded = _moving_average(_moving_average(padded, odd), odd)
-    shifted = padded[edge : edge + len(shifted)]
-    whole = len(shifted) // block * block
-    head = shifted[:whole].reshape(-1, block).mean(axis=1)
-    if whole < len(shifted):
-        head = np.append(head, shifted[whole:].mean())
-    return head
+    n, out = len(x), []
+    edge = min(2 * odd, n - 1)
+    for a in range(0, n, PIECE_BLOCKS * block):
+        b = min(n, a + PIECE_BLOCKS * block)
+        near = slice(max(0, a - edge), min(n, b + edge))
+        shifted = x[near] * np.exp(-1j * k * phase[near])
+        beyond = (near.start - (a - edge), b + edge - near.stop)
+        if any(beyond):
+            shifted = np.pad(shifted, beyond, mode="reflect")
+        level = _moving_average(_moving_average(shifted, odd), odd)[edge : edge + b - a]
+        whole = len(level) // block * block
+        out.append(level[:whole].reshape(-1, block).mean(axis=1))
+        if whole < len(level):
+            out.append(level[whole:].mean(keepdims=True))
+    return np.concatenate(out)
 
 
 @functools.lru_cache(maxsize=32)
@@ -346,16 +358,12 @@ class DehumEngine:
 
         import concurrent.futures
 
-        estimate = np.zeros(n)
-        treated = []
         sides_matrix = np.array(sides)
         cutoff = self.bandwidth_hz / 2
         sos = _smoothing_sos(self.bandwidth_hz, block_rate)
 
         def eval_harmonic(k: int):
-            rotation = np.exp(-1j * k * phase)
-            shifted = centred * rotation
-            blocks = _blocks(shifted, block)
+            blocks = _baseband(centred, phase, k, block)
             # Batch filter the steady block and its 4 side-neighbour offsets
             # in a single sosfiltfilt call along the last axis (shape (10, M)).
             if len(blocks) < 16 or cutoff >= block_rate / 2:
@@ -374,30 +382,29 @@ class DehumEngine:
             floor = float(np.median(around)) + 1e-12
             if 20 * np.log10(level / floor + 1e-12) < LOCAL_PROMINENCE_DB:
                 return None
-            re = np.interp(np.arange(n), positions, steady.real)
-            im = np.interp(np.arange(n), positions, steady.imag)
-            harm_est = 2 * np.real((re + 1j * im) * np.conj(rotation))
-            return k, harm_est
+            return k, steady
 
-        # Each harmonic's wave is as long as the recording, and so is all that a worker needs
-        # to find it. They are added up as they come, in order, and few are worked on at once:
-        # a minute of a call took 4 GB with nine workers and all the waves kept (2026-12-28).
-        workers = min(cpu_thread_budget(), WORKERS)
-        with concurrent.futures.ThreadPoolExecutor(workers) as pool:
-            def add(which):
-                for at in range(0, len(which), workers):
-                    for one in pool.map(eval_harmonic, which[at:at + workers]):
-                        if one:
-                            treated.append(one[0])
-                            np.add(estimate, one[1], out=estimate)
+        def without(a: int) -> np.ndarray:
+            """A piece of the recording less its harmonics, added up in order."""
+            at = np.arange(a, min(n, a + PIECE_BLOCKS * block))
+            hum, turned = np.zeros(len(at)), phase[at[0] : at[-1] + 1]
+            for k, steady in treated:
+                hum += 2 * (np.interp(at, positions, steady.real) * np.cos(k * turned)
+                            - np.interp(at, positions, steady.imag) * np.sin(k * turned))
+            return (x[at[0] : at[-1] + 1] - hum).astype(np.float32)
 
-            add(lowest)
+        # What a harmonic did is kept as its blocks, and its wave only made a piece at a
+        # time. A minute of a call took 4 GB with every wave whole (2026-12-28).
+        with concurrent.futures.ThreadPoolExecutor(min(cpu_thread_budget(), WORKERS)) as pool:
+            treated = [one for one in pool.map(eval_harmonic, lowest) if one]
             if first and not treated:
                 return nothing
-            add(harmonics[len(lowest):])
+            treated += [one for one in pool.map(eval_harmonic, harmonics[len(lowest):]) if one]
+            out = np.concatenate(list(pool.map(without, range(0, n, PIECE_BLOCKS * block))))
 
-        return (x - estimate).astype(np.float32), {
-            "nominal": nominal, "harmonics": treated, "mean_frequency": float(frequency.mean())}
+        return out, {
+            "nominal": nominal, "harmonics": [k for k, _ in treated],
+            "mean_frequency": float(frequency.mean())}
 
 
 class LockedDehumEngine:

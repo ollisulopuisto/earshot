@@ -177,7 +177,8 @@ def test_reconstructing_a_mains_cycle_ignores_frames_with_zero_weight(monkeypatc
     radius = 40 * comb.STRENGTH_S * nominal / 2
     assert max(sizes) <= int(2 * radius / comb.HOP) + 1
 def test_many_harmonics_are_not_all_held_at_once(monkeypatch):
-    """One minute of a call took 4 GB: every harmonic's own wave was kept until the last."""
+    """One minute of a call took 4 GB: every harmonic's own wave was kept until the last.
+    Then 1.4 GB, 60 times the recording: each worker still held a whole minute."""
     import tracemalloc
 
     from earshot.engines import dehum
@@ -193,4 +194,21 @@ def test_many_harmonics_are_not_all_held_at_once(monkeypatch):
     peak = tracemalloc.get_traced_memory()[1] / (8 * len(x))
     tracemalloc.stop()
     assert len(found["harmonics"]) == 60 and y.std() < 0.1 * x.std()
-    assert peak < 80, f"{peak:.0f} times the recording"
+    assert peak < 25, f"{peak:.0f} times the recording"
+
+
+@pytest.mark.parametrize("seconds", [0.6, 1.0, 7.013])
+def test_a_harmonic_is_brought_down_the_same_in_pieces_as_at_once(seconds):
+    from earshot.engines import dehum
+
+    rate = 16000
+    n, block = round(seconds * rate), 160
+    x = np.random.default_rng(1).normal(size=n)
+    phase = 2 * np.pi * 50.03 * np.arange(1, n + 1) / rate
+    odd = block | 1
+    whole = np.pad(x * np.exp(-3j * phase), 2 * odd, mode="reflect")
+    for _ in range(2):
+        whole = dehum._moving_average(whole, odd)
+    whole = whole[2 * odd :][:n]
+    whole = np.array([whole[a : a + block].mean() for a in range(0, n, block)])
+    assert np.allclose(dehum._baseband(x, phase, 3, block), whole, rtol=0, atol=1e-12)

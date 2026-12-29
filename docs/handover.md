@@ -322,7 +322,15 @@ manager lists a 50 W cap; a restart has not been tried).
    microphone's own noise passed for sound. Fixed, but only 5 % less for the whole call.
    16 kHz would take another third off. **On the whole call `route` picks no model** (the
    released version neither), so what counts there is the listening and the hum removal:
-   227 -> 153 s for 56 minutes, dxRevive 189. Hum removal still takes 3 GB, and its result
+   227 -> 153 s for 56 minutes, dxRevive 189. Hum removal took most of the memory:
+   it now works a second at a time (1265 -> 132 MB for its largest step). Ten minutes of the
+   call came out the same to the sample; of the whole call 0.4 % of the samples differ, by at
+   most -93.7 dBFS. The whole call peaks at 0.80 GB, 0.93 before.
+   Count memory as Activity Monitor does (`out/bench/foot.py`): the resident size on a Mac
+   includes what a program has let go, and said 3.2 GB where 1.0 was in use. The voice
+   isolator was 60 to 80 % of the CPU work of listening; it now stops when its answer is
+   certain (54 stretches: 695 -> 440 CPU s, no answer changed). Next: a clean recording still goes through it whole. **Not timed yet:** the Mac
+   was too busy on 29 December (load 50 to 130). Hum removal's result
    varies by up to -85 dBFS from run to run, before this work too (rounding, by where its
    data lies in memory).
    In a batch, memory limits how many audio.cpp calls run at once (`memory.py`: one with 8 GB,

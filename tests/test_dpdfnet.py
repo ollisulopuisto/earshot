@@ -76,3 +76,32 @@ def test_long_audio_is_cut_and_joined_without_a_seam(monkeypatch):
     for length in (dpdfnet.PIECE_S, dpdfnet.PIECE_S + dpdfnet.LEAD_S, 2 * dpdfnet.PIECE_S + 2.001):
         y = x[: int(length * RATE)]
         np.testing.assert_allclose(engine._pieces(y), y, atol=1e-12)
+
+
+class _Session:
+    """Holds back as many frames as the model, and keeps ``share`` of each."""
+
+    def __init__(self, share):
+        self.share, self.held, self.heard = share, [], 0
+
+    def run(self, _, given):
+        self.heard += 1
+        self.held.append(given["spec"] * self.share)
+        late = self.held.pop(0) if len(self.held) > dpdfnet.LAG else 0 * given["spec"]
+        return late, given["state"]
+
+
+@pytest.mark.parametrize(("share", "seconds"), [(0.5, 1.2), (0.99, 10.2)])
+def test_the_isolator_stops_once_there_is_certainly_too_much_noise(monkeypatch, share, seconds):
+    """What was taken out only adds up, so past the limit the rest of the ten seconds
+    cannot change the answer. On 51 stretches of 11 recordings it heard 5.8 s of 10."""
+    from earshot.engines import gate
+
+    engine = object.__new__(dpdfnet.DPDFNetEngine)
+    engine.attenuation_db, engine._inputs, engine._start = 0.0, ("spec", "state"), None
+    engine._session = _Session(share)
+    monkeypatch.setattr(gate, "_isolator", lambda: engine)
+    x = np.random.default_rng(0).normal(0, 0.1, 10 * 48000).astype(np.float32)
+    found = gate.isolated(x, 48000)
+    assert bool(found) == (share == 0.5)
+    assert engine._session.heard <= seconds * 48000 / dpdfnet.HOP
