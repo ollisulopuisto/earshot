@@ -108,6 +108,80 @@ def test_each_turn_is_as_loud_as_it_was(monkeypatch):
     assert not speech.as_loud(x, 0 * x, RATE, 6.0).any()
 
 
+def _gated(seconds=150):
+    """Closed by an editor but for 10-20, 23-25 and 100-110 s: no sound at all, or the
+    dither of a 16-bit file."""
+    x = _track(seconds)
+    is_open = np.zeros(len(x), dtype=bool)
+    for a, b in ((10, 20), (22.5, 25), (100, 110)):
+        is_open[int(a * RATE) : int(b * RATE)] = True
+    return np.where(is_open, x, 0.0).astype(np.float32)
+
+
+@pytest.mark.parametrize("dither", [0.0, 2.0**-16])
+def test_the_model_never_gets_long_digital_silence(tmp_path, monkeypatch, dither):
+    sent = []
+    x = _gated()
+    x += np.float32(dither) * np.random.default_rng(1).standard_normal(len(x)).astype(np.float32)
+    sf.write(tmp_path / "x.wav", x, RATE, subtype="FLOAT")
+    settled = _settled(monkeypatch, sent)(None, np.inf)
+    engines.process_file_in_chunks(settled, tmp_path / "x.wav", tmp_path / "y.wav",
+                                   chunk_seconds=60.0, overlap_seconds=0.5)
+    y, _ = sf.read(tmp_path / "y.wav", dtype="float32")
+    assert [round(s) for s in sent] == [16, 11], "10-25 s with its short pause, and 100-110"
+    for a, b in ((0, 9), (26, 99), (111, 150)):
+        np.testing.assert_allclose(y[a * RATE : b * RATE], x[a * RATE : b * RATE],
+                                   rtol=0, atol=2.0**-23)  # the file has 24 bits
+    np.testing.assert_allclose(y[10 * RATE : 20 * RATE], x[10 * RATE : 20 * RATE], atol=1e-6)
+
+
+def test_a_recording_that_was_never_closed_goes_to_the_model_as_before(monkeypatch):
+    """A short digital silence is a lost packet or a pause, and may need the model."""
+    sent, x = [], _track()[: 30 * RATE]
+    x[12 * RATE : 14 * RATE] = 0
+    settled = _settled(monkeypatch, sent)(None, np.inf)
+    settled.process(x, RATE)
+    assert sent == [30.0]
+
+
+def test_silence_inside_a_told_turn_is_not_sent_either(monkeypatch):
+    sent = []
+    settled = _settled(monkeypatch, sent)([(5.0, 40.0)], np.inf)
+    settled.process(_gated()[: 50 * RATE], RATE)
+    assert [round(s) for s in sent] == [16]
+
+
+def test_the_background_is_not_learned_from_digital_silence(monkeypatch):
+    """No model makes nothing quieter, so silence said that the hiss may stay."""
+    x = _track()[: 30 * RATE]
+    x[: 6 * RATE] = 0
+    settled = _settled(monkeypatch, [])([(70.0, 80.0)], np.inf)
+    y = settled.process(x, RATE)
+    np.testing.assert_allclose(y, 0.5 * x, atol=1e-3)
+    quiet, hiss = np.zeros(RATE), 0.001 * np.random.default_rng(2).standard_normal(RATE)
+    both = np.concatenate([quiet, hiss])
+    assert speech.quieter_db([both], [0.5 * both], RATE) == pytest.approx(-6.02, abs=0.1)
+    assert speech.quieter_db([quiet], [quiet], RATE) is None
+
+
+def test_the_pieces_of_a_closed_track_keep_their_level(tmp_path, monkeypatch):
+    x = _gated()
+    sf.write(tmp_path / "x.wav", x, RATE, subtype="FLOAT")
+    routed = engines.load("route").engine
+    monkeypatch.setattr(routed, "choose", lambda x, rate: route_engine.Choice(x, [], None, "", []))
+    assert routed.settle(tmp_path / "x.wav").closed
+    sf.write(tmp_path / "z.wav", _track(), RATE, subtype="FLOAT")
+    assert not routed.settle(tmp_path / "z.wav").closed
+    settled = _settled(monkeypatch, [])(None, np.inf)
+    settled.closed = True
+    gains = iter((0.8, 1.3))
+    monkeypatch.setattr(route_engine.RouteEngine, "run_all",
+                        lambda self, spec, pieces, rate: [next(gains) * p for p in pieces])
+    y = settled.process(x[: 115 * RATE], RATE)
+    for a, b in ((10, 20), (100, 110)):
+        np.testing.assert_allclose(y[a * RATE : b * RATE], x[a * RATE : b * RATE], rtol=0.01)
+
+
 def test_without_a_model_the_times_change_nothing(monkeypatch):
     settled = _settled(monkeypatch, [])([(1.0, 2.0)], -30.0)
     settled.model = None

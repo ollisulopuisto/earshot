@@ -15,5 +15,6 @@
  "45 s in pieces of 15 s, level of each piece against the recording, db": {
   "file 5": {"whole": [4.5, 4.4, 2.9, 4.0], "short, before the correction": [-1.3, 0.8, -2.4, 4.9], "short": [0.0, -0.2, 0.1, 1.9], "voice whole and short": [0.934, 0.938], "dnsmos ovrl whole and short": [3.37, 3.34]},
   "file 3": {"whole": [1.3, 0.1, -1.4, -0.9], "short, before the correction": [-2.1, -1.7, 1.8, -2.8], "short": [-0.2, 0.4, 0.5, -0.3], "voice whole and short": [0.884, 0.883], "dnsmos ovrl whole and short": [3.28, 3.33]}
- }
+ },
+ "digital silence skipped, closed parts of the excerpts set to zero": {"scripts": "out/bench/gated.py, gated_real.py", "s for the models, before": [120, 60, 60], "s for the models, now": [45.5, 60.0, 23.1], "last excerpt, real models, one run each": {"wall_s": {"before": 105, "now": 82}, "voice on the open parts": {"before": 0.886, "now": 0.892}, "speech level, db": {"before": -3.6, "now": 0.1}, "voices lost": [0, 0]}}
 }

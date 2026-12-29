@@ -415,6 +415,16 @@ had no gain there (it skips silence itself) and is most of the time, 153 to 328 
 sound on a GPU that is not well. **To do:**
 the owner's ears, a whole automix, a release, and the podcast repo naming that release.
 
+**Digital silence is skipped** (`speech.sounding`, 29 December; the owner asked about Kuulas's
+Auto-Silence and said yes). Kuulas exports closed stretches as zeros. Under -90 dB for 3 s or
+more goes to no model, told or not, so one microphone alone and tracks repaired together gain
+too. One real minute, open for 36 %: the models got 23 s instead of 60, 82 s instead of 105 on
+the slow GPU (one run each), nothing lost, speech +0.1 instead of -3.6 dB, voice 0.892 and
+0.886. Not tried on a real Kuulas export. **Automix put sound back there:** it takes bleed off
+before earshot, and where a microphone was closed for part of the other's speech it
+subtracted bleed that was not there (made-up noise: -42.6 dB in the silence). Fixed the same
+day on the podcast branch `claude/earshot-speech-times`, which is not merged.
+
 **Bleed between tracks** (the owner, 24 December: "yes they do"). Measured in 4 s windows
 where one speaker is alone, five minutes a session, against the same windows with the
 other track moved 47 s; scratch scripts `out/bench/bleed2.py` and `duck.py`, not in the

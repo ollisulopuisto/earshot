@@ -208,11 +208,15 @@ class RouteEngine:
                         coming.append(pool.submit(listen, stretches[i + listeners][0]))
         model = self._most_needed(votes)
         unheard = np.percentile(levels, 95) - UNHEARD_DB if votes else -np.inf
-        return SettledRoute(self, model, why.get(model, ""),
-                            votes[model] / votes.total() if votes else 0.0,
-                            mains.pop() if len(mains) == 1 else None,
-                            unheard if hum_db < unheard else -np.inf, speech,
-                            _loud(levels, speech))
+        settled = SettledRoute(self, model, why.get(model, ""),
+                               votes[model] / votes.total() if votes else 0.0,
+                               mains.pop() if len(mains) == 1 else None,
+                               unheard if hum_db < unheard else -np.inf, speech,
+                               _loud(levels, speech))
+        # ``PAUSE_S`` without a sound has at least two whole seconds of it.
+        silent = levels < speech_times.SILENCE_DB
+        settled.closed = bool((silent[1:] & silent[:-1]).any())
+        return settled
 
     def _most_needed(self, votes: Counter[str | None]) -> str | None:
         # Untouched unless at least half of the speech needs something: a model
@@ -318,6 +322,7 @@ class SettledRoute:
         self.unheard = unheard  # dB; hum under this may stay
         self.speech, self.loud_db = speech, loud_db  # None: the model gets everything
         self.background_db: float | None = None  # what the model last did to it
+        self.closed = False  # by a gate or an editor, for some of the time
         # Two minutes are repaired side by side, and go to a model in one start.
         self.ahead, self.at_once = 2, 2 if model else 1
         self.name = route.name
@@ -341,9 +346,11 @@ class SettledRoute:
                 before, out = out, self.route.run(here, out, rate)
             if not np.array_equal(before, out):
                 did.append(spec)
-        if self.speech is None:
-            return out, did, [(0, len(out))]
-        return out, did, speech_times.within(self.speech, start, out, rate, self.loud_db)
+        spans = speech_times.sounding(x, rate)
+        if self.speech is not None:
+            spans = speech_times.both(
+                spans, speech_times.within(self.speech, start, out, rate, self.loud_db))
+        return out, did, spans
 
     def _may_hum(self, x: np.ndarray, rate: int) -> bool:
         parts = np.array_split(x, max(1, len(x) // (STEADY_S * rate)))
@@ -368,21 +375,25 @@ class SettledRoute:
         for i in sent:
             spans = prepared[i][2]
             here = [next(made) for _ in spans]
-            if self.speech is not None:
-                here = [speech_times.as_loud(out[i][a:b], y, rate, speech_times.TURN_DB)
+            if self.speech is not None or self.closed:
+                most = speech_times.PIECE_DB if self.speech is None else speech_times.TURN_DB
+                here = [speech_times.as_loud(out[i][a:b], y, rate, most)
                         for (a, b), y in zip(spans, here, strict=True)]
-            if self.background_db is None and not spans:
+            heard = speech_times.sounding(out[i], rate)
+            if self.speech is not None and self.background_db is None and not spans and heard:
                 # Before the first turn: a few seconds are enough to hear what it will do.
-                part = out[i][: LEARN_S * rate]
+                part = out[i][heard[0][0] : heard[0][1]][: LEARN_S * rate]
                 self.background_db = speech_times.quieter_db(
                     [part], self.route.run_all(self.model, [part], rate), rate)
             if spans == [(0, len(out[i]))]:
                 out[i] = here[0]
                 continue
-            quieter = speech_times.quieter_db([out[i][a:b] for a, b in spans], here, rate)
-            if quieter is not None:
-                self.background_db = quieter
-            out[i] = speech_times.placed(out[i], spans, here, self.background_db, rate)
+            if self.speech is not None:
+                quieter = speech_times.quieter_db([out[i][a:b] for a, b in spans], here, rate)
+                if quieter is not None:
+                    self.background_db = quieter
+            # Without anyone's times, what the model did not get is digital silence.
+            out[i] = speech_times.placed(out[i], spans, here, self.background_db or 0.0, rate)
         return out
 
     def __str__(self) -> str:

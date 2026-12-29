@@ -22,6 +22,12 @@ written afterwards from `git log`; the commit messages carry the numbers.
   owner's turns, each as loud as it was. The rest stays as recorded, turned down as far as
   the model took the background down in the turns. A sound nearly as loud as the owner is
   restored even where nobody told of it. `earshot check --json` lists it under `takes`.
+- **Closed stretches cost nothing.** Where a gate or an editor made a track digitally silent
+  for three seconds or more, `route` no longer sends that to the models; before, only whole
+  silent minutes were skipped. Three excerpts silenced where the owner did not speak: the
+  models got 45, 60 and 23 seconds instead of 120, 60 and 60. In such a track each
+  stretch also stays within 3 dB of its recorded level. Shorter silences still go to the
+  models, as they may be lost packets, and other recordings come out as before.
 - **Macs with 8 GB go slower for less memory.** Below 12 GB, Sidon gets at most 15 seconds
   at a time, cut in the pauses: 2.8 GB of the GPU's memory instead of 4.5, with the same
   voice and quality scores on two 45 s excerpts. The noise check

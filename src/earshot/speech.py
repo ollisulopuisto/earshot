@@ -28,6 +28,10 @@ LOWEST_DB = -20.0  # the most the rest is turned down
 JOIN_S = 0.05
 LOUD_DB = 12.0  # of a piece's own loudest: its speech, for comparing two versions of it
 TURN_DB = 6.0  # a turn is known to be the owner's, so it may be moved this far
+# Under this a gate or an editor closed the microphone, or a call sent nothing: rounding to
+# 16 bits leaves -96 dB. A model finds nothing there and may make something up.
+SILENCE_DB = -90.0
+PIECE_DB = 3.0  # and a piece between two of those so far, as it may be somebody's bleed
 
 
 def read(path: str | Path) -> list[tuple[float, float]]:
@@ -77,13 +81,41 @@ def within(turns, start: int, x: np.ndarray, rate: int, loud_db: float) -> list[
     return joined(inside, int((PAUSE_S - 2 * BESIDE_S) * rate))
 
 
+def sounding(x: np.ndarray, rate: int) -> list[tuple[int, int]]:
+    """The sample ranges of ``x`` between digital silences of ``PAUSE_S`` or more. A shorter
+    one is left in: it may be a lost packet, which the model can fill."""
+    hop, beside = max(1, int(HOP_S * rate)), int(BESIDE_S * rate)
+    heard = np.flatnonzero(levels(x, rate) > SILENCE_DB)
+    if not len(heard):
+        return []
+    first = np.concatenate([[True], np.diff(heard) > PAUSE_S / HOP_S])
+    last = np.concatenate([first[1:], [True]])
+    out = [(max(0, int(a) * hop - beside), min(len(x), (int(b) + 1) * hop + beside))
+           for a, b in zip(heard[first], heard[last], strict=True)]
+    # Silence shorter than that at either end may go on in the chunk beside this one.
+    if heard[0] <= PAUSE_S / HOP_S:
+        out[0] = (0, out[0][1])
+    if (len(x) - 1) // hop - heard[-1] <= PAUSE_S / HOP_S:
+        out[-1] = (out[-1][0], len(x))
+    return out
+
+
+def both(first, second) -> list[tuple[int, int]]:
+    """What is in a range of each."""
+    shared = [(max(a, c), min(b, d)) for a, b in first for c, d in second]
+    return [(a, b) for a, b in shared if a < b]
+
+
 def quieter_db(before: list[np.ndarray], after: list[np.ndarray], rate: int) -> float | None:
     """How far the model took the background down: the quietest tenth of what it was given."""
     if not before:
         return None
     was = np.concatenate([levels(x, rate) for x in before])
     now = np.concatenate([levels(x, rate) for x in after])
-    quiet = was <= np.percentile(was, 10)
+    heard = was > SILENCE_DB  # nothing makes digital silence quieter
+    if not heard.any():
+        return None
+    quiet = heard & (was <= np.percentile(was[heard], 10))
     return float(np.clip(np.median((now - was)[quiet]), LOWEST_DB, 0.0))
 
 

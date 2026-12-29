@@ -86,7 +86,7 @@ CHUNK_S = 96
 # memory of a call was 1.8 GB for 5 s, 2.3 for 10, 2.8 for 15, 3.4 for 20 and about 4.5
 # from 30 s up (M1 Max, 2026-12-29). Each piece hears a little of the ones beside it.
 SMALL_S, BESIDE_S, JOIN_S = 15.0, 0.25, 0.02
-PART_DB = 3.0  # the most a part is moved to the level of the recording
+PART_DB = speech.PIECE_DB  # the most a part is moved to the level of the recording
 # How late Sidon's speech comes out: 10 ms of padding on the left, less 2.5 ms, probably
 # because a feature is measured over 25 ms and spoken into 20 ms from the same start.
 # Removing all 10 ms left ten real voices 117 samples early (median, 2026-12-25).
