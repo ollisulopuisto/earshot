@@ -21,6 +21,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .. import memory
 from ..fetch import Asset, digest, ensure
 from . import EngineError
 
@@ -75,6 +76,21 @@ def program() -> str:
 _running: set[subprocess.Popen] = set()
 _stopped = threading.Event()
 
+# One call holds a model and its workspace (4.4 GB for eight seconds of RE-USE, M1 Max,
+# 2026-12-24), so the machine's memory decides how many run at once - see ``memory``.
+_slots: threading.BoundedSemaphore | None = None
+_slots_lock = threading.Lock()
+
+
+def _slot() -> threading.BoundedSemaphore | None:
+    """The semaphore that keeps a batch from starting more calls than fit, made once."""
+    global _slots
+    with _slots_lock:
+        if _slots is None:
+            allowed = memory.calls_at_once()
+            _slots = threading.BoundedSemaphore(allowed) if allowed else None
+    return _slots
+
 
 def stop() -> None:
     """End every child program and start no more, for a caller that is being ended itself.
@@ -120,7 +136,12 @@ def convert(command: str, family: str, model: str, audio: np.ndarray, rate: int,
                 "--audio", str(source), "--out-format", "float32", "--out", str(made)]
         for name, value in options.items():
             call += ["--request-option", f"{name}={value}"]
-        code, said = _run(call)
+        slot = _slot()
+        if slot is None:
+            code, said = _run(call)
+        else:
+            with slot:
+                code, said = _run(call)
         if code or not made.exists():
             raise EngineError(f"audio.cpp failed on {family} ({code}): {said[-600:]}")
         out, out_rate = sf.read(made, dtype="float32")
