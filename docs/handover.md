@@ -343,6 +343,24 @@ manager lists a 50 W cap; a restart has not been tried).
    to the level of the recording, by 3 dB at most so that bleed stays down: 0.7 and 2.1 since.
    Dependabot's Python updates fail because DeepFilterNet's requirements conflict with the
    newer numpy, scipy and pytest; nothing is broken. `.github/dependabot.yml` could skip them.
+   **30 December, a real Kuulas export with Auto-Silence** (two microphones, digitally silent
+   for 57 and 58 % of 56 minutes). Ten minutes of it through automix, M1 Max with a slow GPU
+   and other work beside it: released 2345 s, this branch 1298. No sound lost in either; speech
+   moved +4.6 and +5.2 dB in the released one, 0.0 and +0.1 here. It also found that `earshot check`
+   called `route` unusable here, fixed. **Not done: the whole episode, and the owner's ears**
+   (port 8802: YMD2, Q7UD, XJHD, 3EHY, with dxRevive 50 %).
+   Only the owner's turns against the whole track (port 8801): 87 beside an unplaced one in TNTJ, 93 to 70
+   in 3FFN, 54 to 64 in 3PU6, "metallic" 1.8 s into a turn. Guess: the model needs more sound
+   before a turn than 0.5 s. **Not so, on three turns** (`out/bench/leadin.py`): 2, 5 or 10 s
+   more took 0.4 to 0.7 dB off 3.4 to 8 kHz there, moving the start by a quarter second 0.6,
+   and the other two turns got brighter instead. From the start of the file it was 1.7 dB darker, as in
+   the take the owner preferred, for two to fifteen times the work. In 3PU6 both takes are up to 6 to 8 dB
+   brighter than the recording at 3.4 to 8 kHz some seconds later: look at Sidon's tone next.
+   Next for speed: in those ten minutes one microphone had only sound near -50 dB, nearly
+   20 dB under its own speech elsewhere, and got 8 minutes of model time. Quiet replies must
+   not go with it.
+   The owner, 30 December, on dxRevive's lead: "we have got to gradually close this gap.
+   That's the only option." So dxRevive is in every blind round, to compare with only.
 2. Orchestration. Done: the next minute's repairs run on the CPU while the GPU works, and
    RE-USE starts once for all stretches of a minute (`--batch-audio-dir`; the server answers
    in 16 bits and does not stop for SIGTERM). Neither changed the GPU's work. Not checked:
