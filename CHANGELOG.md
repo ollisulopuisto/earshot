@@ -28,6 +28,8 @@ written afterwards from `git log`; the commit messages carry the numbers.
   models got 45, 60 and 23 seconds instead of 120, 60 and 60. In such a track each
   stretch also stays within 3 dB of its recorded level. Shorter silences still go to the
   models, as they may be lost packets, and other recordings come out as before.
+- **`earshot check` knows `route` again.** Since `route` works at 24 kHz the check called it
+  unusable, so a mixing program would not have started it. In no released version.
 - **Macs with 8 GB go slower for less memory.** Below 12 GB, Sidon gets at most 15 seconds
   at a time, cut in the pauses: 2.8 GB of the GPU's memory instead of 4.5, with the same
   voice and quality scores on two 45 s excerpts. The noise check
