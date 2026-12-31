@@ -278,3 +278,11 @@ earshot bench --input your-voice.wav --start 300 --seconds 20 \
 `origin`, `cleanup`, `stability` and `preservation` in that output are the
 tables above. The throughput numbers need a longer file — the plug-in's load
 time dominates a short one.
+
+## Speed beside earshot, 28 December 2026
+
+On an M1 Max, on the same minutes of one call: 5 minutes in 16.4 to 22.6 s and 2 minutes in
+6.4 s, so 13 to 19 times real time, on one core, with 0.3 GB and no GPU. Silence made no
+difference. `earshot`'s `route` took 37 s for five minutes that needed no model, and ran at
+0.7 to 2.4 times real time where it used RE-USE and Sidon
+(`results/2026-12-28-duel.json`).

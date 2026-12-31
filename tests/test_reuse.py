@@ -67,10 +67,21 @@ def test_elsewhere_than_on_an_apple_mac_it_asks_for_a_program(monkeypatch):
         audiocpp.program()
 
 
-def _pretend(monkeypatch, does):
+def _pretend(monkeypatch, does, starts=None):
+    """``does`` handles one file; as audio.cpp does, a folder is gone through in one start."""
 
     def run(command):
-        done = does(command)
+        if starts is not None:
+            starts.append(command)
+        each = [command]
+        if "--batch-audio-dir" in command:
+            made = Path(command[command.index("--out-dir") + 1])
+            each = [[*command, "--audio", str(path), "--out", str(made / path.name)]
+                    for path in sorted(Path(command[command.index("--batch-audio-dir") + 1]).iterdir())]
+        for one in each:
+            done = does(one)
+            if done.returncode:
+                break
         return done.returncode, done.stderr or done.stdout
 
     monkeypatch.setattr(audiocpp, "_run", run)
@@ -119,6 +130,50 @@ def test_long_silence_costs_nothing_and_stays_as_it_was(monkeypatch):
     assert np.abs(np.diff(y[5 * RATE + 100: 15 * RATE - 100])).max() < 1e-3, "a click at a seam"
 
 
+def _five_stretches():
+    """Speech of 1 to 1.4 s, three seconds apart, and one of 9 s: longer than a piece."""
+    noise = np.random.default_rng(0).normal(0, 0.05, 40 * RATE).astype(np.float32)
+    x = np.zeros_like(noise)
+    for i in range(5):
+        a, b = int((1 + 4.3 * i) * RATE), int((2 + 4.4 * i) * RATE)
+        x[a:b] = noise[a:b]
+    x[26 * RATE: 35 * RATE] = noise[26 * RATE: 35 * RATE]
+    return x
+
+
+def test_the_program_starts_once_for_many_stretches(monkeypatch):
+    """A call of 57 minutes had 205 of them, and each start loads the model again."""
+    x, starts, sizes = _five_stretches(), [], []
+    y = _pretend(monkeypatch, _echoing(sizes), starts).process(x, RATE)
+    assert len(sizes) == 6
+    assert len(starts) == 2  # the long one is cut up by audio.cpp, the others are not
+    assert [("audio_chunk_duration_sec=4" in c) for c in starts].count(True) == 1
+    np.testing.assert_allclose(y[int(1.2 * RATE): int(1.8 * RATE)],
+                               x[int(1.2 * RATE): int(1.8 * RATE)] / 2, atol=1e-6)
+    np.testing.assert_allclose(y[28 * RATE: 33 * RATE], x[28 * RATE: 33 * RATE] / 2, atol=1e-6)
+
+
+def test_the_program_starts_once_for_many_minutes(monkeypatch):
+    x, starts = _five_stretches(), []
+    minutes = [x, np.zeros(RATE, np.float32), -0.5 * x]
+    engine = _pretend(monkeypatch, _echoing([]), starts)
+    made = engine.process_all(minutes, RATE)
+    assert len(starts) == 2
+    for minute, out in zip(minutes, made, strict=True):
+        np.testing.assert_array_equal(out, engine.process(minute, RATE))
+
+
+def test_a_stretch_the_program_left_out_is_an_error(monkeypatch):
+    def forgets(command, **_):
+        done = _echoing([])(command)
+        if "0002" in command[-1]:
+            Path(command[-1]).unlink()
+        return done
+
+    with pytest.raises(engines.EngineError, match="audio.cpp failed"):
+        _pretend(monkeypatch, forgets).process(_five_stretches(), RATE)
+
+
 def test_a_sound_made_up_in_a_short_pause_is_left_out(monkeypatch):
     """RE-USE put a sound of -33 dBFS where a real track had -87 (2026-12-24)."""
     x = np.random.default_rng(0).normal(0, 0.05, 6 * RATE).astype(np.float32)
@@ -150,6 +205,16 @@ def _listening(*replies, minute=60, rest_db=-97.0):
     for at in replies:
         x[at * RATE:at * RATE + len(t)] += 0.05 * np.sin(2 * np.pi * 110 * t)
     return x.astype(np.float32)
+
+
+def test_the_microphones_own_noise_is_not_sent_for_a_faint_sound(monkeypatch):
+    """A minute of a real call: a bleed at -43 dBFS, and noise at -85 that counted as sound."""
+    sizes = []
+    x = np.random.default_rng(0).normal(0, 10 ** (-85 / 20), 60 * RATE).astype(np.float32)
+    x[20 * RATE: 21 * RATE] *= 10 ** (42 / 20)
+    y = _pretend(monkeypatch, _echoing(sizes)).process(x, RATE)
+    assert sum(sizes) <= 2.2 * RATE
+    np.testing.assert_allclose(y[20 * RATE: 21 * RATE], x[20 * RATE: 21 * RATE] / 2, atol=1e-6)
 
 
 def test_next_to_nothing_is_silence_also_when_someone_mostly_listens(monkeypatch):
@@ -185,7 +250,34 @@ def test_silence_and_scraps_never_reach_the_program(monkeypatch):
         assert np.array_equal(engine.process(x, RATE), x)
 
 
-@pytest.mark.parametrize("spec", ["reuse", "reuse:laughter"])
+def test_a_lower_rate_of_its_own_comes_back_whole_and_in_place(monkeypatch):
+    """Half the rate is half the work, and what follows it on a call hears no more."""
+    rates = []
+
+    def halving(command, **_):
+        x, rate = sf.read(command[command.index("--audio") + 1], dtype="float32")
+        rates.append(rate)
+        sf.write(command[command.index("--out") + 1], x / 2, rate, subtype="FLOAT")
+        return subprocess.CompletedProcess(command, 0, "", "")
+
+    engine = _pretend(monkeypatch, halving)
+    engine.rate = 24000
+    t = np.arange(2 * 48000 + 1) / 48000
+    x = (0.1 * np.sin(2 * np.pi * 440 * t) + 0.1 * np.sin(2 * np.pi * 15000 * t)).astype(np.float32)
+    y = engine.process(x, 48000)
+    assert rates == [24000] and y.shape == x.shape and y.dtype == np.float32
+    np.testing.assert_allclose(y[2000:-2000], 0.05 * np.sin(2 * np.pi * 440 * t)[2000:-2000], atol=1e-3)
+    engine.process(x[:32000], 16000)
+    assert rates[-1] == 16000, "never raised to its rate"
+
+
+@pytest.mark.parametrize("argument", ["laughter:7000", "laughter:x", ":24000:1"])
+def test_a_rate_it_cannot_work_at_is_refused(argument):
+    with pytest.raises(engines.EngineError):
+        engines.load(f"reuse:{argument}")
+
+
+@pytest.mark.parametrize("spec", ["reuse", "reuse:laughter", "reuse:laughter:24000"])
 def test_the_real_model_keeps_the_contract(spec):
     from earshot.testing import assert_engine_contract
 

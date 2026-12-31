@@ -1,6 +1,6 @@
 [project]
 name = "earshot"
-version = "26.12.27.2"
+version = "26.12.31.1"
 description = "Measure, then restore: a bench for speech restoration on podcast voices"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -57,6 +57,8 @@ sidon = ["torch>=2.15.0,<2.16", "torchaudio>=2.11.1", "transformers>=5.27.1"]
 mossformer2 = ["torch>=2.15.0,<2.16", "torchaudio>=2.11.1", "rotary-embedding-torch>=0.9.2", "torchinfo>=1.8"]
 # WPE dereverberation (nara_wpe, MIT): numpy only.
 wpe = ["nara-wpe>=0.0.11"]
+# The hum search on the GPU of an Apple Mac. Installs nothing elsewhere.
+mlx = ["mlx>=0.33.0; sys_platform == 'darwin' and platform_machine == 'arm64'"]
 # Speaker similarity (WeSpeaker ResNet34, ONNX). torchaudio for the Kaldi
 # filterbanks the model was trained on.
 speaker = ["onnxruntime>=1.32.0", "torch>=2.15.0,<2.16", "torchaudio>=2.11.1"]

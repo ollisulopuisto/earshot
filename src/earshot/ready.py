@@ -86,7 +86,7 @@ NEEDS: dict[str, Callable[[str], Needs]] = {
     "mossformer2": lambda _: Needs(
         mossformer2.ASSETS, _torch("mossformer2", "rotary_embedding_torch", "torchinfo")),
     "novasr": lambda _: Needs(novasr.ASSETS, _torch("novasr", "NovaSR")),
-    "reuse": lambda a: _cpp(reuse.MODELS[a]),
+    "reuse": lambda a: _cpp(reuse.MODELS[a.partition(":")[0]]),  # the rest is a rate
     "route": _route,
     "router": lambda a: Needs(engines=(a.rpartition("@")[0] or a,)),
     "sidon": _sidon,
@@ -161,6 +161,7 @@ def check(spec: str) -> dict:
         "schema": 1,
         "engine": spec,
         "version": __version__,
+        "takes": ["speech"] if spec.partition(":")[0] == "route" else [],  # restore --speech
         "usable": not problems,
         "problems": problems,
         "models": list(needed.engines) or [spec],

@@ -76,3 +76,112 @@ def test_long_audio_is_cut_and_joined_without_a_seam(monkeypatch):
     for length in (dpdfnet.PIECE_S, dpdfnet.PIECE_S + dpdfnet.LEAD_S, 2 * dpdfnet.PIECE_S + 2.001):
         y = x[: int(length * RATE)]
         np.testing.assert_allclose(engine._pieces(y), y, atol=1e-12)
+
+
+class _Session:
+    """Holds back as many frames as the model, and keeps ``share`` of each."""
+
+    def __init__(self, share):
+        self.share, self.held, self.heard = share, [], 0
+
+    def run(self, _, given):
+        self.heard += 1
+        self.held.append(given["spec"] * self.share)
+        late = self.held.pop(0) if len(self.held) > dpdfnet.LAG else 0 * given["spec"]
+        return late, given["state"]
+
+
+@pytest.mark.parametrize(("share", "seconds"), [(0.5, 1.2), (0.99, 10.2)])
+def test_the_isolator_stops_once_there_is_certainly_too_much_noise(monkeypatch, share, seconds):
+    """What was taken out only adds up, so past the limit the rest of the ten seconds
+    cannot change the answer. On 51 stretches of 11 recordings it heard 5.8 s of 10."""
+    from earshot.engines import gate
+
+    engine = object.__new__(dpdfnet.DPDFNetEngine)
+    engine.attenuation_db, engine._inputs, engine._start = 0.0, ("spec", "state"), None
+    engine._session = _Session(share)
+    monkeypatch.setattr(gate, "_isolator", lambda: engine)
+    x = np.random.default_rng(0).normal(0, 0.1, 10 * 48000).astype(np.float32)
+    found = gate.isolated(x, 48000)
+    assert bool(found) == (share == 0.5)
+    assert engine._session.heard <= seconds * 48000 / dpdfnet.HOP
+
+
+def test_the_gpu_says_the_same(monkeypatch):
+    from earshot.engines import mlx_gpu
+
+    if mlx_gpu.mlx() is None:
+        pytest.skip("needs earshot[mlx] on an Apple Mac")
+    monkeypatch.delenv("EARSHOT_DEVICE", raising=False)
+    engine = _engine()
+    assert engine._on_gpu is not None
+    rng = np.random.default_rng(0)
+    t = np.arange(3 * 48000) / 48000
+    voice = 0.1 * sum(np.sin(2 * np.pi * 120 * k * t + k) / k for k in range(1, 40)) * (t % 1 < 0.7)
+    for x in (voice + 0.01 * rng.standard_normal(len(t)), voice[:20000], 0.5 * rng.random(700)):
+        there = engine.process(x, 48000)
+        with mlx_gpu.left_alone():
+            here = engine.process(x, 48000)
+        assert np.abs(here).max() > 1e-4
+        assert np.abs(there - here).max() < 1e-5 * np.abs(here).max()
+
+
+def test_recordings_that_wait_for_the_gpu_go_in_together():
+    """Four cost it 1.4 times what one does. The network is replaced: what is tested is who
+    gets which answer."""
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+
+    from earshot.engines.dpdfnet_mlx import Together
+
+    began, go, sizes = threading.Event(), threading.Event(), []
+
+    def run(batch):
+        sizes.append(len(batch))
+        began.set()
+        assert go.wait(10)
+        return batch * 2
+
+    shared = Together(run, most=3)
+    with ThreadPoolExecutor(6) as pool:
+        first = pool.submit(shared, np.full(4, 1.0))
+        assert began.wait(10)
+        rest = [pool.submit(shared, np.full(4 if n < 6 else 7, float(n))) for n in range(2, 7)]
+        while len(shared.waiting) < 5:
+            assert not any(job.done() for job in rest)
+        go.set()
+        assert np.array_equal(first.result(10), np.full(4, 2.0))
+        for n, job in enumerate(rest, 2):
+            assert np.array_equal(job.result(10), np.full(4 if n < 6 else 7, 2.0 * n))
+    assert sizes[0] == 1 and sorted(sizes[1:]) == [1, 1, 3]  # the longer one by itself
+
+
+def test_a_failure_reaches_everyone_who_waited():
+    from earshot.engines.dpdfnet_mlx import Together
+
+    def run(batch):
+        raise RuntimeError("the GPU gave up")
+
+    shared = Together(run)
+    for _ in range(2):
+        with pytest.raises(RuntimeError, match="gave up"):
+            shared(np.zeros(3))
+    assert not shared.waiting
+
+
+def test_the_processor_takes_over_when_the_gpu_fails(monkeypatch):
+    from earshot.engines import mlx_gpu
+
+    engine = dpdfnet.DPDFNetEngine.__new__(dpdfnet.DPDFNetEngine)
+    engine.attenuation_db, engine._session = 0.0, _Session(0.5)
+    engine._inputs, engine._start = ["spec", "state"], np.zeros(1)
+
+    def fails(_):
+        raise RuntimeError("[METAL] Command buffer execution failed")
+
+    engine._on_gpu = fails
+    monkeypatch.setattr(mlx_gpu, "wanted", lambda: True)
+    x = np.random.default_rng(0).normal(size=48000)
+    with pytest.warns(UserWarning, match="GPU"):
+        assert np.any(engine.process(x, 48000))
+    assert engine._on_gpu is None

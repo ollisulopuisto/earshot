@@ -31,9 +31,10 @@ from typing import NamedTuple
 
 import numpy as np
 
-from . import cpu_thread_budget
+from . import comb_mlx, cpu_thread_budget, mlx_gpu
 
 FRAME, HOP = 8, 4  # mains cycles: 160 ms, enough to part harmonics 50 Hz apart
+BESIDE = (-4, -3, 3, 4)  # bins from a harmonic to where only voice and room are
 TOP_HZ = 10000.0
 SEARCH_HZ = 1.0
 START_HZ = 500.0  # the first search looks at the harmonics under this
@@ -61,6 +62,7 @@ class _Sound(NamedTuple):
 
     rate: float
     cubics: np.ndarray  # its spline: a + bt + ctt + dttt from each sample to the next
+    on_gpu: object = None  # the same, where the GPU does the reading
 
     def at(self, where):
         """The signal between its samples."""
@@ -86,7 +88,7 @@ def _sound(x, rate) -> _Sound:
     cubics[:, 1] = (after - before) / 2
     cubics[:, 2] = (before - 2 * here + after) / 2
     cubics[:, 3] = (beyond - before) / 6 + (here - after) / 2
-    return _Sound(rate, cubics)
+    return _Sound(rate, cubics, comb_mlx.on_gpu(cubics) if mlx_gpu.wanted() else None)
 
 
 def _power(z):
@@ -109,25 +111,31 @@ class _Frames(NamedTuple):
         return self.centres, self.lines[:, :count].copy(), weight
 
 
-def _frames(sound: _Sound, phase, count) -> _Frames:
+def _frames(sound: _Sound, phase, count, at=None) -> _Frames:
+    """``phase`` is that of every sample, or of the samples ``at``."""
     from scipy import fft
 
+    at = np.arange(len(phase)) if at is None else at
     per_cycle = max(64, 2 ** int(np.ceil(np.log2(sound.rate / 50.0))))
     first, last = int(np.ceil(phase[0])), int(np.floor(phase[-1]))
-    warped = sound.at(np.interp(np.arange(first * per_cycle, last * per_cycle) / per_cycle,
-                                phase, np.arange(len(phase))))
     length = FRAME * per_cycle
     taper = np.hanning(length + 1)[:-1]
     taper /= taper.sum() / 2
-    pieces = np.lib.stride_tricks.sliding_window_view(warped, length)[:: HOP * per_cycle]
     k = np.arange(1, count + 1) * FRAME
+    if sound.on_gpu is not None:
+        lines, between = comb_mlx.frames(sound.on_gpu, phase, at, taper, per_cycle,
+                                         HOP * per_cycle, k, BESIDE)
+        return _Frames(phase, first + np.arange(len(lines)) * HOP + FRAME / 2, lines, between)
+    warped = sound.at(np.interp(np.arange(first * per_cycle, last * per_cycle) / per_cycle,
+                                phase, at))
+    pieces = np.lib.stride_tricks.sliding_window_view(warped, length)[:: HOP * per_cycle]
     lines = np.empty((len(pieces), count), complex)
     between = np.zeros((len(pieces), count))
     for i in range(0, len(pieces), 256):
         spectrum = fft.rfft(pieces[i : i + 256] * taper, axis=1)
         lines[i : i + 256] = spectrum[:, k]
-        for offset in (-4, -3, 3, 4):
-            between[i : i + 256] += _power(spectrum[:, k + offset]) / 4
+        for offset in BESIDE:
+            between[i : i + 256] += _power(spectrum[:, k + offset]) / len(BESIDE)
     centres = first + np.arange(len(pieces)) * HOP + FRAME / 2
     return _Frames(phase, centres, lines, between)
 
@@ -217,9 +225,16 @@ def _lock(sound, phase, nominal, counts) -> _Frames:
     from scipy.linalg import solveh_banded
 
     width = max(counts[-1], int(START_HZ / nominal))
-    frames = _frames(sound, phase, width)
+    # Followed once a millisecond, and between those it runs evenly: a grid's frequency
+    # does not change in one. Moving it for every sample was half of what was left of the
+    # work once the GPU read the frames (2026-12-29).
+    each = np.arange(len(phase))
+    at = np.r_[each[: -1 : max(1, round(sound.rate / 1000))], each[-1]]
+    given, phase = phase, phase[at]
+    frames, moved = _frames(sound, phase, width, at), False
     for count in counts:
-        k = np.arange(1, count + 1)
+        # As fine as the frames are: the GPU's are in 32 bits, and so is the work on them.
+        k = np.arange(1, count + 1, dtype=frames.between.dtype)
         for _ in range(3):
             centres, lines, weight = frames.first(count)
             n = len(lines)
@@ -232,7 +247,7 @@ def _lock(sound, phase, nominal, counts) -> _Frames:
             turn, robust, mean = np.zeros(n), weight, None
             for _ in range(8):
                 # exp(-1j * k * turn) for k = 1, 2, 3, ...
-                back = np.repeat(np.exp(-1j * turn)[:, None], count, axis=1)
+                back = np.repeat(np.exp(-1j * turn).astype(lines.dtype)[:, None], count, axis=1)
                 aligned = lines * np.multiply.accumulate(back, axis=1)
                 if mean is not None:
                     robust = weight / (1 + weight * _power(aligned - mean) / OUTLIER)
@@ -247,11 +262,13 @@ def _lock(sound, phase, nominal, counts) -> _Frames:
             # Without hum no harmonic is solid and nothing turns: most recordings,
             # and the frames just read serve every count.
             if turn.any():
+                moved = True
                 phase = phase + np.interp(phase, centres, turn) / (2 * np.pi)
-                frames = _frames(sound, phase, width)
+                frames = _frames(sound, phase, width, at)
             if np.abs(turn).max() * count < 0.05:
                 break
-    return frames
+    whole = np.interp(each, at, phase) if moved else given
+    return frames._replace(phase=whole)
 
 
 class _Pair(NamedTuple):
@@ -330,6 +347,20 @@ def _highpass(rate: int):
     from scipy import signal
 
     return signal.butter(4, 20.0 / (rate / 2), btype="high", output="sos")
+
+
+def at_most(x: np.ndarray, rate: int) -> float:
+    """The loudest a steady hum in ``x`` can be, dB: what is steady is there in the quietest
+    moment too. A moment is 100 ms, whole cycles of both mains frequencies, so the answer
+    does not depend on where in a cycle it falls. A gate breaks the promise."""
+    from scipy import signal
+
+    x = np.asarray(x, dtype=np.float64)
+    power = signal.sosfiltfilt(_highpass(rate), x - x.mean()) ** 2
+    total = np.concatenate([[0.0], np.cumsum(power)])
+    long = min(len(x), rate // 10)
+    starts = np.arange(0, len(x) - long + 1, max(1, rate // 50))
+    return float(10 * np.log10(max(0.0, (total[starts + long] - total[starts]).min()) / long + 1e-20))
 
 
 class Hum(NamedTuple):

@@ -66,6 +66,10 @@ dash instead of the +1.00 it used to.
 ```bash
 uv pip install -e ".[dev]"
 
+# On an Apple Mac: the hum search and the noise check on the GPU, about a quarter of the
+# processor work. Another 177 MB; EARSHOT_DEVICE=cpu does without it.
+uv pip install -e ".[mlx]"
+
 # Works with nothing installed: synthetic material, the passthrough control
 earshot bench
 
@@ -538,6 +542,7 @@ silence through whole; `keepzero` is only for an engine used alone.
 ```bash
 uv run python scripts/listening_set.py material/local/ears out/kuuntelu
 earshot listen out/kuuntelu        # rebuild the page for any folder set
+earshot listen out/kuuntelu --scores   # place the takes beside each other, and mark what is wrong
 ```
 
 One folder per comparison, the untouched original first; the page plays
@@ -558,6 +563,9 @@ never writes over its input and keeps the length and sample rate — the same
 contract the bench enforces, because an engine that shifts a file is useless
 to an editor however it scores.
 
+A batch runs only as many audio.cpp calls at once as the computer's memory holds;
+`EARSHOT_AUDIOCPP_CALLS` sets another number.
+
 A program that runs earshot for its user adds `--progress`: percentages while it works, and
 one line of JSON per file with the model chosen, the reason, and what was repaired.
 `earshot check --engine route` says beforehand whether the engine can run on this computer
@@ -566,6 +574,15 @@ and how much it would download.
 On Apple Macs `--engine route` puts back short sounds that a model left out of a call, if
 they have at least a hint of a voice. `route:keep=all` puts back every sound the recording
 had, knocks included, and `route:keep=none` nothing.
+
+`earshot verify take.wav 'take [route].wav'` compares a restored file with its recording:
+which short sounds of a voice went missing and when, and how much sound is new where the
+recording was silent. It exits 1 when that is over `--voices-lost` (0) or `--made-up` (1 s).
+`--transcriber COMMAND` adds the words a speech recogniser hears differently, and
+`--same-voice 0.8` a limit on how much the speaker may change.
+
+`earshot rank recording.wav a.wav b.wav c.wav` puts versions of one recording in order and
+marks those too close to call, which are for your ears (needs `earshot[speaker]`).
 
 Restoring a **directory** continues past a file that cannot be read or
 processed: the rest of the batch still runs, the failures are named at the

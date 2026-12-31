@@ -98,13 +98,23 @@ def manifest(directory: Path) -> list[dict]:
     return comparisons
 
 
-def build(directory: Path, title: str = "Earshot-kuuntelu", intro: str = "") -> Path:
+# What can be wrong with a take, on a page that asks for scores.
+FAULTS = ("kurina", "sihinä", "metallinen", "tukkoinen", "kohina", "kaiku", "ääni muuttui",
+          "jotain puuttuu")
+
+
+def build(directory: Path, title: str = "Earshot-kuuntelu", intro: str = "",
+          scores: bool = False) -> Path:
+    """Write the page. With ``scores`` it asks where every take, the reference too, is beside
+    the others and what is wrong with it, in place of the best and the worst."""
     directory = Path(directory)
     data = manifest(directory)
     page = TEMPLATE.replace("__TITLE__", html.escape(title))
     page = page.replace("__INTRO__", intro)
     # No "<" at all: "</script" in a label ends the script, and "<!--<script"
     # makes the browser read past the end of it.
+    page = page.replace("__SCORES__", json.dumps(scores))
+    page = page.replace("__FAULTS__", json.dumps(FAULTS, ensure_ascii=False))
     page = page.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))
     target = directory / "index.html"
     target.write_text(page, encoding="utf-8")
@@ -236,6 +246,22 @@ section.cmp.playing { border-color: var(--live); }
 }
 .pick[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .pick.worst[aria-pressed="true"] { background: var(--live); color: var(--accent-ink); border-color: var(--live); }
+.takes.placed { display: block; }
+.placed .ends { display: flex; justify-content: space-between; margin: 4px 0 0 58px; font-size: 13px; color: var(--muted); }
+.line { display: grid; grid-template-columns: 48px 1fr; column-gap: 10px; align-items: center; padding: 3px 0; }
+.line input { width: 100%; height: 44px; margin: 0; accent-color: var(--accent); }
+.line .unset { opacity: 0.4; }
+.line .said { grid-column: 2; font-size: 13px; color: var(--muted); }
+.letter, .fault {
+  cursor: pointer; font: inherit; color: var(--ink); border: 1px solid var(--line);
+  background: var(--sunk); border-radius: 4px; min-height: 44px;
+}
+.letter { font: 600 17px/1 var(--mono); }
+.letter[aria-pressed="true"] { border-color: var(--live); background: var(--live-soft); color: var(--live); }
+.marks { display: flex; flex-wrap: wrap; gap: 6px; border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+.marks p { flex: 1 1 100%; margin: 0; font-size: 14px; color: var(--muted); }
+.fault { font-size: 14px; padding: 0 12px; }
+.fault[aria-pressed="true"] { background: var(--live); color: var(--accent-ink); border-color: var(--live); }
 .saved { font-size: 12px; color: var(--muted); margin-top: 6px; min-height: 1em; }
 .reveal { margin-top: 10px; }
 button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -259,6 +285,8 @@ button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 <script>
 const DATA = __DATA__;
+const SCORES = __SCORES__;
+const FAULTS = __FAULTS__;
 const state = { match: true, blind: true, loop: true, active: null };
 let ctx = null;
 
@@ -288,6 +316,8 @@ class Comparison {
       const remembered = recall(kind + "." + cmp.id);
       this.picks[kind] = remembered === null ? null : Number(remembered);
     }
+    // By the ID of the sound, so that another page's marks are never shown here.
+    try { this.marks = JSON.parse(recall("marks." + cmp.sample)) || {}; } catch (e) { this.marks = {}; }
     // Blind order: the reference stays first, the rest are shuffled.
     const rest = shuffle(cmp.takes.length - 1, 7919 * (index + 3));
     this.order = [0, ...rest.map(i => i + 1)];
@@ -334,7 +364,9 @@ class Comparison {
     const box = this.el.querySelector(".takes");
     box.innerHTML = "";
     const blind = state.blind && !this.revealed;
-    this.visibleOrder().forEach((takeIndex, pos) => {
+    box.classList.toggle("placed", SCORES);
+    if (SCORES) this.place(box, blind);
+    else this.visibleOrder().forEach((takeIndex, pos) => {
       const t = this.cmp.takes[takeIndex];
       const b = document.createElement("button");
       b.className = "take";
@@ -365,18 +397,82 @@ class Comparison {
     });
     this.el.querySelector(".reveal").hidden = !(state.blind && !this.revealed);
   }
+  // All takes on lines of one length under each other: where they are beside each other
+  // says more than any number. An untouched line is no opinion.
+  place(box, blind) {
+    const nameOf = (i, pos) => !blind ? this.cmp.takes[i].label
+      : pos === 0 ? "Referenssi" : "Otto " + String.fromCharCode(64 + pos);
+    box.innerHTML = `<p class="ends"><span>huonompi</span><span>parempi</span></p>`;
+    this.visibleOrder().forEach((takeIndex, pos) => {
+      const mark = this.markOf(takeIndex), name = nameOf(takeIndex, pos);
+      const line = document.createElement("div"), letter = document.createElement("button");
+      const range = document.createElement("input"), said = document.createElement("span");
+      line.className = "line";
+      letter.className = "letter"; letter.textContent = this.sampleOf(takeIndex).slice(-1);
+      letter.setAttribute("aria-label", "Soita: " + name);
+      letter.setAttribute("aria-pressed", String(takeIndex === this.selected));
+      letter.onclick = () => { this.select(takeIndex); if (!this.playing) this.play(); };
+      Object.assign(range, { type: "range", min: 0, max: 100, step: 1, value: mark.score ?? 50 });
+      range.setAttribute("aria-label", "Paikka: " + name);
+      range.className = mark.score === undefined ? "unset" : "";
+      range.oninput = () => { mark.score = Number(range.value); range.className = ""; };
+      range.onchange = () => {
+        mark.score = Number(range.value); this.keepMarks();
+        this.send({ kind: "score", value: mark.score }, takeIndex, name, blind, "Paikka");
+      };
+      said.className = "said";
+      said.textContent = [blind ? (pos === 0 ? "referenssi" : "") : name, ...Object.keys(mark.faults)].filter(Boolean).join(" · ");
+      line.append(letter, range, said); box.append(line);
+      if (takeIndex === this.selected) this.heard = [takeIndex, name];
+    });
+    box.append(this.faultsOf(...this.heard, blind));
+  }
+  markOf(takeIndex) { return this.marks[takeIndex] = this.marks[takeIndex] || { faults: {} }; }
+  keepMarks() { store("marks." + this.cmp.sample, JSON.stringify(this.marks)); }
+  // What is wrong, with the moment it was heard at.
+  faultsOf(takeIndex, name, blind) {
+    const mark = this.markOf(takeIndex);
+    const el = document.createElement("div");
+    el.className = "marks";
+    const which = document.createElement("p");
+    which.textContent = "Mikä vikana? " + name + " (valittu):";
+    el.append(which);
+    FAULTS.forEach(fault => {
+      const b = document.createElement("button");
+      b.className = "fault";
+      const show = () => {
+        const at = mark.faults[fault];
+        b.setAttribute("aria-pressed", String(at !== undefined));
+        b.textContent = fault + (typeof at === "number" ? " " + at.toFixed(1) + " s" : "");
+      };
+      b.onclick = () => {
+        const on = mark.faults[fault] === undefined, sent = { kind: "tag", tag: fault, on: on };
+        if (on) {
+          const heard = this.selected === takeIndex && this.position() > 0;
+          mark.faults[fault] = heard ? Math.round(this.position() * 10) / 10 : null;
+          if (heard) sent.time = mark.faults[fault];
+        } else delete mark.faults[fault];
+        this.keepMarks(); this.render();
+        this.send(sent, takeIndex, name, blind, fault);
+      };
+      show(); el.append(b);
+    });
+    return el;
+  }
   // One pick per comparison, changeable. Sent to the server with the real
   // take behind the blind label and whether its name was showing, so a
   // pick made blind can be told from one made with names visible.
   async choose(kind, takeIndex, shownAs, blind) {
     this.picks[kind] = takeIndex; store(kind + "." + this.cmp.id, String(takeIndex)); this.render();
+    await this.send({ kind: kind }, takeIndex, shownAs, blind, this.words()[kind]);
+  }
+  async send(mark, takeIndex, shownAs, blind, what) {
     const t = this.cmp.takes[takeIndex];
     const status = this.el.querySelector(".saved");
-    const what = this.words()[kind];
     try {
       const r = await fetch("vote", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ comparison: this.cmp.id, sample: this.sampleOf(takeIndex), file: t.file, label: t.label,
-                               shown_as: shownAs, blind: blind, kind: kind, page: document.title }) });
+                               shown_as: shownAs, blind: blind, page: document.title, ...mark }) });
       status.textContent = r.ok ? what + " tallennettu." : what + " jäi vain tähän selaimeen (palvelin ei tallentanut).";
     } catch (e) {
       status.textContent = what + " jäi vain tähän selaimeen (palvelin ei tallentanut).";
@@ -520,11 +616,26 @@ document.addEventListener("keydown", (e) => {
 
 VOTE_LIMIT = 4096
 VOTE_FIELDS = ("comparison", "file", "label", "shown_as", "blind")
+MARKS = ("score", "tag")
+KINDS = ("best", "worst", *MARKS)
 # Seconds a connection may stay silent before its thread is freed.
 SILENCE_S = 60
 # `earshot votes` prints picks, and a terminal obeys these. Half a surrogate
 # pair is not printed but cannot be written to the file either.
 _UNPRINTABLE = re.compile("[\x00-\x1f\x7f-\x9f\ud800-\udfff]")
+
+
+def _mark(vote: dict) -> dict | None:
+    """What a score or a fault says, or None if it makes no sense."""
+    value, on, time = vote.get("value"), vote.get("on"), vote.get("time")
+    if vote["kind"] == "score":
+        return {"value": value} if type(value) is int and 0 <= value <= 100 else None
+    if vote.get("tag") not in FAULTS or type(on) is not bool:
+        return None
+    if time is None:
+        return {"tag": vote["tag"], "on": on}
+    sane = type(time) in (int, float) and 0 <= time < 86400  # never true of NaN
+    return {"tag": vote["tag"], "on": on, "time": time} if sane else None
 
 
 def _is_ours(header: str, host: str) -> bool:
@@ -608,7 +719,13 @@ def serve(directory: Path, port: int = 8000, host: str = "127.0.0.1"):
                 self.send_error(400)
                 return
             kept = {k: _UNPRINTABLE.sub("", v) if k != "blind" else v for k, v in sent.items()}
-            kept["kind"] = vote.get("kind") if vote.get("kind") in ("best", "worst") else "best"
+            kept["kind"] = vote.get("kind") if vote.get("kind") in KINDS else "best"
+            if kept["kind"] in MARKS:
+                mark = _mark(vote)
+                if mark is None:
+                    self.send_error(400)
+                    return
+                kept.update(mark)
             kept["at"] = datetime.datetime.now(datetime.timezone.utc).strftime(
                 "%Y-%m-%dT%H:%M:%SZ")
             with open(log, "a", encoding="utf-8") as out:
@@ -624,20 +741,22 @@ def serve(directory: Path, port: int = 8000, host: str = "127.0.0.1"):
 
 
 def votes(directory: Path) -> list[dict]:
-    """The latest best and worst pick per comparison, with how many picks
+    """The latest best and worst pick per comparison and mark per take, with how many picks
     of that kind it took to get there. Picks from before the worst button
     existed carry no kind and count as best."""
     log = Path(directory) / "votes.jsonl"
     if not log.exists():
         return []
-    latest: dict[tuple[str, str], dict] = {}
-    count: dict[tuple[str, str], int] = {}
+    latest: dict[tuple[str, ...], dict] = {}
+    count: dict[tuple[str, ...], int] = {}
     for line in log.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         vote = json.loads(line)
         vote.setdefault("kind", "best")
         key = (vote["comparison"], vote["kind"])
+        if vote["kind"] in MARKS:  # one for each take, and each fault
+            key += (vote["file"], vote.get("tag", ""))
         count[key] = count.get(key, 0) + 1
         if key not in latest or vote.get("at", "") >= latest[key].get("at", ""):
             latest[key] = vote

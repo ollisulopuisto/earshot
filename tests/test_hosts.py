@@ -13,7 +13,7 @@ import pytest
 import soundfile as sf
 
 from earshot import cli, engines, fetch, hosts, ready
-from earshot.engines import audiocpp, gate
+from earshot.engines import audiocpp, gate, reuse, route
 
 RATE = 48000
 
@@ -177,3 +177,14 @@ def test_stopping_takes_the_child_programs_along_and_leaves_no_file(tmp_path, fi
         with pytest.raises(ProcessLookupError):
             os.kill(pid, 0)
     assert not outputs.exists() or not list(outputs.iterdir())
+
+
+@pytest.mark.parametrize("spec", ["route", "reuse:laughter:24000", *route.PICKED_ROUTE.values()])
+def test_the_check_knows_a_model_told_to_work_at_a_lower_rate(monkeypatch, spec):
+    # `reuse:laughter:24000` is in route's own rules. The check read "laughter:24000" as the
+    # name of a model and called route unusable, so a mixing program would not start it.
+    monkeypatch.setattr(ready.audiocpp, "offered", lambda: True)
+    needed = ready.needs(spec)
+    assert not needed.problems
+    if "reuse:laughter" in " ".join((spec, *needed.engines)):
+        assert reuse.MODELS["laughter"] in needed.assets

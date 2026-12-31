@@ -1,13 +1,13 @@
 """How many audio.cpp calls this machine can hold at once.
 
 Each call starts its own process, and that process holds a model and its workspace:
-RE-USE took 4.4 GB for eight seconds of sound on an M1 Max (2026-12-24, measured in
-``engines/reuse.py``), and memory grows with the length. Sidon's own workspace has not
-been measured, so the largest figure this repo knows is used for every call, which is the
-safe way round to be wrong.
+Sidon took 4.5 GB of the GPU's for a minute of sound on an M1 Max (2026-12-29), RE-USE
+2.4 in the pieces it is given now. The larger is used for every call, which is the safe
+way round to be wrong. On that 32 GB machine four files of 16 s took 28 s one call at a
+time and 25 s four at a time, so the limit costs little: they share one GPU.
 
 A batch of files runs one file per worker (``cli.py``), so an eight-core machine starts
-eight of those at once - 35 GB of models on a machine that may have eight. This counts
+eight of those at once - 36 GB of models on a machine that may have eight. This counts
 them from the memory the machine actually has, and leaves the rest for the system and the
 models' spikes. A machine whose memory cannot be read is not limited on a guess.
 """
@@ -17,11 +17,14 @@ from __future__ import annotations
 import functools
 import os
 
-# A call's own share, from the one measurement this repo has (reuse.py, 2026-12-24).
-CALL_GB = 4.4
+# The largest call measured: Sidon, one minute of sound (M1 Max, 2026-12-29).
+CALL_GB = 4.5
 # Of physical memory, for the process, the system and the spikes a model makes while it
 # works. Not measured: a machine that cannot spare this is already short of memory.
 SHARE = 0.6
+# Under this a machine is small: models get less at a time, which takes longer. The next
+# size up from 8 GB in Macs is 16, where one call of CALL_GB fits as it is.
+SMALL_UNDER_GB = 12.0
 
 
 @functools.lru_cache(maxsize=1)
@@ -63,3 +66,12 @@ def calls_at_once(ram_gb: float | None = None) -> int | None:
     if ram_gb is None:
         return None
     return max(1, int(SHARE * ram_gb / CALL_GB))
+
+
+def is_small() -> bool:
+    """Whether to go slower for less memory. ``EARSHOT_SMALL_MEMORY`` = 1 or 0 decides it."""
+    asked = os.environ.get("EARSHOT_SMALL_MEMORY", "").strip()
+    if asked in ("0", "1"):
+        return asked == "1"
+    ram_gb = physical_memory_gb()
+    return ram_gb is not None and ram_gb < SMALL_UNDER_GB

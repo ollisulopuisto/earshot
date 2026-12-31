@@ -6,7 +6,9 @@ RE-USE took 4.4 GB for eight seconds of sound on an M1 Max (2026-12-24, see
 eight-core machine starts eight of those at once, which is what an 8 GB MacBook cannot do.
 """
 
-import numpy as memory_np
+import sys
+
+import numpy as np
 import pytest
 
 from earshot import memory
@@ -38,19 +40,23 @@ def test_a_said_number_of_calls_wins(monkeypatch):
     assert memory.calls_at_once(8.0) == 1
 
 
-def test_restore_says_when_the_machine_holds_fewer_calls_than_files(tmp_path, monkeypatch, capsys):
-    """A batch on a small machine is slower than its cores suggest; it says so once."""
+@pytest.mark.parametrize(("engine", "told"), [("route", True), ("passthrough", False)])
+def test_restore_says_when_the_machine_holds_fewer_calls_than_files(
+        tmp_path, monkeypatch, capsys, engine, told):
+    """A batch on a small machine is slower than its cores suggest; it says so once, and
+    only of an engine that may make such calls."""
     import soundfile as sf
 
     from earshot import cli
 
     monkeypatch.setattr(memory, "calls_at_once", lambda *_: 1)
+    monkeypatch.setenv("EARSHOT_AUDIOCPP", sys.executable)  # offered on any computer
     for i in range(2):
-        sf.write(tmp_path / f"{i}.wav", memory_np.zeros(RATE, memory_np.float32), RATE)
-    assert cli.main(["restore", str(tmp_path), "--engine", "passthrough",
+        sf.write(tmp_path / f"{i}.wav", np.zeros(RATE, np.float32), RATE)
+    assert cli.main(["restore", str(tmp_path), "--engine", engine,
                      "--workers", "2", "-o", str(tmp_path / "out")]) == 0
     said = capsys.readouterr().out
-    assert "2 files, 2 at a time; audio.cpp calls run 1 at a time" in said
+    assert ("2 files, 2 at a time; audio.cpp calls run 1 at a time" in said) == told
 
 
 def test_a_single_file_says_nothing_about_calls(tmp_path, monkeypatch, capsys):
@@ -59,7 +65,13 @@ def test_a_single_file_says_nothing_about_calls(tmp_path, monkeypatch, capsys):
     from earshot import cli
 
     monkeypatch.setattr(memory, "calls_at_once", lambda *_: 1)
-    sf.write(tmp_path / "one.wav", memory_np.zeros(RATE, memory_np.float32), RATE)
+    sf.write(tmp_path / "one.wav", np.zeros(RATE, np.float32), RATE)
     assert cli.main(["restore", str(tmp_path / "one.wav"), "--engine", "passthrough",
                      "-o", str(tmp_path / "out.wav")]) == 0
     assert "audio.cpp calls run" not in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(("ram", "small"), [(8.0, True), (16.0, False), (32.0, False), (None, False)])
+def test_a_small_machine_takes_less_at_a_time(monkeypatch, ram, small):
+    monkeypatch.setattr(memory, "physical_memory_gb", lambda: ram)
+    assert memory.is_small() is small

@@ -2,6 +2,7 @@
 
     earshot bench --engine reuse
     earshot bench --engine reuse:laughter
+    earshot bench --engine reuse:laughter:24000    # works at 24 kHz: half the time and memory
 
 The survey's strongest discriminative candidate (docs/research/2026-10-03-
 speech-restoration-survey.md). It was put aside there because the first weights
@@ -21,6 +22,7 @@ import time
 
 import numpy as np
 
+from ..audio import resample
 from ..fetch import Asset, ensure
 from . import EngineError, Loaded, audiocpp, register
 
@@ -38,15 +40,22 @@ MODELS = {
     )
 }
 
-# Eight seconds at 48 kHz took 4.4 GB (M1 Max, 2026-12-24) and memory grows with
-# the length, so longer recordings go through in overlapping pieces.
-CHUNK_S = 8
+# Memory grows with the length: 8 s at 48 kHz took 4.4 GB of the GPU's, 6 s 3.4, 4 s 2.4,
+# 3 s 1.9 (M1 Max, 2026-12-28). Four seconds costs about 7 % more time than eight, three 19.
+# Against pieces of 8 s the sound differed by 0.4 dB (median over the spectrum, two voices),
+# as much as with 6 s, and DNSMOS by 0.02 or less.
+CHUNK_S = 4
 OVERLAP_S = 1
 SHORTEST_S = 0.025  # the model refuses 20 ms and less
 RATES = (8000, 48000)
 # Nothing is said this far under the loud parts, nor this quietly at all. In eight real
 # podcast tracks 26 to 59 % of the time was under -65 dBFS for over 1.5 s (2026-12-24).
 SILENT_DB, UNDER_LOUD_DB = -65.0, 45.0
+# Nor this near the noise that is always there. Where someone only listens, the loudest is a
+# faint bleed, and 45 dB under it was the microphone's own noise: whole minutes were sent. In
+# ten real tracks the loudest thing this leaves out is at -68 dBFS (2026-12-28).
+# Never what is within 35 dB of the loud parts: a quiet recording has quiet speech.
+OVER_NOISE_DB, NEAR_LOUD_DB = 6.0, 35.0
 LOUDEST = 4  # frames of 50 ms
 # Seconds of silence that end a stretch, and of margin around it. The first pair is for
 # what is sent to the model: starting it again costs as much as half a second of sound.
@@ -88,7 +97,8 @@ def spoken(x: np.ndarray, rate: int, pause: float, margin: float) -> list[tuple[
     top = np.sort(level)[-min(LOUDEST, n)]
     if top < SILENT_DB:
         return []
-    loud = np.flatnonzero(level > min(SILENT_DB, top - UNDER_LOUD_DB))
+    noise = min(np.percentile(level, 10) + OVER_NOISE_DB, top - NEAR_LOUD_DB)
+    loud = np.flatnonzero(level > min(SILENT_DB, max(top - UNDER_LOUD_DB, noise)))
     margin = round(margin * 20)
     breaks = np.flatnonzero(np.diff(loud) > pause * 20)
     starts, ends = loud[np.r_[0, breaks + 1]], loud[np.r_[breaks, len(loud) - 1]] + 1
@@ -97,19 +107,42 @@ def spoken(x: np.ndarray, rate: int, pause: float, margin: float) -> list[tuple[
 
 
 class ReuseEngine:
-    def __init__(self, command: str, model, name: str):
+    def __init__(self, command: str, model, name: str, rate: int | None = None):
         self.command, self.model, self.name = command, model, name
+        self.rate = rate  # the highest to work at; what is above half of it is lost
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
-        x = np.asarray(audio, dtype=np.float32).reshape(-1)
-        if len(x) <= SHORTEST_S * rate or np.abs(x).max() < 1e-9:
-            return x.copy()
-        if not RATES[0] <= rate <= RATES[1]:
+        return self.process_all([audio], rate)[0]
+
+    def process_all(self, pieces: list[np.ndarray], rate: int) -> list[np.ndarray]:
+        pieces = [np.asarray(x, dtype=np.float32).reshape(-1) for x in pieces]
+        if not self.rate or rate <= self.rate:
+            return self._process(pieces, rate)
+        low = [resample(x, rate, self.rate).astype(np.float32) for x in pieces]
+        out = [resample(y, self.rate, rate).astype(np.float32)
+               for y in self._process(low, self.rate)]
+        return [np.pad(y, (0, max(0, len(x) - len(y))))[: len(x)]
+                for x, y in zip(pieces, out, strict=True)]
+
+    def _process(self, xs: list[np.ndarray], rate: int) -> list[np.ndarray]:
+        heard = [len(x) > SHORTEST_S * rate and np.abs(x).max() >= 1e-9 for x in xs]
+        if any(heard) and not RATES[0] <= rate <= RATES[1]:
             raise EngineError(f"{self.name} takes 8 to 48 kHz, not {rate} Hz")
+        made = [x.copy() for x in xs]
+        sent = [(i, a, b) for i, x in enumerate(xs) if heard[i]
+                for a, b in spoken(x, rate, *SENT) if b - a > SHORTEST_S * rate]
+        cut_up = {"audio_chunk_duration_sec": CHUNK_S, "audio_chunk_overlap_sec": OVERLAP_S}
+        for long, options in ((False, {}), (True, cut_up)):
+            places = [(i, a, b) for i, a, b in sent if (b - a > CHUNK_S * rate) == long]
+            pieces = self._convert([xs[i][a:b] for i, a, b in places], rate, options)
+            for (i, a, b), piece in zip(places, pieces, strict=True):
+                made[i][a:b] = piece
+        return [self._used(x, y, rate) if was else y
+                for x, y, was in zip(xs, made, heard, strict=True)]
+
+    def _used(self, x: np.ndarray, made: np.ndarray, rate: int) -> np.ndarray:
+        """The recording with the model's answer where something is said."""
         out = x.copy()
-        made = x.copy()
-        for a, b in spoken(x, rate, *SENT):
-            made[a:b] = self._convert(x[a:b], rate)
         for a, b in spoken(x, rate, *USED):
             weight = np.ones(b - a, dtype=np.float32)
             fade = np.linspace(0, 1, min(int(FADE_S * rate), b - a), dtype=np.float32)
@@ -118,27 +151,29 @@ class ReuseEngine:
             if b < len(x):
                 weight[len(weight) - len(fade):] *= fade[::-1]
             out[a:b] += weight * (made[a:b] - x[a:b])
-        return turn_back(x, out, rate) if self.name == "reuse:laughter" else out
+        return turn_back(x, out, rate) if self.name.startswith("reuse:laughter") else out
 
-    def _convert(self, x: np.ndarray, rate: int) -> np.ndarray:
-        if len(x) <= SHORTEST_S * rate:
-            return x
-        options = {}
-        if len(x) > CHUNK_S * rate:
-            options = {"audio_chunk_duration_sec": CHUNK_S, "audio_chunk_overlap_sec": OVERLAP_S}
-        out, out_rate = audiocpp.convert(self.command, "reuse", self.model, x, rate, **options)
-        if out.shape != x.shape or out_rate != rate:
-            raise EngineError(f"{self.name} returned {len(out)} samples at {out_rate} Hz "
-                              f"for {len(x)} at {rate} Hz")
-        return out
+    def _convert(self, pieces: list[np.ndarray], rate: int, options: dict) -> list[np.ndarray]:
+        if not pieces:
+            return []
+        made = audiocpp.convert_all(self.command, "reuse", self.model, pieces, rate, **options)
+        for x, (out, out_rate) in zip(pieces, made, strict=True):
+            if out.shape != x.shape or out_rate != rate:
+                raise EngineError(f"{self.name} returned {len(out)} samples at {out_rate} Hz "
+                                  f"for {len(x)} at {rate} Hz")
+        return [out for out, _ in made]
 
 
 @register("reuse")
 def _load(argument: str) -> Loaded:
-    if argument not in MODELS:
-        raise EngineError(f"unknown RE-USE model {argument!r}; there is only 'laughter'")
+    which, _, rate = argument.partition(":")
+    if which not in MODELS:
+        raise EngineError(f"unknown RE-USE model {which!r}; there is only 'laughter'")
+    if rate and not (rate.isdecimal() and RATES[0] <= int(rate) <= RATES[1]):
+        raise EngineError(f"RE-USE works at 8000 to 48000 Hz, not {rate!r}")
     started = time.perf_counter()
-    engine = ReuseEngine(audiocpp.program(), ensure(MODELS[argument]),
-                         f"reuse:{argument}" if argument else "reuse")
+    engine = ReuseEngine(audiocpp.program(), ensure(MODELS[which]),
+                         f"reuse:{argument}" if argument else "reuse",
+                         int(rate) if rate else None)
     return Loaded(engine, load_seconds=time.perf_counter() - started,
                   notes={"revision": _REVISION, "audio.cpp": audiocpp.VERSION})

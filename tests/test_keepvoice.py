@@ -277,6 +277,27 @@ def test_a_chain_lets_it_hear_the_recording(had):
     assert (np.abs(_part(y, 4.55, 4.7)).max() > 0) == had
 
 
+def test_a_chain_takes_several_recordings_at_once():
+    class First:
+        name = "first"
+
+        def process(self, audio, rate):
+            return np.asarray(audio) * 0.5
+
+    class Second(_Model):
+        def process_all(self, pieces, rate):
+            starts.append(len(pieces))
+            return [self.process(x, rate) for x in pieces]
+
+    starts = []
+    chain = ChainEngine([engines.Loaded(First()), engines.Loaded(_wrapped(Second((4.3, 5.0))))])
+    given = [_call(), _call(reply=0), 0.5 * _call()]
+    made = engines.process_all(chain, given, RATE)
+    assert starts == [3]
+    for x, y in zip(given, made, strict=True):
+        np.testing.assert_array_equal(y, chain.process(x, RATE))
+
+
 def test_it_keeps_the_contract():
     testing.assert_engine_contract(engines.load("keepvoice:passthrough").engine)
 
@@ -287,7 +308,7 @@ def test_it_needs_an_engine_to_wrap():
 
 
 def test_route_does_not_let_sidon_delete_what_re_use_kept():
-    assert route.PICKED_ROUTE["band"] == "chain:reuse:laughter+keepvoice:sidon:cpp"
+    assert route.PICKED_ROUTE["band"] == "chain:reuse:laughter:24000+keepvoice:sidon:cpp"
 
 
 def test_a_host_is_told_what_the_wrapped_engine_needs():

@@ -4,6 +4,95 @@ What each version contains, for whoever runs the bench or restores a file
 with it. Versions are CalVer (`vYY.MM.DD.N`). Entries up to v26.10.02.1 were
 written afterwards from `git log`; the commit messages carry the numbers.
 
+## [Unreleased]
+
+## [v26.12.31.1] - 2026-12-31
+
+- **For whoever promotes this:** ten minutes of a real Kuulas export went through automix in
+  21 min 38 s instead of 39 min 5 s, with no sound lost (one run each, M1 Max, with other
+  work beside it). In four blind clips of one microphone the owner placed this version at
+  68 of 100 on average, the released one at 60 and dxRevive 50 % at 56. **Known fault:** speech
+  can gurgle on calls, as in the version before. **Not tried:** a whole episode through automix.
+- **`route` looks for hum only where there can be some.** A steady hum is there in the
+  quietest moment too, so where each half minute has a moment 70 dB under the speech, and
+  listening found no audible hum in the speech either, the search is skipped. That is 45 of
+  the 57 one-minute pieces of a real call. Five of those took 4.7 processor seconds
+  instead of 53.7; no sample changed by more than -81 dBFS. In one near-silent minute the old search also took out something that was not hum.
+- **On Apple Macs the hum search and the noise check can use the GPU**, with
+  `pip install earshot[mlx]` (Apple's MLX, 177 MB). Choosing for a 56-minute call took 50
+  processor seconds instead of 208 and 68 to 80 s instead of 113, with up to 1.9 GB of
+  memory instead of 0.6. `EARSHOT_DEVICE=cpu` turns it off, and if the GPU fails the
+  processor takes over. Without the extra nothing changes.
+- **A mixing program can say when the owner of a microphone speaks**: `earshot restore
+  guest.wav --engine route --speech times.json`, with `{"speech": [[12.4, 19.0], ...]}` in
+  seconds. `route` then judges the track by the owner only and the models restore only the
+  owner's turns, each as loud as it was. The rest stays as recorded, turned down as far as
+  the model took the background down in the turns. A sound nearly as loud as the owner is
+  restored even where nobody told of it. `earshot check --json` lists it under `takes`.
+- **Closed stretches cost nothing.** Where a gate or an editor made a track digitally silent
+  for three seconds or more, `route` no longer sends that to the models; before, only whole
+  silent minutes were skipped. Three excerpts silenced where the owner did not speak: the
+  models got 45, 60 and 23 seconds instead of 120, 60 and 60. In such a track each
+  stretch also stays within 3 dB of its recorded level. Shorter silences still go to the
+  models, as they may be lost packets, and other recordings come out as before.
+- **`earshot check` knows `route` again.** Since `route` works at 24 kHz the check called it
+  unusable, so a mixing program would not have started it. In no released version.
+- **Macs with 8 GB go slower for less memory.** Below 12 GB, Sidon gets at most 15 seconds
+  at a time, cut in the pauses: 2.8 GB of the GPU's memory instead of 4.5, with the same
+  voice and quality scores on two 45 s excerpts. The noise check
+  on the GPU takes one stretch at a time. `EARSHOT_SMALL_MEMORY=1` asks for this on any
+  machine and `0` refuses it. Not yet tried on a real 8 GB Mac.
+- **The call models start once for two minutes instead of for each.** Same samples, no more
+  memory. The progress bar moves two minutes at a time.
+- **New command `earshot verify RECORDING RESTORED`** says what a restored file lost and
+  what it made up, with the times to listen to, and fails when that is too much. It takes
+  about 10 seconds for a 56-minute call. On one real call v26.12.26.1 lost 8 sounds of a
+  voice, and the version before the fixes of December 22. Made-up sound only shows where
+  the recording is silent, so it also says how much of the file that was. With
+  `--transcriber COMMAND` it names the words that a speech recogniser of your own hears
+  differently, and `--same-voice 0.8` fails when the speaker has changed that much.
+- **Listening pages can ask where every take is beside the others**, the original too, not
+  only for the best and the worst: `earshot listen DIR --scores`. What is wrong with a take
+  is marked with a button, which also saves the moment it was heard at. `earshot votes` then
+  gives each version's average place and how far it was behind the best.
+- **`earshot rank recording.wav a.wav b.wav …`** puts restored versions in order and says
+  which are too close to call, so only those need a listener. Its score agreed with the
+  owner's blind picks in 91 % of the pairs that were not close, and 73 % of all.
+- The two small models that rate quality and recognise a speaker keep to
+  `EARSHOT_NUM_THREADS`. They used to take every core they could.
+- **`route` keeps the GPU busier.** The next minute's repairs, hum removal above all, now
+  run on the processor while the models work on this one, and RE-USE starts once for all
+  the stretches of a minute instead of once for each. The repairs give the same samples as
+  before. It did not reduce the GPU's work.
+- **RE-USE needs about half the memory:** 2.4 GB of the GPU's instead of 4.4, on every Mac
+  and with nothing to set. It now works in pieces of 4 seconds, not 8, which takes about 7 %
+  more of its time. On two voices the sound differed by 0.4 dB.
+- **Calls take 43 % less of the GPU's work** with `route` on Apple Macs, measured on the first
+  five minutes of a real call: RE-USE, which did 90 % of it, now works at 24 kHz there.
+  A call with nothing above 10 kHz loses nothing by it. Any use can ask for it with
+  `reuse:laughter:24000`. On the same Mac dxRevive is still several times faster.
+  It was in the four blind clips above.
+- **A recording that needs no model is done in two thirds of the time.** A 56-minute call
+  took 153 s instead of 227 on an M1 Max, 22 times real time; dxRevive took 189 s on the same
+  Mac, on one core where this uses several. `route` learns the mains frequency while it
+  listens and searches for that one only, and repairs two minutes at once.
+- **Hum removal needs far less memory**: its largest step holds 0.13 GB for a minute at
+  48 kHz, where it held 4.0, with the same sound. A call that needed no model now peaks at
+  0.65 GB instead of 1.00 for ten minutes and 0.80 instead of 0.93 for all 56, in Activity
+  Monitor's count.
+- **Listening to noisy recordings takes less work.** `route` stops the voice isolator as
+  soon as there is certainly too much noise: 37 % less of its work on 54 stretches of 11
+  recordings, with the same answers. The report then says "at least" how much would be removed.
+- `route` stops listening to a file when the rest can no longer change its choice. On a
+  56-minute call that took 37 % less processor work and as long as before.
+- **Several files at once no longer start more models than fit in memory.** The computer's
+  memory now sets how many audio.cpp calls run at a time: one with 8 GB, two with 16, four
+  with 32. On a 32 GB M1 Max four files took 28 s one at a time and 25 s four at a time.
+  `EARSHOT_AUDIOCPP_CALLS` sets another number. Not tried on an 8 GB Mac.
+- Putting sounds back after Sidon (`keepvoice`) measures each stretch once, with the same
+  result, and no longer fails on a recording shorter than 20 ms.
+- RE-USE no longer works on minutes where the microphone's own noise is all there is.
+
 ## [v26.12.27.2] - 2026-12-27
 
 - **The sounds `route` puts back into calls on Apple Macs now sound like the speaker.** A

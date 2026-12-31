@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import contextlib
+import json
 import os
 import signal
 import sys
@@ -26,7 +27,7 @@ from pathlib import Path
 import numpy as np
 
 from . import audio as audio_io, memory
-from . import degrade, engines, hosts, material, metrics, probes, ready, report
+from . import degrade, engines, hosts, material, metrics, probes, ready, report, speech
 from .engines import audiocpp
 
 
@@ -117,6 +118,12 @@ def main(argv: list[str] | None = None) -> int:
         "--no-download", action="store_true",
         help="fail rather than fetch weights that are missing; see check",
     )
+    restore.add_argument(
+        "--speech", metavar="JSON",
+        help='when the owner of this microphone speaks, {"speech": [[start, end], ...]} in '
+             "seconds, from a program that hears every microphone. route then restores that, "
+             "and turns the rest down as far as the background went",
+    )
     restore.set_defaults(func=_restore)
 
     check = sub.add_parser(
@@ -124,6 +131,33 @@ def main(argv: list[str] | None = None) -> int:
     check.add_argument("--engine", metavar="SPEC", default="route")
     check.add_argument("--json", action="store_true", help="the same for a program to read")
     check.set_defaults(func=_check)
+
+    verify = sub.add_parser(
+        "verify", help="what a restored file lost and made up, against its recording")
+    verify.add_argument("recording", metavar="WAV")
+    verify.add_argument("restored", metavar="RESTORED")
+    verify.add_argument("--voices-lost", type=int, default=0, metavar="N",
+                        help="pass with up to this many lost sounds of a voice (default: 0)")
+    verify.add_argument("--made-up", type=float, default=1.0, metavar="SECONDS",
+                        help="pass with up to this much sound where the recording is silent "
+                             "(default: 1; the best so far on a 56-minute call is 0.9)")
+    verify.add_argument("--transcriber", metavar="COMMAND",
+                        help="a program that prints what it hears in the WAV file it is given; "
+                             "names the words that changed")
+    verify.add_argument("--words-changed", type=float, metavar="PER CENT",
+                        help="with --transcriber: pass with up to this many changed words")
+    verify.add_argument("--same-voice", type=float, metavar="LEAST",
+                        help="pass when the speaker is at least this alike, 1 being the same "
+                             "(needs earshot[speaker])")
+    verify.add_argument("--json", action="store_true", help="the same for a program to read")
+    verify.set_defaults(func=_verify)
+
+    order = sub.add_parser(
+        "rank", help="put restored versions in order, and say which to listen to")
+    order.add_argument("recording", metavar="WAV")
+    order.add_argument("candidates", metavar="RESTORED", nargs="+")
+    order.add_argument("--json", action="store_true", help="the same for a program to read")
+    order.set_defaults(func=_rank)
 
     listing = sub.add_parser("damages", help="list the damage recipes")
     listing.set_defaults(func=_damages)
@@ -140,6 +174,9 @@ def main(argv: list[str] | None = None) -> int:
     listen.add_argument("--host", default="127.0.0.1", metavar="ADDRESS",
                         help="address to serve on; only this machine can open the page "
                              "unless you give another, such as this machine's Tailscale address")
+    listen.add_argument("--scores", action="store_true",
+                        help="ask where every take is beside the others and what is wrong "
+                             "with it, instead of the best and the worst")
     listen.add_argument("--no-build", action="store_true",
                         help="serve the page as it is, keeping its title and intro")
     listen.set_defaults(func=_listen)
@@ -157,6 +194,60 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     return args.func(args)
+
+
+def _rank(args) -> int:
+    from . import rank
+
+    try:
+        ranked = rank.rank(args.recording, args.candidates)
+    except (OSError, ValueError, RuntimeError, engines.EngineError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    if args.json:
+        print(json.dumps([r._asdict() for r in ranked], ensure_ascii=False))
+        return 0
+    several = sum(r.close for r in ranked) > 1
+    for r in ranked:
+        print(f"{r.score:.2f}  {r.path}{'  listen: too close to call' if several and r.close else ''}")
+    return 0
+
+
+def _verify(args) -> int:
+    from . import verify
+
+    words = share = alike = None
+    try:
+        found = verify.compare(args.recording, args.restored)
+        if args.transcriber:
+            was, now = (verify.transcribe(args.transcriber, path)
+                        for path in (args.recording, args.restored))
+            words, share = verify.changed_words(was, now), verify.words_changed(was, now)
+        if args.same_voice is not None:
+            alike = verify.same_voice(args.recording, args.restored)
+    except (OSError, ValueError, RuntimeError, engines.EngineError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    passed = (len(found.voices_lost) <= args.voices_lost and found.made_up_s <= args.made_up
+              and (args.words_changed is None or share is None or share <= args.words_changed)
+              and (alike is None or alike >= args.same_voice))
+    if args.json:
+        print(json.dumps({**found._asdict(), "words": words, "words_changed_percent": share,
+                          "same_voice": alike, "passed": passed}, ensure_ascii=False))
+        return 0 if passed else 1
+    for kind, sounds in (("a voice", found.voices_lost), ("no voice", found.other_lost)):
+        for at, seconds in sounds:
+            print(f"lost at {int(at // 60)}:{at % 60:04.1f}, {seconds:.2f} s, {kind}")
+    for was, now in words or []:
+        print(f"heard differently: {was or '(nothing)'} -> {now or '(nothing)'}")
+    if share is not None:
+        print(f"{share:.1f} % of the words were heard differently")
+    if args.same_voice is not None:
+        print("the voice: " + ("too little speech to tell" if alike is None else f"{alike:.2f} alike"))
+    print(f"{'passed' if passed else 'FAILED'}: lost {len(found.voices_lost)} sounds of a voice "
+          f"and {len(found.other_lost)} others; made up {found.made_up_s:.2f} s of the "
+          f"{found.silent_s:.0f} s of silence; loud parts {found.level_db:+.1f} dB")
+    return 0 if passed else 1
 
 
 def _damages(_args) -> int:
@@ -225,6 +316,14 @@ def _restore(args) -> int:
     files = material.recordings(source)
     if not files:
         return _refuse(said, f"no recordings under {source}")
+    args.turns = None
+    if args.speech:
+        if len(files) != 1 or not hasattr(loaded.engine, "settle"):
+            return _refuse(said, "--speech is for one recording and --engine route")
+        try:
+            args.turns = speech.read(args.speech)
+        except ValueError as exc:
+            return _refuse(said, str(exc))
     try:
         plan = _targets(files, args.out, loaded.engine.name)
     except ValueError as exc:
@@ -238,9 +337,11 @@ def _restore(args) -> int:
     # its cores, decides how many of those run at once. Said out loud, because that is the
     # difference between a batch finishing and a small MacBook being killed.
     calls = memory.calls_at_once()
-    if len(plan) > 1 and calls is not None and calls < workers:
-        print(f"{len(plan)} files, {workers} at a time; audio.cpp calls run {calls} at a "
-              f"time on this machine's memory")
+    models = ready.needs(args.engine).assets
+    if (calls is not None and calls < workers
+            and any(asset.name.startswith("audiocpp/") for asset in models)):
+        said.say(f"{len(plan)} files, {workers} at a time; audio.cpp calls run {calls} at a "
+                 f"time on this machine's memory")
 
     def one(pair: tuple[Path, Path]) -> Path | None:
         return _restore_file(*pair, loaded.engine, args, said)
@@ -323,7 +424,7 @@ def _restore_file(path: Path, target: Path, engine, args, said: hosts.Reporter) 
         settled = None
         if hasattr(engine, "settle"):
             said.progress(path, 0, f"listening to {path.name}")
-            engine = settled = engine.settle(path)
+            engine = settled = engine.settle(path, args.turns)
             first = hosts.LISTENING
         said.progress(path, first, f"restoring {path.name}")
         frames, rate = engines.process_file_in_chunks(
@@ -365,7 +466,7 @@ def _listen(args) -> int:
 
     directory = Path(args.directory)
     if not getattr(args, "no_build", False):
-        print(f"wrote {listen.build(directory, title=args.title)}")
+        print(f"wrote {listen.build(directory, title=args.title, scores=args.scores)}")
     if getattr(args, "serve", None):
         server = listen.serve(directory, port=args.serve, host=args.host)
         print(f"serving {directory} at http://{args.host}:{args.serve}/; picks go to {directory / 'votes.jsonl'}")
@@ -377,16 +478,36 @@ def _listen(args) -> int:
 
 
 def _votes(args) -> int:
+    from operator import eq, gt
+
     from . import listen
 
     picked = listen.votes(Path(args.directory))
     if not picked:
         print("no picks yet")
         return 0
+    scores: dict[str, dict[str, int]] = {}
     for vote in picked:
         how = "blind" if vote.get("blind") else "names showing"
-        print(f"{vote['comparison']:28s} {vote['kind']:6s} {vote.get('label', '?'):32s} "
+        what = vote["kind"]
+        if what == "score":
+            scores.setdefault(vote["comparison"], {})[vote["label"]] = vote["value"]
+            what = f"score {vote['value']}"
+        elif what == "tag":
+            if not vote["on"]:
+                continue
+            what = vote["tag"] + (f" at {vote['time']:.1f} s" if "time" in vote else "")
+        print(f"{vote['comparison']:28s} {what:6s} {vote.get('label', '?'):32s} "
               f"({how}, shown as {vote.get('shown_as', '?')}, sample {vote.get('sample', '?')}; {vote['picks']} picks, last {vote.get('at', '?')})")
+    # Points mean different things from one clip to the next; places beside each other do not.
+    beside: dict[str, list[tuple[float, int]]] = {}
+    for given in scores.values():
+        for label, value in given.items() if len(given) > 1 else ():
+            above, level = (sum(op(v, value) for v in given.values()) for op in (gt, eq))
+            beside.setdefault(label, []).append((above + (level + 1) / 2, max(given.values()) - value))
+    for label, found in sorted(beside.items(), key=lambda one: sum(place for place, _ in one[1]) / len(one[1])):
+        place, behind = (sum(column) / len(found) for column in zip(*found, strict=True))
+        print(f"place {place:.1f}, {behind:.0f} behind the best: {label} ({len(found)} comparisons)")
     return 0
 
 

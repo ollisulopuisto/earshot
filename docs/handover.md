@@ -291,6 +291,127 @@ Left here:
 3. The podcast repo asks for the nightly GPU pause (00:00 to 07:00 Helsinki) to be
    enforced here. It is a rule of one computer, so the owner decides where it lives.
 
+**Automatic checks, 28 December.** `earshot verify` counts lost and made-up sounds, and with
+options names changed words and compares the voice; `earshot rank` orders candidates. Of
+eight measures over 72 blind-tested clips only DNSMOS agreed with the owner: background
+74 %, overall 70 %, speech 65 %. PESQ, STOI and spectral distance were near 50 %, and voice
+similarity 38 %, so that is an alarm and never a ranking. The mean of the first two agreed
+in 91 % of pairs at least 0.1 apart (`results/2026-12-28-measures-and-picks.json`), a limit
+chosen on the same pairs: check it on the next listening round. Not done: a limit for
+`--same-voice` from real files, and a recogniser's own unsteadiness for `--transcriber`.
+
+**Speed, 28 December, in the owner's order.** Timed on the same M1 Max and minutes
+(`results/2026-12-28-duel.json`): **dxRevive 13 to 19 times real time on one core, earshot
+0.7 to 2.4 with the call models and 8 where `route` finds that no model is needed.** Under
+load this Mac's GPU falls from 1296 to 388 MHz within seconds at 60 C, so one version took
+131 and 396 s; count GPU cycles instead (`out/bench/calls.py`). Cause unknown (the power
+manager lists a 50 W cap; a restart has not been tried).
+1. Less work. **RE-USE was 90 % of the GPU's work, not Sidon**, as this file said before.
+   Done: RE-USE at 24 kHz on calls (all that is sent there ends under 10 kHz), 43 % fewer
+   GPU cycles for the first five minutes of the call; RE-USE in 4 s pieces, 2.4 GB of GPU
+   memory instead of 4.4 at 48 kHz and about 1 at 24; Sidon's long pauses sent as one
+   second was **taken back**: a sentence ended in a sizzle above 12 kHz (the owner, VKP4). The rest was
+   heard on 28 December in VKP4, XKNV, VEFN and QC6Q (port 8798:
+   released, new, dxRevive; one guest). **dxRevive 50 % was best in four of four.** Both
+   earshots gurgle in XKNV: Sidon speaks faint sounds between the words, 5 to 12 dB louder
+   than they were, where dxRevive turns them down by as much. In QX2P and 939P dxRevive was best
+   too, over RE-USE alone and Sidon only in speech. Best and worst do not say by how much or
+   why, so port 8800 asks for places beside each other and faults (4CVY, WJTF, HEWG, YEPE,
+   M374); the owner: relative position matters more than an absolute score. Next: three of those five
+   minutes went through RE-USE whole though someone spoke for 14 s in all, because the
+   microphone's own noise passed for sound. Fixed, but only 5 % less for the whole call.
+   16 kHz would take another third off. **On the whole call `route` picks no model** (the
+   released version neither), so what counts there is the listening and the hum removal:
+   227 -> 153 s for 56 minutes, dxRevive 189. Hum removal took most of the memory:
+   it now works a second at a time (1265 -> 132 MB for its largest step). Ten minutes of the
+   call came out the same to the sample; of the whole call 0.4 % of the samples differ, by at
+   most -93.7 dBFS. The whole call peaks at 0.80 GB, 0.93 before.
+   Count memory as Activity Monitor does (`out/bench/foot.py`): the resident size on a Mac
+   includes what a program has let go, and said 3.2 GB where 1.0 was in use. The voice
+   isolator was 60 to 80 % of the CPU work of listening; it now stops when its answer is
+   certain (54 stretches: 695 -> 440 CPU s, no answer changed). Next: a clean recording still goes through it whole. **Not timed yet:** the Mac
+   was too busy on 29 December (load 50 to 130). Hum removal's result
+   varies by up to -85 dBFS from run to run, before this work too (rounding, by where its
+   data lies in memory).
+   In a batch, memory limits how many audio.cpp calls run at once (`memory.py`: one with 8 GB,
+   four with 32), 4.5 GB each, measured on the 32 GB M1 Max. **Not tried on an 8 GB Mac.**
+   The owner, 29 December: "low-memory macs can run slower, that's fine". Under 12 GB
+   (`memory.is_small`) Sidon gets 15 s at a time, 2.8 GB instead of 4.5. macOS leaves that
+   memory out of a process's own footprint (1.1 GB), so look at the GPU's in `ioreg`
+   (`out/bench/sidon_mem3.py`). Sidon speaks at a loudness of its own: where the owner of
+   the microphone talks, neighbouring 15 s pieces came out up to 7 dB apart. Each is now moved
+   to the level of the recording, by 3 dB at most so that bleed stays down: 0.7 and 2.1 since.
+   Dependabot's Python updates fail because DeepFilterNet's requirements conflict with the
+   newer numpy, scipy and pytest; nothing is broken. `.github/dependabot.yml` could skip them.
+   **30 December, a real Kuulas export with Auto-Silence** (two microphones, digitally silent
+   for 57 and 58 % of 56 minutes). Ten minutes of it through automix, M1 Max with a slow GPU
+   and other work beside it: released 2345 s, this branch 1298. No sound lost in either; speech
+   moved +4.6 and +5.2 dB in the released one, 0.0 and +0.1 here. It also found that `earshot check`
+   called `route` unusable here, fixed. **Not done: the whole episode.**
+   The owner's places, blind, one microphone (port 8802), released / this branch / dxRevive 50 %:
+   YMD2 58 / 85 / 54, Q7UD 59 / 61 / 53, XJHD 60 / 60 / 64, 3EHY 64 / 67 / 54. The first round
+   not lost to dxRevive; four clips of one voice, so repeat it with others.
+   **Paused on 31 December until the owner's weekly quota resets. Start here: XJHD.** Both earshots
+   gurgle in running speech, noticed at 0:07 and perhaps from 0:04, so it is not the faint sounds
+   between words. At 0:07 to 0:08 against the recording: 80 to 300 Hz +8 released, +5 here, +3
+   dxRevive; 3.4 to 7 kHz -3, -4 and +1; and the difference wavers more in ours
+   (`out/bench/export/at7.py`). First RE-USE and Sidon each alone on 0:04 to 0:17, to see which
+   does it. Then try keeping the recording where it is sound and taking only what is over its
+   7.2 kHz edge from Sidon, or holding Sidon's tone to the recording's. Then the whole episode through automix
+   and a round with other microphones. Released on 31 December as v26.12.31.1, as it was: the owner
+   asked for it. The podcast repo must name it before automix or Kuulas use it.
+   Only the owner's turns against the whole track (port 8801): 87 beside an unplaced one in TNTJ, 93 to 70
+   in 3FFN, 54 to 64 in 3PU6, "metallic" 1.8 s into a turn. Guess: the model needs more sound
+   before a turn than 0.5 s. **Not so, on three turns** (`out/bench/leadin.py`): 2, 5 or 10 s
+   more took 0.4 to 0.7 dB off 3.4 to 8 kHz there, moving the start by a quarter second 0.6,
+   and the other two turns got brighter instead. From the start of the file it was 1.7 dB darker, as in
+   the take the owner preferred, for two to fifteen times the work. In 3PU6 both takes are up to 6 to 8 dB
+   brighter than the recording at 3.4 to 8 kHz some seconds later: look at Sidon's tone next.
+   Next for speed: in those ten minutes one microphone had only sound near -50 dB, nearly
+   20 dB under its own speech elsewhere, and got 8 minutes of model time. Quiet replies must
+   not go with it.
+   The owner, 30 December, on dxRevive's lead: "we have got to gradually close this gap.
+   That's the only option." So dxRevive is in every blind round, to compare with only.
+2. Orchestration. Done: the next minute's repairs run on the CPU while the GPU works, and
+   RE-USE starts once for all stretches of a minute (`--batch-audio-dir`; the server answers
+   in 16 bits and does not stop for SIGTERM). Neither changed the GPU's work. Not checked:
+   that a batch gives the samples of single runs on the real model. audio.cpp waits up to
+   half a second at each exit for a helper thread; `GGML_METAL_NO_RESIDENCY=1` removes it,
+   but the model itself was not faster with it, so it is not set.
+   29 December, eight wild ideas, the owner: "build em all". Built: the hum search is skipped
+   where the pauses prove there is none to hear (`comb.at_most`, `SettledRoute._may_hum`), and
+   two minutes share a start of each call model (`process_all`, `finish_all`). Tried and
+   dropped: every harmonic in one matrix product (6 times less CPU for 60 harmonics, but only
+   the fallback works that way, and in 36 real minutes it had one or two); the voice isolator
+   through CoreML (Neural Engine 189 ms a frame, GPU 157, CPU 141 on a loaded Mac, and the
+   answer was NaN), which also takes one frame of one recording at a time, so no batch;
+   speech cut out as one dense tape for Sidon (58 % of what reaches it is speech, but
+   shortened pauses are what made VKP4 sizzle). RE-USE on speech sped up 1.5 times
+   (one 20 s clip: DNSMOS 2.85/3.85 against 2.71/3.92, not listened to) loses what is over
+   8 kHz, so plain 16 kHz should save as much without the trick: that is the next one to hear.
+   Later that day, the owner: "go MLX whenever possible on the mac port". Built behind the
+   `mlx` extra: the hum search and the voice isolator. Choosing for the 56-minute call: 208 ->
+   50 CPU s, 113 -> 68 to 80 s of wall time, peak memory 0.6 -> 1.3 to 1.9 GB. The GPU was
+   not well: 1.5 TFLOPS at best in a matrix product, where 10 is expected, so time it again
+   after a restart (`out/bench/gpu_health.py`, `where.py`). Learned: small jobs that wait for
+   an answer lose (the hum's refinement loop stayed on the processor); one stretch leaves the
+   GPU idle, so those that wait go in together (four: 23 -> 15 s); macOS ends a job that is
+   too long, so layers along time go 256 steps at a time and a failure falls back to the
+   processor. Kept off the GPU while a call model needs it. Not tried on an 8 GB Mac. Next
+   for MLX: `wpe`, the heaviest repair on the processor. Not
+   tried: one mains phase for several guests (no two tracks here hum), and Sidon on the
+   Neural Engine (needs coremltools, not installed). The "hum" of this call repeats every
+   960 samples to the sample, so it is probably a 20 ms digital clock and not mains.
+3. One small model for what RE-USE and Sidon do together: the end goal. **Parked until 1 and
+   2 are done** (the owner, 28 December). First fine-tune RE-USE on longer gaps and call
+   damage, if its training code is public; then one model of about its size (9.6 M
+   parameters). Targets: clean speech with damage added, not the output of dxRevive, and
+   not only that of our own two, whose faults it would learn. The owner has about 240 hours
+   of raw Finnish microphone tracks on a NAS and says they are cleared for training. Open:
+   whether they may leave this Mac, whether the model may be published, disk space (about
+   40 GB for the speech), and which series to hold out for testing. Nothing trains before
+   the owner has said yes to a written plan.
+
 **The owner's blind picks on port 8791, 27 December** (one listener, one pick a clip):
 - Bleed turned down was better than the untouched microphone in three of three.
 - Good microphones: dxRevive 50 in four of five; DPDFNet, tone, resonances in the fifth.
@@ -309,6 +430,29 @@ Left here:
 
 `speechmix` already subtracts bleed with a fitted filter, so no separate tool is planned
 here; the clips on port 8791 tell whether turning down the rest is worth adding there.
+
+**The main use is automix in Kuulas** (the owner, 29 December); standalone comes second. Bleed
+and gating belong in the mix, which has every track, and the gate goes after earshot. The idea
+came first: automix knows who speaks when, so it could hand each track's own speaking times over, and
+the call models would skip the rest. Built the same day, the owner: "yes please!"
+(`restore --speech`, `speech.py`; the podcast repo's branch `claude/earshot-speech-times`).
+By level alone the owner spoke 21 to 76 % of seven real tracks, where RE-USE now gets 45 to
+100 % and Sidon whole minutes. Automix turns a closed microphone down by 9 dB only, so what is
+skipped is turned down like the background in the turns, or hiss would come and go. Two minutes
+with 45 s of the owner: Sidon 38 s instead of 88, nothing lost or made up, the same voice. RE-USE
+had no gain there (it skips silence itself) and is most of the time, 153 to 328 s for the same
+sound on a GPU that is not well. **To do:**
+the owner's ears, a whole automix, a release, and the podcast repo naming that release.
+
+**Digital silence is skipped** (`speech.sounding`, 29 December; the owner asked about Kuulas's
+Auto-Silence and said yes). Kuulas exports closed stretches as zeros. Under -90 dB for 3 s or
+more goes to no model, told or not, so one microphone alone and tracks repaired together gain
+too. One real minute, open for 36 %: the models got 23 s instead of 60, 82 s instead of 105 on
+the slow GPU (one run each), nothing lost, speech +0.1 instead of -3.6 dB, voice 0.892 and
+0.886. Not tried on a real Kuulas export. **Automix put sound back there:** it takes bleed off
+before earshot, and where a microphone was closed for part of the other's speech it
+subtracted bleed that was not there (made-up noise: -42.6 dB in the silence). Fixed the same
+day on the podcast branch `claude/earshot-speech-times`, which is not merged.
 
 **Bleed between tracks** (the owner, 24 December: "yes they do"). Measured in 4 s windows
 where one speaker is alone, five minutes a session, against the same windows with the
@@ -409,7 +553,12 @@ Left:
 5. `measure_denoise.py` lets the speaker and DNSMOS models use every core in
    every worker. Capped from outside for this run; not fixed in the script.
 
-**DPDFNet on a GPU, prepared but not built** (2026-12-23). The ONNX export
+**DPDFNet on a GPU: built for the Mac on 2026-12-29** (`dpdfnet_mlx.py`, the `mlx` extra),
+from the graph and the pinned weights, so the PyTorch route below is only of use for CUDA.
+Each layer goes through the whole recording before the next one. Output -159 dBFS from
+onnxruntime's with the sound at -23.
+
+The older plan (2026-12-23): the ONNX export
 takes one 10 ms frame at a time, so a GPU would only wait. The authors'
 PyTorch model (github.com/ceva-ip/DPDFNet, commit `9bd9844`,
 `model/dpdfnet_48khz_hr.py` and four files beside it, Apache-2.0; checkpoint

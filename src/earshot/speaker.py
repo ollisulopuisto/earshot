@@ -16,7 +16,7 @@ from __future__ import annotations
 import numpy as np
 
 from .audio import resample
-from .engines import EngineError
+from .engines import EngineError, onnx_options
 from .fetch import Asset, ensure_all
 
 _REVISION = "f0c48c298fd835726c27956a5d617bad7115627e"
@@ -46,7 +46,8 @@ def _model():
                 "speaker similarity needs the 'speaker' extra: pip install earshot[speaker]"
             ) from exc
         (path,) = ensure_all(ASSETS)
-        _session = onnxruntime.InferenceSession(str(path), providers=["CPUExecutionProvider"])
+        _session = onnxruntime.InferenceSession(
+            str(path), sess_options=onnx_options(), providers=["CPUExecutionProvider"])
     return _session
 
 

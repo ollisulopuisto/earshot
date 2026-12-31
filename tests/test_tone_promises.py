@@ -64,7 +64,7 @@ def test_tonematch_with_no_band_to_compare_changes_nothing():
 @pytest.mark.parametrize("removes_db,fires", [(-30.0, True), (-36.0, False)])
 def test_the_gate_acts_when_isolation_would_take_more_than_33_db(monkeypatch, removes_db, fires):
     class Isolator:
-        def process(self, x, rate):
+        def process(self, x, rate, enough=None):
             return x * (1 - 10 ** (removes_db / 20))
 
     monkeypatch.setattr(gate, "_isolator", Isolator)

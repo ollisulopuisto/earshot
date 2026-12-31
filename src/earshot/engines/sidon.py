@@ -26,9 +26,11 @@ waveform correlated 0.957 to 0.997 with this one on eight EARS clips.
 from __future__ import annotations
 
 import time
+from itertools import pairwise
 
 import numpy as np
 
+from .. import memory, speech
 from ..audio import fit_length, resample
 from ..fetch import Asset, ensure, ensure_all
 from . import (
@@ -80,6 +82,11 @@ CPP_MODEL = Asset(
 MODEL_RATE = 16000
 OUTPUT_RATE = 48000
 CHUNK_S = 96
+# On a machine with little memory sidon:cpp gets no more than this at a time. The GPU
+# memory of a call was 1.8 GB for 5 s, 2.3 for 10, 2.8 for 15, 3.4 for 20 and about 4.5
+# from 30 s up (M1 Max, 2026-12-29). Each piece hears a little of the ones beside it.
+SMALL_S, BESIDE_S, JOIN_S = 15.0, 0.25, 0.02
+PART_DB = speech.PIECE_DB  # the most a part is moved to the level of the recording
 # How late Sidon's speech comes out: 10 ms of padding on the left, less 2.5 ms, probably
 # because a feature is measured over 25 ms and spoken into 20 ms from the same start.
 # Removing all 10 ms left ten real voices 117 samples early (median, 2026-12-25).
@@ -156,6 +163,20 @@ def _fit(out: np.ndarray, rate: int, n: int) -> np.ndarray:
     return fit_length(out, n)
 
 
+def cuts(x: np.ndarray, rate: int, longest_s: float) -> list[int]:
+    """Where to cut ``x`` for pieces of at most ``longest_s``: at the middle of the quietest
+    fifth of a second in the last third of each."""
+    longest, width = int(longest_s * rate), rate // 5
+    total = np.concatenate([[0.0], np.cumsum(np.square(x, dtype=np.float64))])
+    found, start = [], 0
+    while len(x) - start > longest:
+        first, last = start + 2 * longest // 3, start + longest - width
+        at = np.arange(first, last, max(1, rate // 200))
+        start = int(at[np.argmin(total[at + width] - total[at])]) + width // 2
+        found.append(start)
+    return found
+
+
 class SidonCppEngine:
     name = "sidon:cpp"
 
@@ -163,17 +184,56 @@ class SidonCppEngine:
         self.command, self.model = command, model
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
-        x = np.asarray(audio, dtype=np.float32).reshape(-1)
-        peak = float(np.abs(x).max()) if len(x) else 0.0
-        if peak < 1e-9:
-            return np.zeros_like(x)
+        return self.process_all([audio], rate)[0]
+
+    def process_all(self, pieces: list[np.ndarray], rate: int) -> list[np.ndarray]:
+        """One start for all. Four pieces of 20 s took 36.2 s instead of 42, with the same
+        samples and memory (a busy M1 Max, 2026-12-29)."""
+        pieces = [np.asarray(x, dtype=np.float32).reshape(-1) for x in pieces]
+        if memory.is_small():
+            return self._in_parts(pieces, rate)
+        return self._whole(pieces, rate)
+
+    def _in_parts(self, pieces: list[np.ndarray], rate: int) -> list[np.ndarray]:
+        beside, half = int(BESIDE_S * rate), int(JOIN_S * rate) // 2
+        parts, places = [], []
+        for i, x in enumerate(pieces):
+            edges = [0, *cuts(x, rate, SMALL_S - 2 * BESIDE_S), len(x)]
+            for a, b in pairwise(edges):
+                begin, end = max(0, a - beside), min(len(x), b + beside)
+                parts.append(x[begin:end])
+                places.append((i, a, b, begin))
+        out = [np.zeros_like(x) for x in pieces]
+        rise = np.linspace(0, 1, 2 * half, dtype=np.float32)
+        for (i, a, b, begin), y in zip(places, self._whole(parts, rate), strict=True):
+            # Each part gets a loudness of its own; bleed, which Sidon turns down, stays so.
+            y = speech.as_loud(pieces[i][begin : begin + len(y)], y, rate, PART_DB)
+            size = len(pieces[i])
+            start, stop = max(0, a - half) if a else 0, min(size, b + half) if b < size else size
+            y = y[start - begin : stop - begin].copy()
+            if a:
+                y[: 2 * half] *= rise
+            if b < size:
+                y[len(y) - 2 * half :] *= rise[::-1]
+            out[i][start:stop] += y
+        return out
+
+    def _whole(self, pieces: list[np.ndarray], rate: int) -> list[np.ndarray]:
+        out = [np.zeros_like(x) for x in pieces]
+        sent = [i for i, x in enumerate(pieces) if len(x) and np.abs(x).max() >= 1e-9]
+        if not sent:
+            return out
         # Room for the delay and no more: half a second of silence here changed how
         # Sidon spoke the rest, down to a correlation of 0.72 with ``sidon``.
-        padded = np.concatenate([x, np.zeros(-(-rate // 100), dtype=np.float32)])
-        out, out_rate = audiocpp.convert(self.command, "sidon", self.model, padded, rate)
-        if out_rate != OUTPUT_RATE:
-            raise EngineError(f"{self.name} returned {out_rate} Hz, not {OUTPUT_RATE}")
-        return _fit(out[DELAY:] * np.float32(peak / 0.9), rate, len(x))
+        room = np.zeros(-(-rate // 100), dtype=np.float32)
+        padded = [np.concatenate([pieces[i], room]) for i in sent]
+        made = audiocpp.convert_all(self.command, "sidon", self.model, padded, rate)
+        for i, (y, out_rate) in zip(sent, made, strict=True):
+            if out_rate != OUTPUT_RATE:
+                raise EngineError(f"{self.name} returned {out_rate} Hz, not {OUTPUT_RATE}")
+            peak = float(np.abs(pieces[i]).max())
+            out[i] = _fit(y[DELAY:] * np.float32(peak / 0.9), rate, len(pieces[i]))
+        return out
 
 
 @register("sidon")

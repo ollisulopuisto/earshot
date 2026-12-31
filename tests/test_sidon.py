@@ -69,14 +69,21 @@ def test_no_download_names_the_files(tmp_path, monkeypatch):
 
 def test_the_audiocpp_result_is_brought_back_in_time_and_level(monkeypatch):
     """That build comes back 7.5 ms late, with its input scaled to a 0.9 peak."""
-    def model(command, family, path, audio, rate, **_):
-        late = np.concatenate([np.zeros(360, np.float32), audio])
-        return late[: len(audio)] * 0.9 / np.abs(audio).max(), rate
+    def model(command, family, path, pieces, rate, **_):
+        starts.append(len(pieces))
+        late = [np.concatenate([np.zeros(360, np.float32), audio]) for audio in pieces]
+        return [(y[: len(x)] * 0.9 / np.abs(x).max(), rate)
+                for x, y in zip(pieces, late, strict=True)]
 
-    monkeypatch.setattr(sidon.audiocpp, "convert", model)
+    starts = []
+    monkeypatch.setattr(sidon.audiocpp, "convert_all", model)
     x = np.random.default_rng(0).normal(0, 0.05, RATE).astype(np.float32)
-    out = sidon.SidonCppEngine("program", "model").process(x, RATE)
-    np.testing.assert_allclose(out, x, atol=1e-6)
+    engine = sidon.SidonCppEngine("program", "model")
+    np.testing.assert_allclose(engine.process(x, RATE), x, atol=1e-6)
+    minutes = [x, np.zeros(RATE, np.float32), 0.1 * x[:9000]]
+    for given, out in zip(minutes, engine.process_all(minutes, RATE), strict=True):
+        np.testing.assert_allclose(out, given, atol=1e-6)
+    assert starts == [1, 2], "one start for all, and none for silence"
 
 
 def _engine(spec="sidon"):
@@ -144,3 +151,65 @@ def test_real_speech_is_not_moved_by_a_millisecond(spec, ears):
                     for v in (x, y))
             lags.append(_peak_lag(a, b)[0])
     assert abs(np.median(lags)) < 0.001 * RATE, f"moved by {lags} samples"
+
+
+def test_a_minute_goes_in_with_its_pauses_as_they_are(monkeypatch):
+    """Pauses sent as one second made Sidon end a sentence with a sizzle above 12 kHz, 10 dB
+    over the released version. The owner heard it (VKP4, 2026-12-28)."""
+    from earshot.engines import audiocpp, sidon
+
+    sent = []
+
+    def convert_all(command, family, model, pieces, rate, **options):
+        sent.extend(map(len, pieces))
+        return [(np.zeros(len(x) + sidon.DELAY, np.float32), rate) for x in pieces]
+
+    monkeypatch.setattr(audiocpp, "convert_all", convert_all)
+    x = np.zeros(20 * 48000, np.float32)
+    x[48000:2 * 48000] = x[-48000:] = 0.1
+    y = sidon.SidonCppEngine("/bin/echo", "model.gguf").process(x, 48000)
+    assert y.shape == x.shape and sent == [len(x) + 480]
+
+
+@pytest.mark.parametrize("rate", [16000, 48000])
+def test_a_small_machine_gets_short_pieces_joined_where_it_is_quiet(monkeypatch, rate):
+    """A minute at once takes 4.5 GB of the GPU's memory, 15 s take 2.8 (M1 Max, 2026-12-29)."""
+    from earshot import memory
+    from earshot.engines import audiocpp, sidon
+
+    given = []
+
+    def echo(command, family, model, pieces, rate, **options):
+        given.extend(len(p) / rate for p in pieces)
+        made = []
+        for p in pieces:
+            y = sidon.resample(p, rate, 48000) if rate != 48000 else p
+            peak = np.abs(p[: -rate // 100]).max()
+            made.append((np.concatenate([np.zeros(sidon.DELAY), y * 0.9 / peak]).astype("f4"), 48000))
+        return made
+
+    monkeypatch.setattr(audiocpp, "convert_all", echo)
+    engine = sidon.SidonCppEngine("program", "model")
+    t = np.arange(50 * rate) / rate
+    # A pause of 0.3 s in every 4 s, and different loudness from one stretch to the next.
+    x = (np.sin(2 * np.pi * 200 * t) * (t % 4 < 3.7) * (0.1 + 0.05 * (t // 10))).astype("f4")
+    monkeypatch.setattr(memory, "is_small", lambda: False)
+    whole = engine.process(x, rate)
+    assert len(given) == 1
+    given.clear()
+    monkeypatch.setattr(memory, "is_small", lambda: True)
+    short = engine.process_all([x, x[: 5 * rate]], rate)
+    assert len(given) >= 5 and max(given) <= sidon.SMALL_S + 0.02
+    assert [len(y) for y in short] == [len(x), 5 * rate]
+    assert np.abs(short[0] - whole).max() < 0.01
+
+
+def test_the_cuts_are_in_the_pauses():
+    from earshot.engines import sidon
+
+    rate, t = 16000, np.arange(50 * 16000) / 16000
+    x = np.sin(2 * np.pi * 200 * t) * (t % 4 < 3.7)
+    cuts = sidon.cuts(x, rate, 15.0)
+    assert np.all(np.diff([0, *cuts, len(x)]) <= 15 * rate)
+    assert all(x[c] == 0 and x[c - 160] == 0 for c in cuts)
+    assert sidon.cuts(x[: 15 * rate], rate, 15.0) == []

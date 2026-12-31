@@ -22,11 +22,12 @@ with MossFormer2 gained 0.03 to 0.06.
 from __future__ import annotations
 
 import time
+import warnings
 
 import numpy as np
 
 from ..fetch import Asset, ensure
-from . import EngineError, Loaded, cpu_thread_budget, register
+from . import EngineError, Loaded, cpu_thread_budget, mlx_gpu, register
 
 MODEL_RATE = 48000
 SIZE, HOP = 960, 480
@@ -63,6 +64,8 @@ def _numbers(text: str) -> list[float]:
 
 
 class DPDFNetEngine:
+    _on_gpu = None  # the network through MLX, where it can be
+
     def __init__(self, attenuation_db: float = 0.0, model: str = "dpdfnet"):
         try:
             import onnxruntime
@@ -73,22 +76,40 @@ class DPDFNetEngine:
         options = onnxruntime.SessionOptions()
         # A frame is too little work to share; more threads only wait.
         options.intra_op_num_threads = options.inter_op_num_threads = 1
+        path = ensure(WEIGHTS[model])
         self._session = onnxruntime.InferenceSession(
-            str(ensure(WEIGHTS[model])), options, providers=["CPUExecutionProvider"])
+            str(path), options, providers=["CPUExecutionProvider"])
         self._inputs = [node.name for node in self._session.get_inputs()]
         meta = self._session.get_modelmeta().custom_metadata_map
         start = _numbers(meta["erb_norm_init"]) + _numbers(meta["spec_norm_init"])
         self._start = np.zeros(int(meta["state_size"]), dtype=np.float32)
         self._start[: len(start)] = start
+        if model == "dpdfnet" and mlx_gpu.wanted():
+            from .dpdfnet_mlx import Network
+
+            self._on_gpu = Network(path, self._start)
         self.attenuation_db = attenuation_db
         self.name = f"{model}@{attenuation_db:g}dB" if attenuation_db else model
 
-    def _clean(self, x: np.ndarray) -> np.ndarray:
+    def _clean(self, x: np.ndarray, enough=None) -> np.ndarray:
         window = _window()
         frames = -(-len(x) // HOP) + 1
         padded = np.zeros((frames + LAG + 1) * HOP)
         padded[HOP : HOP + len(x)] = x
         out = np.zeros(len(padded))
+        on_gpu = self._on_gpu
+        if on_gpu and mlx_gpu.wanted():  # all of it at once, so nothing to stop early
+            heard = np.lib.stride_tricks.sliding_window_view(padded, SIZE)[::HOP][: frames + LAG]
+            try:
+                bins = on_gpu(np.fft.rfft(heard * window))[LAG:]
+            except RuntimeError as exc:
+                # The system may end what keeps the GPU too long, or be out of memory for it.
+                self._on_gpu = None
+                warnings.warn(f"dpdfnet goes on without the GPU: {exc}", stacklevel=2)
+            else:
+                for index, piece in enumerate(np.fft.irfft(bins, SIZE) * window):
+                    out[index * HOP : index * HOP + SIZE] += piece
+                return out[HOP : HOP + len(x)]
         state = self._start
         spectrum_in, state_in = self._inputs
         for index in range(frames + LAG):
@@ -99,15 +120,17 @@ class DPDFNetEngine:
             if at >= 0:
                 bins = pair[0, 0, :, 0] + 1j * pair[0, 0, :, 1]
                 out[at : at + SIZE] += np.fft.irfft(bins, SIZE) * window
+                if enough and at % MODEL_RATE == 0 and at and enough(out[HOP : at + HOP]):
+                    break
         return out[HOP : HOP + len(x)]
 
-    def _pieces(self, x: np.ndarray) -> np.ndarray:
+    def _pieces(self, x: np.ndarray, enough=None) -> np.ndarray:
         from concurrent.futures import ThreadPoolExecutor
 
         piece, lead, fade = (int(s * MODEL_RATE) for s in (PIECE_S, LEAD_S, FADE_S))
         starts = list(range(0, max(1, len(x) - lead), piece))
         if len(starts) == 1:
-            return self._clean(x)
+            return self._clean(x, enough) if enough else self._clean(x)
 
         def clean(start):
             # The lead-in's last moment is kept, to fade over from the piece before.
@@ -127,7 +150,9 @@ class DPDFNetEngine:
             out[start : start - fade + len(part)] = part[fade:]
         return out
 
-    def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
+    def process(self, audio: np.ndarray, rate: int, enough=None) -> np.ndarray:
+        """``enough(the result so far)`` is asked after each second of a recording short
+        enough to go in whole, at 48 kHz. At its yes the rest is left silent."""
         from math import gcd
 
         from scipy.signal import resample_poly
@@ -137,7 +162,7 @@ class DPDFNetEngine:
             return x.astype(np.float32)
         common = gcd(int(rate), MODEL_RATE)
         up, down = MODEL_RATE // common, rate // common
-        out = self._pieces(x if up == down else resample_poly(x, up, down))
+        out = self._pieces(x, enough) if up == down else self._pieces(resample_poly(x, up, down))
         if up != down:
             out = resample_poly(out, down, up)
             out = np.pad(out, (0, max(0, len(x) - len(out))))[: len(x)]
