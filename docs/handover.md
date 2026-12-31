@@ -357,8 +357,9 @@ manager lists a 50 W cap; a restart has not been tried).
    dxRevive; 3.4 to 7 kHz -3, -4 and +1; and the difference wavers more in ours
    (`out/bench/export/at7.py`). First RE-USE and Sidon each alone on 0:04 to 0:17, to see which
    does it. Then try keeping the recording where it is sound and taking only what is over its
-   7.2 kHz edge from Sidon, or holding Sidon's tone to the recording's. Then the whole episode through automix, a
-   round with other microphones, and a release if the owner says so.
+   7.2 kHz edge from Sidon, or holding Sidon's tone to the recording's. Then the whole episode through automix
+   and a round with other microphones. Released on 31 December as v26.12.31.1, as it was: the owner
+   asked for it. The podcast repo must name it before automix or Kuulas use it.
    Only the owner's turns against the whole track (port 8801): 87 beside an unplaced one in TNTJ, 93 to 70
    in 3FFN, 54 to 64 in 3PU6, "metallic" 1.8 s into a turn. Guess: the model needs more sound
    before a turn than 0.5 s. **Not so, on three turns** (`out/bench/leadin.py`): 2, 5 or 10 s

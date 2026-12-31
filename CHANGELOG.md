@@ -6,6 +6,13 @@ written afterwards from `git log`; the commit messages carry the numbers.
 
 ## [Unreleased]
 
+## [v26.12.31.1] - 2026-12-31
+
+- **For whoever promotes this:** ten minutes of a real Kuulas export went through automix in
+  21 min 38 s instead of 39 min 5 s, with no sound lost (one run each, M1 Max, with other
+  work beside it). In four blind clips of one microphone the owner placed this version at
+  68 of 100 on average, the released one at 60 and dxRevive 50 % at 56. **Known fault:** speech
+  can gurgle on calls, as in the version before. **Not tried:** a whole episode through automix.
 - **`route` looks for hum only where there can be some.** A steady hum is there in the
   quietest moment too, so where each half minute has a moment 70 dB under the speech, and
   listening found no audible hum in the speech either, the search is skipped. That is 45 of
@@ -64,7 +71,7 @@ written afterwards from `git log`; the commit messages carry the numbers.
   five minutes of a real call: RE-USE, which did 90 % of it, now works at 24 kHz there.
   A call with nothing above 10 kHz loses nothing by it. Any use can ask for it with
   `reuse:laughter:24000`. On the same Mac dxRevive is still several times faster.
-  **Nobody has listened to it yet.**
+  It was in the four blind clips above.
 - **A recording that needs no model is done in two thirds of the time.** A 56-minute call
   took 153 s instead of 227 on an M1 Max, 22 times real time; dxRevive took 189 s on the same
   Mac, on one core where this uses several. `route` learns the mains frequency while it
