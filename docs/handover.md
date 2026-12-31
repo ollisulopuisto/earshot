@@ -347,8 +347,18 @@ manager lists a 50 W cap; a restart has not been tried).
    for 57 and 58 % of 56 minutes). Ten minutes of it through automix, M1 Max with a slow GPU
    and other work beside it: released 2345 s, this branch 1298. No sound lost in either; speech
    moved +4.6 and +5.2 dB in the released one, 0.0 and +0.1 here. It also found that `earshot check`
-   called `route` unusable here, fixed. **Not done: the whole episode, and the owner's ears**
-   (port 8802: YMD2, Q7UD, XJHD, 3EHY, with dxRevive 50 %).
+   called `route` unusable here, fixed. **Not done: the whole episode.**
+   The owner's places, blind, one microphone (port 8802), released / this branch / dxRevive 50 %:
+   YMD2 58 / 85 / 54, Q7UD 59 / 61 / 53, XJHD 60 / 60 / 64, 3EHY 64 / 67 / 54. The first round
+   not lost to dxRevive; four clips of one voice, so repeat it with others.
+   **Paused on 31 December until the owner's weekly quota resets. Start here: XJHD.** Both earshots
+   gurgle in running speech, noticed at 0:07 and perhaps from 0:04, so it is not the faint sounds
+   between words. At 0:07 to 0:08 against the recording: 80 to 300 Hz +8 released, +5 here, +3
+   dxRevive; 3.4 to 7 kHz -3, -4 and +1; and the difference wavers more in ours
+   (`out/bench/export/at7.py`). First RE-USE and Sidon each alone on 0:04 to 0:17, to see which
+   does it. Then try keeping the recording where it is sound and taking only what is over its
+   7.2 kHz edge from Sidon, or holding Sidon's tone to the recording's. Then the whole episode through automix, a
+   round with other microphones, and a release if the owner says so.
    Only the owner's turns against the whole track (port 8801): 87 beside an unplaced one in TNTJ, 93 to 70
    in 3FFN, 54 to 64 in 3PU6, "metallic" 1.8 s into a turn. Guess: the model needs more sound
    before a turn than 0.5 s. **Not so, on three turns** (`out/bench/leadin.py`): 2, 5 or 10 s
