@@ -367,6 +367,9 @@ class Hum(NamedTuple):
     wave: np.ndarray  # the hum alone, to be subtracted
     harmonics: list[int]
     nominal: float
+    # Cycles per sample, so the same track can be followed on the next piece of
+    # the same recording rather than searched for again. Zero when unknown.
+    frequency: float = 0.0
 
 
 def strongest(x: np.ndarray, rate: int, nominals=(50.0, 60.0)) -> Hum | None:
@@ -386,6 +389,36 @@ def _estimate(pair: _Pair, nominal: float) -> Hum | None:
     phase, evidence, (centres, lines, weight) = fit(pair, nominal)
     if not present(evidence):
         return None
+    found = _hum_from(centres, lines, weight, phase, nominal, evidence)
+    frequency = 0.0
+    if len(phase) > 1:
+        frequency = float((phase[-1] - phase[0]) / (len(phase) - 1))
+    return found._replace(frequency=frequency)
+
+
+def follow(pair: _Pair, nominal: float, frequency: float) -> Hum | None:
+    """The hum at a track already found on this recording: no search, no refinement.
+
+    ``frequency`` is in cycles per sample, as :class:`Hum` carries it. The
+    strengths are still measured on this piece - a gain ride or a dimmer changes
+    them - but the track itself is the one the first piece settled on, which is
+    the whole saving: the candidate frequencies and the lock refinement are what
+    cost the time.
+    """
+    full, _, _ = pair
+    phase = frequency * np.arange(len(full.cubics))
+    top = int(min(TOP_HZ, 0.45 * full.rate) / nominal)
+    frames = _frames(full, phase, max(top, int(START_HZ / nominal)))
+    centres, lines, weight = frames.first(top)
+    mean, robust = _strength(lines, weight)
+    evidence = _power(mean) * robust.sum(0)
+    if not present(evidence):
+        return None
+    return _hum_from(centres, lines, robust, phase, nominal, evidence)
+
+
+def _hum_from(centres, lines, weight, phase, nominal: float, evidence) -> Hum:
+    """The wave to subtract, from the strengths measured on this piece."""
     k = np.flatnonzero(evidence > SUBTRACT_ABOVE)
     # Strength may change slowly: a gain ride, a dimmer. One cycle is drawn for
     # every few seconds and neighbours are crossfaded.

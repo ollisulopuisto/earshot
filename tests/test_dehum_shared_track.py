@@ -15,7 +15,7 @@ import pytest
 from earshot import degrade, engines, probes
 
 RATE = 48000
-SECONDS = 2.5  # two chunks of a second and a half, overlapping by a quarter
+SECONDS = 9.0  # chunks of four seconds, overlapping by half a second
 
 
 def _hummed(seconds=SECONDS):
@@ -24,11 +24,15 @@ def _hummed(seconds=SECONDS):
                       dtype=np.float32)
 
 
+CHUNK = 4.0  # longer than comb.SHORTEST_S, or dehum has nothing to fit
+OVERLAP = 0.5
+
+
 def _run(spec, audio):
     engine = engines.load(spec).engine
     out = np.empty_like(audio)
-    chunk = int(1.5 * RATE)
-    step = chunk - int(0.25 * RATE)
+    chunk = int(CHUNK * RATE)
+    step = chunk - int(OVERLAP * RATE)
     for start in range(0, len(audio), step):
         piece = audio[start:start + chunk]
         if len(piece) < RATE:
@@ -40,7 +44,8 @@ def _run(spec, audio):
 def test_the_first_chunk_is_the_same_with_and_without_sharing():
     audio = _hummed()
     fresh, shared = _run("dehum", audio), _run("dehum:share", audio)
-    first = int(1.5 * RATE)
+    # Only what the first chunk wrote: the next one overlaps its last half second.
+    first = int((CHUNK - OVERLAP) * RATE)
     np.testing.assert_array_equal(fresh[:first], shared[:first])
 
 
@@ -67,7 +72,7 @@ def test_the_shared_track_takes_out_what_a_fresh_one_would():
     """The point of the flag: the same hum, found once. Measured, not assumed."""
     audio = _hummed()
     fresh, shared = _run("dehum", audio), _run("dehum:share", audio)
-    after = int(1.5 * RATE)  # where the second chunk starts
+    after = int((CHUNK - OVERLAP) * RATE)  # from where the second chunk decides
     difference = shared[after:] - fresh[after:]
     rms = float(np.sqrt(np.mean(difference**2)))
     signal = float(np.sqrt(np.mean(audio[after:] ** 2)))
