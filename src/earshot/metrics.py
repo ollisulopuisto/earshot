@@ -23,7 +23,9 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 import numpy as np
-from scipy import signal
+
+from .lazy import LazyModule
+signal = LazyModule("scipy.signal")
 
 from .audio import resample
 
