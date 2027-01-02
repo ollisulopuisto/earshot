@@ -112,7 +112,8 @@ def main(argv: list[str] | None = None) -> int:
     restore.add_argument(
         "--parallel", metavar="N", type=int, default=None,
         help="chunks of one file processed at once (default: as many as this "
-             "machine's cores and memory allow; 1 keeps them in series, which "
+             "machine's cores and memory allow, shared by the files of a folder; "
+             "1 keeps them in series, which "
              "is what an engine that pipelines its own halves does anyway)",
     )
     restore.add_argument(
@@ -340,6 +341,8 @@ def _restore(args) -> int:
     said = hosts.Reporter(args.progress, len(plan))
     budget = args.workers if args.workers is not None else engines.cpu_thread_budget()
     workers = max(1, min(budget, len(plan)))
+    if args.parallel is None:  # the files share what the machine can hold
+        args.parallel = max(1, engines.chunks_at_once(loaded.engine) // workers)
 
     # One audio.cpp call holds a model and its workspace, so this machine's memory, not
     # its cores, decides how many of those run at once. Said out loud, because that is the
@@ -438,8 +441,7 @@ def _restore_file(path: Path, target: Path, engine, args, said: hosts.Reporter) 
         frames, rate = engines.process_file_in_chunks(
             engine, path, target, chunk_seconds=args.chunk,
             overlap_seconds=args.overlap, on_block=measure,
-            parallel=(args.parallel if args.parallel is not None
-                      else engines.chunks_at_once(engine)))
+            parallel=args.parallel)
     except Exception as exc:
         print(f"error: {path.name}: {exc}", file=sys.stderr, flush=True)
         said.event("failed", input=str(path), engine=args.engine, error=str(exc))

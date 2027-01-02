@@ -338,34 +338,42 @@ def process_file_in_chunks(
             holding = None  # the previous chunk's faded tail, length clamped
             # Never more threads than there are chunks to give them.
             with ThreadPoolExecutor(max_workers=min(width, len(starts))) as pool:
-                waiting: deque = deque()  # (start, its input, its output to come)
-                next_to_read = 0
-                for start in starts:
-                    while len(waiting) < width and next_to_read < len(starts):
-                        here = starts[next_to_read]
-                        part = read(here)  # the file is read here, not in the workers
-                        waiting.append((here, part, pool.submit(restored, part)))
-                        next_to_read += 1
-                    here, part, made = waiting.popleft()
-                    done = made.result()
-                    stop = min(here + chunk, total)
-                    if here > 0:
-                        done[:clamped] *= fade_in[: len(done)]
-                    if stop < total:
-                        tail = min(clamped, len(done))
-                        done[len(done) - tail :] *= fade_out[:tail]
-                    end = len(done) if stop >= total else len(done) - clamped
-                    parts = []
-                    if here > 0:
-                        parts.append(holding + done[:clamped])
-                    parts.append(done[clamped if here > 0 else 0 : end])
-                    flushed = parts[0] if len(parts) == 1 else np.concatenate(parts)
-                    fout.write(flushed)
-                    if on_block is not None:
-                        on_block(here, part[: len(flushed)], flushed)
-                    if stop >= total:
-                        break
-                    holding = done[len(done) - clamped :]
+                try:
+                    waiting: deque = deque()  # (start, its input, its output to come)
+                    next_to_read = 0
+                    for start in starts:
+                        while len(waiting) < width and next_to_read < len(starts):
+                            here = starts[next_to_read]
+                            part = read(here)  # the file is read here, not in the workers
+                            waiting.append((here, part, pool.submit(restored, part)))
+                            next_to_read += 1
+                        here, part, made = waiting.popleft()
+                        done = made.result()
+                        stop = min(here + chunk, total)
+                        if here > 0:
+                            done[:clamped] *= fade_in[: len(done)]
+                        if stop < total:
+                            tail = min(clamped, len(done))
+                            done[len(done) - tail :] *= fade_out[:tail]
+                        end = len(done) if stop >= total else len(done) - clamped
+                        parts = []
+                        if here > 0:
+                            parts.append(holding + done[:clamped])
+                        parts.append(done[clamped if here > 0 else 0 : end])
+                        flushed = parts[0] if len(parts) == 1 else np.concatenate(parts)
+                        fout.write(flushed)
+                        if on_block is not None:
+                            on_block(here, part[: len(flushed)], flushed)
+                        if stop >= total:
+                            break
+                        holding = done[len(done) - clamped :]
+                except BaseException as exc:
+                    pool.shutdown(wait=False, cancel_futures=True)
+                    if not isinstance(exc, Exception):  # stopped, not failed
+                        from . import audiocpp
+
+                        audiocpp.stop()
+                    raise
 
         # One chunk at a time for an engine that splits prepare from finish: it
         # already overlaps those two, and each chunk it holds is a model's

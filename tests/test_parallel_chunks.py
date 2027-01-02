@@ -14,7 +14,7 @@ import numpy as np
 import pytest
 import soundfile as sf
 
-from earshot import engines
+from earshot import cli, engines
 
 RATE = 48000
 
@@ -171,3 +171,39 @@ def test_a_pipelined_engine_is_left_at_one_chunk_by_the_default():
     """The default is what runs when nobody asks: it must not multiply a model."""
     assert engines.chunks_at_once(TwoHands()) == 1
     assert engines.chunks_at_once(Gain()) >= 1
+
+
+def test_files_and_their_chunks_share_one_limit(tmp_path, monkeypatch):
+    """Six files at once with four chunks each were 24 in flight on a machine for 9."""
+    monkeypatch.setattr(engines, "cpu_thread_budget", lambda reserve=1: 4)
+    monkeypatch.setattr(engines, "chunks_at_once", lambda engine: 4)
+    engine = Counting()
+    monkeypatch.setattr(engines, "load", lambda spec: engines.Loaded(engine, load_seconds=0.0))
+    folder = tmp_path / "in"
+    folder.mkdir()
+    for name in "abcd":
+        sf.write(folder / f"{name}.wav", np.full(5 * RATE, 0.1, dtype=np.float32), RATE)
+    options = ["--engine", "passthrough", "--chunk", "1", "--overlap", "0.2"]
+    assert cli.main(["restore", str(folder), "-o", str(tmp_path / "out"), *options]) == 0
+    assert 2 <= engine.most <= 4
+    engine.most = 0
+    assert cli.main(["restore", str(folder / "a.wav"), "-o", str(tmp_path / "a.wav"),
+                     *options]) == 0
+    assert engine.most > 1, "one file alone may use them all"
+
+
+def test_stopping_does_not_start_the_chunks_that_wait(tmp_path, monkeypatch):
+    """A stopped hour would otherwise go on for as many chunks as were read ahead."""
+    stopped = []
+    monkeypatch.setattr("earshot.engines.audiocpp.stop", lambda: stopped.append(True))
+    engine = Counting(sleep=0.1)
+
+    def stop(*_):
+        raise KeyboardInterrupt
+
+    with pytest.raises(KeyboardInterrupt):
+        engines.process_file_in_chunks(engine, _noise(tmp_path, 20.0), tmp_path / "out.wav",
+                                       chunk_seconds=1.0, overlap_seconds=0.2, parallel=3,
+                                       on_block=stop)
+    assert engine.calls <= 4
+    assert stopped, "a model's own program is stopped, not waited for"

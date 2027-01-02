@@ -612,7 +612,7 @@ against the array version.
 Chunks of one file can also go through the engine side by side, with
 `--parallel N`. The default is what the machine can hold - the CPU budget,
 less where a chunk's workspace would not fit in memory, and one on a machine
-under 12 GB. The chunks are independent: each is read from its own place in
+under 12 GB. The files of a folder share it. The chunks are independent: each is read from its own place in
 the file and faded at both ends, and the crossfade adds the same two faded
 values in the same order however they were made, so the file is the same one
 made a chunk at a time. `route`, and any engine that splits `prepare` from

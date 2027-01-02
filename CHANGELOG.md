@@ -13,9 +13,11 @@ written afterwards from `git log`; the commit messages carry the numbers.
   from `finish`, keeps one chunk at a time: it already overlaps its own halves and its
   workspaces are the heavy ones. The chunks are independent, so the file is the same one made
   a chunk at a time - identical bytes on `dehum`, on `chain:dehum+deplosive`, and with
-  `--progress`. **The speedup is unmeasured:** the machine this was written on reports one
-  core, so what is proven here is that the samples do not change; the first run on a machine
-  with several cores is the measurement.
+  `--progress`. On an M1 Max with four at once, one run each: `dehum` on five minutes took
+  5.9 s instead of 7.8, `deresonate` 2.1 instead of 3.4. The files of a folder share the
+  limit. Kuulas and automix use `route`, so nothing changes there.
+- `mossformer2` gives the same samples however many files or chunks run at once. Two could
+  disturb each other's random seed before; nobody has reported it.
 
 ## [v26.12.31.1] - 2026-12-31
 

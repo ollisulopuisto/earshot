@@ -60,3 +60,30 @@ def test_the_speech_it_keeps_is_the_input():
     sos = signal.butter(6, (300.0, 3000.0), btype="band", fs=RATE, output="sos")
     a, b = signal.sosfiltfilt(sos, clean), signal.sosfiltfilt(sos, y)
     assert np.corrcoef(a, b)[0, 1] > 0.9
+
+
+def test_passes_side_by_side_draw_their_own_dither(monkeypatch):
+    """The seed is torch's own, one for all threads: another pass between seeding and
+    drawing would change the samples from run to run."""
+    import sys
+    import threading
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+    from types import SimpleNamespace
+
+    drawing, together = threading.Lock(), []
+
+    def fbank(audio, **_):
+        together.append(not drawing.acquire(blocking=False))
+        time.sleep(0.02)
+        if not together[-1]:
+            drawing.release()
+        return audio
+
+    kaldi = SimpleNamespace(fbank=fbank)
+    monkeypatch.setitem(sys.modules, "torch", SimpleNamespace(manual_seed=lambda seed: None))
+    monkeypatch.setitem(sys.modules, "torchaudio",
+                        SimpleNamespace(compliance=SimpleNamespace(kaldi=kaldi)))
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(mossformer2._fbanks, [np.zeros((1, 8))] * 4))
+    assert together == [False] * 4
