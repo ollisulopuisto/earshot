@@ -196,6 +196,11 @@ def warp_workers(count: int) -> int:
     already using: a chunk is the bigger unit and was given the budget first.
     """
     left = max(1, cpu_thread_budget() // max(1, chunks_side_by_side()))
+    if mlx_gpu.wanted():
+        # The frames come from the GPU here. Two at once is what the two nominal
+        # fits already did before this; a wider pool of GPU calls is untested on
+        # the hardware that has one, and this is the place to cap it.
+        left = min(left, 2)
     return max(1, min(left, count))
 
 

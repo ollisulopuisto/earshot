@@ -82,3 +82,11 @@ def test_a_warp_that_fails_fails_the_fit(monkeypatch):
     monkeypatch.setattr(comb, "_frames", failing)
     with pytest.raises(RuntimeError, match="cannot read"):
         list(comb._starts(_pair(_hummed()).slow, 50.0))
+
+def test_the_gpu_reads_no_more_than_two_at_a_time(monkeypatch):
+    """Where the frames come from the GPU, two at once is what the two nominal
+    fits already did; more than that is untested on the hardware that has it."""
+    monkeypatch.setattr(comb, "cpu_thread_budget", lambda *a, **k: 8)
+    monkeypatch.setattr(comb, "chunks_side_by_side", lambda: 1)
+    monkeypatch.setattr(comb.mlx_gpu, "wanted", lambda: True)
+    assert comb.warp_workers(11) == 2

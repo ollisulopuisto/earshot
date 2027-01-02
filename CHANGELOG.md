@@ -23,7 +23,8 @@ written afterwards from `git log`; the commit messages carry the numbers.
   budget twice. The track the search then chooses is unchanged: the phase, the harmonic
   evidence, the frame centres, the lines and the weights all come out bit for bit the same
   as one read at a time, and a `dehum` restore of two and a half minutes is byte-identical
-  with one thread and with four. No number for the speedup from this machine: it reports one
+  with one thread and with four. On a Mac where the frames are read on the GPU the pool is
+  two, which is what the two nominal fits already did, rather than the whole budget. No number for the speedup from this machine: it reports one
   core, so four warps there are four threads taking turns.
 
 - `mossformer2` gives the same samples however many files or chunks run at once. Two could
