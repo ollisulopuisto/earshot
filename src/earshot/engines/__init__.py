@@ -215,6 +215,7 @@ def process_file_in_chunks(
     chunk_seconds: float = 60.0,
     overlap_seconds: float = 2.0,
     on_block=None,
+    parallel: int = 1,
 ) -> tuple[int, int]:
     """Stream ``source`` through ``engine`` into ``target``, a chunk at a time.
 
@@ -247,6 +248,16 @@ def process_file_in_chunks(
     flushed region; the regions tile the recording contiguously from 0, so
     a caller can measure levels over the stream without holding it.
     Returns ``(frames, rate)``.
+
+    ``parallel`` is how many chunks of the one file go through the engine at
+    the same time. The chunks are independent: each is read from its own place
+    and faded at both ends, and the crossfade adds the same two faded values in
+    the same order however they were made, so the file is the same one made a
+    chunk at a time - the tests hold that, sample for sample. What it costs is
+    memory: a chunk in flight is a model's workspace, so the count is the
+    memory bill and ``chunks_at_once`` is what decides it. An engine that
+    splits ``prepare`` from ``finish`` already overlaps its own halves and is
+    left at one chunk at a time, however many are asked for.
     """
     import os
     import sys
@@ -302,6 +313,67 @@ def process_file_in_chunks(
         def read(start: int) -> np.ndarray:
             fin.seek(start)
             return mono(fin.read(min(chunk, total - start), dtype="float32"))
+
+        def restored(part: np.ndarray) -> np.ndarray:
+            """Through the engine, its contract checked, and a copy of its own."""
+            return np.array(check_contract(part, engine.process(part, rate), name),
+                            dtype=np.float32, copy=True)
+
+        def side_by_side(width: int) -> None:
+            """The chunks of this one file through the engine together, written in order.
+
+            Only the reading and the writing are in order: a chunk is read from its
+            own place in the file, and the crossfade adds the previous chunk's faded
+            tail to this one's faded head in the same order as ever, so the samples
+            do not depend on which chunk was made first. What is held is ``width``
+            chunks of input and output, not the file.
+            """
+            from concurrent.futures import ThreadPoolExecutor
+
+            starts, start = [], 0
+            while start < total:
+                starts.append(start)
+                start += chunk - clamped
+
+            holding = None  # the previous chunk's faded tail, length clamped
+            # Never more threads than there are chunks to give them.
+            with ThreadPoolExecutor(max_workers=min(width, len(starts))) as pool:
+                waiting: deque = deque()  # (start, its input, its output to come)
+                next_to_read = 0
+                for start in starts:
+                    while len(waiting) < width and next_to_read < len(starts):
+                        here = starts[next_to_read]
+                        part = read(here)  # the file is read here, not in the workers
+                        waiting.append((here, part, pool.submit(restored, part)))
+                        next_to_read += 1
+                    here, part, made = waiting.popleft()
+                    done = made.result()
+                    stop = min(here + chunk, total)
+                    if here > 0:
+                        done[:clamped] *= fade_in[: len(done)]
+                    if stop < total:
+                        tail = min(clamped, len(done))
+                        done[len(done) - tail :] *= fade_out[:tail]
+                    end = len(done) if stop >= total else len(done) - clamped
+                    parts = []
+                    if here > 0:
+                        parts.append(holding + done[:clamped])
+                    parts.append(done[clamped if here > 0 else 0 : end])
+                    flushed = parts[0] if len(parts) == 1 else np.concatenate(parts)
+                    fout.write(flushed)
+                    if on_block is not None:
+                        on_block(here, part[: len(flushed)], flushed)
+                    if stop >= total:
+                        break
+                    holding = done[len(done) - clamped :]
+
+        # One chunk at a time for an engine that splits prepare from finish: it
+        # already overlaps those two, and each chunk it holds is a model's
+        # workspace. The rest go side by side, up to what was asked for.
+        width = 1 if prepare is not None else max(1, int(parallel))
+        if width > 1:
+            side_by_side(width)
+            return
 
         # The chunks after this one that are being prepared. Each one held is memory.
         ahead = max(1, getattr(engine, "ahead", 1))
@@ -448,6 +520,28 @@ def check_contract(before: np.ndarray, after: np.ndarray, name: str) -> np.ndarr
     if not np.all(np.isfinite(after)):
         raise EngineError(f"{name} returned non-finite samples")
     return after
+
+
+def chunks_at_once(engine) -> int:
+    """How many chunks of one file this machine should process side by side.
+
+    The rule the batch already uses for files, applied within one file: the CPU
+    budget that leaves the desktop a core, less where the memory a chunk holds
+    would not fit - ``memory.calls_at_once`` counts a model workspace per chunk,
+    and it is the safe way round to be wrong about an engine that only filters.
+    An engine that splits ``prepare`` from ``finish`` stays at one: it overlaps
+    its own halves already, and its workspaces are the heavy ones.
+    """
+    if getattr(engine, "prepare", None) is not None:
+        return 1
+
+    from .. import memory
+
+    if memory.is_small():
+        return 1
+    budget = cpu_thread_budget()
+    calls = memory.calls_at_once()
+    return max(1, min(budget, calls) if calls else budget)
 
 
 def cpu_thread_budget(reserve: int = 1) -> int:

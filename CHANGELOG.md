@@ -6,6 +6,17 @@ written afterwards from `git log`; the commit messages carry the numbers.
 
 ## [Unreleased]
 
+- **The chunks of one file can run side by side.** `earshot restore --parallel N` sends up to
+  N chunks through the engine at once. The default is what this machine can hold: the CPU
+  budget that leaves the desktop a core, less where a chunk's model workspace would not fit
+  in memory, and 1 on a machine under 12 GB. `route`, and any engine that splits `prepare`
+  from `finish`, keeps one chunk at a time: it already overlaps its own halves and its
+  workspaces are the heavy ones. The chunks are independent, so the file is the same one made
+  a chunk at a time - identical bytes on `dehum`, on `chain:dehum+deplosive`, and with
+  `--progress`. **The speedup is unmeasured:** the machine this was written on reports one
+  core, so what is proven here is that the samples do not change; the first run on a machine
+  with several cores is the measurement.
+
 ## [v26.12.31.1] - 2026-12-31
 
 - **For whoever promotes this:** ten minutes of a real Kuulas export went through automix in

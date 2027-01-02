@@ -609,6 +609,16 @@ dropped from 102 MB to 23 MB. The audio is unchanged: the streamed path runs
 the same chunker with the same fades, and the tests hold it sample-for-sample
 against the array version.
 
+Chunks of one file can also go through the engine side by side, with
+`--parallel N`. The default is what the machine can hold - the CPU budget,
+less where a chunk's workspace would not fit in memory, and one on a machine
+under 12 GB. The chunks are independent: each is read from its own place in
+the file and faded at both ends, and the crossfade adds the same two faded
+values in the same order however they were made, so the file is the same one
+made a chunk at a time. `route`, and any engine that splits `prepare` from
+`finish`, keeps one chunk at a time: it already overlaps its own halves, and
+its workspaces are the ones that would not fit twice.
+
 Chunking a *generative* engine does not reproduce its whole-file output, and
 cannot. LavaSR is bit-deterministic but neither linear nor local: halving its
 input moves its output −18.4 dB from half the original, and the same twenty
