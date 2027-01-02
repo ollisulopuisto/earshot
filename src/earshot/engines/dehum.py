@@ -408,17 +408,79 @@ class DehumEngine:
 
 
 class LockedDehumEngine:
-    """The joint fit first, the harmonic-by-harmonic version where it abstains."""
+    """The joint fit first, the harmonic-by-harmonic version where it abstains.
 
-    def __init__(self, nominal: float | None = None):
+    With ``share`` the track found on the first piece that hears hum is used for
+    the rest of the file (``dehum:share``): the mains does not change mid-file,
+    and searching for it again on every chunk is most of what the engine costs.
+    """
+
+    # How much of the file the track is found on, once, before any chunk is processed.
+    SETTLE_S = 60.0
+
+    def __init__(self, nominal: float | None = None, share: bool = False):
         self.nominal = nominal
+        self.share = share
+        self.track: tuple[float, float] | None = None  # (nominal, cycles per sample)
         self.name = f"dehum({f'{nominal:g}' if nominal else 'auto'}, locked)"
+        if share:
+            self.name += ", shared track"
         self._single = DehumEngine(nominal)
         self.found: dict = {}
+
+    def settle(self, path, speech=None):
+        """The mains track for the whole file, found once on its first piece.
+
+        Found here rather than on whichever chunk runs first: with chunks
+        processed side by side there is no first chunk, and a track that depends
+        on the order the threads got there would make the file depend on
+        ``--parallel``. ``speech`` is the route's, and means nothing here.
+        """
+        import soundfile as sf
+
+        if not self.share:
+            # Nothing to settle: this engine fits every piece on its own, and the
+            # default path must not pay for a track it never uses.
+            return self
+        try:
+            with sf.SoundFile(str(path)) as file:
+                rate = file.samplerate
+                piece = file.read(int(self.SETTLE_S * rate), dtype="float32", always_2d=True)
+        except (OSError, RuntimeError):
+            return self
+        x = np.asarray(piece.mean(axis=1), dtype=np.float64)
+        hum = comb.strongest(x, rate, (self.nominal,) if self.nominal else (50.0, 60.0))
+        # A copy, one per file: a folder is restored by several workers through
+        # one engine object, and a track kept on that object would be whichever
+        # file settled last.
+        settled = LockedDehumEngine(self.nominal, share=True)
+        if hum is not None and hum.frequency:
+            settled.track = (hum.nominal, hum.frequency)
+            settled.found = {"nominal": hum.nominal, "harmonics": hum.harmonics,
+                             "shared": True}
+        return settled
+
+    def _follow(self, x: np.ndarray, rate: int):
+        """The hum at the track this file already settled on, if it still holds."""
+        if self.track is None:
+            return None
+        from scipy import signal
+
+        nominal, frequency = self.track
+        if len(x) < comb.SHORTEST_S * rate or not np.any(x) or not frequency:
+            return None
+        pair = comb._pair(signal.sosfiltfilt(comb._highpass(rate), x - x.mean()), rate)
+        return comb.follow(pair, nominal, frequency)
 
     def process(self, audio: np.ndarray, rate: int) -> np.ndarray:
         x = np.asarray(audio, dtype=np.float64).reshape(-1)
         self.found = {}
+        if self.share:
+            shared = self._follow(x, rate)
+            if shared is not None:
+                self.found = {"nominal": shared.nominal, "harmonics": shared.harmonics,
+                              "shared": True}
+                return (x - shared.wave).astype(np.float32)
         hum = comb.strongest(x, rate, (self.nominal,) if self.nominal else (50.0, 60.0))
         if hum is None:
             # Left for the first version: a tone or two at the bottom. When it
@@ -434,7 +496,16 @@ class LockedDehumEngine:
 
 @register("dehum")
 def _load(argument: str) -> Loaded:
-    """``dehum``, ``dehum:50``, ``dehum:60`` or ``dehum:50@2`` (bandwidth)."""
+    """``dehum``, ``dehum:50``, ``dehum:60``, ``dehum:50@2`` (bandwidth), and
+    ``:share`` on any of them to follow one mains track through a whole file."""
+    share = argument.endswith(":share") or argument == "share"
+    if share:
+        argument = argument[: -len(":share")] if argument != "share" else ""
+        if "@" in argument:
+            # The bandwidth form is the older engine, which fits each piece on its
+            # own; reporting share in its notes while doing nothing would be a lie.
+            raise EngineError(
+                "dehum: a bandwidth (dehum:50@2) does not take :share; use dehum:50:share")
     nominal_text, _, bandwidth_text = argument.partition("@")
     try:
         nominal = float(nominal_text) if nominal_text else None
@@ -443,6 +514,7 @@ def _load(argument: str) -> Loaded:
         raise EngineError(f"dehum takes a frequency and a bandwidth, got {argument!r}")
     if nominal is not None and not 40.0 <= nominal <= 70.0:
         raise EngineError(f"dehum: {nominal:g} Hz is not a mains frequency")
-    engine = DehumEngine(nominal, bandwidth) if bandwidth_text else LockedDehumEngine(nominal)
+    engine = (DehumEngine(nominal, bandwidth) if bandwidth_text
+              else LockedDehumEngine(nominal, share))
     return Loaded(engine,
-                  notes={"nominal": nominal, "bandwidth_hz": bandwidth})
+                  notes={"nominal": nominal, "bandwidth_hz": bandwidth, "share": share})

@@ -105,6 +105,10 @@ class Choice(NamedTuple):
 
 
 class RouteEngine:
+    # The one engine that listens for the owner's turns; ``--speech`` is refused
+    # for anything else rather than silently ignored.
+    takes_speech = True
+
     def __init__(self, rules: dict[str, str]):
         self.rules = dict(rules)
         self.models = {k: spec for k, spec in self.rules.items() if REPAIRS.get(k) != spec}

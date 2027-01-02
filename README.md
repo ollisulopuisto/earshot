@@ -619,6 +619,15 @@ made a chunk at a time. `route`, and any engine that splits `prepare` from
 `finish`, keeps one chunk at a time: it already overlaps its own halves, and
 its workspaces are the ones that would not fit twice.
 
+`dehum:share` follows one mains track through a whole file instead of searching
+for it on every chunk: the track is found once, on the file's first minute, and
+the chunks follow it, trying a few hundredths of a hertz either side before
+giving up. On five minutes of hummed material that took 23.0 s down to 5.8 s,
+with the same bytes however many chunks run at once. The strengths are still
+measured per chunk, but the track is the first minute's, so the result is not
+the same file: it differs by -30.5 dB relative to the signal. Off by default,
+and not used by `route`.
+
 Chunking a *generative* engine does not reproduce its whole-file output, and
 cannot. LavaSR is bit-deterministic but neither linear nor local: halving its
 input moves its output −18.4 dB from half the original, and the same twenty

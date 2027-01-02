@@ -327,7 +327,7 @@ def _restore(args) -> int:
         return _refuse(said, f"no recordings under {source}")
     args.turns = None
     if args.speech:
-        if len(files) != 1 or not hasattr(loaded.engine, "settle"):
+        if len(files) != 1 or not getattr(loaded.engine, "takes_speech", False):
             return _refuse(said, "--speech is for one recording and --engine route")
         try:
             args.turns = speech.read(args.speech)
