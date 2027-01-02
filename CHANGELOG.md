@@ -16,6 +16,16 @@ written afterwards from `git log`; the commit messages carry the numbers.
   `--progress`. On an M1 Max with four at once, one run each: `dehum` on five minutes took
   5.9 s instead of 7.8, `deresonate` 2.1 instead of 3.4. The files of a folder share the
   limit. Kuulas and automix use `route`, so nothing changes there.
+- **The hum search reads its candidate mains frequencies side by side.** Finding where the
+  mains is means reading the piece once per candidate, eleven of them, before anything is
+  refined; those reads share nothing, so they now happen at once, with the pool divided by
+  the chunks already running beside them so one file's work does not take the machine's
+  budget twice. The track the search then chooses is unchanged: the phase, the harmonic
+  evidence, the frame centres, the lines and the weights all come out bit for bit the same
+  as one read at a time, and a `dehum` restore of two and a half minutes is byte-identical
+  with one thread and with four. No number for the speedup from this machine: it reports one
+  core, so four warps there are four threads taking turns.
+
 - `mossformer2` gives the same samples however many files or chunks run at once. Two could
   disturb each other's random seed before; nobody has reported it.
 

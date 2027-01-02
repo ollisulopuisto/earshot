@@ -530,6 +530,25 @@ def check_contract(before: np.ndarray, after: np.ndarray, name: str) -> np.ndarr
     return after
 
 
+_side_by_side = 1
+
+
+def chunks_side_by_side() -> int:
+    """How many chunks are being processed at once right now, across every file.
+
+    The batch gives the budget to files and to their chunks first (``cli.py``
+    counts both before it starts). Anything inside one chunk that wants threads
+    of its own divides what is left by this rather than taking the budget again.
+    """
+    return _side_by_side
+
+
+def note_chunks_side_by_side(count: int) -> None:
+    """Told by whoever started the work: how much of the budget is already in use."""
+    global _side_by_side
+    _side_by_side = max(1, int(count))
+
+
 def chunks_at_once(engine) -> int:
     """How many chunks of one file this machine should process side by side.
 

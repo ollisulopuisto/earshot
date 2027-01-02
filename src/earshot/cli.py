@@ -343,6 +343,9 @@ def _restore(args) -> int:
     workers = max(1, min(budget, len(plan)))
     if args.parallel is None:  # the files share what the machine can hold
         args.parallel = max(1, engines.chunks_at_once(loaded.engine) // workers)
+    # What is left of the budget for work inside one chunk, such as the hum
+    # search reading its candidate frequencies side by side.
+    engines.note_chunks_side_by_side(workers * max(1, args.parallel))
 
     # One audio.cpp call holds a model and its workspace, so this machine's memory, not
     # its cores, decides how many of those run at once. Said out loud, because that is the

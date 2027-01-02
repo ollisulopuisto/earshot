@@ -31,7 +31,7 @@ from typing import NamedTuple
 
 import numpy as np
 
-from . import comb_mlx, cpu_thread_budget, mlx_gpu
+from . import chunks_side_by_side, comb_mlx, cpu_thread_budget, mlx_gpu
 
 FRAME, HOP = 8, 4  # mains cycles: 160 ms, enough to part harmonics 50 Hz apart
 BESIDE = (-4, -3, 3, 4)  # bins from a harmonic to where only voice and room are
@@ -189,13 +189,34 @@ def _path(sums, grid, nominal, seconds, drift):
     return middle, found
 
 
+def warp_workers(count: int) -> int:
+    """How many of ``count`` independent reads of one sound to make at once.
+
+    The machine's budget, less whatever the chunks running beside this one are
+    already using: a chunk is the bigger unit and was given the budget first.
+    """
+    left = max(1, cpu_thread_budget() // max(1, chunks_side_by_side()))
+    return max(1, min(left, count))
+
+
 def _starts(sound, nominal):
     """A phase track per entry of ``STARTS``, from harmonics under ``START_HZ``."""
     fine = np.arange(-0.1, 0.1, 0.01)
     count = int(START_HZ / nominal)
     t = np.arange(len(sound.cubics)) / sound.rate
     bases = nominal + np.arange(-SEARCH_HZ, SEARCH_HZ + 0.01, 0.2)
-    sums = [_sums(_frames(sound, base * t, count).first(count), fine, base) for base in bases]
+
+    def read(base):
+        return _sums(_frames(sound, base * t, count).first(count), fine, base)
+
+    # The candidates share nothing: each reads the same sound at its own phase,
+    # and the frames it reads are its own. The order is kept for the search.
+    workers = warp_workers(len(bases))
+    if workers > 1:
+        with ThreadPoolExecutor(workers) as pool:
+            sums = list(pool.map(read, bases))
+    else:
+        sums = [read(base) for base in bases]
     grid = np.concatenate([base + fine for base in bases])
     for seconds, drift in STARTS:
         middle, found = _path(sums, grid, nominal, seconds, drift)
