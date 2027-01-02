@@ -51,6 +51,8 @@ SHORTEST_S = 2.0  # less says nothing about what is steady
 EVIDENCE = 50.0
 FEWEST = 3  # in a row, see present()
 SUBTRACT_ABOVE = 12.0
+# Hertz either side of a followed track, in the order they are tried.
+FOLLOW_HZ = (0.0, -0.05, 0.05, -0.1, 0.1)
 STRENGTH_S = 2.0  # a harmonic's strength is averaged over about this long
 
 PAD = 12  # samples beside a signal that its spline is solved on
@@ -406,15 +408,21 @@ def follow(pair: _Pair, nominal: float, frequency: float) -> Hum | None:
     cost the time.
     """
     full, _, _ = pair
-    phase = frequency * np.arange(len(full.cubics))
     top = int(min(TOP_HZ, 0.45 * full.rate) / nominal)
-    frames = _frames(full, phase, max(top, int(START_HZ / nominal)))
-    centres, lines, weight = frames.first(top)
-    mean, robust = _strength(lines, weight)
-    evidence = _power(mean) * robust.sum(0)
-    if not present(evidence):
-        return None
-    return _hum_from(centres, lines, robust, phase, nominal, evidence)
+    each = np.arange(len(full.cubics))
+    # The mains drifts by tenths of a hertz over a recording, so a track taken at
+    # the start can be off by the time the end of a long file is reached. A few
+    # steps either side is enough to find it again - and is nothing like the
+    # eleven candidates and the lock refinement this exists to avoid.
+    for offset in FOLLOW_HZ:
+        phase = (frequency + offset / full.rate) * each
+        frames = _frames(full, phase, max(top, int(START_HZ / nominal)))
+        centres, lines, weight = frames.first(top)
+        mean, robust = _strength(lines, weight)
+        evidence = _power(mean) * robust.sum(0)
+        if present(evidence):
+            return _hum_from(centres, lines, robust, phase, nominal, evidence)
+    return None
 
 
 def _hum_from(centres, lines, weight, phase, nominal: float, evidence) -> Hum:

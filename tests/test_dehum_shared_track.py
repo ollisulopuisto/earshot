@@ -1,55 +1,40 @@
 """One mains track for a whole file, instead of one per chunk.
 
-`dehum` runs on one chunk at a time and finds the mains from scratch on each:
-eleven candidate frequencies, then a lock refinement, then the strengths. A
-recording's mains does not change mid-file, so with `dehum:share` the track
-found on the first chunk that hears hum is used for the rest of the file. These
-tests hold what that must mean: the first chunk is unchanged, the later chunks
-stop searching, and the audio stays close to what a fresh search would have
-taken out.
+`dehum` searches for the mains again on every chunk: eleven candidate
+frequencies, a lock refinement, then the strengths. A recording's mains does not
+change mid-file, so `dehum:share` finds the track once - on the file's first
+piece, before any chunk is processed - and every chunk follows it, measuring its
+own strengths. These tests hold what that has to mean: the track is found once,
+the output does not depend on how many chunks run side by side, the result stays
+close to what a fresh search would have taken out, and nothing changes unless
+the flag is given.
 """
 
 import numpy as np
 import pytest
+import soundfile as sf
 
 from earshot import degrade, engines, probes
 
 RATE = 48000
-SECONDS = 9.0  # chunks of four seconds, overlapping by half a second
+CHUNK, OVERLAP = 4.0, 0.5  # longer than comb.SHORTEST_S, or dehum has nothing to fit
 
 
-def _hummed(seconds=SECONDS):
+def _hummed(path, seconds=18.0):
     clean = probes.default_material(RATE, seconds)
-    return np.asarray(degrade.by_name("hum").apply(np.asarray(clean, dtype=np.float32), RATE),
-                      dtype=np.float32)
+    hummed = np.asarray(degrade.by_name("hum").apply(np.asarray(clean, dtype=np.float32), RATE),
+                        dtype=np.float32)
+    sf.write(path, hummed, RATE, subtype="PCM_24")
+    return path
 
 
-CHUNK = 4.0  # longer than comb.SHORTEST_S, or dehum has nothing to fit
-OVERLAP = 0.5
+def _restore(engine, source, target, parallel=1):
+    engines.process_file_in_chunks(engine, source, target, chunk_seconds=CHUNK,
+                                   overlap_seconds=OVERLAP, parallel=parallel)
+    return sf.read(target, dtype="float32")[0]
 
 
-def _run(spec, audio):
-    engine = engines.load(spec).engine
-    out = np.empty_like(audio)
-    chunk = int(CHUNK * RATE)
-    step = chunk - int(OVERLAP * RATE)
-    for start in range(0, len(audio), step):
-        piece = audio[start:start + chunk]
-        if len(piece) < RATE:
-            break
-        out[start:start + len(piece)] = engine.process(piece, RATE)
-    return out
-
-
-def test_the_first_chunk_is_the_same_with_and_without_sharing():
-    audio = _hummed()
-    fresh, shared = _run("dehum", audio), _run("dehum:share", audio)
-    # Only what the first chunk wrote: the next one overlaps its last half second.
-    first = int((CHUNK - OVERLAP) * RATE)
-    np.testing.assert_array_equal(fresh[:first], shared[:first])
-
-
-def test_the_later_chunks_do_not_search_again(monkeypatch):
+def test_the_track_is_found_once_for_the_whole_file(tmp_path, monkeypatch):
     from earshot.engines import comb
 
     calls = {"n": 0}
@@ -60,27 +45,54 @@ def test_the_later_chunks_do_not_search_again(monkeypatch):
         yield from real(sound, nominal)
 
     monkeypatch.setattr(comb, "_starts", counting)
-    _run("dehum", _hummed())
-    alone = calls["n"]
-    calls["n"] = 0
-    _run("dehum:share", _hummed())
-    together = calls["n"]
-    assert together < alone, f"the shared track searched {together} times, the plain one {alone}"
+    source = _hummed(tmp_path / "in.wav")
+    engine = engines.load("dehum:share").engine
+    engine.settle(source)
+    found = calls["n"]
+    assert found >= 1, "settling the file searched for no track at all"
+    _restore(engine, source, tmp_path / "out.wav")
+    assert calls["n"] == found, "a chunk searched again for a track the file already had"
 
 
-def test_the_shared_track_takes_out_what_a_fresh_one_would():
+def test_the_output_does_not_depend_on_how_many_chunks_run_at_once(tmp_path):
+    """Chunks side by side are the default; a track that depended on which one
+    got there first would make the file depend on --parallel."""
+    source = _hummed(tmp_path / "in.wav")
+    one = engines.load("dehum:share").engine
+    one.settle(source)
+    _restore(one, source, tmp_path / "one.wav", parallel=1)
+    many = engines.load("dehum:share").engine
+    many.settle(source)
+    _restore(many, source, tmp_path / "many.wav", parallel=3)
+    assert (tmp_path / "one.wav").read_bytes() == (tmp_path / "many.wav").read_bytes()
+
+
+def test_the_shared_track_takes_out_what_a_fresh_one_would(tmp_path):
     """The point of the flag: the same hum, found once. Measured, not assumed."""
-    audio = _hummed()
-    fresh, shared = _run("dehum", audio), _run("dehum:share", audio)
-    after = int((CHUNK - OVERLAP) * RATE)  # from where the second chunk decides
+    source = _hummed(tmp_path / "in.wav")
+    plain = engines.load("dehum").engine
+    _restore(plain, source, tmp_path / "plain.wav")
+    shared_engine = engines.load("dehum:share").engine
+    shared_engine.settle(source)
+    _restore(shared_engine, source, tmp_path / "shared.wav")
+    fresh = sf.read(tmp_path / "plain.wav", dtype="float32")[0]
+    shared = sf.read(tmp_path / "shared.wav", dtype="float32")[0]
+    after = int((CHUNK - OVERLAP) * RATE)  # from where a later chunk decides
     difference = shared[after:] - fresh[after:]
     rms = float(np.sqrt(np.mean(difference**2)))
-    signal = float(np.sqrt(np.mean(audio[after:] ** 2)))
+    signal = float(np.sqrt(np.mean(fresh[after:] ** 2)))
     assert rms < 0.05 * signal, f"the shared track differs by {20 * np.log10(rms / signal):.1f} dB"
+
+
+def test_a_bandwidth_dehum_cannot_share():
+    """It is the older engine and fits every piece on its own; saying otherwise
+    in the notes would be a lie."""
+    with pytest.raises(engines.EngineError, match="does not take :share"):
+        engines.load("dehum:50@2:share")
 
 
 def test_without_the_flag_the_engine_is_unchanged():
     assert engines.load("dehum").engine.share is False
     assert engines.load("dehum:share").engine.share is True
-    assert engines.load("dehum:50:share").engine.share is True
     assert engines.load("dehum:50:share").engine.nominal == 50.0
+    assert engines.load("dehum:50:share").engine.share is True

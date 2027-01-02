@@ -18,12 +18,13 @@ written afterwards from `git log`; the commit messages carry the numbers.
   limit. Kuulas and automix use `route`, so nothing changes there.
 - **One mains track for a whole file, if you ask for it** (`--engine dehum:share`). A recording's
   mains does not change mid-file, but `dehum` searched for it again on every chunk: eleven
-  candidate frequencies, a lock refinement, then the strengths. With `:share` the track found on
-  the first chunk that hears hum is followed for the rest of the file - the strengths are still
-  measured per chunk, so a gain ride or a dimmer still tracks - and the search and refinement are
-  not repeated. Five minutes of hummed material: 19.4 s became 5.0 s, and the result differs from
-  the per-chunk search by -31.5 dB relative to the signal (rms 1.8e-3 against 6.8e-2, peak
-  difference 9.5e-3). Off by default, and **not** part of `route`: whether that difference is
+  candidate frequencies, a lock refinement, then the strengths. With `:share` the track is found
+  once, on the file's first minute, before any chunk is processed - so the result does not depend
+  on `--parallel` - and every chunk follows it, trying a few hundredths of a hertz either side
+  before giving up on it, and still measuring its own strengths. Five minutes of hummed material,
+  one core, chunk 60: 23.0 s became 5.8 s, the same bytes at `--parallel 1` and 2. The result is
+  not the same file as a per-chunk search: it differs by -30.5 dB relative to the signal (rms
+  2.0e-3, peak 9.5e-3). Off by default, and **not** part of `route`: whether that difference is
   audible is the owner's call, and the flag is how he tries it on his own recordings.
 
 - `mossformer2` gives the same samples however many files or chunks run at once. Two could

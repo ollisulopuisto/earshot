@@ -415,6 +415,9 @@ class LockedDehumEngine:
     and searching for it again on every chunk is most of what the engine costs.
     """
 
+    # How much of the file the track is found on, once, before any chunk is processed.
+    SETTLE_S = 60.0
+
     def __init__(self, nominal: float | None = None, share: bool = False):
         self.nominal = nominal
         self.share = share
@@ -424,6 +427,31 @@ class LockedDehumEngine:
             self.name += ", shared track"
         self._single = DehumEngine(nominal)
         self.found: dict = {}
+
+    def settle(self, path, speech=None):
+        """The mains track for the whole file, found once on its first piece.
+
+        Found here rather than on whichever chunk runs first: with chunks
+        processed side by side there is no first chunk, and a track that depends
+        on the order the threads got there would make the file depend on
+        ``--parallel``. ``speech`` is the route's, and means nothing here.
+        """
+        import soundfile as sf
+
+        self.track = None
+        try:
+            with sf.SoundFile(str(path)) as file:
+                rate = file.samplerate
+                piece = file.read(int(self.SETTLE_S * rate), dtype="float32", always_2d=True)
+        except (OSError, RuntimeError):
+            return self
+        x = np.asarray(piece.mean(axis=1), dtype=np.float64)
+        hum = comb.strongest(x, rate, (self.nominal,) if self.nominal else (50.0, 60.0))
+        if hum is not None and hum.frequency:
+            self.track = (hum.nominal, hum.frequency)
+            self.found = {"nominal": hum.nominal, "harmonics": hum.harmonics,
+                          "shared": True}
+        return self
 
     def _follow(self, x: np.ndarray, rate: int):
         """The hum at the track this file already settled on, if it still holds."""
@@ -456,9 +484,6 @@ class LockedDehumEngine:
                 self.found = found
             return out
         self.found = {"nominal": hum.nominal, "harmonics": hum.harmonics}
-        if self.share and hum.frequency:
-            # The rest of this file follows this track instead of searching again.
-            self.track = (hum.nominal, hum.frequency)
         return (x - hum.wave).astype(np.float32)
 
 
@@ -469,6 +494,11 @@ def _load(argument: str) -> Loaded:
     share = argument.endswith(":share") or argument == "share"
     if share:
         argument = argument[: -len(":share")] if argument != "share" else ""
+        if "@" in argument:
+            # The bandwidth form is the older engine, which fits each piece on its
+            # own; reporting share in its notes while doing nothing would be a lie.
+            raise EngineError(
+                "dehum: a bandwidth (dehum:50@2) does not take :share; use dehum:50:share")
     nominal_text, _, bandwidth_text = argument.partition("@")
     try:
         nominal = float(nominal_text) if nominal_text else None
