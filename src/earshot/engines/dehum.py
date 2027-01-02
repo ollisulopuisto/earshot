@@ -438,7 +438,10 @@ class LockedDehumEngine:
         """
         import soundfile as sf
 
-        self.track = None
+        if not self.share:
+            # Nothing to settle: this engine fits every piece on its own, and the
+            # default path must not pay for a track it never uses.
+            return self
         try:
             with sf.SoundFile(str(path)) as file:
                 rate = file.samplerate
@@ -447,11 +450,15 @@ class LockedDehumEngine:
             return self
         x = np.asarray(piece.mean(axis=1), dtype=np.float64)
         hum = comb.strongest(x, rate, (self.nominal,) if self.nominal else (50.0, 60.0))
+        # A copy, one per file: a folder is restored by several workers through
+        # one engine object, and a track kept on that object would be whichever
+        # file settled last.
+        settled = LockedDehumEngine(self.nominal, share=True)
         if hum is not None and hum.frequency:
-            self.track = (hum.nominal, hum.frequency)
-            self.found = {"nominal": hum.nominal, "harmonics": hum.harmonics,
-                          "shared": True}
-        return self
+            settled.track = (hum.nominal, hum.frequency)
+            settled.found = {"nominal": hum.nominal, "harmonics": hum.harmonics,
+                             "shared": True}
+        return settled
 
     def _follow(self, x: np.ndarray, rate: int):
         """The hum at the track this file already settled on, if it still holds."""
