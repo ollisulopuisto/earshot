@@ -36,7 +36,9 @@ from dataclasses import dataclass, field
 from typing import Callable
 
 import numpy as np
-from scipy import signal
+
+from .lazy import LazyModule
+signal = LazyModule("scipy.signal")
 
 from .metrics import frame_means
 

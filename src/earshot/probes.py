@@ -44,7 +44,9 @@ import time
 from dataclasses import dataclass, field
 
 import numpy as np
-from scipy import signal as _signal
+
+from .lazy import LazyModule
+_signal = LazyModule("scipy.signal")
 
 from . import degrade, metrics
 from .engines import Loaded, check_contract
