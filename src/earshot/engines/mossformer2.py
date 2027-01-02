@@ -24,6 +24,7 @@ here without librosa and joblib. Two deliberate differences:
 
 from __future__ import annotations
 
+import threading
 import time
 
 import numpy as np
@@ -55,6 +56,22 @@ WIN, HOP, FFT, MELS = 1920, 384, 1920, 60
 MAX_WAV = 32768.0
 ONE_PASS_S = 20.0
 SEED = 0
+
+
+# The seed is torch's own, one for all threads: between seeding and drawing nobody else may draw.
+_DITHER = threading.Lock()
+
+
+def _fbanks(audio):
+    import torch
+    import torchaudio
+
+    with _DITHER:
+        torch.manual_seed(SEED)
+        return torchaudio.compliance.kaldi.fbank(
+            audio, dither=1.0, frame_length=WIN / RATE * 1000,
+            frame_shift=HOP / RATE * 1000, num_mel_bins=MELS, sample_frequency=RATE,
+            window_type="hamming")
 
 
 class MossFormer2Engine:
@@ -101,11 +118,7 @@ class MossFormer2Engine:
         import torchaudio
 
         audio = torch.from_numpy(x.astype(np.float32) * MAX_WAV)
-        torch.manual_seed(SEED)
-        fbanks = torchaudio.compliance.kaldi.fbank(
-            audio.unsqueeze(0), dither=1.0, frame_length=WIN / RATE * 1000,
-            frame_shift=HOP / RATE * 1000, num_mel_bins=MELS, sample_frequency=RATE,
-            window_type="hamming")
+        fbanks = _fbanks(audio.unsqueeze(0))
         tr = fbanks.transpose(0, 1)
         delta = torchaudio.functional.compute_deltas(tr)
         delta2 = torchaudio.functional.compute_deltas(delta)
